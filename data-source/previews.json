@@ -1245,17 +1245,17 @@
   "width": 800,
   "height": 420,
   "bytes": 12838,
-  "checked_at": "2026-10-25T21:46:06.217Z"
+  "checked_at": "2026-11-30T01:19:40.053Z"
  },
  "karakeep": {
   "file": "/previews/karakeep.jpg",
   "source": "official",
   "page": "https://karakeep.app",
-  "image": "https://karakeep.com/opengraph-image.png",
+  "image": "https://karakeep.com/og-image.jpg",
   "width": 800,
-  "height": 432,
-  "bytes": 46373,
-  "checked_at": "2026-10-25T21:46:06.218Z"
+  "height": 420,
+  "bytes": 33593,
+  "checked_at": "2026-11-30T01:19:40.054Z"
  },
  "kdenlive": {
   "file": null,
@@ -1387,7 +1387,7 @@
   "width": 800,
   "height": 488,
   "bytes": 36617,
-  "checked_at": "2026-10-25T21:46:06.186Z"
+  "checked_at": "2026-11-30T01:19:40.025Z"
  },
  "langflow": {
   "file": "/previews/langflow.jpg",
@@ -1971,7 +1971,7 @@
   "width": 800,
   "height": 420,
   "bytes": 25163,
-  "checked_at": "2026-10-25T21:46:06.219Z"
+  "checked_at": "2026-11-30T01:19:40.055Z"
  },
  "openshot": {
   "file": "/previews/openshot.jpg",
@@ -2405,7 +2405,7 @@
   "width": 800,
   "height": 420,
   "bytes": 22833,
-  "checked_at": "2026-10-25T21:46:06.674Z"
+  "checked_at": "2026-11-30T01:19:40.326Z"
  },
  "saleor": {
   "file": null,
