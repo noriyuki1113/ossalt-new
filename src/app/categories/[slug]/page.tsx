@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { ToolRow } from "@/components/tool-views";
-import { getActiveTools, getComparePairs, getCompetitors, getMeta } from "@/lib/data";
+import { getActiveTools, getCompetitors, getIndexedComparePairs, getMeta } from "@/lib/data";
 import { CATEGORIES, getCategory } from "@/lib/categories";
 import { t } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
@@ -51,7 +51,8 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
     .sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
   const toolName = new Map(items.map((tl) => [tl.id, tl.name]));
   const guide = getCategoryGuide(category.slug);
-  const pairs = getComparePairs()
+  // 解説のある（index の）比較だけ
+  const pairs = getIndexedComparePairs()
     .filter((p) => itemIds.has(p.a) && itemIds.has(p.b))
     .slice(0, 8);
 
