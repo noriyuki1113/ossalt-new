@@ -9,6 +9,8 @@ import { getMeta } from "@/lib/data";
 export const metadata: Metadata = {
   title: "ページが見つかりません",
   description: "お探しのページは見つかりませんでした。ツール一覧またはカテゴリから探し直してください。",
+  // レイアウトの既定（index, follow）を引き継がない。canonical も出さない（レイアウトに置いていない）
+  robots: { index: false, follow: true },
 };
 
 export default function NotFound() {
