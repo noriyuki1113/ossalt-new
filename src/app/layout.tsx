@@ -62,8 +62,10 @@ export const metadata: Metadata = {
     site: SITE.twitter,
     images: [`${SITE.url}/og/default.png`],
   },
+  // canonical はここでは決めない。ここに "/" を置くと、metadata を上書きしないページ
+  // （404 の not-found.tsx など）がトップを正規URLとして出してしまう。トップの canonical は
+  // src/app/page.tsx、その他のページは pageMeta()（src/lib/seo.ts）で、それぞれ自分自身を出す。
   alternates: {
-    canonical: "/",
     types: { "application/rss+xml": "/feed.xml" },
   },
   robots: { index: true, follow: true },

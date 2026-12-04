@@ -17,7 +17,7 @@ import { AlternativeDecisionPanel } from "@/components/alternative-decision";
 import { buildAlternativeDecision } from "@/lib/alternative-decision";
 import { TOOL_DIAGNOSIS } from "@/lib/diagnosis-data";
 import { getStanding } from "@/lib/ranking-positions";
-import { getComparePairs, getCompetitor, getCompetitors, getMeta, getTool } from "@/lib/data";
+import { getCompetitor, getIndexedComparePairs, getCompetitors, getMeta, getTool } from "@/lib/data";
 import { SITE, t } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { ALT_OG_SIZE, alternativeOgPath } from "@/lib/alternative-og";
@@ -80,7 +80,8 @@ export default async function AlternativeDetailPage({
     licenseCounts.unknown > 0 ? `ライセンス未確認 ${licenseCounts.unknown}件` : null,
   ].filter(Boolean).join("、");
   const toolIds = new Set(c.tools.map((tl) => tl.id));
-  const comparePairs = getComparePairs().filter((p) => toolIds.has(p.a) && toolIds.has(p.b));
+  // 解説のある（index の）比較だけ
+  const comparePairs = getIndexedComparePairs().filter((p) => toolIds.has(p.a) && toolIds.has(p.b));
   const faq = buildAlternativeFaq(c.name, c.tools);
   const relations = getRelations(slug);
   const classified = c.tools.filter((tl) => relations[tl.id]);

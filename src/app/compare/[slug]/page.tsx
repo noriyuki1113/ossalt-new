@@ -7,7 +7,7 @@ import { Breadcrumbs, JsonLd, SiteFooter, SiteHeader } from "@/components/site-c
 import { ToolLogo } from "@/components/tool-logo";
 import { VpsRecommendation } from "@/components/vps-recommendation";
 import { vpsLedeFor, vpsPlacementForTools } from "@/lib/affiliate-context";
-import { getComparePairs, getMeta, getTool } from "@/lib/data";
+import { getComparePairs, getIndexedComparePairs, getMeta, getTool } from "@/lib/data";
 import { LICENSE_CLASS_LABELS, buildDifferences, classifyLicense, licenseCaveat } from "@/lib/compare";
 import { SAAS_IDS, SAAS_LABELS } from "@/lib/diagnosis-types";
 import { FEATURES, SITE } from "@/lib/site";
@@ -78,7 +78,8 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
   const meta = getMeta();
   const differences = buildDifferences(a, b);
   const competitorSlug = slugifyCompetitor(a.primary_competitor);
-  const siblings = getComparePairs().filter((p) => p.competitor === pair.competitor && p.slug !== pair.slug);
+  // 同じSaaSのほかの比較は、解説のある（index の）組だけ
+  const siblings = getIndexedComparePairs().filter((p) => p.competitor === pair.competitor && p.slug !== pair.slug);
   const diagnosisSaas = SAAS_IDS.find((id) => SAAS_LABELS[id] === a.primary_competitor);
   // 国内VPSの紹介枠：比較対象のうち1件でもサーバーで動かすものがあれば出す。見出しには対象のツールの名前だけを入れる
   const vps = vpsPlacementForTools([a, b]);

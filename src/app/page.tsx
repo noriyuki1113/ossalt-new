@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter, SiteHeader, JsonLd } from "@/components/site-chrome";
 import { HouseAd } from "@/components/house-ad";
@@ -9,10 +10,22 @@ import { TOOL_DIAGNOSIS } from "@/lib/diagnosis-data";
 import { SAAS_IDS, SAAS_LABELS } from "@/lib/diagnosis-types";
 import { buildGrowth, buildPopularity, buildRecommended } from "@/lib/rankings";
 import { CATEGORIES } from "@/lib/categories";
-import { SITE, t } from "@/lib/site";
+import { SITE, X_URL, t } from "@/lib/site";
 import { formatCompactJa, formatDate, slugifyCompetitor } from "@/lib/tools";
 import { activityDateJst } from "@/lib/watch-changes";
 import { buildOwnReport, signed } from "@/lib/own-changes";
+
+// title・description・OGP はレイアウトの既定値（トップ用）のまま。canonical だけをここで出す
+// （alternates は丸ごと置き換わるため、RSS の案内もここで持つ）。
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+    types: { "application/rss+xml": "/feed.xml" },
+  },
+};
+
+// 運営の公式アカウント・公開リポジトリ（サイト内で案内しているものだけ。確認できないものは載せない）
+const SAME_AS = [X_URL, "https://github.com/noriyuki1113/ossalt-new"];
 
 export default function HomePage() {
   const tools = getActiveTools();
@@ -241,15 +254,32 @@ export default function HomePage() {
         data={{
           "@context": "https://schema.org",
           "@type": "WebSite",
+          "@id": `${SITE.url}/#website`,
           name: SITE.name,
-          url: SITE.url,
+          // 同じ綴りの別の言葉（植物のタンパク質「OsSalT」など）と区別するため、サイトの呼び名を並べる
+          alternateName: ["OSSALT", SITE.nameJa, "オープンソース代替ソフトウェア事典"],
+          url: `${SITE.url}/`,
           description: SITE.description,
           inLanguage: "ja",
+          publisher: { "@id": `${SITE.url}/#organization` },
           potentialAction: {
             "@type": "SearchAction",
             target: `${SITE.url}/tools/?q={search_term_string}`,
             "query-input": "required name=search_term_string",
           },
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "@id": `${SITE.url}/#organization`,
+          name: SITE.name,
+          alternateName: ["OSSALT", SITE.nameJa],
+          url: `${SITE.url}/`,
+          logo: `${SITE.url}/icon-512.png`,
+          description: SITE.footerDescription,
+          sameAs: SAME_AS,
         }}
       />
     </>

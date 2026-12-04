@@ -18,7 +18,7 @@ import {
   KeyFacts,
   SpecTable,
 } from "@/components/tool-views";
-import { getActiveTools, getComparePairsForTool, getMeta, getRequirement, getTool, getTools } from "@/lib/data";
+import { getActiveTools, getIndexedComparePairsForTool, getMeta, getRequirement, getTool, getTools } from "@/lib/data";
 import { RequirementPanel } from "@/components/requirement-panel";
 import { getBlogPosts } from "@/lib/blog";
 import { getCategory } from "@/lib/categories";
@@ -66,7 +66,8 @@ export async function generateMetadata({
     path: `/tools/${tool.id}/`,
     type: "article",
     // 解説がなく検索の需要もないページは、検索の登録対象から外す（ページとリンクは残す。解説が付けば index に戻る）
-    noindex: isToolNoindex(tool.id),
+    // アーカイブ済み（開発停止）のツールも、サイトマップ（src/app/sitemap.ts）と同じく登録対象から外す
+    noindex: isToolNoindex(tool.id) || !!tool.github_archived,
   });
 }
 
@@ -123,7 +124,8 @@ export default async function ToolDetailPage({
     competitor: competitorSlug ? competitor : null,
     others: [tool, ...alternatives],
   });
-  const comparePairs = getComparePairsForTool(tool.id);
+  // 解説のある（index の）比較だけにリンクする（解説のない比較は noindex）
+  const comparePairs = getIndexedComparePairsForTool(tool.id);
 
   return (
     <>

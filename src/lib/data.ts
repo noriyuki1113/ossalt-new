@@ -105,6 +105,21 @@ export function getComparePairsForTool(toolId: string): ComparePair[] {
   return getComparePairs().filter((p) => p.a === toolId || p.b === toolId);
 }
 
+/**
+ * 手書きの解説がある比較ページだけ（検索の登録対象。解説のない組は noindex）。
+ * 詳細・カテゴリ・代替・比較ページの文中の「比較」リンクはこちらを使い、noindex のページへ
+ * 内部リンクを集めない（ページ自体は残し、一覧 /compare/ からは辿れる）。
+ */
+export function getIndexedComparePairs(): ComparePair[] {
+  const guided = listCompareGuideSlugs();
+  return getComparePairs().filter((p) => guided.has(p.slug));
+}
+
+/** 指定したツールが含まれる、解説のある比較ページ */
+export function getIndexedComparePairsForTool(toolId: string): ComparePair[] {
+  return getIndexedComparePairs().filter((p) => p.a === toolId || p.b === toolId);
+}
+
 /** ライセンスの分類ごとの掲載中ツール（健全度順） */
 export function getToolsByLicenseClass(cls: LicenseClass): Tool[] {
   return getActiveTools().filter((t) => classifyLicense(t.license) === cls);

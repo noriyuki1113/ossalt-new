@@ -8,9 +8,18 @@
  * 2026-09-30 修正指示書のタスク3。
  */
 import type { Metadata } from "next";
-import { SITE } from "@/lib/site";
+import { SITE } from "./site.ts";
 
 const OG_IMAGE = `${SITE.url}/og/default.png`;
+
+/**
+ * ページのパスを、next.config.mjs の trailingSlash: true で書き出される実URLと同じ形にそろえる
+ * （先頭と末尾にスラッシュ、連続するスラッシュは1つに）。canonical・og:url のずれを防ぐ。
+ */
+export function normalizePagePath(p: string): string {
+  const parts = p.trim().split("/").filter(Boolean);
+  return parts.length ? `/${parts.join("/")}/` : "/";
+}
 
 export function pageMeta(opts: {
   title: string; // <title> 用（layout.tsxのテンプレート「%s | ossalt.jp」が付く）
@@ -24,7 +33,8 @@ export function pageMeta(opts: {
   markdown?: string;
 }): Metadata {
   const base = SITE.url.replace(/\/$/, "");
-  const url = `${base}${opts.path}`;
+  const path = normalizePagePath(opts.path);
+  const url = `${base}${path}`;
   const ogTitle = `${opts.title} | ${SITE.name}`;
   const img = opts.image
     ? { url: `${base}${opts.image.src}`, width: opts.image.width, height: opts.image.height }
@@ -33,7 +43,9 @@ export function pageMeta(opts: {
     title: opts.title,
     description: opts.description,
     alternates: {
-      canonical: opts.path,
+      // noindex のページも、canonical は自分自身のまま（他のURLを指さないので、noindex と矛盾しない。
+      // e2e/noindex-thin-tools.spec.ts が確認している）
+      canonical: path,
       ...(opts.markdown ? { types: { "text/markdown": opts.markdown } } : {}),
     },
     openGraph: {
