@@ -504,6 +504,62 @@
       "outcome28": null,
       "outcome90": null,
       "note": "記事の本文にある内容だけを図にした。新しい事実は足していない。2026-11-19にマージ・デプロイ。確認期限はデプロイ日（2026-11-19）から計算して確認済み。"
+    },
+    {
+      "id": 37,
+      "date": "2026-12-04",
+      "url": "https://ossalt.jp/",
+      "query": "（対象外：技術SEOの修正）",
+      "change": "5669e92。canonical を layout.tsx の既定値から page.tsx の明示に移した（出力は従来どおり https://ossalt.jp/）。WebSite の JSON-LD に @id・alternateName・publisher を追加し、Organization（sameAs は X と公開リポジトリ）を追加（title・description は変更なし）",
+      "pr": "https://github.com/noriyuki1113/ossalt-new/pull/159",
+      "window": "対象外（順位改善を狙った変更ではない。インデックス登録の状況を見る）",
+      "check28": "2027-01-01",
+      "check90": "2027-03-04",
+      "outcome28": null,
+      "outcome90": null,
+      "note": "同時に、404ページ（存在しないURLすべて）がトップを canonical に出していたのを解消（canonical なし・noindex, follow）。pageMeta() のパスを末尾スラッシュ付きに正規化。本番で確認済み（2026-12-04）。"
+    },
+    {
+      "id": 38,
+      "date": "2026-12-04",
+      "url": "https://ossalt.jp/tools/flowise/",
+      "query": "（対象外：技術SEOの修正）",
+      "change": "5669e92。アーカイブ済み（開発終了）のツールとして noindex, follow に変更（サイトマップからは以前から除外。canonical は自分自身のまま）",
+      "pr": "https://github.com/noriyuki1113/ossalt-new/pull/159",
+      "window": "対象外（順位改善を狙った変更ではない。インデックス登録の状況を見る）",
+      "check28": "2027-01-01",
+      "check90": "2027-03-04",
+      "outcome28": null,
+      "outcome90": null,
+      "note": "手書きの解説があるページ。index に戻す場合は tools/[slug]/page.tsx の github_archived の条件を外す。本番で noindex, follow を確認済み（2026-12-04）。"
+    },
+    {
+      "id": 39,
+      "date": "2026-12-04",
+      "url": "https://ossalt.jp/tools/luckysheet/",
+      "query": "（対象外：技術SEOの修正）",
+      "change": "5669e92。アーカイブ済み（後継は Univer）のツールとして noindex, follow に変更（サイトマップからは以前から除外。canonical は自分自身のまま）",
+      "pr": "https://github.com/noriyuki1113/ossalt-new/pull/159",
+      "window": "対象外（順位改善を狙った変更ではない。インデックス登録の状況を見る）",
+      "check28": "2027-01-01",
+      "check90": "2027-03-04",
+      "outcome28": null,
+      "outcome90": null,
+      "note": "ほかのアーカイブ済み5件は、以前から noindex。"
+    },
+    {
+      "id": 40,
+      "date": "2026-12-04",
+      "url": "https://ossalt.jp/compare/",
+      "query": "（対象外：技術SEOの修正）",
+      "change": "5669e92。ツール詳細・カテゴリ・代替・比較ページの比較リンクを、手書きの解説がある（index の）組だけにした。解説のない比較ページ（noindex）への内部リンクは683本から113本に減った（ビルド出力で計測）",
+      "pr": "https://github.com/noriyuki1113/ossalt-new/pull/159",
+      "window": "対象外（順位改善を狙った変更ではない。インデックス登録の状況を見る）",
+      "check28": "2027-01-01",
+      "check90": "2027-03-04",
+      "outcome28": null,
+      "outcome90": null,
+      "note": "解説のない比較ページは生成を続け、/compare/ の一覧から辿れる（新たな404・リンク切れなし）。/compare/ 自体の内容は変更なし。"
     }
   ]
 }
