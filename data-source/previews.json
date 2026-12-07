@@ -7,7 +7,7 @@
   "width": 800,
   "height": 533,
   "bytes": 18245,
-  "checked_at": "2026-11-01T22:47:40.353Z"
+  "checked_at": "2026-12-07T01:12:11.579Z"
  },
  "activepieces": {
   "file": "/previews/activepieces.jpg",
@@ -17,7 +17,7 @@
   "width": 800,
   "height": 420,
   "bytes": 17680,
-  "checked_at": "2026-11-01T22:47:29.800Z"
+  "checked_at": "2026-12-07T01:11:57.153Z"
  },
  "actual": {
   "file": "/previews/actual.jpg",
@@ -27,7 +27,7 @@
   "width": 800,
   "height": 420,
   "bytes": 6341,
-  "checked_at": "2026-11-01T22:48:08.887Z"
+  "checked_at": "2026-12-07T01:12:44.555Z"
  },
  "adminer": {
   "file": "/previews/adminer.jpg",
@@ -37,7 +37,7 @@
   "width": 800,
   "height": 456,
   "bytes": 47951,
-  "checked_at": "2026-11-01T22:47:56.980Z"
+  "checked_at": "2026-12-07T01:12:31.841Z"
  },
  "affine": {
   "file": "/previews/affine.jpg",
@@ -47,7 +47,7 @@
   "width": 800,
   "height": 420,
   "bytes": 17830,
-  "checked_at": "2026-11-01T22:47:26.865Z"
+  "checked_at": "2026-12-07T01:11:54.009Z"
  },
  "airflow": {
   "file": "/previews/airflow.jpg",
@@ -57,7 +57,7 @@
   "width": 800,
   "height": 420,
   "bytes": 13362,
-  "checked_at": "2026-11-01T22:47:59.182Z"
+  "checked_at": "2026-12-07T01:12:33.832Z"
  },
  "akaunting": {
   "file": "/previews/akaunting.jpg",
@@ -67,11 +67,11 @@
   "width": 800,
   "height": 400,
   "bytes": 25931,
-  "checked_at": "2026-11-01T22:48:08.487Z"
+  "checked_at": "2026-12-07T01:12:43.542Z"
  },
  "alerta": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:42.937Z"
+  "checked_at": "2026-12-07T01:12:15.897Z"
  },
  "anythingllm": {
   "file": "/previews/anythingllm.jpg",
@@ -81,7 +81,7 @@
   "width": 800,
   "height": 420,
   "bytes": 25785,
-  "checked_at": "2026-11-01T22:48:00.226Z"
+  "checked_at": "2026-12-07T01:12:34.538Z"
  },
  "anytype": {
   "file": "/previews/anytype.jpg",
@@ -91,11 +91,11 @@
   "width": 800,
   "height": 526,
   "bytes": 16314,
-  "checked_at": "2026-11-01T22:47:32.421Z"
+  "checked_at": "2026-12-07T01:12:00.545Z"
  },
  "apisix": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:55.157Z"
+  "checked_at": "2026-12-07T01:12:30.251Z"
  },
  "apitable": {
   "file": "/previews/apitable.jpg",
@@ -105,7 +105,7 @@
   "width": 800,
   "height": 483,
   "bytes": 23282,
-  "checked_at": "2026-11-01T22:48:25.354Z"
+  "checked_at": "2026-12-07T01:13:04.382Z"
  },
  "appflowy": {
   "file": "/previews/appflowy.jpg",
@@ -115,7 +115,7 @@
   "width": 800,
   "height": 420,
   "bytes": 23994,
-  "checked_at": "2026-11-01T22:47:26.513Z"
+  "checked_at": "2026-12-07T01:11:53.613Z"
  },
  "appsmith": {
   "file": "/previews/appsmith.jpg",
@@ -125,25 +125,25 @@
   "width": 800,
   "height": 400,
   "bytes": 28461,
-  "checked_at": "2026-11-01T22:48:15.850Z"
+  "checked_at": "2026-12-07T01:12:51.837Z"
  },
  "appwrite": {
   "file": "/previews/appwrite.jpg",
   "source": "official",
   "page": "https://appwrite.io",
-  "image": "https://appwrite.io/og/image.png?title=The+open-source+cloud+for+developers+and+agents&subtitle=Auth%2C+Databases%2C+Storage%2C+Functions%2C+Messaging%2C+and+Sites+in+one+open-source+platform.&eyebrow=Appwrite",
+  "image": "https://appwrite.io/images/og/home.png?v=20261118",
   "width": 800,
   "height": 420,
-  "bytes": 18333,
-  "checked_at": "2026-11-01T22:47:54.395Z"
+  "bytes": 6218,
+  "checked_at": "2026-12-07T01:12:29.178Z"
  },
  "argo-cd": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:53.981Z"
+  "checked_at": "2026-12-07T01:12:28.628Z"
  },
  "argos-translate": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:04.398Z"
+  "checked_at": "2026-12-07T01:12:38.556Z"
  },
  "arize-phoenix": {
   "file": "/previews/arize-phoenix.jpg",
@@ -153,7 +153,7 @@
   "width": 800,
   "height": 416,
   "bytes": 26273,
-  "checked_at": "2026-11-01T22:48:03.661Z"
+  "checked_at": "2026-12-07T01:12:38.052Z"
  },
  "audacity": {
   "file": "/previews/audacity.jpg",
@@ -163,7 +163,7 @@
   "width": 800,
   "height": 420,
   "bytes": 27787,
-  "checked_at": "2026-11-01T22:47:52.187Z"
+  "checked_at": "2026-12-07T01:12:26.544Z"
  },
  "audiobookshelf": {
   "file": "/previews/audiobookshelf.jpg",
@@ -173,7 +173,7 @@
   "width": 800,
   "height": 400,
   "bytes": 12633,
-  "checked_at": "2026-11-01T22:47:48.638Z"
+  "checked_at": "2026-12-07T01:12:22.129Z"
  },
  "authelia": {
   "file": "/previews/authelia.jpg",
@@ -183,7 +183,7 @@
   "width": 800,
   "height": 400,
   "bytes": 15268,
-  "checked_at": "2026-11-01T22:47:43.803Z"
+  "checked_at": "2026-12-07T01:12:16.650Z"
  },
  "authentik": {
   "file": "/previews/authentik.jpg",
@@ -193,7 +193,7 @@
   "width": 800,
   "height": 400,
   "bytes": 10745,
-  "checked_at": "2026-11-01T22:47:43.422Z"
+  "checked_at": "2026-12-07T01:12:16.293Z"
  },
  "automatisch": {
   "file": "/previews/automatisch.jpg",
@@ -203,7 +203,7 @@
   "width": 800,
   "height": 406,
   "bytes": 5246,
-  "checked_at": "2026-11-01T22:48:21.163Z"
+  "checked_at": "2026-12-07T01:12:58.565Z"
  },
  "bagisto": {
   "file": "/previews/bagisto.jpg",
@@ -213,11 +213,11 @@
   "width": 800,
   "height": 420,
   "bytes": 16892,
-  "checked_at": "2026-11-01T22:48:13.285Z"
+  "checked_at": "2026-12-07T01:12:49.488Z"
  },
  "baikal": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:34.781Z"
+  "checked_at": "2026-12-07T01:12:03.559Z"
  },
  "baserow": {
   "file": "/previews/baserow.jpg",
@@ -227,15 +227,15 @@
   "width": 800,
   "height": 420,
   "bytes": 24116,
-  "checked_at": "2026-11-01T22:47:30.577Z"
+  "checked_at": "2026-12-07T01:11:58.025Z"
  },
  "beancount": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:09.162Z"
+  "checked_at": "2026-12-07T01:12:45.061Z"
  },
  "bigbluebutton": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:04.802Z"
+  "checked_at": "2026-12-07T01:12:38.989Z"
  },
  "blender": {
   "file": "/previews/blender.jpg",
@@ -245,7 +245,7 @@
   "width": 800,
   "height": 400,
   "bytes": 64704,
-  "checked_at": "2026-11-01T22:47:50.681Z"
+  "checked_at": "2026-12-07T01:12:24.951Z"
  },
  "blinko": {
   "file": "/previews/blinko.jpg",
@@ -255,19 +255,19 @@
   "width": 800,
   "height": 494,
   "bytes": 31826,
-  "checked_at": "2026-11-01T22:48:25.325Z"
+  "checked_at": "2026-12-07T01:13:04.124Z"
  },
  "bolt-cms": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:20.503Z"
+  "checked_at": "2026-12-07T01:12:57.731Z"
  },
  "bookstack": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:31.992Z"
+  "checked_at": "2026-12-07T01:11:59.893Z"
  },
  "borg": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:49.076Z"
+  "checked_at": "2026-12-07T01:12:22.830Z"
  },
  "bruno": {
   "file": "/previews/bruno.jpg",
@@ -277,17 +277,17 @@
   "width": 800,
   "height": 420,
   "bytes": 6546,
-  "checked_at": "2026-11-01T22:47:54.722Z"
+  "checked_at": "2026-12-07T01:12:29.637Z"
  },
  "budibase": {
   "file": "/previews/budibase.jpg",
   "source": "official",
   "page": "https://budibase.com",
-  "image": "https://budibase.com/og.png",
+  "image": "https://budibase.com/brand/fields/work-in-motion.png",
   "width": 800,
   "height": 420,
-  "bytes": 6406,
-  "checked_at": "2026-11-01T22:47:29.584Z"
+  "bytes": 38752,
+  "checked_at": "2026-12-07T01:11:57.128Z"
  },
  "bugsink": {
   "file": "/previews/bugsink.jpg",
@@ -297,7 +297,7 @@
   "width": 800,
   "height": 458,
   "bytes": 42432,
-  "checked_at": "2026-11-01T22:47:42.515Z"
+  "checked_at": "2026-12-07T01:12:14.565Z"
  },
  "cachet": {
   "file": "/previews/cachet.jpg",
@@ -307,11 +307,11 @@
   "width": 800,
   "height": 420,
   "bytes": 24229,
-  "checked_at": "2026-11-01T22:47:43.323Z"
+  "checked_at": "2026-12-07T01:12:16.091Z"
  },
  "cal-com": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:28.481Z"
+  "checked_at": "2026-12-07T01:11:55.960Z"
  },
  "cap": {
   "file": "/previews/cap.jpg",
@@ -320,16 +320,16 @@
   "image": "https://cap.so/api/og?title=Record.+Edit.+Share.&description=The+open+source+screen+recorder+for+Mac%2C+Windows%2C+and+Linux.&s=bc2b79cfa175099f36c87a6c360590fc",
   "width": 800,
   "height": 420,
-  "bytes": 27582,
-  "checked_at": "2026-11-01T22:47:52.601Z"
+  "bytes": 27589,
+  "checked_at": "2026-12-07T01:12:27.123Z"
  },
  "caprover": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:53.234Z"
+  "checked_at": "2026-12-07T01:12:27.819Z"
  },
  "casdoor": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:17.723Z"
+  "checked_at": "2026-12-07T01:12:54.240Z"
  },
  "cerbos": {
   "file": "/previews/cerbos.jpg",
@@ -339,21 +339,21 @@
   "width": 800,
   "height": 400,
   "bytes": 10706,
-  "checked_at": "2026-11-01T22:48:20.753Z"
+  "checked_at": "2026-12-07T01:12:58.167Z"
  },
  "chaskiq": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:19.296Z"
+  "checked_at": "2026-12-07T01:12:56.186Z"
  },
  "chatwoot": {
   "file": "/previews/chatwoot.jpg",
   "source": "official",
   "page": "https://www.chatwoot.com/help-center",
-  "image": "https://www.chatwoot.com/images/og/default.png",
+  "image": "https://www.chatwoot.com/images/og/pages/help-center.png",
   "width": 800,
   "height": 420,
-  "bytes": 27510,
-  "checked_at": "2026-11-01T22:47:29.377Z"
+  "bytes": 19869,
+  "checked_at": "2026-12-07T01:11:56.776Z"
  },
  "chroma": {
   "file": "/previews/chroma.jpg",
@@ -363,7 +363,7 @@
   "width": 800,
   "height": 419,
   "bytes": 37931,
-  "checked_at": "2026-11-01T22:48:03.383Z"
+  "checked_at": "2026-12-07T01:12:37.747Z"
  },
  "cockpit-cms": {
   "file": "/previews/cockpit-cms.jpg",
@@ -373,17 +373,17 @@
   "width": 800,
   "height": 450,
   "bytes": 46131,
-  "checked_at": "2026-11-01T22:48:20.271Z"
+  "checked_at": "2026-12-07T01:12:57.608Z"
  },
  "coder": {
   "file": "/previews/coder.jpg",
   "source": "official",
   "page": "https://coder.com",
-  "image": "https://coder.com/_next/static/media/OpenGraph.f7fb2003.jpg",
+  "image": "https://coder.com/og/home",
   "width": 800,
   "height": 420,
-  "bytes": 20282,
-  "checked_at": "2026-11-01T22:47:57.551Z"
+  "bytes": 22863,
+  "checked_at": "2026-12-07T01:12:32.793Z"
  },
  "coder-oss": {
   "file": "/previews/coder-oss.jpg",
@@ -393,7 +393,7 @@
   "width": 800,
   "height": 400,
   "bytes": 18517,
-  "checked_at": "2026-11-01T22:48:20.891Z"
+  "checked_at": "2026-12-07T01:12:58.330Z"
  },
  "collabora-online": {
   "file": "/previews/collabora-online.jpg",
@@ -403,7 +403,7 @@
   "width": 800,
   "height": 546,
   "bytes": 45030,
-  "checked_at": "2026-11-01T22:47:33.856Z"
+  "checked_at": "2026-12-07T01:12:02.002Z"
  },
  "comfyui": {
   "file": "/previews/comfyui.jpg",
@@ -413,7 +413,7 @@
   "width": 800,
   "height": 420,
   "bytes": 16736,
-  "checked_at": "2026-11-01T22:48:02.857Z"
+  "checked_at": "2026-12-07T01:12:37.136Z"
  },
  "continue": {
   "file": "/previews/continue.jpg",
@@ -423,7 +423,7 @@
   "width": 800,
   "height": 400,
   "bytes": 66816,
-  "checked_at": "2026-11-01T22:48:17.587Z"
+  "checked_at": "2026-12-07T01:12:54.162Z"
  },
  "coolify": {
   "file": "/previews/coolify.jpg",
@@ -433,21 +433,21 @@
   "width": 800,
   "height": 420,
   "bytes": 24627,
-  "checked_at": "2026-11-01T22:47:27.259Z"
+  "checked_at": "2026-12-07T01:11:54.314Z"
  },
  "couchdb": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:18.071Z"
+  "checked_at": "2026-12-07T01:12:54.898Z"
  },
  "countly": {
   "file": "/previews/countly.jpg",
   "source": "official",
   "page": "https://countly.com",
-  "image": "https://cdn.prod.website-files.com/61c1b7c3e2f3805325be4594/668ce80fb93226b6ad88d718_d587926ef3277bc26935a28e68750dcb_Meta%20Tag-Countly.com.jpg",
+  "image": "https://countly.com/brand/og.png",
   "width": 800,
   "height": 420,
-  "bytes": 26957,
-  "checked_at": "2026-11-01T22:47:40.620Z"
+  "bytes": 24341,
+  "checked_at": "2026-12-07T01:12:11.964Z"
  },
  "crowdsec": {
   "file": "/previews/crowdsec.jpg",
@@ -457,7 +457,7 @@
   "width": 800,
   "height": 450,
   "bytes": 27069,
-  "checked_at": "2026-11-01T22:47:45.908Z"
+  "checked_at": "2026-12-07T01:12:19.215Z"
  },
  "cryptomator": {
   "file": "/previews/cryptomator.jpg",
@@ -467,7 +467,7 @@
   "width": 800,
   "height": 420,
   "bytes": 13490,
-  "checked_at": "2026-11-01T22:48:26.379Z"
+  "checked_at": "2026-12-07T01:13:05.001Z"
  },
  "cryptpad": {
   "file": "/previews/cryptpad.jpg",
@@ -477,11 +477,11 @@
   "width": 800,
   "height": 420,
   "bytes": 8621,
-  "checked_at": "2026-11-01T22:47:33.213Z"
+  "checked_at": "2026-12-07T01:12:00.996Z"
  },
  "dagster": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:59.358Z"
+  "checked_at": "2026-12-07T01:12:33.918Z"
  },
  "dbeaver": {
   "file": "/previews/dbeaver.jpg",
@@ -491,7 +491,7 @@
   "width": 800,
   "height": 400,
   "bytes": 14843,
-  "checked_at": "2026-11-01T22:47:56.754Z"
+  "checked_at": "2026-12-07T01:12:31.774Z"
  },
  "defectdojo": {
   "file": "/previews/defectdojo.jpg",
@@ -501,7 +501,7 @@
   "width": 800,
   "height": 420,
   "bytes": 6299,
-  "checked_at": "2026-11-01T22:47:45.760Z"
+  "checked_at": "2026-12-07T01:12:19.055Z"
  },
  "dependency-track": {
   "file": "/previews/dependency-track.jpg",
@@ -511,7 +511,7 @@
   "width": 800,
   "height": 420,
   "bytes": 23060,
-  "checked_at": "2026-11-01T22:47:45.747Z"
+  "checked_at": "2026-12-07T01:12:18.940Z"
  },
  "devpod": {
   "file": "/previews/devpod.jpg",
@@ -521,7 +521,7 @@
   "width": 800,
   "height": 420,
   "bytes": 6815,
-  "checked_at": "2026-11-01T22:47:57.882Z"
+  "checked_at": "2026-12-07T01:12:32.970Z"
  },
  "dify": {
   "file": "/previews/dify.jpg",
@@ -530,8 +530,8 @@
   "image": "https://dify.ai/assets/og/default.png",
   "width": 800,
   "height": 420,
-  "bytes": 15600,
-  "checked_at": "2026-11-01T22:48:01.302Z"
+  "bytes": 15128,
+  "checked_at": "2026-12-07T01:12:35.232Z"
  },
  "directus": {
   "file": "/previews/directus.jpg",
@@ -541,7 +541,7 @@
   "width": 800,
   "height": 420,
   "bytes": 24136,
-  "checked_at": "2026-11-01T22:47:29.227Z"
+  "checked_at": "2026-12-07T01:11:56.694Z"
  },
  "discourse": {
   "file": "/previews/discourse.jpg",
@@ -551,7 +551,7 @@
   "width": 800,
   "height": 420,
   "bytes": 15082,
-  "checked_at": "2026-11-01T22:48:19.415Z"
+  "checked_at": "2026-12-07T01:12:56.447Z"
  },
  "docassemble": {
   "file": "/previews/docassemble.jpg",
@@ -561,11 +561,11 @@
   "width": 800,
   "height": 491,
   "bytes": 10967,
-  "checked_at": "2026-11-01T22:48:11.463Z"
+  "checked_at": "2026-12-07T01:12:47.321Z"
  },
  "docker-mailserver": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:37.136Z"
+  "checked_at": "2026-12-07T01:12:07.858Z"
  },
  "docmost": {
   "file": "/previews/docmost.jpg",
@@ -575,7 +575,7 @@
   "width": 800,
   "height": 472,
   "bytes": 30771,
-  "checked_at": "2026-11-01T22:47:30.257Z"
+  "checked_at": "2026-12-07T01:11:57.667Z"
  },
  "docspell": {
   "file": "/previews/docspell.jpg",
@@ -585,7 +585,7 @@
   "width": 800,
   "height": 400,
   "bytes": 9591,
-  "checked_at": "2026-11-01T22:48:11.912Z"
+  "checked_at": "2026-12-07T01:12:47.711Z"
  },
  "documenso": {
   "file": "/previews/documenso.jpg",
@@ -595,7 +595,7 @@
   "width": 800,
   "height": 420,
   "bytes": 11388,
-  "checked_at": "2026-11-01T22:48:11.447Z"
+  "checked_at": "2026-12-07T01:12:47.174Z"
  },
  "docusaurus": {
   "file": "/previews/docusaurus.jpg",
@@ -605,7 +605,7 @@
   "width": 800,
   "height": 450,
   "bytes": 23006,
-  "checked_at": "2026-11-01T22:47:58.082Z"
+  "checked_at": "2026-12-07T01:12:32.987Z"
  },
  "docuseal": {
   "file": "/previews/docuseal.jpg",
@@ -615,11 +615,11 @@
   "width": 800,
   "height": 400,
   "bytes": 17780,
-  "checked_at": "2026-11-01T22:48:10.608Z"
+  "checked_at": "2026-12-07T01:12:46.189Z"
  },
  "dokku": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:53.486Z"
+  "checked_at": "2026-12-07T01:12:27.840Z"
  },
  "dokploy": {
   "file": "/previews/dokploy.jpg",
@@ -629,11 +629,11 @@
   "width": 800,
   "height": 420,
   "bytes": 15677,
-  "checked_at": "2026-11-01T22:47:53.033Z"
+  "checked_at": "2026-12-07T01:12:27.564Z"
  },
  "drawio": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:49.828Z"
+  "checked_at": "2026-12-07T01:12:23.857Z"
  },
  "dub": {
   "file": "/previews/dub.jpg",
@@ -643,7 +643,7 @@
   "width": 800,
   "height": 420,
   "bytes": 28048,
-  "checked_at": "2026-11-01T22:48:22.660Z"
+  "checked_at": "2026-12-07T01:13:00.431Z"
  },
  "duplicati": {
   "file": "/previews/duplicati.jpg",
@@ -653,7 +653,7 @@
   "width": 800,
   "height": 420,
   "bytes": 27356,
-  "checked_at": "2026-11-01T22:47:49.368Z"
+  "checked_at": "2026-12-07T01:12:23.363Z"
  },
  "easy-appointments": {
   "file": "/previews/easy-appointments.jpg",
@@ -663,11 +663,11 @@
   "width": 800,
   "height": 400,
   "bytes": 10651,
-  "checked_at": "2026-11-01T22:48:16.498Z"
+  "checked_at": "2026-12-07T01:12:52.481Z"
  },
  "ec-cube": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:15.042Z"
+  "checked_at": "2026-12-07T01:12:51.091Z"
  },
  "element": {
   "file": "/previews/element.jpg",
@@ -677,7 +677,7 @@
   "width": 800,
   "height": 420,
   "bytes": 28275,
-  "checked_at": "2026-11-01T22:47:34.964Z"
+  "checked_at": "2026-12-07T01:12:04.012Z"
  },
  "ente": {
   "file": "/previews/ente.jpg",
@@ -687,7 +687,7 @@
   "width": 800,
   "height": 420,
   "bytes": 28125,
-  "checked_at": "2026-11-01T22:47:47.799Z"
+  "checked_at": "2026-12-07T01:12:21.735Z"
  },
  "erpnext": {
   "file": "/previews/erpnext.jpg",
@@ -697,7 +697,7 @@
   "width": 800,
   "height": 450,
   "bytes": 16394,
-  "checked_at": "2026-11-01T22:47:34.190Z"
+  "checked_at": "2026-12-07T01:12:02.547Z"
  },
  "espocrm": {
   "file": "/previews/espocrm.jpg",
@@ -707,15 +707,15 @@
   "width": 700,
   "height": 461,
   "bytes": 29109,
-  "checked_at": "2026-11-01T22:48:06.619Z"
+  "checked_at": "2026-12-07T01:12:41.235Z"
  },
  "ethercalc": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:39.991Z"
+  "checked_at": "2026-12-07T01:12:11.172Z"
  },
  "etherpad": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:32.978Z"
+  "checked_at": "2026-12-07T01:12:00.909Z"
  },
  "excalidraw": {
   "file": "/previews/excalidraw.jpg",
@@ -725,11 +725,11 @@
   "width": 800,
   "height": 450,
   "bytes": 20319,
-  "checked_at": "2026-11-01T22:47:26.201Z"
+  "checked_at": "2026-12-07T01:11:53.348Z"
  },
  "faster-whisper": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:02.087Z"
+  "checked_at": "2026-12-07T01:12:36.167Z"
  },
  "fathom": {
   "file": "/previews/fathom.jpg",
@@ -739,15 +739,15 @@
   "width": 800,
   "height": 436,
   "bytes": 22260,
-  "checked_at": "2026-11-01T22:47:40.615Z"
+  "checked_at": "2026-12-07T01:12:11.841Z"
  },
  "faveo": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:07.649Z"
+  "checked_at": "2026-12-07T01:12:42.726Z"
  },
  "ffmpeg": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:52.050Z"
+  "checked_at": "2026-12-07T01:12:26.245Z"
  },
  "filestash": {
   "file": "/previews/filestash.jpg",
@@ -757,7 +757,7 @@
   "width": 800,
   "height": 400,
   "bytes": 5536,
-  "checked_at": "2026-11-01T22:47:46.761Z"
+  "checked_at": "2026-12-07T01:12:20.241Z"
  },
  "firefly-iii": {
   "file": "/previews/firefly-iii.jpg",
@@ -767,7 +767,7 @@
   "width": 800,
   "height": 400,
   "bytes": 8239,
-  "checked_at": "2026-11-01T22:48:08.775Z"
+  "checked_at": "2026-12-07T01:12:44.218Z"
  },
  "flameshot": {
   "file": "/previews/flameshot.jpg",
@@ -777,7 +777,7 @@
   "width": 800,
   "height": 516,
   "bytes": 22115,
-  "checked_at": "2026-11-01T22:47:52.468Z"
+  "checked_at": "2026-12-07T01:12:26.819Z"
  },
  "flarum": {
   "file": "/previews/flarum.jpg",
@@ -787,11 +787,11 @@
   "width": 800,
   "height": 401,
   "bytes": 9834,
-  "checked_at": "2026-11-01T22:48:19.760Z"
+  "checked_at": "2026-12-07T01:12:56.696Z"
  },
  "focalboard": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:39.148Z"
+  "checked_at": "2026-12-07T01:12:09.960Z"
  },
  "formbricks": {
   "file": "/previews/formbricks.jpg",
@@ -801,7 +801,7 @@
   "width": 800,
   "height": 420,
   "bytes": 11475,
-  "checked_at": "2026-11-01T22:47:30.409Z"
+  "checked_at": "2026-12-07T01:11:57.727Z"
  },
  "frappe-crm": {
   "file": "/previews/frappe-crm.jpg",
@@ -811,7 +811,7 @@
   "width": 800,
   "height": 450,
   "bytes": 21621,
-  "checked_at": "2026-11-01T22:48:22.953Z"
+  "checked_at": "2026-12-07T01:13:00.661Z"
  },
  "frappe-hr": {
   "file": "/previews/frappe-hr.jpg",
@@ -821,7 +821,7 @@
   "width": 800,
   "height": 450,
   "bytes": 20478,
-  "checked_at": "2026-11-01T22:48:16.303Z"
+  "checked_at": "2026-12-07T01:12:52.385Z"
  },
  "freescout": {
   "file": "/previews/freescout.jpg",
@@ -831,15 +831,15 @@
   "width": 800,
   "height": 400,
   "bytes": 22470,
-  "checked_at": "2026-11-01T22:48:07.156Z"
+  "checked_at": "2026-12-07T01:12:41.764Z"
  },
  "freshrss": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:21.359Z"
+  "checked_at": "2026-12-07T01:12:59.112Z"
  },
  "galene": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:05.220Z"
+  "checked_at": "2026-12-07T01:12:39.381Z"
  },
  "gatus": {
   "file": "/previews/gatus.jpg",
@@ -849,7 +849,7 @@
   "width": 800,
   "height": 550,
   "bytes": 46139,
-  "checked_at": "2026-11-01T22:47:40.965Z"
+  "checked_at": "2026-12-07T01:12:12.636Z"
  },
  "ghost": {
   "file": "/previews/ghost.jpg",
@@ -859,7 +859,7 @@
   "width": 800,
   "height": 401,
   "bytes": 31104,
-  "checked_at": "2026-11-01T22:47:28.225Z"
+  "checked_at": "2026-12-07T01:11:55.672Z"
  },
  "ghostfolio": {
   "file": "/previews/ghostfolio.jpg",
@@ -869,19 +869,19 @@
   "width": 800,
   "height": 400,
   "bytes": 9904,
-  "checked_at": "2026-11-01T22:48:22.196Z"
+  "checked_at": "2026-12-07T01:12:59.974Z"
  },
  "gimp": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:50.463Z"
+  "checked_at": "2026-12-07T01:12:24.664Z"
  },
  "gitea": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:27.801Z"
+  "checked_at": "2026-12-07T01:11:54.823Z"
  },
  "gitness": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:17.308Z"
+  "checked_at": "2026-12-07T01:12:53.839Z"
  },
  "glitchtip": {
   "file": "/previews/glitchtip.jpg",
@@ -891,29 +891,29 @@
   "width": 800,
   "height": 420,
   "bytes": 33919,
-  "checked_at": "2026-11-01T22:47:31.183Z"
+  "checked_at": "2026-12-07T01:11:58.588Z"
  },
  "gnucash": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:09.094Z"
+  "checked_at": "2026-12-07T01:12:44.972Z"
  },
  "goatcounter": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:40.243Z"
+  "checked_at": "2026-12-07T01:12:11.563Z"
  },
  "gogs": {
   "file": "/previews/gogs.jpg",
   "source": "official",
   "page": "https://gogs.io",
-  "image": "https://unknwon.mintlify.app/_mintlify/api/og/v2?division=Getting+started&title=Introduction&description=The+painless+way+to+host+your+own+Git+service&theme=e4c7236d551f23ceeefc7023&signature=3e4815031c906525a91c4d604cd199a77b76d5ba4ce536311b918276c43143b8",
+  "image": "https://unknwon.mintlify.site/_mintlify/api/og/v2?division=Getting+started&title=Introduction&description=The+painless+way+to+host+your+own+Git+service&theme=bcf856f35add35ffdb3fb4c0&signature=c1085854d37a9d876c9de866f02a8e1358dc21adde8e388ce3d30a4dcf60dcca",
   "width": 800,
   "height": 420,
-  "bytes": 12504,
-  "checked_at": "2026-11-01T22:47:52.696Z"
+  "bytes": 9374,
+  "checked_at": "2026-12-07T01:12:27.215Z"
  },
  "gotify": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:20.184Z"
+  "checked_at": "2026-12-07T01:12:57.252Z"
  },
  "gpt4all": {
   "file": "/previews/gpt4all.jpg",
@@ -923,29 +923,29 @@
   "width": 800,
   "height": 420,
   "bytes": 25802,
-  "checked_at": "2026-11-01T22:48:01.239Z"
+  "checked_at": "2026-12-07T01:12:35.115Z"
  },
  "grafana": {
   "file": "/previews/grafana.jpg",
   "source": "official",
   "page": "https://grafana.com",
-  "image": "https://a-us.storyblok.com/f/1022730/1920x1080/f5f38546c4/image-homepage-metaimage.png/m/1200x630/filters:quality(80)/",
+  "image": "https://a-us.storyblok.com/f/1022730/1920x1080/f5f38546c4/image-homepage-metaimage.png/m/1200x630/filters:format(jpeg):quality(80)/",
   "width": 800,
   "height": 420,
-  "bytes": 28896,
-  "checked_at": "2026-11-01T22:47:26.755Z"
+  "bytes": 28198,
+  "checked_at": "2026-12-07T01:11:53.756Z"
  },
  "grav": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:16.919Z"
+  "checked_at": "2026-12-07T01:12:53.446Z"
  },
  "graylog": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:42.622Z"
+  "checked_at": "2026-12-07T01:12:14.993Z"
  },
  "greenshot": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:52.579Z"
+  "checked_at": "2026-12-07T01:12:26.908Z"
  },
  "grist": {
   "file": "/previews/grist.jpg",
@@ -955,7 +955,7 @@
   "width": 800,
   "height": 420,
   "bytes": 14350,
-  "checked_at": "2026-11-01T22:47:39.525Z"
+  "checked_at": "2026-12-07T01:12:10.343Z"
  },
  "grype": {
   "file": "/previews/grype.jpg",
@@ -965,15 +965,15 @@
   "width": 800,
   "height": 406,
   "bytes": 10977,
-  "checked_at": "2026-11-01T22:47:45.174Z"
+  "checked_at": "2026-12-07T01:12:18.226Z"
  },
  "guacamole": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:06.422Z"
+  "checked_at": "2026-12-07T01:12:40.891Z"
  },
  "handbrake": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:51.791Z"
+  "checked_at": "2026-12-07T01:12:26.109Z"
  },
  "hanko": {
   "file": "/previews/hanko.jpg",
@@ -983,7 +983,7 @@
   "width": 800,
   "height": 420,
   "bytes": 7822,
-  "checked_at": "2026-11-01T22:47:44.371Z"
+  "checked_at": "2026-12-07T01:12:17.156Z"
  },
  "harbor": {
   "file": "/previews/harbor.jpg",
@@ -993,7 +993,7 @@
   "width": 800,
   "height": 363,
   "bytes": 19550,
-  "checked_at": "2026-11-01T22:48:18.029Z"
+  "checked_at": "2026-12-07T01:12:54.647Z"
  },
  "headlamp": {
   "file": "/previews/headlamp.jpg",
@@ -1003,7 +1003,7 @@
   "width": 800,
   "height": 400,
   "bytes": 13113,
-  "checked_at": "2026-11-01T22:47:56.389Z"
+  "checked_at": "2026-12-07T01:12:31.406Z"
  },
  "headscale": {
   "file": "/previews/headscale.jpg",
@@ -1013,11 +1013,11 @@
   "width": 800,
   "height": 400,
   "bytes": 11757,
-  "checked_at": "2026-11-01T22:47:44.613Z"
+  "checked_at": "2026-12-07T01:12:17.529Z"
  },
  "hedgedoc": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:32.852Z"
+  "checked_at": "2026-12-07T01:12:00.611Z"
  },
  "helicone": {
   "file": "/previews/helicone.jpg",
@@ -1027,17 +1027,17 @@
   "width": 800,
   "height": 420,
   "bytes": 26993,
-  "checked_at": "2026-11-01T22:48:03.986Z"
+  "checked_at": "2026-12-07T01:12:38.209Z"
  },
  "hermes-agent": {
   "file": "/previews/hermes-agent.jpg",
   "source": "official",
   "page": "https://hermes-agent.nousresearch.com",
-  "image": "https://web-assets.nousresearch.com/marketing/73edac8eae57c8914e23605b9f0a7015d9d3fd26/assets/hermes-agent/og-image.png",
+  "image": "https://web-assets.nousresearch.com/marketing/729670ead735265f9cf4cbcdc407ee64b8ba9f0d/assets/hermes-agent/og-image.png",
   "width": 800,
   "height": 420,
   "bytes": 66717,
-  "checked_at": "2026-11-01T22:48:26.799Z"
+  "checked_at": "2026-12-07T01:13:05.461Z"
  },
  "heyform": {
   "file": "/previews/heyform.jpg",
@@ -1047,7 +1047,7 @@
   "width": 800,
   "height": 420,
   "bytes": 20512,
-  "checked_at": "2026-11-01T22:48:12.061Z"
+  "checked_at": "2026-12-07T01:12:47.787Z"
  },
  "highlight": {
   "file": "/previews/highlight.jpg",
@@ -1057,7 +1057,7 @@
   "width": 800,
   "height": 418,
   "bytes": 23478,
-  "checked_at": "2026-11-01T22:48:20.573Z"
+  "checked_at": "2026-12-07T01:12:57.753Z"
  },
  "hledger": {
   "file": "/previews/hledger.jpg",
@@ -1067,7 +1067,7 @@
   "width": 800,
   "height": 400,
   "bytes": 11449,
-  "checked_at": "2026-11-01T22:48:09.059Z"
+  "checked_at": "2026-12-07T01:12:44.707Z"
  },
  "hoppscotch": {
   "file": "/previews/hoppscotch.jpg",
@@ -1077,7 +1077,7 @@
   "width": 800,
   "height": 420,
   "bytes": 16886,
-  "checked_at": "2026-11-01T22:47:26.500Z"
+  "checked_at": "2026-12-07T01:11:53.553Z"
  },
  "horilla": {
   "file": "/previews/horilla.jpg",
@@ -1087,11 +1087,11 @@
   "width": 800,
   "height": 420,
   "bytes": 25531,
-  "checked_at": "2026-11-01T22:48:10.574Z"
+  "checked_at": "2026-12-07T01:12:46.031Z"
  },
  "huginn": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:58.793Z"
+  "checked_at": "2026-12-07T01:12:33.613Z"
  },
  "hyperdx": {
   "file": "/previews/hyperdx.jpg",
@@ -1101,7 +1101,7 @@
   "width": 800,
   "height": 418,
   "bytes": 24669,
-  "checked_at": "2026-11-01T22:48:24.845Z"
+  "checked_at": "2026-12-07T01:13:03.905Z"
  },
  "hyperswitch": {
   "file": "/previews/hyperswitch.jpg",
@@ -1111,7 +1111,7 @@
   "width": 800,
   "height": 444,
   "bytes": 19604,
-  "checked_at": "2026-11-01T22:48:09.904Z"
+  "checked_at": "2026-12-07T01:12:45.467Z"
  },
  "immich": {
   "file": "/previews/immich.jpg",
@@ -1121,7 +1121,7 @@
   "width": 800,
   "height": 450,
   "bytes": 27636,
-  "checked_at": "2026-11-01T22:47:26.203Z"
+  "checked_at": "2026-12-07T01:11:53.349Z"
  },
  "infisical": {
   "file": "/previews/infisical.jpg",
@@ -1131,7 +1131,7 @@
   "width": 800,
   "height": 420,
   "bytes": 21477,
-  "checked_at": "2026-11-01T22:47:44.825Z"
+  "checked_at": "2026-12-07T01:12:17.789Z"
  },
  "insomnia": {
   "file": "/previews/insomnia.jpg",
@@ -1141,15 +1141,21 @@
   "width": 800,
   "height": 419,
   "bytes": 30790,
-  "checked_at": "2026-11-01T22:47:54.839Z"
+  "checked_at": "2026-12-07T01:12:29.979Z"
  },
  "invoice-ninja": {
-  "file": null,
-  "checked_at": "2026-11-01T22:48:08.280Z"
+  "file": "/previews/invoice-ninja.jpg",
+  "source": "official",
+  "page": "https://www.invoiceninja.com",
+  "image": "https://invoiceninja.com/wp-content/uploads/2026/12/invoice-ninja-og-default.jpg",
+  "width": 800,
+  "height": 420,
+  "bytes": 13823,
+  "checked_at": "2026-12-07T01:12:43.514Z"
  },
  "invoiceplane": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:22.305Z"
+  "checked_at": "2026-12-07T01:13:00.047Z"
  },
  "invokeai": {
   "file": "/previews/invokeai.jpg",
@@ -1159,15 +1165,15 @@
   "width": 800,
   "height": 450,
   "bytes": 30977,
-  "checked_at": "2026-11-01T22:48:02.947Z"
+  "checked_at": "2026-12-07T01:12:37.288Z"
  },
  "jaeger": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:42.894Z"
+  "checked_at": "2026-12-07T01:12:15.740Z"
  },
  "jan": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:00.240Z"
+  "checked_at": "2026-12-07T01:12:34.602Z"
  },
  "jellyfin": {
   "file": "/previews/jellyfin.jpg",
@@ -1177,7 +1183,7 @@
   "width": 800,
   "height": 419,
   "bytes": 12078,
-  "checked_at": "2026-11-01T22:47:48.380Z"
+  "checked_at": "2026-12-07T01:12:22.011Z"
  },
  "jenkins": {
   "file": "/previews/jenkins.jpg",
@@ -1187,7 +1193,7 @@
   "width": 800,
   "height": 420,
   "bytes": 13054,
-  "checked_at": "2026-11-01T22:47:53.870Z"
+  "checked_at": "2026-12-07T01:12:28.567Z"
  },
  "jitsi": {
   "file": "/previews/jitsi.jpg",
@@ -1197,7 +1203,7 @@
   "width": 800,
   "height": 325,
   "bytes": 13955,
-  "checked_at": "2026-11-01T22:48:04.778Z"
+  "checked_at": "2026-12-07T01:12:38.886Z"
  },
  "jitsu": {
   "file": "/previews/jitsu.jpg",
@@ -1207,7 +1213,7 @@
   "width": 800,
   "height": 420,
   "bytes": 14865,
-  "checked_at": "2026-11-01T22:47:40.807Z"
+  "checked_at": "2026-12-07T01:12:12.141Z"
  },
  "joplin": {
   "file": "/previews/joplin.jpg",
@@ -1217,11 +1223,11 @@
   "width": 800,
   "height": 400,
   "bytes": 21014,
-  "checked_at": "2026-11-01T22:47:31.245Z"
+  "checked_at": "2026-12-07T01:11:59.068Z"
  },
  "k3s": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:56.221Z"
+  "checked_at": "2026-12-07T01:12:30.966Z"
  },
  "kamal": {
   "file": "/previews/kamal.jpg",
@@ -1231,11 +1237,11 @@
   "width": 800,
   "height": 420,
   "bytes": 7680,
-  "checked_at": "2026-11-01T22:47:53.531Z"
+  "checked_at": "2026-12-07T01:12:28.375Z"
  },
  "kanboard": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:38.938Z"
+  "checked_at": "2026-12-07T01:12:09.647Z"
  },
  "kaneo": {
   "file": "/previews/kaneo.jpg",
@@ -1259,11 +1265,11 @@
  },
  "kdenlive": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:51.476Z"
+  "checked_at": "2026-12-07T01:12:25.706Z"
  },
  "keepassxc": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:17.264Z"
+  "checked_at": "2026-12-07T01:12:53.832Z"
  },
  "keila": {
   "file": "/previews/keila.jpg",
@@ -1273,7 +1279,7 @@
   "width": 800,
   "height": 420,
   "bytes": 18255,
-  "checked_at": "2026-11-01T22:48:12.880Z"
+  "checked_at": "2026-12-07T01:12:48.968Z"
  },
  "kestra": {
   "file": "/previews/kestra.jpg",
@@ -1283,7 +1289,7 @@
   "width": 800,
   "height": 450,
   "bytes": 19750,
-  "checked_at": "2026-11-01T22:47:58.841Z"
+  "checked_at": "2026-12-07T01:12:33.673Z"
  },
  "keycloak": {
   "file": "/previews/keycloak.jpg",
@@ -1293,7 +1299,7 @@
   "width": 800,
   "height": 420,
   "bytes": 29713,
-  "checked_at": "2026-11-01T22:47:29.512Z"
+  "checked_at": "2026-12-07T01:11:56.886Z"
  },
  "khoj": {
   "file": "/previews/khoj.jpg",
@@ -1303,7 +1309,7 @@
   "width": 800,
   "height": 420,
   "bytes": 28290,
-  "checked_at": "2026-11-01T22:48:01.653Z"
+  "checked_at": "2026-12-07T01:12:35.658Z"
  },
  "kill-bill": {
   "file": "/previews/kill-bill.jpg",
@@ -1313,7 +1319,7 @@
   "width": 800,
   "height": 420,
   "bytes": 15650,
-  "checked_at": "2026-11-01T22:48:09.537Z"
+  "checked_at": "2026-12-07T01:12:45.159Z"
  },
  "kimai": {
   "file": "/previews/kimai.jpg",
@@ -1323,7 +1329,7 @@
   "width": 800,
   "height": 532,
   "bytes": 31554,
-  "checked_at": "2026-11-01T22:48:09.971Z"
+  "checked_at": "2026-12-07T01:12:45.555Z"
  },
  "kokoro": {
   "file": "/previews/kokoro.jpg",
@@ -1332,8 +1338,8 @@
   "image": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/hexgrad/Kokoro-82M.png",
   "width": 800,
   "height": 432,
-  "bytes": 13140,
-  "checked_at": "2026-11-01T22:48:04.589Z"
+  "bytes": 13135,
+  "checked_at": "2026-12-07T01:12:38.757Z"
  },
  "kong": {
   "file": "/previews/kong.jpg",
@@ -1343,7 +1349,7 @@
   "width": 800,
   "height": 445,
   "bytes": 7738,
-  "checked_at": "2026-11-01T22:47:55.000Z"
+  "checked_at": "2026-12-07T01:12:30.145Z"
  },
  "kopia": {
   "file": "/previews/kopia.jpg",
@@ -1353,7 +1359,7 @@
   "width": 800,
   "height": 395,
   "bytes": 38333,
-  "checked_at": "2026-11-01T22:47:49.257Z"
+  "checked_at": "2026-12-07T01:12:23.212Z"
  },
  "kratos": {
   "file": "/previews/kratos.jpg",
@@ -1363,7 +1369,7 @@
   "width": 800,
   "height": 420,
   "bytes": 32442,
-  "checked_at": "2026-11-01T22:47:43.709Z"
+  "checked_at": "2026-12-07T01:12:16.546Z"
  },
  "krayin": {
   "file": "/previews/krayin.jpg",
@@ -1373,11 +1379,11 @@
   "width": 800,
   "height": 420,
   "bytes": 13921,
-  "checked_at": "2026-11-01T22:48:06.860Z"
+  "checked_at": "2026-12-07T01:12:41.422Z"
  },
  "krita": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:50.642Z"
+  "checked_at": "2026-12-07T01:12:24.843Z"
  },
  "la-suite-docs": {
   "file": "/previews/la-suite-docs.jpg",
@@ -1397,7 +1403,7 @@
   "width": 800,
   "height": 400,
   "bytes": 15129,
-  "checked_at": "2026-11-01T22:48:01.409Z"
+  "checked_at": "2026-12-07T01:12:35.292Z"
  },
  "langfuse": {
   "file": "/previews/langfuse.jpg",
@@ -1407,17 +1413,17 @@
   "width": 800,
   "height": 420,
   "bytes": 23682,
-  "checked_at": "2026-11-01T22:48:03.583Z"
+  "checked_at": "2026-12-07T01:12:38.033Z"
  },
  "leantime": {
   "file": "/previews/leantime.jpg",
   "source": "official",
   "page": "https://leantime.io",
-  "image": "https://assets.leantime.io/wp-content/uploads/2023/01/Leantime-Pitch-Deck-Project-Management-Slide.webp",
+  "image": "https://leantime.io/wp-content/uploads/2023/01/Leantime-Pitch-Deck-Project-Management-Slide.webp",
   "width": 800,
   "height": 450,
   "bytes": 28262,
-  "checked_at": "2026-11-01T22:47:38.996Z"
+  "checked_at": "2026-12-07T01:12:09.800Z"
  },
  "librechat": {
   "file": "/previews/librechat.jpg",
@@ -1427,7 +1433,7 @@
   "width": 800,
   "height": 420,
   "bytes": 11094,
-  "checked_at": "2026-11-01T22:48:00.042Z"
+  "checked_at": "2026-12-07T01:12:34.397Z"
  },
  "libredesk": {
   "file": "/previews/libredesk.jpg",
@@ -1437,19 +1443,25 @@
   "width": 800,
   "height": 442,
   "bytes": 27817,
-  "checked_at": "2026-11-01T22:48:08.123Z"
+  "checked_at": "2026-12-07T01:12:42.958Z"
  },
  "libreoffice": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:18.220Z"
+  "checked_at": "2026-12-07T01:12:55.200Z"
  },
  "librephotos": {
-  "file": null,
-  "checked_at": "2026-11-01T22:47:47.611Z"
+  "file": "/previews/librephotos.jpg",
+  "source": "official",
+  "page": "https://docs.librephotos.com",
+  "image": "https://docs.librephotos.com/img/social/default.jpg",
+  "width": 800,
+  "height": 420,
+  "bytes": 29840,
+  "checked_at": "2026-12-07T01:12:21.650Z"
  },
  "libresign": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:11.098Z"
+  "checked_at": "2026-12-07T01:12:46.831Z"
  },
  "libretranslate": {
   "file": "/previews/libretranslate.jpg",
@@ -1459,17 +1471,17 @@
   "width": 800,
   "height": 417,
   "bytes": 27429,
-  "checked_at": "2026-11-01T22:48:04.355Z"
+  "checked_at": "2026-12-07T01:12:38.320Z"
  },
  "lightdash": {
   "file": "/previews/lightdash.jpg",
   "source": "official",
   "page": "https://www.lightdash.com",
-  "image": "https://framerusercontent.com/images/A3BTwvXbAjHYhlotVfVz41cm20w.png",
+  "image": "https://www.lightdash.com/og/default.png",
   "width": 800,
   "height": 420,
-  "bytes": 25159,
-  "checked_at": "2026-11-01T22:47:39.987Z"
+  "bytes": 20001,
+  "checked_at": "2026-12-07T01:12:11.156Z"
  },
  "limesurvey": {
   "file": "/previews/limesurvey.jpg",
@@ -1479,7 +1491,7 @@
   "width": 800,
   "height": 500,
   "bytes": 25299,
-  "checked_at": "2026-11-01T22:48:12.032Z"
+  "checked_at": "2026-12-07T01:12:47.735Z"
  },
  "linkding": {
   "file": "/previews/linkding.jpg",
@@ -1489,7 +1501,7 @@
   "width": 800,
   "height": 400,
   "bytes": 9932,
-  "checked_at": "2026-11-01T22:48:24.890Z"
+  "checked_at": "2026-12-07T01:13:04.057Z"
  },
  "listmonk": {
   "file": "/previews/listmonk.jpg",
@@ -1499,7 +1511,7 @@
   "width": 800,
   "height": 556,
   "bytes": 23351,
-  "checked_at": "2026-11-01T22:47:30.066Z"
+  "checked_at": "2026-12-07T01:11:57.474Z"
  },
  "livekit": {
   "file": "/previews/livekit.jpg",
@@ -1509,11 +1521,11 @@
   "width": 800,
   "height": 419,
   "bytes": 34348,
-  "checked_at": "2026-11-01T22:48:05.030Z"
+  "checked_at": "2026-12-07T01:12:39.078Z"
  },
  "llama-cpp": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:00.584Z"
+  "checked_at": "2026-12-07T01:12:34.750Z"
  },
  "lobechat": {
   "file": "/previews/lobechat.jpg",
@@ -1522,12 +1534,18 @@
   "image": "https://lobehub.com/assets/cao-og.webp",
   "width": 800,
   "height": 450,
-  "bytes": 16040,
-  "checked_at": "2026-11-01T22:48:00.066Z"
+  "bytes": 16507,
+  "checked_at": "2026-12-07T01:12:34.479Z"
  },
  "localai": {
-  "file": null,
-  "checked_at": "2026-11-01T22:48:00.677Z"
+  "file": "/previews/localai.jpg",
+  "source": "official",
+  "page": "https://localai.io",
+  "image": "https://localai.io/img/brand/og-card-1200x630.jpg",
+  "width": 800,
+  "height": 420,
+  "bytes": 10123,
+  "checked_at": "2026-12-07T01:12:34.892Z"
  },
  "logseq": {
   "file": "/previews/logseq.jpg",
@@ -1537,7 +1555,7 @@
   "width": 800,
   "height": 420,
   "bytes": 20736,
-  "checked_at": "2026-11-01T22:47:31.540Z"
+  "checked_at": "2026-12-07T01:11:59.080Z"
  },
  "logto": {
   "file": "/previews/logto.jpg",
@@ -1547,11 +1565,11 @@
   "width": 800,
   "height": 400,
   "bytes": 16892,
-  "checked_at": "2026-11-01T22:47:44.215Z"
+  "checked_at": "2026-12-07T01:12:16.985Z"
  },
  "lossless-cut": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:51.652Z"
+  "checked_at": "2026-12-07T01:12:25.825Z"
  },
  "magento": {
   "file": "/previews/magento.jpg",
@@ -1561,15 +1579,15 @@
   "width": 800,
   "height": 400,
   "bytes": 9134,
-  "checked_at": "2026-11-01T22:48:15.707Z"
+  "checked_at": "2026-12-07T01:12:51.719Z"
  },
  "mailcow": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:36.536Z"
+  "checked_at": "2026-12-07T01:12:07.071Z"
  },
  "mailpit": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:37.934Z"
+  "checked_at": "2026-12-07T01:12:08.593Z"
  },
  "mailspring": {
   "file": "/previews/mailspring.jpg",
@@ -1579,15 +1597,15 @@
   "width": 800,
   "height": 420,
   "bytes": 42502,
-  "checked_at": "2026-11-01T22:47:37.820Z"
+  "checked_at": "2026-12-07T01:12:08.309Z"
  },
  "mailtrain": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:38.114Z"
+  "checked_at": "2026-12-07T01:12:08.747Z"
  },
  "mailu": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:37.063Z"
+  "checked_at": "2026-12-07T01:12:07.626Z"
  },
  "matomo": {
   "file": "/previews/matomo.jpg",
@@ -1597,7 +1615,7 @@
   "width": 800,
   "height": 505,
   "bytes": 29755,
-  "checked_at": "2026-11-01T22:47:30.122Z"
+  "checked_at": "2026-12-07T01:11:57.498Z"
  },
  "mattermost": {
   "file": "/previews/mattermost.jpg",
@@ -1607,19 +1625,19 @@
   "width": 800,
   "height": 480,
   "bytes": 22585,
-  "checked_at": "2026-11-01T22:47:29.138Z"
+  "checked_at": "2026-12-07T01:11:56.622Z"
  },
  "mautic": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:12.396Z"
+  "checked_at": "2026-12-07T01:12:48.335Z"
  },
  "mediacms": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:05.861Z"
+  "checked_at": "2026-12-07T01:12:40.177Z"
  },
  "mediamtx": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:18.995Z"
+  "checked_at": "2026-12-07T01:12:55.874Z"
  },
  "mediawiki": {
   "file": "/previews/mediawiki.jpg",
@@ -1628,18 +1646,18 @@
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Wikimedia_Hackathon_2026_group_photo_01.jpg/1280px-Wikimedia_Hackathon_2026_group_photo_01.jpg?utm_source=www.mediawiki.org&utm_campaign=index&utm_content=thumbnail",
   "width": 800,
   "height": 533,
-  "bytes": 119692,
-  "checked_at": "2026-11-01T22:47:32.381Z"
+  "bytes": 119655,
+  "checked_at": "2026-12-07T01:12:00.484Z"
  },
  "medusa": {
   "file": "/previews/medusa.jpg",
   "source": "official",
   "page": "https://medusajs.com",
-  "image": "https://assets.medusajs.com/cdn-cgi/image/width=1200,quality=82,format=auto,fit=contain/uploads/2024/08/social-media-graphics-2024-meta-image-nps9tuy6.webp",
+  "image": "https://assets.medusajs.com/cdn-cgi/image/width=1200,quality=90,format=auto,fit=contain/uploads/2024/08/social-media-graphics-2024-meta-image-nps9tuy6.webp",
   "width": 800,
   "height": 420,
-  "bytes": 4271,
-  "checked_at": "2026-11-01T22:48:12.991Z"
+  "bytes": 4268,
+  "checked_at": "2026-12-07T01:12:49.252Z"
  },
  "meilisearch": {
   "file": "/previews/meilisearch.jpg",
@@ -1649,7 +1667,7 @@
   "width": 800,
   "height": 428,
   "bytes": 24174,
-  "checked_at": "2026-11-01T22:47:55.172Z"
+  "checked_at": "2026-12-07T01:12:30.398Z"
  },
  "memos": {
   "file": "/previews/memos.jpg",
@@ -1659,7 +1677,7 @@
   "width": 800,
   "height": 400,
   "bytes": 12017,
-  "checked_at": "2026-11-01T22:47:31.888Z"
+  "checked_at": "2026-12-07T01:11:59.726Z"
  },
  "meshcentral": {
   "file": "/previews/meshcentral.jpg",
@@ -1669,7 +1687,7 @@
   "width": 800,
   "height": 400,
   "bytes": 23598,
-  "checked_at": "2026-11-01T22:48:06.157Z"
+  "checked_at": "2026-12-07T01:12:40.333Z"
  },
  "metabase": {
   "file": "/previews/metabase.jpg",
@@ -1679,29 +1697,35 @@
   "width": 800,
   "height": 420,
   "bytes": 17771,
-  "checked_at": "2026-11-01T22:47:28.439Z"
+  "checked_at": "2026-12-07T01:11:55.771Z"
  },
  "milvus": {
-  "file": null,
-  "checked_at": "2026-11-01T22:48:03.458Z"
+  "file": "/previews/milvus.jpg",
+  "source": "official",
+  "page": "https://milvus.io",
+  "image": "https://assets.zilliz.com/meta_image_milvus_d6510e10e0.png",
+  "width": 800,
+  "height": 418,
+  "bytes": 17105,
+  "checked_at": "2026-12-07T01:12:37.841Z"
  },
  "miniflux": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:21.597Z"
+  "checked_at": "2026-12-07T01:12:59.265Z"
  },
  "mkdocs": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:58.282Z"
+  "checked_at": "2026-12-07T01:12:33.213Z"
  },
  "monica": {
   "file": "/previews/monica.jpg",
   "source": "official",
   "page": "https://www.monicahq.com",
-  "image": "https://www.monicahq.com/og/monica-en.png",
+  "image": "https://www.monicahq.com/og/home-en.jpg?v=d4475a8c",
   "width": 800,
   "height": 420,
-  "bytes": 11466,
-  "checked_at": "2026-11-01T22:48:07.042Z"
+  "bytes": 38576,
+  "checked_at": "2026-12-07T01:12:41.485Z"
  },
  "n8n": {
   "file": "/previews/n8n.jpg",
@@ -1711,7 +1735,7 @@
   "width": 800,
   "height": 420,
   "bytes": 25191,
-  "checked_at": "2026-11-01T22:47:26.165Z"
+  "checked_at": "2026-12-07T01:11:53.262Z"
  },
  "navidrome": {
   "file": "/previews/navidrome.jpg",
@@ -1721,11 +1745,11 @@
   "width": 800,
   "height": 571,
   "bytes": 40443,
-  "checked_at": "2026-11-01T22:47:48.455Z"
+  "checked_at": "2026-12-07T01:12:22.021Z"
  },
  "netbird": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:44.757Z"
+  "checked_at": "2026-12-07T01:12:17.721Z"
  },
  "netdata": {
   "file": "/previews/netdata.jpg",
@@ -1735,11 +1759,11 @@
   "width": 800,
   "height": 420,
   "bytes": 16399,
-  "checked_at": "2026-11-01T22:47:41.393Z"
+  "checked_at": "2026-12-07T01:12:13.427Z"
  },
  "netmaker": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:18.969Z"
+  "checked_at": "2026-12-07T01:12:55.812Z"
  },
  "nextcloud": {
   "file": "/previews/nextcloud.jpg",
@@ -1749,7 +1773,7 @@
   "width": 800,
   "height": 450,
   "bytes": 39735,
-  "checked_at": "2026-11-01T22:47:29.528Z"
+  "checked_at": "2026-12-07T01:11:56.910Z"
  },
  "nextcloud-talk": {
   "file": "/previews/nextcloud-talk.jpg",
@@ -1759,7 +1783,7 @@
   "width": 800,
   "height": 450,
   "bytes": 43177,
-  "checked_at": "2026-11-01T22:47:36.025Z"
+  "checked_at": "2026-12-07T01:12:05.168Z"
  },
  "nhost": {
   "file": "/previews/nhost.jpg",
@@ -1769,17 +1793,17 @@
   "width": 800,
   "height": 427,
   "bytes": 15525,
-  "checked_at": "2026-11-01T22:47:54.449Z"
+  "checked_at": "2026-12-07T01:12:29.283Z"
  },
  "nocobase": {
   "file": "/previews/nocobase.jpg",
-  "source": "github",
-  "page": "https://github.com/nocobase/nocobase",
-  "image": "https://repository-images.githubusercontent.com/306829688/1f415dc5-3b62-4aef-9723-05f8f9497633",
+  "source": "official",
+  "page": "https://www.nocobase.com",
+  "image": "https://www.nocobase.com/social/nocobase-share.png",
   "width": 800,
   "height": 400,
-  "bytes": 18490,
-  "checked_at": "2026-11-01T22:47:29.912Z"
+  "bytes": 15957,
+  "checked_at": "2026-12-07T01:11:57.343Z"
  },
  "nocodb": {
   "file": "/previews/nocodb.jpg",
@@ -1789,7 +1813,7 @@
   "width": 800,
   "height": 420,
   "bytes": 31677,
-  "checked_at": "2026-11-01T22:47:27.258Z"
+  "checked_at": "2026-12-07T01:11:54.217Z"
  },
  "node-red": {
   "file": "/previews/node-red.jpg",
@@ -1799,7 +1823,7 @@
   "width": 800,
   "height": 400,
   "bytes": 13632,
-  "checked_at": "2026-11-01T22:47:58.608Z"
+  "checked_at": "2026-12-07T01:12:33.517Z"
  },
  "nodebb": {
   "file": "/previews/nodebb.jpg",
@@ -1809,7 +1833,7 @@
   "width": 800,
   "height": 400,
   "bytes": 28078,
-  "checked_at": "2026-11-01T22:48:19.823Z"
+  "checked_at": "2026-12-07T01:12:56.931Z"
  },
  "notesnook": {
   "file": "/previews/notesnook.jpg",
@@ -1819,11 +1843,11 @@
   "width": 800,
   "height": 420,
   "bytes": 21706,
-  "checked_at": "2026-11-01T22:47:33.264Z"
+  "checked_at": "2026-12-07T01:12:01.194Z"
  },
  "ntfy": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:19.898Z"
+  "checked_at": "2026-12-07T01:12:57.179Z"
  },
  "nuclei": {
   "file": "/previews/nuclei.jpg",
@@ -1833,7 +1857,7 @@
   "width": 800,
   "height": 420,
   "bytes": 14257,
-  "checked_at": "2026-11-01T22:47:45.495Z"
+  "checked_at": "2026-12-07T01:12:18.934Z"
  },
  "obs": {
   "file": "/previews/obs.jpg",
@@ -1843,7 +1867,7 @@
   "width": 640,
   "height": 360,
   "bytes": 11405,
-  "checked_at": "2026-11-01T22:47:50.974Z"
+  "checked_at": "2026-12-07T01:12:25.158Z"
  },
  "ocrmypdf": {
   "file": "/previews/ocrmypdf.jpg",
@@ -1853,17 +1877,17 @@
   "width": 800,
   "height": 401,
   "bytes": 14472,
-  "checked_at": "2026-11-01T22:48:11.869Z"
+  "checked_at": "2026-12-07T01:12:47.699Z"
  },
  "odoo": {
   "file": "/previews/odoo.jpg",
   "source": "official",
   "page": "https://www.odoo.com",
-  "image": "https://www.odoo.com/web/image/54404732-3d9bec26/SPI_homepage.png",
+  "image": "https://www.odoo.com/web/image/website/1/social_default_image",
   "width": 800,
-  "height": 450,
-  "bytes": 25604,
-  "checked_at": "2026-11-01T22:47:33.941Z"
+  "height": 420,
+  "bytes": 6622,
+  "checked_at": "2026-12-07T01:12:02.400Z"
  },
  "ollama": {
   "file": "/previews/ollama.jpg",
@@ -1873,11 +1897,11 @@
   "width": 800,
   "height": 420,
   "bytes": 7832,
-  "checked_at": "2026-11-01T22:48:00.548Z"
+  "checked_at": "2026-12-07T01:12:34.660Z"
  },
  "onedev": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:52.851Z"
+  "checked_at": "2026-12-07T01:12:27.288Z"
  },
  "onlyoffice": {
   "file": "/previews/onlyoffice.jpg",
@@ -1887,7 +1911,7 @@
   "width": 800,
   "height": 400,
   "bytes": 28677,
-  "checked_at": "2026-11-01T22:47:33.638Z"
+  "checked_at": "2026-12-07T01:12:01.908Z"
  },
  "open-webui": {
   "file": "/previews/open-webui.jpg",
@@ -1897,11 +1921,11 @@
   "width": 800,
   "height": 400,
   "bytes": 16406,
-  "checked_at": "2026-11-01T22:47:59.985Z"
+  "checked_at": "2026-12-07T01:12:34.294Z"
  },
  "opencart": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:14.696Z"
+  "checked_at": "2026-12-07T01:12:50.685Z"
  },
  "openclaw": {
   "file": "/previews/openclaw.jpg",
@@ -1911,7 +1935,7 @@
   "width": 800,
   "height": 420,
   "bytes": 11252,
-  "checked_at": "2026-11-01T22:48:26.788Z"
+  "checked_at": "2026-12-07T01:13:05.368Z"
  },
  "openobserve": {
   "file": "/previews/openobserve.jpg",
@@ -1921,7 +1945,7 @@
   "width": 800,
   "height": 420,
   "bytes": 10082,
-  "checked_at": "2026-11-01T22:47:42.675Z"
+  "checked_at": "2026-12-07T01:12:15.585Z"
  },
  "openpanel": {
   "file": "/previews/openpanel.jpg",
@@ -1931,7 +1955,7 @@
   "width": 800,
   "height": 420,
   "bytes": 30220,
-  "checked_at": "2026-11-01T22:48:25.674Z"
+  "checked_at": "2026-12-07T01:13:04.612Z"
  },
  "openproject": {
   "file": "/previews/openproject.jpg",
@@ -1941,7 +1965,7 @@
   "width": 800,
   "height": 418,
   "bytes": 26975,
-  "checked_at": "2026-11-01T22:47:38.369Z"
+  "checked_at": "2026-12-07T01:12:09.122Z"
  },
  "openreplay": {
   "file": "/previews/openreplay.jpg",
@@ -1951,7 +1975,7 @@
   "width": 800,
   "height": 400,
   "bytes": 19732,
-  "checked_at": "2026-11-01T22:47:40.746Z"
+  "checked_at": "2026-12-07T01:12:12.020Z"
  },
  "opensearch": {
   "file": "/previews/opensearch.jpg",
@@ -1961,7 +1985,7 @@
   "width": 800,
   "height": 420,
   "bytes": 28501,
-  "checked_at": "2026-11-01T22:47:55.562Z"
+  "checked_at": "2026-12-07T01:12:30.651Z"
  },
  "openseo": {
   "file": "/previews/openseo.jpg",
@@ -1981,7 +2005,7 @@
   "width": 800,
   "height": 420,
   "bytes": 24716,
-  "checked_at": "2026-11-01T22:47:51.620Z"
+  "checked_at": "2026-12-07T01:12:25.808Z"
  },
  "opensign": {
   "file": "/previews/opensign.jpg",
@@ -1991,7 +2015,7 @@
   "width": 800,
   "height": 433,
   "bytes": 13691,
-  "checked_at": "2026-11-01T22:48:10.893Z"
+  "checked_at": "2026-12-07T01:12:46.342Z"
  },
  "opentofu": {
   "file": "/previews/opentofu.jpg",
@@ -2001,7 +2025,7 @@
   "width": 800,
   "height": 450,
   "bytes": 10601,
-  "checked_at": "2026-11-01T22:47:56.430Z"
+  "checked_at": "2026-12-07T01:12:31.526Z"
  },
  "openvidu": {
   "file": "/previews/openvidu.jpg",
@@ -2010,8 +2034,8 @@
   "image": "https://openvidu.io/assets/images/og/openvidu-card.png",
   "width": 800,
   "height": 420,
-  "bytes": 16378,
-  "checked_at": "2026-11-01T22:48:05.090Z"
+  "bytes": 16397,
+  "checked_at": "2026-12-07T01:12:39.261Z"
  },
  "openvscode": {
   "file": "/previews/openvscode.jpg",
@@ -2021,15 +2045,15 @@
   "width": 800,
   "height": 420,
   "bytes": 25001,
-  "checked_at": "2026-11-01T22:47:57.854Z"
+  "checked_at": "2026-12-07T01:12:32.931Z"
  },
  "orangehrm": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:10.494Z"
+  "checked_at": "2026-12-07T01:12:45.679Z"
  },
  "osticket": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:07.340Z"
+  "checked_at": "2026-12-07T01:12:41.952Z"
  },
  "outline": {
   "file": "/previews/outline.jpg",
@@ -2039,11 +2063,11 @@
   "width": 800,
   "height": 498,
   "bytes": 38151,
-  "checked_at": "2026-11-01T22:47:28.898Z"
+  "checked_at": "2026-12-07T01:11:56.115Z"
  },
  "owncast": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:05.336Z"
+  "checked_at": "2026-12-07T01:12:39.454Z"
  },
  "owncloud": {
   "file": "/previews/owncloud.jpg",
@@ -2053,15 +2077,15 @@
   "width": 800,
   "height": 419,
   "bytes": 7740,
-  "checked_at": "2026-11-01T22:47:46.451Z"
+  "checked_at": "2026-12-07T01:12:19.805Z"
  },
  "paddleocr": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:02.563Z"
+  "checked_at": "2026-12-07T01:12:36.682Z"
  },
  "paperless-ngx": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:11.590Z"
+  "checked_at": "2026-12-07T01:12:47.354Z"
  },
  "papermerge": {
   "file": null,
@@ -2069,11 +2093,11 @@
  },
  "parse": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:54.517Z"
+  "checked_at": "2026-12-07T01:12:29.438Z"
  },
  "passbolt": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:44.415Z"
+  "checked_at": "2026-12-07T01:12:17.343Z"
  },
  "payload": {
   "file": "/previews/payload.jpg",
@@ -2083,7 +2107,7 @@
   "width": 800,
   "height": 419,
   "bytes": 22103,
-  "checked_at": "2026-11-01T22:48:16.876Z"
+  "checked_at": "2026-12-07T01:12:53.152Z"
  },
  "pdfsam": {
   "file": "/previews/pdfsam.jpg",
@@ -2093,7 +2117,7 @@
   "width": 800,
   "height": 473,
   "bytes": 24403,
-  "checked_at": "2026-11-01T22:48:11.637Z"
+  "checked_at": "2026-12-07T01:12:47.355Z"
  },
  "peertube": {
   "file": "/previews/peertube.jpg",
@@ -2103,7 +2127,7 @@
   "width": 800,
   "height": 420,
   "bytes": 10714,
-  "checked_at": "2026-11-01T22:48:05.817Z"
+  "checked_at": "2026-12-07T01:12:39.584Z"
  },
  "penpot": {
   "file": "/previews/penpot.jpg",
@@ -2113,7 +2137,7 @@
   "width": 800,
   "height": 470,
   "bytes": 21914,
-  "checked_at": "2026-11-01T22:47:27.266Z"
+  "checked_at": "2026-12-07T01:11:54.629Z"
  },
  "pgadmin": {
   "file": "/previews/pgadmin.jpg",
@@ -2123,11 +2147,11 @@
   "width": 800,
   "height": 400,
   "bytes": 35616,
-  "checked_at": "2026-11-01T22:47:56.640Z"
+  "checked_at": "2026-12-07T01:12:31.764Z"
  },
  "pgvector": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:03.527Z"
+  "checked_at": "2026-12-07T01:12:37.897Z"
  },
  "photoprism": {
   "file": "/previews/photoprism.jpg",
@@ -2137,7 +2161,7 @@
   "width": 800,
   "height": 420,
   "bytes": 16730,
-  "checked_at": "2026-11-01T22:47:47.319Z"
+  "checked_at": "2026-12-07T01:12:20.783Z"
  },
  "phpmyadmin": {
   "file": "/previews/phpmyadmin.jpg",
@@ -2147,7 +2171,7 @@
   "width": 800,
   "height": 420,
   "bytes": 15725,
-  "checked_at": "2026-11-01T22:47:57.209Z"
+  "checked_at": "2026-12-07T01:12:32.032Z"
  },
  "piper": {
   "file": null,
@@ -2155,7 +2179,7 @@
  },
  "piwigo": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:47.858Z"
+  "checked_at": "2026-12-07T01:12:21.959Z"
  },
  "plane": {
   "file": "/previews/plane.jpg",
@@ -2165,7 +2189,7 @@
   "width": 800,
   "height": 420,
   "bytes": 22381,
-  "checked_at": "2026-11-01T22:47:27.532Z"
+  "checked_at": "2026-12-07T01:11:54.705Z"
  },
  "planka": {
   "file": "/previews/planka.jpg",
@@ -2175,11 +2199,11 @@
   "width": 800,
   "height": 417,
   "bytes": 17087,
-  "checked_at": "2026-11-01T22:47:38.645Z"
+  "checked_at": "2026-12-07T01:12:09.513Z"
  },
  "plasmic": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:50.427Z"
+  "checked_at": "2026-12-07T01:12:24.427Z"
  },
  "plausible": {
   "file": "/previews/plausible.jpg",
@@ -2188,12 +2212,12 @@
   "image": "https://plausible.io/assets/images/plausible_promo.jpg",
   "width": 800,
   "height": 419,
-  "bytes": 23478,
-  "checked_at": "2026-11-01T22:47:29.582Z"
+  "bytes": 23427,
+  "checked_at": "2026-12-07T01:11:57.016Z"
  },
  "podman": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:55.974Z"
+  "checked_at": "2026-12-07T01:12:30.939Z"
  },
  "portainer": {
   "file": "/previews/portainer.jpg",
@@ -2203,11 +2227,11 @@
   "width": 800,
   "height": 450,
   "bytes": 22936,
-  "checked_at": "2026-11-01T22:47:55.803Z"
+  "checked_at": "2026-12-07T01:12:30.719Z"
  },
  "postal": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:38.095Z"
+  "checked_at": "2026-12-07T01:12:08.650Z"
  },
  "posthog": {
   "file": "/previews/posthog.jpg",
@@ -2217,7 +2241,7 @@
   "width": 800,
   "height": 420,
   "bytes": 34093,
-  "checked_at": "2026-11-01T22:47:28.900Z"
+  "checked_at": "2026-12-07T01:11:56.522Z"
  },
  "postiz": {
   "file": "/previews/postiz.jpg",
@@ -2227,7 +2251,7 @@
   "width": 800,
   "height": 421,
   "bytes": 25804,
-  "checked_at": "2026-11-01T22:48:19.365Z"
+  "checked_at": "2026-12-07T01:12:56.252Z"
  },
  "prefect": {
   "file": "/previews/prefect.jpg",
@@ -2236,8 +2260,8 @@
   "image": "https://www.prefect.io/og/home.png",
   "width": 800,
   "height": 420,
-  "bytes": 24455,
-  "checked_at": "2026-11-01T22:47:59.562Z"
+  "bytes": 24485,
+  "checked_at": "2026-12-07T01:12:34.067Z"
  },
  "prestashop": {
   "file": "/previews/prestashop.jpg",
@@ -2247,7 +2271,7 @@
   "width": 800,
   "height": 408,
   "bytes": 28827,
-  "checked_at": "2026-11-01T22:48:14.655Z"
+  "checked_at": "2026-12-07T01:12:50.569Z"
  },
  "pretix": {
   "file": "/previews/pretix.jpg",
@@ -2257,7 +2281,7 @@
   "width": 800,
   "height": 420,
   "bytes": 15049,
-  "checked_at": "2026-11-01T22:48:22.880Z"
+  "checked_at": "2026-12-07T01:13:00.455Z"
  },
  "private-gpt": {
   "file": "/previews/private-gpt.jpg",
@@ -2267,29 +2291,29 @@
   "width": 800,
   "height": 420,
   "bytes": 15737,
-  "checked_at": "2026-11-01T22:48:01.887Z"
+  "checked_at": "2026-12-07T01:12:35.992Z"
  },
  "prometheus": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:41.546Z"
+  "checked_at": "2026-12-07T01:12:13.790Z"
  },
  "psitransfer": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:48.877Z"
+  "checked_at": "2026-12-07T01:12:22.422Z"
  },
  "pulumi": {
   "file": "/previews/pulumi.jpg",
   "source": "official",
   "page": "https://www.pulumi.com",
-  "image": "https://www.pulumi.com/images/home/home-meta.png",
+  "image": "https://www.pulumi.com/assets/images/default-og.png",
   "width": 800,
-  "height": 419,
-  "bytes": 23032,
-  "checked_at": "2026-11-01T22:47:56.604Z"
+  "height": 420,
+  "bytes": 10786,
+  "checked_at": "2026-12-07T01:12:31.549Z"
  },
  "pydio": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:46.834Z"
+  "checked_at": "2026-12-07T01:12:20.432Z"
  },
  "qdrant": {
   "file": "/previews/qdrant.jpg",
@@ -2299,7 +2323,7 @@
   "width": 800,
   "height": 400,
   "bytes": 33072,
-  "checked_at": "2026-11-01T22:48:03.153Z"
+  "checked_at": "2026-12-07T01:12:37.380Z"
  },
  "quivr": {
   "file": "/previews/quivr.jpg",
@@ -2309,23 +2333,23 @@
   "width": 800,
   "height": 420,
   "bytes": 33634,
-  "checked_at": "2026-11-01T22:48:01.796Z"
+  "checked_at": "2026-12-07T01:12:35.886Z"
  },
  "radicale": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:34.238Z"
+  "checked_at": "2026-12-07T01:12:02.687Z"
  },
  "ragflow": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:01.414Z"
+  "checked_at": "2026-12-07T01:12:35.400Z"
  },
  "rallly": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:16.602Z"
+  "checked_at": "2026-12-07T01:12:53.057Z"
  },
  "rancher-desktop": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:55.924Z"
+  "checked_at": "2026-12-07T01:12:30.840Z"
  },
  "rclone": {
   "file": "/previews/rclone.jpg",
@@ -2335,7 +2359,7 @@
   "width": 800,
   "height": 420,
   "bytes": 11879,
-  "checked_at": "2026-11-01T22:47:46.992Z"
+  "checked_at": "2026-12-07T01:12:20.709Z"
  },
  "redash": {
   "file": "/previews/redash.jpg",
@@ -2345,37 +2369,43 @@
   "width": 800,
   "height": 420,
   "bytes": 26019,
-  "checked_at": "2026-11-01T22:47:39.730Z"
+  "checked_at": "2026-12-07T01:12:11.019Z"
  },
  "redmine": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:20.251Z"
+  "checked_at": "2026-12-07T01:12:57.361Z"
  },
  "restic": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:48.982Z"
+  "checked_at": "2026-12-07T01:12:22.810Z"
  },
  "revolt": {
-  "file": null,
-  "checked_at": "2026-11-01T22:47:35.888Z"
+  "file": "/previews/revolt.jpg",
+  "source": "official",
+  "page": "https://revolt.chat",
+  "image": "https://stoat.chat/social/stoat.jpg",
+  "width": 800,
+  "height": 420,
+  "bytes": 9371,
+  "checked_at": "2026-12-07T01:12:04.516Z"
  },
  "robotframework": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:59.660Z"
+  "checked_at": "2026-12-07T01:12:34.246Z"
  },
  "rocket-chat": {
   "file": "/previews/rocket-chat.jpg",
   "source": "official",
   "page": "https://rocket.chat/",
-  "image": "https://cdn.prod.website-files.com/611a19b9853b7414a0f6b3f6/6ac7636c2c255f8957a19d99_rocketchat-homepage-og%402x.jpg",
+  "image": "https://www.rocket.chat/og/pages/home.jpg",
   "width": 800,
   "height": 420,
-  "bytes": 24730,
-  "checked_at": "2026-11-01T22:47:28.601Z"
+  "bytes": 33236,
+  "checked_at": "2026-12-07T01:11:55.973Z"
  },
  "roundcube": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:37.604Z"
+  "checked_at": "2026-12-07T01:12:08.127Z"
  },
  "rudderstack": {
   "file": "/previews/rudderstack.jpg",
@@ -2385,7 +2415,7 @@
   "width": 800,
   "height": 419,
   "bytes": 10620,
-  "checked_at": "2026-11-01T22:47:40.811Z"
+  "checked_at": "2026-12-07T01:12:12.184Z"
  },
  "rustdesk": {
   "file": "/previews/rustdesk.jpg",
@@ -2395,7 +2425,7 @@
   "width": 800,
   "height": 419,
   "bytes": 26499,
-  "checked_at": "2026-11-01T22:48:06.034Z"
+  "checked_at": "2026-12-07T01:12:40.312Z"
  },
  "rybbit": {
   "file": "/previews/rybbit.jpg",
@@ -2408,12 +2438,18 @@
   "checked_at": "2026-11-30T01:19:40.326Z"
  },
  "saleor": {
-  "file": null,
-  "checked_at": "2026-11-01T22:48:13.214Z"
+  "file": "/previews/saleor.jpg",
+  "source": "official",
+  "page": "https://saleor.io",
+  "image": "https://saleor.io/opengraph-image-j8qpfc?aadcb63bbe243f04",
+  "width": 800,
+  "height": 420,
+  "bytes": 18222,
+  "checked_at": "2026-12-07T01:12:49.398Z"
  },
  "seafile": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:45.990Z"
+  "checked_at": "2026-12-07T01:12:19.416Z"
  },
  "semgrep": {
   "file": "/previews/semgrep.jpg",
@@ -2423,11 +2459,11 @@
   "width": 800,
   "height": 450,
   "bytes": 20501,
-  "checked_at": "2026-11-01T22:47:45.398Z"
+  "checked_at": "2026-12-07T01:12:18.542Z"
  },
  "send": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:48.683Z"
+  "checked_at": "2026-12-07T01:12:22.378Z"
  },
  "sentry": {
   "file": "/previews/sentry.jpg",
@@ -2437,11 +2473,11 @@
   "width": 800,
   "height": 420,
   "bytes": 31224,
-  "checked_at": "2026-11-01T22:47:42.177Z"
+  "checked_at": "2026-12-07T01:12:14.433Z"
  },
  "seonaut": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:23.587Z"
+  "checked_at": "2026-12-07T01:13:00.997Z"
  },
  "sharex": {
   "file": "/previews/sharex.jpg",
@@ -2451,7 +2487,7 @@
   "width": 800,
   "height": 400,
   "bytes": 14254,
-  "checked_at": "2026-11-01T22:47:52.286Z"
+  "checked_at": "2026-12-07T01:12:26.636Z"
  },
  "shiori": {
   "file": "/previews/shiori.jpg",
@@ -2461,7 +2497,7 @@
   "width": 800,
   "height": 392,
   "bytes": 42875,
-  "checked_at": "2026-11-01T22:48:21.725Z"
+  "checked_at": "2026-12-07T01:12:59.317Z"
  },
  "shopware": {
   "file": "/previews/shopware.jpg",
@@ -2471,11 +2507,11 @@
   "width": 800,
   "height": 420,
   "bytes": 12972,
-  "checked_at": "2026-11-01T22:48:15.401Z"
+  "checked_at": "2026-12-07T01:12:51.197Z"
  },
  "shotcut": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:51.295Z"
+  "checked_at": "2026-12-07T01:12:25.310Z"
  },
  "signoz": {
   "file": "/previews/signoz.jpg",
@@ -2485,7 +2521,7 @@
   "width": 800,
   "height": 420,
   "bytes": 23557,
-  "checked_at": "2026-11-01T22:47:42.153Z"
+  "checked_at": "2026-12-07T01:12:14.216Z"
  },
  "silverbullet": {
   "file": "/previews/silverbullet.jpg",
@@ -2494,8 +2530,8 @@
   "image": "https://silverbullet.md/media/og/default.jpg",
   "width": 800,
   "height": 420,
-  "bytes": 37052,
-  "checked_at": "2026-11-01T22:47:33.476Z"
+  "bytes": 30424,
+  "checked_at": "2026-12-07T01:12:01.847Z"
  },
  "siteone-crawler": {
   "file": "/previews/siteone-crawler.jpg",
@@ -2505,7 +2541,7 @@
   "width": 800,
   "height": 420,
   "bytes": 46146,
-  "checked_at": "2026-11-01T22:48:23.890Z"
+  "checked_at": "2026-12-07T01:13:02.692Z"
  },
  "siyuan": {
   "file": "/previews/siyuan.jpg",
@@ -2515,11 +2551,11 @@
   "width": 800,
   "height": 400,
   "bytes": 28711,
-  "checked_at": "2026-11-01T22:47:31.796Z"
+  "checked_at": "2026-12-07T01:11:59.387Z"
  },
  "solidinvoice": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:08.734Z"
+  "checked_at": "2026-12-07T01:12:44.108Z"
  },
  "solidtime": {
   "file": "/previews/solidtime.jpg",
@@ -2529,11 +2565,11 @@
   "width": 800,
   "height": 420,
   "bytes": 21481,
-  "checked_at": "2026-11-01T22:48:26.445Z"
+  "checked_at": "2026-12-07T01:13:05.102Z"
  },
  "sops": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:45.103Z"
+  "checked_at": "2026-12-07T01:12:18.027Z"
  },
  "spacebar": {
   "file": "/previews/spacebar.jpg",
@@ -2543,21 +2579,21 @@
   "width": 800,
   "height": 400,
   "bytes": 30590,
-  "checked_at": "2026-11-01T22:47:35.991Z"
+  "checked_at": "2026-12-07T01:12:05.167Z"
  },
  "spree": {
   "file": "/previews/spree.jpg",
   "source": "official",
   "page": "https://spreecommerce.org",
-  "image": "https://spreecommerce.org/wp-content/uploads/2026/03/Spree-Commerce-Open-Source-eCommerce-Platform-B2B-Marketplace-Multi-tenant-1200-x-630.webp",
+  "image": "https://spreecommerce.org/og-default.png",
   "width": 800,
   "height": 420,
-  "bytes": 7825,
-  "checked_at": "2026-11-01T22:48:15.457Z"
+  "bytes": 8120,
+  "checked_at": "2026-12-07T01:12:51.546Z"
  },
  "stable-diffusion-webui": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:02.769Z"
+  "checked_at": "2026-12-07T01:12:37.073Z"
  },
  "stalwart": {
   "file": "/previews/stalwart.jpg",
@@ -2567,11 +2603,11 @@
   "width": 800,
   "height": 450,
   "bytes": 14336,
-  "checked_at": "2026-11-01T22:47:37.497Z"
+  "checked_at": "2026-12-07T01:12:08.087Z"
  },
  "standard-notes": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:33.294Z"
+  "checked_at": "2026-12-07T01:12:01.467Z"
  },
  "stirling-pdf": {
   "file": "/previews/stirling-pdf.jpg",
@@ -2581,7 +2617,7 @@
   "width": 800,
   "height": 400,
   "bytes": 9163,
-  "checked_at": "2026-11-01T22:47:26.390Z"
+  "checked_at": "2026-12-07T01:11:53.507Z"
  },
  "strapi": {
   "file": "/previews/strapi.jpg",
@@ -2591,7 +2627,7 @@
   "width": 800,
   "height": 450,
   "bytes": 14148,
-  "checked_at": "2026-11-01T22:47:57.332Z"
+  "checked_at": "2026-12-07T01:12:32.415Z"
  },
  "suitecrm": {
   "file": "/previews/suitecrm.jpg",
@@ -2601,7 +2637,7 @@
   "width": 800,
   "height": 400,
   "bytes": 8989,
-  "checked_at": "2026-11-01T22:48:06.823Z"
+  "checked_at": "2026-12-07T01:12:41.333Z"
  },
  "supabase": {
   "file": "/previews/supabase.jpg",
@@ -2611,7 +2647,7 @@
   "width": 800,
   "height": 400,
   "bytes": 11021,
-  "checked_at": "2026-11-01T22:47:26.204Z"
+  "checked_at": "2026-12-07T01:11:53.350Z"
  },
  "super-productivity": {
   "file": "/previews/super-productivity.jpg",
@@ -2621,7 +2657,7 @@
   "width": 800,
   "height": 419,
   "bytes": 26312,
-  "checked_at": "2026-11-01T22:48:26.665Z"
+  "checked_at": "2026-12-07T01:13:05.311Z"
  },
  "superset": {
   "file": "/previews/superset.jpg",
@@ -2631,7 +2667,7 @@
   "width": 800,
   "height": 420,
   "bytes": 25109,
-  "checked_at": "2026-11-01T22:47:39.666Z"
+  "checked_at": "2026-12-07T01:12:10.912Z"
  },
  "supertokens": {
   "file": "/previews/supertokens.jpg",
@@ -2641,11 +2677,11 @@
   "width": 800,
   "height": 420,
   "bytes": 15653,
-  "checked_at": "2026-11-01T22:47:44.047Z"
+  "checked_at": "2026-12-07T01:12:16.651Z"
  },
  "suricata": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:45.956Z"
+  "checked_at": "2026-12-07T01:12:19.273Z"
  },
  "surrealdb": {
   "file": "/previews/surrealdb.jpg",
@@ -2655,7 +2691,7 @@
   "width": 800,
   "height": 400,
   "bytes": 19511,
-  "checked_at": "2026-11-01T22:48:18.910Z"
+  "checked_at": "2026-12-07T01:12:55.720Z"
  },
  "surveyjs": {
   "file": "/previews/surveyjs.jpg",
@@ -2665,7 +2701,7 @@
   "width": 800,
   "height": 400,
   "bytes": 29626,
-  "checked_at": "2026-11-01T22:48:12.219Z"
+  "checked_at": "2026-12-07T01:12:48.101Z"
  },
  "sylius": {
   "file": "/previews/sylius.jpg",
@@ -2675,7 +2711,7 @@
   "width": 800,
   "height": 450,
   "bytes": 23876,
-  "checked_at": "2026-11-01T22:48:13.538Z"
+  "checked_at": "2026-12-07T01:12:50.059Z"
  },
  "synapse": {
   "file": "/previews/synapse.jpg",
@@ -2685,15 +2721,15 @@
   "width": 800,
   "height": 420,
   "bytes": 28275,
-  "checked_at": "2026-11-01T22:47:35.366Z"
+  "checked_at": "2026-12-07T01:12:04.137Z"
  },
  "syncthing": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:46.292Z"
+  "checked_at": "2026-12-07T01:12:19.794Z"
  },
  "taiga": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:31.009Z"
+  "checked_at": "2026-12-07T01:11:58.489Z"
  },
  "teable": {
   "file": "/previews/teable.jpg",
@@ -2703,7 +2739,7 @@
   "width": 800,
   "height": 420,
   "bytes": 6153,
-  "checked_at": "2026-11-01T22:47:39.662Z"
+  "checked_at": "2026-12-07T01:12:10.390Z"
  },
  "tekton": {
   "file": "/previews/tekton.jpg",
@@ -2713,7 +2749,7 @@
   "width": 800,
   "height": 450,
   "bytes": 28348,
-  "checked_at": "2026-11-01T22:47:54.170Z"
+  "checked_at": "2026-12-07T01:12:28.676Z"
  },
  "temporal": {
   "file": "/previews/temporal.jpg",
@@ -2723,19 +2759,19 @@
   "width": 800,
   "height": 420,
   "bytes": 8660,
-  "checked_at": "2026-11-01T22:47:59.130Z"
+  "checked_at": "2026-12-07T01:12:33.714Z"
  },
  "tesseract": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:02.410Z"
+  "checked_at": "2026-12-07T01:12:36.634Z"
  },
  "text-generation-webui": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:18.512Z"
+  "checked_at": "2026-12-07T01:12:55.355Z"
  },
  "tigervnc": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:06.482Z"
+  "checked_at": "2026-12-07T01:12:41.090Z"
  },
  "tldraw": {
   "file": "/previews/tldraw.jpg",
@@ -2745,7 +2781,7 @@
   "width": 800,
   "height": 400,
   "bytes": 8353,
-  "checked_at": "2026-11-01T22:47:49.816Z"
+  "checked_at": "2026-12-07T01:12:23.824Z"
  },
  "tolgee": {
   "file": "/previews/tolgee.jpg",
@@ -2755,7 +2791,7 @@
   "width": 800,
   "height": 420,
   "bytes": 22307,
-  "checked_at": "2026-11-01T22:48:23.203Z"
+  "checked_at": "2026-12-07T01:13:00.748Z"
  },
  "tooljet": {
   "file": "/previews/tooljet.jpg",
@@ -2765,15 +2801,15 @@
   "width": 800,
   "height": 400,
   "bytes": 14492,
-  "checked_at": "2026-11-01T22:48:16.058Z"
+  "checked_at": "2026-12-07T01:12:51.843Z"
  },
  "trac": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:39.323Z"
+  "checked_at": "2026-12-07T01:12:10.044Z"
  },
  "tracim": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:21.885Z"
+  "checked_at": "2026-12-07T01:12:59.614Z"
  },
  "traefik": {
   "file": "/previews/traefik.jpg",
@@ -2783,15 +2819,15 @@
   "width": 800,
   "height": 420,
   "bytes": 12358,
-  "checked_at": "2026-11-01T22:47:55.115Z"
+  "checked_at": "2026-12-07T01:12:30.167Z"
  },
  "traggo": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:10.095Z"
+  "checked_at": "2026-12-07T01:12:45.626Z"
  },
  "trilium": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:31.770Z"
+  "checked_at": "2026-12-07T01:11:59.244Z"
  },
  "trivy": {
   "file": "/previews/trivy.jpg",
@@ -2801,15 +2837,15 @@
   "width": 800,
   "height": 440,
   "bytes": 17131,
-  "checked_at": "2026-11-01T22:47:45.104Z"
+  "checked_at": "2026-12-07T01:12:18.128Z"
  },
  "trudesk": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:21.234Z"
+  "checked_at": "2026-12-07T01:12:58.894Z"
  },
  "tryton": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:22.609Z"
+  "checked_at": "2026-12-07T01:13:00.414Z"
  },
  "twenty": {
   "file": "/previews/twenty.jpg",
@@ -2819,7 +2855,7 @@
   "width": 800,
   "height": 420,
   "bytes": 2124,
-  "checked_at": "2026-11-01T22:47:27.954Z"
+  "checked_at": "2026-12-07T01:11:55.238Z"
  },
  "typebot": {
   "file": "/previews/typebot.jpg",
@@ -2829,7 +2865,7 @@
   "width": 800,
   "height": 420,
   "bytes": 19717,
-  "checked_at": "2026-11-01T22:48:17.227Z"
+  "checked_at": "2026-12-07T01:12:53.682Z"
  },
  "typesense": {
   "file": "/previews/typesense.jpg",
@@ -2839,17 +2875,17 @@
   "width": 800,
   "height": 419,
   "bytes": 18873,
-  "checked_at": "2026-11-01T22:47:55.405Z"
+  "checked_at": "2026-12-07T01:12:30.629Z"
  },
  "umami": {
   "file": "/previews/umami.jpg",
   "source": "official",
   "page": "https://umami.is",
-  "image": "https://umami.is/opengraph-image-j8qpfc.png?opengraph-image.05yuy2qyj01mg.png",
+  "image": "https://umami.is/opengraph-image-j8qpfc.png?opengraph-image.3172jwld8cgln.png",
   "width": 800,
   "height": 420,
-  "bytes": 48987,
-  "checked_at": "2026-11-01T22:47:29.213Z"
+  "bytes": 48803,
+  "checked_at": "2026-12-07T01:11:56.673Z"
  },
  "univer": {
   "file": "/previews/univer.jpg",
@@ -2858,8 +2894,8 @@
   "image": "https://univer.ai/og.png",
   "width": 800,
   "height": 420,
-  "bytes": 27146,
-  "checked_at": "2026-11-01T22:47:40.164Z"
+  "bytes": 25964,
+  "checked_at": "2026-12-07T01:12:11.318Z"
  },
  "unleash": {
   "file": "/previews/unleash.jpg",
@@ -2869,17 +2905,17 @@
   "width": 800,
   "height": 420,
   "bytes": 17829,
-  "checked_at": "2026-11-01T22:48:25.844Z"
+  "checked_at": "2026-12-07T01:13:04.937Z"
  },
  "unlighthouse": {
   "file": "/previews/unlighthouse.jpg",
   "source": "official",
   "page": "https://unlighthouse.dev",
-  "image": "https://unlighthouse.dev/_og/s/o_fa87ef47bfa86c6e.png",
+  "image": "https://unlighthouse.dev/_og/s/o_44e1c33c1869e9e0.png",
   "width": 800,
   "height": 400,
   "bytes": 13324,
-  "checked_at": "2026-11-01T22:48:24.724Z"
+  "checked_at": "2026-12-07T01:13:03.742Z"
  },
  "uptime-kuma": {
   "file": "/previews/uptime-kuma.jpg",
@@ -2889,15 +2925,15 @@
   "width": 800,
   "height": 400,
   "bytes": 15384,
-  "checked_at": "2026-11-01T22:47:40.846Z"
+  "checked_at": "2026-12-07T01:12:12.189Z"
  },
  "uvdesk": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:07.568Z"
+  "checked_at": "2026-12-07T01:12:42.640Z"
  },
  "vaultwarden": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:26.975Z"
+  "checked_at": "2026-12-07T01:11:54.203Z"
  },
  "velero": {
   "file": "/previews/velero.jpg",
@@ -2907,7 +2943,7 @@
   "width": 800,
   "height": 400,
   "bytes": 14290,
-  "checked_at": "2026-11-01T22:47:49.813Z"
+  "checked_at": "2026-12-07T01:12:23.589Z"
  },
  "vendure": {
   "file": "/previews/vendure.jpg",
@@ -2917,17 +2953,17 @@
   "width": 800,
   "height": 420,
   "bytes": 23382,
-  "checked_at": "2026-11-01T22:48:13.975Z"
+  "checked_at": "2026-12-07T01:12:50.289Z"
  },
  "victoria-metrics": {
   "file": "/previews/victoria-metrics.jpg",
   "source": "official",
   "page": "https://victoriametrics.com",
-  "image": "https://victoriametrics.com/images/preview/victoria-metrics-home-100.webp",
+  "image": "https://victoriametrics.com/images/preview/homepage-feature.webp",
   "width": 800,
-  "height": 418,
-  "bytes": 23081,
-  "checked_at": "2026-11-01T22:47:41.968Z"
+  "height": 420,
+  "bytes": 30915,
+  "checked_at": "2026-12-07T01:12:13.920Z"
  },
  "vikunja": {
   "file": "/previews/vikunja.jpg",
@@ -2937,7 +2973,7 @@
   "width": 800,
   "height": 420,
   "bytes": 27702,
-  "checked_at": "2026-11-01T22:47:30.928Z"
+  "checked_at": "2026-12-07T01:11:58.334Z"
  },
  "vitepress": {
   "file": "/previews/vitepress.jpg",
@@ -2947,11 +2983,11 @@
   "width": 800,
   "height": 400,
   "bytes": 19134,
-  "checked_at": "2026-11-01T22:47:58.434Z"
+  "checked_at": "2026-12-07T01:12:33.342Z"
  },
  "vllm": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:00.767Z"
+  "checked_at": "2026-12-07T01:12:34.975Z"
  },
  "wallabag": {
   "file": "/previews/wallabag.jpg",
@@ -2961,11 +2997,11 @@
   "width": 800,
   "height": 426,
   "bytes": 31682,
-  "checked_at": "2026-11-01T22:48:25.122Z"
+  "checked_at": "2026-12-07T01:13:04.086Z"
  },
  "wallos": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:22.253Z"
+  "checked_at": "2026-12-07T01:13:00.024Z"
  },
  "wazuh": {
   "file": "/previews/wazuh.jpg",
@@ -2975,11 +3011,11 @@
   "width": 800,
   "height": 511,
   "bytes": 4917,
-  "checked_at": "2026-11-01T22:47:45.844Z"
+  "checked_at": "2026-12-07T01:12:19.177Z"
  },
  "wbo": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:49.908Z"
+  "checked_at": "2026-12-07T01:12:24.191Z"
  },
  "weaviate": {
   "file": "/previews/weaviate.jpg",
@@ -2989,7 +3025,7 @@
   "width": 800,
   "height": 400,
   "bytes": 23635,
-  "checked_at": "2026-11-01T22:48:03.300Z"
+  "checked_at": "2026-12-07T01:12:37.498Z"
  },
  "weblate": {
   "file": "/previews/weblate.jpg",
@@ -2999,19 +3035,19 @@
   "width": 800,
   "height": 420,
   "bytes": 29025,
-  "checked_at": "2026-11-01T22:48:16.777Z"
+  "checked_at": "2026-12-07T01:12:53.112Z"
  },
  "wekan": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:38.498Z"
+  "checked_at": "2026-12-07T01:12:09.252Z"
  },
  "whisper": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:02.026Z"
+  "checked_at": "2026-12-07T01:12:35.997Z"
  },
  "whisper-asr-webservice": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:18.545Z"
+  "checked_at": "2026-12-07T01:12:55.468Z"
  },
  "whisper-cpp": {
   "file": "/previews/whisper-cpp.jpg",
@@ -3021,11 +3057,11 @@
   "width": 800,
   "height": 400,
   "bytes": 11421,
-  "checked_at": "2026-11-01T22:48:02.330Z"
+  "checked_at": "2026-12-07T01:12:36.525Z"
  },
  "whisperx": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:02.194Z"
+  "checked_at": "2026-12-07T01:12:36.352Z"
  },
  "wikijs": {
   "file": "/previews/wikijs.jpg",
@@ -3035,7 +3071,7 @@
   "width": 800,
   "height": 420,
   "bytes": 13684,
-  "checked_at": "2026-11-01T22:47:32.147Z"
+  "checked_at": "2026-12-07T01:12:00.322Z"
  },
  "windmill": {
   "file": "/previews/windmill.jpg",
@@ -3045,7 +3081,7 @@
   "width": 800,
   "height": 420,
   "bytes": 27677,
-  "checked_at": "2026-11-01T22:47:58.528Z"
+  "checked_at": "2026-12-07T01:12:33.371Z"
  },
  "woocommerce": {
   "file": "/previews/woocommerce.jpg",
@@ -3055,7 +3091,7 @@
   "width": 800,
   "height": 420,
   "bytes": 34126,
-  "checked_at": "2026-11-01T22:48:14.600Z"
+  "checked_at": "2026-12-07T01:12:50.458Z"
  },
  "woodpecker": {
   "file": "/previews/woodpecker.jpg",
@@ -3065,7 +3101,7 @@
   "width": 800,
   "height": 412,
   "bytes": 8893,
-  "checked_at": "2026-11-01T22:47:53.656Z"
+  "checked_at": "2026-12-07T01:12:28.565Z"
  },
  "writefreely": {
   "file": "/previews/writefreely.jpg",
@@ -3075,35 +3111,35 @@
   "width": 800,
   "height": 400,
   "bytes": 9557,
-  "checked_at": "2026-11-01T22:48:17.825Z"
+  "checked_at": "2026-12-07T01:12:54.437Z"
  },
  "xwiki": {
   "file": null,
-  "checked_at": "2026-11-01T22:48:21.930Z"
+  "checked_at": "2026-12-07T01:12:59.665Z"
  },
  "zabbix": {
   "file": "/previews/zabbix.jpg",
   "source": "official",
   "page": "https://www.zabbix.com",
-  "image": "https://assets.zabbix.com/img/banners/og/index_1200x628.png",
+  "image": "https://assets.zabbix.com/img/banners/og/zabbix_dashboards_1200x628.png",
   "width": 800,
   "height": 419,
-  "bytes": 39527,
-  "checked_at": "2026-11-01T22:47:41.432Z"
+  "bytes": 38756,
+  "checked_at": "2026-12-07T01:12:13.540Z"
  },
  "zammad": {
   "file": "/previews/zammad.jpg",
   "source": "official",
   "page": "https://zammad.com",
-  "image": "https://zammad.com/media/assets/assets/images/1601169394-1792392622/sharing-preview-1200x630-crop-q85.jpg",
+  "image": "https://zammad.com/media/assets/assets/images/1601169394-1795534213/sharing-preview-1200x630-crop-q85.jpg",
   "width": 800,
   "height": 420,
   "bytes": 7878,
-  "checked_at": "2026-11-01T22:47:36.448Z"
+  "checked_at": "2026-12-07T01:12:06.086Z"
  },
  "zap": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:45.211Z"
+  "checked_at": "2026-12-07T01:12:18.227Z"
  },
  "zitadel": {
   "file": "/previews/zitadel.jpg",
@@ -3113,10 +3149,10 @@
   "width": 800,
   "height": 418,
   "bytes": 10378,
-  "checked_at": "2026-11-01T22:47:43.512Z"
+  "checked_at": "2026-12-07T01:12:16.340Z"
  },
  "zulip": {
   "file": null,
-  "checked_at": "2026-11-01T22:47:34.933Z"
+  "checked_at": "2026-12-07T01:12:03.698Z"
  }
 }

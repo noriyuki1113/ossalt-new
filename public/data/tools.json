@@ -318,7 +318,7 @@
   "license_source": "github",
   "last_commit": "2026-11-26T01:02:29Z",
   "created_at": "2023-06-26T19:39:32Z",
-  "freshness_days": 10,
+  "freshness_days": 11,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -1258,7 +1258,7 @@
    "src": "/previews/odoo.jpg",
    "source": "official",
    "width": 800,
-   "height": 450
+   "height": 420
   }
  },
  {
@@ -1991,7 +1991,7 @@
   "license_source": "github",
   "last_commit": "2026-11-26T00:43:43Z",
   "created_at": "2013-10-01T02:40:31Z",
-  "freshness_days": 10,
+  "freshness_days": 11,
   "scorecard_score": 6.1,
   "scorecard_date": "2026-11-16",
   "scorecard_checks": {
@@ -2075,7 +2075,7 @@
   "license_source": "github",
   "last_commit": "2026-11-26T01:03:54Z",
   "created_at": "2013-11-26T09:48:21Z",
-  "freshness_days": 10,
+  "freshness_days": 11,
   "scorecard_score": 5.9,
   "scorecard_date": "2026-11-23",
   "scorecard_checks": {
@@ -5341,7 +5341,12 @@
    "from": "2026-11-29",
    "to": "2026-12-07"
   },
-  "preview": null
+  "preview": {
+   "src": "/previews/localai.jpg",
+   "source": "official",
+   "width": 800,
+   "height": 420
+  }
  },
  {
   "id": "mattermost",
@@ -6306,7 +6311,7 @@
   "license_source": "github",
   "last_commit": "2026-11-26T00:39:12Z",
   "created_at": "2022-02-12T21:56:52Z",
-  "freshness_days": 10,
+  "freshness_days": 11,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -6436,7 +6441,12 @@
    "from": "2026-11-19",
    "to": "2026-11-26"
   },
-  "preview": null
+  "preview": {
+   "src": "/previews/milvus.jpg",
+   "source": "official",
+   "width": 800,
+   "height": 418
+  }
  },
  {
   "id": "bruno",
@@ -8555,7 +8565,7 @@
   "license_source": "github",
   "last_commit": "2026-11-25T23:51:16Z",
   "created_at": "2018-02-09T11:12:01Z",
-  "freshness_days": 10,
+  "freshness_days": 11,
   "scorecard_score": 8.9,
   "scorecard_date": "2026-11-25T22:03:31Z",
   "scorecard_checks": {
@@ -8964,7 +8974,7 @@
   "license_source": "github",
   "last_commit": "2026-11-25T23:57:54Z",
   "created_at": "2017-11-01T15:01:27Z",
-  "freshness_days": 10,
+  "freshness_days": 11,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -9941,7 +9951,7 @@
   "license_source": "github",
   "last_commit": "2026-12-05T00:09:33Z",
   "created_at": "2026-02-27T18:57:41Z",
-  "freshness_days": 1,
+  "freshness_days": 2,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -10089,7 +10099,7 @@
   "license_source": "github",
   "last_commit": "2026-11-26T00:45:02Z",
   "created_at": "2013-06-08T10:26:57Z",
-  "freshness_days": 10,
+  "freshness_days": 11,
   "scorecard_score": 5.5,
   "scorecard_date": "2026-11-23",
   "scorecard_checks": {
@@ -10300,7 +10310,12 @@
    "from": "2026-11-19",
    "to": "2026-11-26"
   },
-  "preview": null
+  "preview": {
+   "src": "/previews/saleor.jpg",
+   "source": "official",
+   "width": 800,
+   "height": 420
+  }
  },
  {
   "id": "surrealdb",
@@ -10321,7 +10336,7 @@
   "license_source": "manual",
   "last_commit": "2026-12-06T00:34:26Z",
   "created_at": "2021-12-09T15:03:29Z",
-  "freshness_days": 0,
+  "freshness_days": 1,
   "scorecard_score": 6.3,
   "scorecard_date": "2026-12-06T09:47:20Z",
   "scorecard_checks": {
@@ -10658,7 +10673,7 @@
   "license_source": "github",
   "last_commit": "2026-11-26T01:13:00Z",
   "created_at": "2022-08-17T01:04:27Z",
-  "freshness_days": 10,
+  "freshness_days": 11,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -11132,7 +11147,7 @@
   "license_source": "github",
   "last_commit": "2026-11-26T01:08:01Z",
   "created_at": "2022-11-01T06:10:25Z",
-  "freshness_days": 10,
+  "freshness_days": 11,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -12211,7 +12226,7 @@
   "license_source": "github",
   "last_commit": "2026-11-26T00:40:47Z",
   "created_at": "2017-02-17T00:02:58Z",
-  "freshness_days": 10,
+  "freshness_days": 11,
   "scorecard_score": 5.2,
   "scorecard_date": "2026-11-23",
   "scorecard_checks": {
@@ -12440,7 +12455,7 @@
   },
   "preview": {
    "src": "/previews/nocobase.jpg",
-   "source": "github",
+   "source": "official",
    "width": 800,
    "height": 400
   }
@@ -12895,7 +12910,7 @@
   "license_source": "github",
   "last_commit": "2026-11-26T00:59:09Z",
   "created_at": "2016-10-31T21:02:47Z",
-  "freshness_days": 10,
+  "freshness_days": 11,
   "scorecard_score": 8,
   "scorecard_date": "2026-11-23",
   "scorecard_checks": {
@@ -12964,7 +12979,7 @@
    "src": "/previews/pulumi.jpg",
    "source": "official",
    "width": 800,
-   "height": 419
+   "height": 420
   }
  },
  {
@@ -13861,7 +13876,7 @@
   "license_source": "github",
   "last_commit": "2026-11-26T01:08:58Z",
   "created_at": "2012-11-28T09:59:11Z",
-  "freshness_days": 10,
+  "freshness_days": 11,
   "scorecard_score": 6.9,
   "scorecard_date": "2026-11-16",
   "scorecard_checks": {
@@ -15103,7 +15118,7 @@
   "license_source": "github",
   "last_commit": "2026-11-26T00:09:47Z",
   "created_at": "2018-09-30T09:58:01Z",
-  "freshness_days": 10,
+  "freshness_days": 11,
   "scorecard_score": 5.7,
   "scorecard_date": "2026-11-23",
   "scorecard_checks": {
@@ -15169,7 +15184,7 @@
    "src": "/previews/victoria-metrics.jpg",
    "source": "official",
    "width": 800,
-   "height": 418
+   "height": 420
   }
  },
  {
@@ -16025,7 +16040,7 @@
   "license_source": "github",
   "last_commit": "2026-11-26T00:05:27Z",
   "created_at": "2019-12-13T09:29:54Z",
-  "freshness_days": 10,
+  "freshness_days": 11,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -16950,7 +16965,7 @@
   "license_source": "github",
   "last_commit": "2026-12-06T00:29:40Z",
   "created_at": "2014-08-02T18:29:10Z",
-  "freshness_days": 0,
+  "freshness_days": 1,
   "scorecard_score": 4.1,
   "scorecard_date": "2026-11-30",
   "scorecard_checks": {
@@ -18065,7 +18080,7 @@
   "license_source": "github",
   "last_commit": "2026-12-05T00:35:29Z",
   "created_at": "2018-11-06T02:57:01Z",
-  "freshness_days": 1,
+  "freshness_days": 2,
   "scorecard_score": 1.8,
   "scorecard_date": "2026-11-23",
   "scorecard_checks": {
@@ -19027,7 +19042,12 @@
    "from": "2026-11-19",
    "to": "2026-11-26"
   },
-  "preview": null
+  "preview": {
+   "src": "/previews/invoice-ninja.jpg",
+   "source": "official",
+   "width": 800,
+   "height": 420
+  }
  },
  {
   "id": "devpod",
@@ -20600,7 +20620,7 @@
   "license_source": "github",
   "last_commit": "2026-11-26T00:37:41Z",
   "created_at": "2012-02-27T09:33:29Z",
-  "freshness_days": 10,
+  "freshness_days": 11,
   "scorecard_score": 8.2,
   "scorecard_date": "2026-11-26T00:38:19Z",
   "scorecard_checks": {
@@ -21905,7 +21925,7 @@
   "license_source": "github",
   "last_commit": "2026-11-25T23:52:22Z",
   "created_at": "2023-09-13T00:46:19Z",
-  "freshness_days": 10,
+  "freshness_days": 11,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -22282,7 +22302,7 @@
   "license_source": "manual",
   "last_commit": "2026-11-26T01:04:50Z",
   "created_at": "2010-05-17T21:27:02Z",
-  "freshness_days": 10,
+  "freshness_days": 11,
   "scorecard_score": 6.8,
   "scorecard_date": "2026-11-23",
   "scorecard_checks": {
@@ -23598,7 +23618,12 @@
    "from": "2026-11-25",
    "to": "2026-12-04"
   },
-  "preview": null
+  "preview": {
+   "src": "/previews/librephotos.jpg",
+   "source": "official",
+   "width": 800,
+   "height": 420
+  }
  },
  {
   "id": "flarum",
@@ -26119,7 +26144,7 @@
   "license_source": "manual",
   "last_commit": "2026-12-04T23:51:17Z",
   "created_at": "2012-01-30T14:14:53Z",
-  "freshness_days": 1,
+  "freshness_days": 2,
   "scorecard_score": 4.9,
   "scorecard_date": "2026-11-30",
   "scorecard_checks": {
@@ -26701,7 +26726,7 @@
   "license_source": "github",
   "last_commit": "2026-11-26T00:40:26Z",
   "created_at": "2017-04-02T02:17:45Z",
-  "freshness_days": 10,
+  "freshness_days": 11,
   "scorecard_score": 5.7,
   "scorecard_date": "2026-11-16",
   "scorecard_checks": {
@@ -27343,7 +27368,7 @@
   "license_source": "github",
   "last_commit": "2026-12-06T00:24:23Z",
   "created_at": "2021-10-31T07:14:30Z",
-  "freshness_days": 0,
+  "freshness_days": 1,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -27999,7 +28024,12 @@
    "from": "2026-11-29",
    "to": "2026-12-07"
   },
-  "preview": null
+  "preview": {
+   "src": "/previews/revolt.jpg",
+   "source": "official",
+   "width": 800,
+   "height": 420
+  }
  },
  {
   "id": "ethercalc",
@@ -28309,7 +28339,7 @@
   "license_source": "github",
   "last_commit": "2026-11-26T00:34:25Z",
   "created_at": "2016-09-01T08:08:37Z",
-  "freshness_days": 10,
+  "freshness_days": 11,
   "scorecard_score": 6.1,
   "scorecard_date": "2026-11-02",
   "scorecard_checks": {
@@ -28932,7 +28962,7 @@
   "license_source": "github",
   "last_commit": "2026-11-28T00:43:04Z",
   "created_at": "2020-11-28T12:39:03Z",
-  "freshness_days": 8,
+  "freshness_days": 9,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
