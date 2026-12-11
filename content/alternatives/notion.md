@@ -1,17 +1,17 @@
 ---
-title: "Notion代替{n}選｜オープンソースとソース公開型を比較"
+title: "Notion代替{n}選｜オープンソースとソース公開型を比較【{year}年】"
 description: "Notionの代替候補を用途別に比較。AppFlowy・AFFiNE・Docmost・SiYuanとソース公開型Anytypeの違いを整理。ライセンス・Docker・日本語対応、Notionからの移行の注意も解説します。"
 updated: "2026-12-08"
 intro: "Notionの代替候補は、文書・データベース・Wiki・ホワイトボードのうち、どの機能を置き換えたいかで選び方が変わります。ライセンスも同じではありません。OSI承認ライセンスのOSSとソース公開型を分け、運用とデータ移行の手間まで比較します。"
 picks:
-- tool: appflowy
-fit: "文書とデータベース（表・カンバン）を、Notionに近い感覚で使いたい"
-- tool: affine
-fit: "文書とホワイトボードを行き来しながら、考えを整理したい"
-- tool: docmost
-fit: "社内Wikiとして、権限管理と共同編集を重視したい"
-- tool: siyuan
-fit: "個人や少人数で、ブロック単位のノートを手元で管理したい"
+  - tool: appflowy
+    fit: "文書とデータベース（表・カンバン）を、Notionに近い感覚で使いたい"
+  - tool: affine
+    fit: "文書とホワイトボードを行き来しながら、考えを整理したい"
+  - tool: docmost
+    fit: "社内Wikiとして、権限管理と共同編集を重視したい"
+  - tool: siyuan
+    fit: "個人や少人数で、ブロック単位のノートを手元で管理したい"
 ---
 
 ## 初めての人向け：出てくる言葉を先に押さえる
