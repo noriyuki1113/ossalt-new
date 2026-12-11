@@ -574,6 +574,76 @@
       "outcome28": null,
       "outcome90": null,
       "note": "マージ（本番反映）はオーナーの承認後。日付は承認日ではなく判断日。ページ・canonical・title・内部リンクは変更なし。"
+    },
+    {
+      "id": 42,
+      "date": "2026-12-11",
+      "url": "https://ossalt.jp/tools/freescout/",
+      "query": "（対象外：解説の追加）",
+      "change": "FreeScoutの手書き解説を追加（content/tools/freescout.md）。根拠は公式GitHubと公式ドキュメント。停止期間中の「先に解説を書く」の範囲（週5件まで）",
+      "pr": null,
+      "window": "対象外（順位改善を狙った変更ではない。インデックス登録とツールページの表示の推移を見る）",
+      "check28": "2027-01-08",
+      "check90": "2027-03-11",
+      "outcome28": null,
+      "outcome90": null,
+      "note": "マージ（本番反映）はオーナーの承認後。日付は承認日ではなく判断日。title・canonical・URLは変更なし。"
+    },
+    {
+      "id": 43,
+      "date": "2026-12-11",
+      "url": "https://ossalt.jp/tools/planka/",
+      "query": "（対象外：解説の追加）",
+      "change": "Plankaの手書き解説を追加（content/tools/planka.md）。根拠は公式GitHubと公式ドキュメント。停止期間中の「先に解説を書く」の範囲（週5件まで）",
+      "pr": null,
+      "window": "対象外（順位改善を狙った変更ではない。インデックス登録とツールページの表示の推移を見る）",
+      "check28": "2027-01-08",
+      "check90": "2027-03-11",
+      "outcome28": null,
+      "outcome90": null,
+      "note": "マージ（本番反映）はオーナーの承認後。日付は承認日ではなく判断日。title・canonical・URLは変更なし。"
+    },
+    {
+      "id": 44,
+      "date": "2026-12-11",
+      "url": "https://ossalt.jp/tools/flarum/",
+      "query": "（対象外：解説の追加）",
+      "change": "Flarumの手書き解説を追加（content/tools/flarum.md）。根拠は公式GitHubと公式ドキュメント。停止期間中の「先に解説を書く」の範囲（週5件まで）",
+      "pr": null,
+      "window": "対象外（順位改善を狙った変更ではない。インデックス登録とツールページの表示の推移を見る）",
+      "check28": "2027-01-08",
+      "check90": "2027-03-11",
+      "outcome28": null,
+      "outcome90": null,
+      "note": "マージ（本番反映）はオーナーの承認後。日付は承認日ではなく判断日。title・canonical・URLは変更なし。"
+    },
+    {
+      "id": 45,
+      "date": "2026-12-11",
+      "url": "https://ossalt.jp/tools/netmaker/",
+      "query": "（対象外：解説の追加）",
+      "change": "Netmakerの手書き解説を追加（content/tools/netmaker.md）。根拠は公式GitHubと公式ドキュメント。停止期間中の「先に解説を書く」の範囲（週5件まで）",
+      "pr": null,
+      "window": "対象外（順位改善を狙った変更ではない。インデックス登録とツールページの表示の推移を見る）",
+      "check28": "2027-01-08",
+      "check90": "2027-03-11",
+      "outcome28": null,
+      "outcome90": null,
+      "note": "マージ（本番反映）はオーナーの承認後。日付は承認日ではなく判断日。title・canonical・URLは変更なし。"
+    },
+    {
+      "id": 46,
+      "date": "2026-12-11",
+      "url": "https://ossalt.jp/tools/crowdsec/",
+      "query": "（対象外：解説の追加）",
+      "change": "CrowdSecの手書き解説を追加（content/tools/crowdsec.md）。根拠は公式GitHubと公式ドキュメント。停止期間中の「先に解説を書く」の範囲（週5件まで）",
+      "pr": null,
+      "window": "対象外（順位改善を狙った変更ではない。インデックス登録とツールページの表示の推移を見る）",
+      "check28": "2027-01-08",
+      "check90": "2027-03-11",
+      "outcome28": null,
+      "outcome90": null,
+      "note": "マージ（本番反映）はオーナーの承認後。日付は承認日ではなく判断日。title・canonical・URLは変更なし。"
     }
   ]
 }
