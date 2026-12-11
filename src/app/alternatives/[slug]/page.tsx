@@ -25,6 +25,7 @@ import { alternativeDescription, alternativeTitle } from "@/lib/seo-copy";
 import { buildAlternativeFaq } from "@/lib/alternative-faq";
 import { JAPAN_SAAS_GROUPS } from "@/lib/japan-saas";
 import { formatDate } from "@/lib/tools";
+import { isAlternativeNoindex } from "@/lib/alternative-index";
 
 type Params = { slug: string };
 
@@ -51,6 +52,8 @@ export async function generateMetadata({
     markdown: `/md/alternatives/${c.slug}.md`,
     // SaaSごとの共有用画像（src/app/og/alternatives/[slug]/image.png。ビルド時に作る）
     image: { src: alternativeOgPath(c.slug), ...ALT_OG_SIZE },
+    // 候補が1件しかなく検索の需要もないページは noindex, follow（src/lib/alternative-index.ts）
+    noindex: isAlternativeNoindex(c.slug, c.tools.length),
   });
 }
 

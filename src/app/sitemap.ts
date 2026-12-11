@@ -6,6 +6,7 @@ import { FEATURES, SITE } from "@/lib/site";
 import { LICENSE_PAGES } from "@/lib/licenses";
 import { getCompareGuide } from "@/lib/compare-guides";
 import { isToolNoindex } from "@/lib/search-index";
+import { isAlternativeNoindex } from "@/lib/alternative-index";
 
 export const dynamic = "force-static";
 
@@ -52,7 +53,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.6,
     })),
-    ...getCompetitors().map((c) => ({
+    // 候補が1件しかなく検索の需要もない代替ページ（noindex。src/lib/alternative-index.ts）は載せない
+    ...getCompetitors().filter((c) => !isAlternativeNoindex(c.slug, c.tools.length)).map((c) => ({
       url: `${base}/alternatives/${c.slug}/`,
       changeFrequency: "weekly" as const,
       priority: 0.7,
