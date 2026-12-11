@@ -560,6 +560,20 @@
       "outcome28": null,
       "outcome90": null,
       "note": "解説のない比較ページは生成を続け、/compare/ の一覧から辿れる（新たな404・リンク切れなし）。/compare/ 自体の内容は変更なし。"
+    },
+    {
+      "id": 41,
+      "date": "2026-12-11",
+      "url": "https://ossalt.jp/alternatives/",
+      "query": "（対象外：インデックスの整理）",
+      "change": "候補が1件で、2026-06〜10-28 の検索で表示が確認できなかった代替ページ30件を noindex, follow にし、サイトマップから外した（data-source/noindex-alternatives.json）。候補が2件以上になると自動で index に戻る",
+      "pr": "https://github.com/noriyuki1113/ossalt-new/pull/164",
+      "window": "対象外（順位改善を狙った変更ではない。インデックス登録とサイト全体の表示の推移を見る）",
+      "check28": "2027-01-08",
+      "check90": "2027-03-11",
+      "outcome28": null,
+      "outcome90": null,
+      "note": "マージ（本番反映）はオーナーの承認後。日付は承認日ではなく判断日。ページ・canonical・title・内部リンクは変更なし。"
     }
   ]
 }
