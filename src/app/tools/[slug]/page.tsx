@@ -8,6 +8,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs, JsonLd, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { ToolLogo } from "@/components/tool-logo";
 import { VpsRecommendation } from "@/components/vps-recommendation";
+import { ConsultCta } from "@/components/consult-cta";
 import { WatchSignalPanel } from "@/components/watch-signal-panel";
 import { ListingBadge } from "@/components/listing-badge";
 import {
@@ -459,6 +460,12 @@ export default async function ToolDetailPage({
             </Link>
           </aside>
         )}
+
+        <ConsultCta
+          from="tool"
+          target={competitorSlug ? `${competitor} から ${tool.name}` : tool.name}
+          lede={`${tool.name}を導入するか、${competitor}から移るかを検討している場合は、運営者に相談できます（候補の選び方、データの移し方など）。`}
+        />
 
         {vps.show && (
           <div id="selfhost">

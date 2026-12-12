@@ -2713,3 +2713,20 @@ details.more > summary {
   font-size: 0.8125rem;
   color: var(--ink-3);
 }
+
+/* 導入・移行の相談フォーム（/consult/） */
+.consult { display: grid; gap: 1rem; max-width: 40rem; }
+.consult__row { display: grid; gap: 0.3rem; }
+.consult__label { font-weight: 700; font-size: 0.9375rem; display: flex; align-items: center; gap: 0.5rem; }
+.consult__req, .consult__opt { font-size: 0.6875rem; font-weight: 700; padding: 0.05rem 0.4rem; border-radius: 2px; }
+.consult__req { color: var(--card); background: var(--indigo); }
+.consult__opt { color: var(--ink-3); border: 1px solid var(--rule-strong); }
+.consult .input, .consult .select { width: 100%; }
+.consult textarea.input { resize: vertical; line-height: 1.6; }
+.consult .input[aria-invalid="true"], .consult .select[aria-invalid="true"] { border-color: #b42318; }
+.consult__error { color: #b42318; font-size: 0.8125rem; margin: 0; }
+.consult__check { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.9375rem; }
+.consult__check input { margin-top: 0.3rem; }
+.consult__hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.consult button[disabled] { opacity: 0.55; cursor: not-allowed; }
+.turnstile { min-height: 65px; }

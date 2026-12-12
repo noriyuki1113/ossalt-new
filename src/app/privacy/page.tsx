@@ -27,9 +27,21 @@ export default function PrivacyPage() {
 
           <h2>2. 利用目的</h2>
           <ul>
-            <li>お問い合わせへの回答に関するご連絡</li>
+            <li>お問い合わせ・導入や移行のご相談への回答に関するご連絡</li>
+            <li>ニュースレターをお申し込みいただいた場合の配信</li>
             <li>サイトの改善（どのページが読まれているかの把握）</li>
             <li>掲載内容の訂正・追加の確認</li>
+          </ul>
+
+          <h3 id="forms">相談フォーム・ニュースレター</h3>
+          <p>{"導入・移行の相談フォームでは、お名前・会社名（任意）・メールアドレス・検討中のSaaSやOSS・使う人数・相談内容を取得します。ニュースレターの登録では、メールアドレスを取得します。"}</p>
+          <ul>
+            <li>{"利用目的：ご相談への回答のためのご連絡、ニュースレターの配信に限ります。営業の目的で第三者に提供することはありません。"}</li>
+            <li>{"送信の経路：入力内容は、Cloudflare, Inc. が提供する Cloudflare Workers を経由し、運営者宛てのメール（Cloudflare Email Service）として届きます。送信の受け口では、入力内容を保存しません。届いたメールは、運営者のメールボックスで管理します。"}</li>
+            <li>{"ボット対策：フォームでは、自動送信を防ぐために Cloudflare Turnstile を使います。Turnstile は、判定のためにブラウザや端末の情報を Cloudflare に送ります（Cloudflare のプライバシーポリシーに従って扱われます）。"}</li>
+            <li>{"ニュースレターの配信サービスを使い始める場合は、事前に本ページを更新し、サービス名と保存先を記載します。配信の停止は、配信メールの案内、または"}<Link href="/contact/">お問い合わせ</Link>{"からいつでもお申し出いただけます。"}</li>
+            <li>{"保存期間：ご相談のメールは、回答と、その後のやりとりに必要な期間だけ保管し、不要になったものは削除します。"}</li>
+            <li>{"入力した内容は、アクセス解析（Umami・PostHog）には送りません。解析に送るのは、送信が受け付けられたことと、どのページから来たかの区分だけです。"}</li>
           </ul>
 
           <h2>3. Cookie とアクセス解析</h2>
@@ -86,7 +98,7 @@ export default function PrivacyPage() {
           {SITE.privacyEffectiveDate && (
             <p className="muted">制定日：{SITE.privacyEffectiveDate}</p>
           )}
-          <p className="muted">最終改定日：2026年10月29日（Webフォントの配信元についての記載を追加）</p>
+          <p className="muted">最終改定日：2026年12月12日（相談フォーム・ニュースレターの個人情報の扱いを追加）</p>
           {SITE.operatorName && (
             <p className="muted">運営者：{SITE.operatorName}</p>
           )}
