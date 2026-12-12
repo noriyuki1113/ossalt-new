@@ -21,7 +21,7 @@ import { getCompetitor, getIndexedComparePairs, getCompetitors, getMeta, getTool
 import { SITE, t } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { ALT_OG_SIZE, alternativeOgPath } from "@/lib/alternative-og";
-import { alternativeDescription, alternativeTitle } from "@/lib/seo-copy";
+import { alternativeDescription, alternativeTitle, fillAlternativeTitle } from "@/lib/seo-copy";
 import { buildAlternativeFaq } from "@/lib/alternative-faq";
 import { JAPAN_SAAS_GROUPS } from "@/lib/japan-saas";
 import { formatDate } from "@/lib/tools";
@@ -42,10 +42,10 @@ export async function generateMetadata({
   const c = getCompetitor(slug);
   if (!c) return { title: t("detail.notFound") };
   const guide = getAlternativeGuide(slug);
+  // 年はデータの日付から（毎日の再ビルドで自動で変わる）
+  const year = new Date(getMeta().built_at).getFullYear();
   return pageMeta({
-    title: guide?.title
-      ? guide.title.replace("{n}", String(c.tools.length)).replace("{year}", String(new Date(getMeta().built_at).getFullYear()))
-      : alternativeTitle(c.name, c.tools, new Date(getMeta().built_at).getFullYear()),
+    title: guide?.title ? fillAlternativeTitle(guide.title, c.tools.length, year) : alternativeTitle(c.name, c.tools, year),
     description: guide?.description || alternativeDescription(c.name, c.tools),
     path: `/alternatives/${c.slug}/`,
     type: "article",

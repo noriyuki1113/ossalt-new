@@ -48,15 +48,44 @@ export function clampText(text: string, max: number): string {
  * /alternatives/[slug]/
  * ------------------------------------------------------------------ */
 
-export function alternativeTitle(competitor: string, tools: Pick<Tool, "name">[], year: number): string {
-  if (tools.length === 1) {
-    return `${competitor}の代替オープンソース「${tools[0].name}」｜特徴と使い方の目安【${year}年】`;
+/**
+ * 代替ページのtitle。全ページで「〇〇代替N選｜…【YYYY年】」の形にそろえる（2026-12 オーナーの指示）。
+ * 年は、ビルド時のデータの日付（meta.built_at）の年を渡す。データは毎日更新・再ビルドされるため、年は自動で変わる。
+ * 候補のライセンスによって「オープンソース」と言い切れない場合は、言い切らない（OSI承認でないものを混ぜない）。
+ */
+export function alternativeTitle(competitor: string, tools: Pick<Tool, "name" | "license">[], year: number): string {
+  const n = tools.length;
+  const groups = tools.map((t) => licenseGroupOf(t.license ?? null));
+  const allOsi = groups.every((g) => g === "osi");
+  const hasSourceAvailable = groups.includes("source-available");
+  let tail: string;
+  if (n === 1) {
+    const kind = allOsi ? "オープンソース" : hasSourceAvailable ? "ソース公開型" : "代替候補";
+    tail = `${kind}「${tools[0].name}」の特徴と使い方の目安`;
+  } else if (allOsi) {
+    tail = "自前で動かせるオープンソースを比較";
+  } else if (hasSourceAvailable) {
+    tail = "オープンソースとソース公開型を比較";
+  } else {
+    tail = "自前で動かせる代替ソフトを比較";
   }
-  return `${competitor}の代替OSS ${tools.length}選｜自前で動かせるオープンソースを比較【${year}年】`;
+  return `${competitor}代替${n}選｜${tail}【${year}年】`;
+}
+
+/** 手書きの解説のtitle（{n}＝候補数、{year}＝年）を埋める */
+export function fillAlternativeTitle(template: string, n: number, year: number): string {
+  return template.replaceAll("{n}", String(n)).replaceAll("{year}", String(year));
+}
+
+/** 手書きの解説のtitleが、そろえた形（〇〇代替{n}選｜…【{year}年】）になっているか */
+export function isUnifiedAlternativeTitle(template: string): boolean {
+  return /^[^｜]+代替\{n\}選｜[^｜]+【\{year\}年】$/.test(template);
 }
 
 export function alternativeDescription(competitor: string, tools: SeoTool[]): string {
   const n = tools.length;
+  // OSI承認でない候補（ソース公開型・ライセンス未確認など）を含むときは「オープンソース」と言い切らない
+  const kind = tools.every((t) => licenseGroupOf(t.license ?? null) === "osi") ? "オープンソース" : "代替候補";
   const ja = tools.filter(hasJa).length;
   const docker = tools.filter((t) => t.docker_available === true).length;
   const names = listNames(tools.map((t) => t.name));
@@ -65,7 +94,7 @@ export function alternativeDescription(competitor: string, tools: SeoTool[]): st
   if (docker > 0) facts.push(`Docker対応${docker}件`);
   const factText = facts.length ? `（${facts.join("・")}）` : "";
   return (
-    `${competitor}の代わりに自前のサーバーで動かせるオープンソース${n}件${factText}を比較。` +
+    `${competitor}の代わりに自前のサーバーで動かせる${kind}${n}件${factText}を比較。` +
     `${names}を、ライセンス・更新状況・セキュリティ評価・日本語対応で見比べられます。`
   );
 }

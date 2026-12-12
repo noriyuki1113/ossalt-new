@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {
   alternativeDescription,
   alternativeTitle,
+  fillAlternativeTitle,
+  isUnifiedAlternativeTitle,
   categoryDescription,
   categoryTitle,
   clampText,
@@ -34,12 +36,42 @@ test("clampText: 句点で切れるところで切る", () => {
   assert.equal(clampText("句点のないとても長い文章です", 8), "句点のないとて…");
 });
 
-test("alternativeTitle: 件数と年を入れる", () => {
-  assert.equal(
-    alternativeTitle("Notion", tools, 2026),
-    "Notionの代替OSS 3選｜自前で動かせるオープンソースを比較【2026年】",
-  );
-  assert.match(alternativeTitle("Notion", [tools[0]], 2026), /「AppFlowy」/);
+test("alternativeTitle: 「〇〇代替N選｜…【YYYY年】」の形で、件数と年を入れる", () => {
+  const osi = tools.map((t) => ({ ...t, license: "MIT" }));
+  assert.equal(alternativeTitle("Notion", osi, 2026), "Notion代替3選｜自前で動かせるオープンソースを比較【2026年】");
+  assert.equal(alternativeTitle("Notion", osi, 2027), "Notion代替3選｜自前で動かせるオープンソースを比較【2027年】");
+  assert.equal(alternativeTitle("Notion", [osi[0]], 2026), "Notion代替1選｜オープンソース「AppFlowy」の特徴と使い方の目安【2026年】");
+  for (const t of [alternativeTitle("Notion", tools, 2026), alternativeTitle("Notion", [tools[0]], 2026)]) {
+    assert.match(t, /^Notion代替\d+選｜[^｜]+【2026年】$/);
+  }
+});
+
+test("alternativeTitle: OSI承認でない候補を含むときは「オープンソース」と言い切らない", () => {
+  // ライセンス未確認（null）を含む
+  assert.equal(alternativeTitle("Notion", tools, 2026), "Notion代替3選｜自前で動かせる代替ソフトを比較【2026年】");
+  // ソース公開型を含む
+  const sa = [{ ...tools[0], license: "MIT" }, { ...tools[1], license: "BUSL-1.1" }];
+  assert.match(alternativeTitle("Notion", sa, 2026), /オープンソースとソース公開型を比較/);
+  assert.doesNotMatch(alternativeTitle("Notion", [{ ...tools[1], license: null }], 2026), /オープンソース/);
+});
+
+test("手書きの解説のtitle: すべて「〇〇代替{n}選｜…【{year}年】」の形で、埋めると件数と年が入る", async () => {
+  const fs = await import("node:fs");
+  const dir = "content/alternatives";
+  const titles = fs.readdirSync(dir).filter((f) => f.endsWith(".md"))
+    .map((f) => (fs.readFileSync(`${dir}/${f}`, "utf8").split("---")[1] ?? "").match(/^title:\s*"(.*)"\s*$/m)?.[1])
+    .filter((t): t is string => Boolean(t));
+  assert.ok(titles.length > 0);
+  // 例外：SEOの効果測定中（agency/LEDGER.md #2〜#4、約90日の確認 2027-01-26）のtitleは、測定を乱さないよう据え置く。
+  // 確認が終わったら、この例外を外して「〇〇代替{n}選｜…」にそろえる。
+  const MEASURING = new Set([
+    "GitHubの代わりになるオープンソース{n}選｜自前で動かせるGitホスティング【{year}年】",
+    "Zendeskの代わりになるオープンソース{n}選｜自前で動かせるヘルプデスク【{year}年】",
+    "Salesforceの代わりになるオープンソース{n}選｜自前で動かせるCRM【{year}年】",
+  ]);
+  for (const t of titles) if (!MEASURING.has(t)) assert.ok(isUnifiedAlternativeTitle(t), t);
+  assert.equal(fillAlternativeTitle("GitHub代替{n}選｜X【{year}年】", 7, 2026), "GitHub代替7選｜X【2026年】");
+  assert.equal(isUnifiedAlternativeTitle("GitHubの代わりになるオープンソース{n}選｜X【{year}年】"), false);
 });
 
 test("alternativeDescription: データの件数だけを書く", () => {
