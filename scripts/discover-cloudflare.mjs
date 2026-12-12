@@ -226,12 +226,14 @@ async function main() {
           ? field(ap.tagline, apSrc, now, "claimed")
           : unk();
     f.license = gh?.license_spdx
-      ? field(gh.license_spdx, ghSrc, now, "api")
-      : ap?.license
-        ? field(ap.license, apSrc, now, "claimed")
-        : aw?.license && aw.license !== "unlicensed"
-          ? field(aw.license, awSrc, now, "claimed")
-          : unk();
+      ? field(gh.license_spdx, gh.license_source_url ?? ghSrc, now, "api")
+      : unk();
+    f.license_claimed = ap?.license
+      ? field(ap.license, apSrc, now, "claimed")
+      : aw?.license && aw.license !== "unlicensed"
+        ? field(aw.license, awSrc, now, "claimed")
+        : unk();
+    if (gh?.license_scope) f.license_scope = field(gh.license_scope, gh.license_source_url ?? ghSrc, now, "api");
     f.canonical_repo = gh?.full_name ? field(gh.full_name, ghSrc, now, "api") : unk();
     f.github_repo_id = gh?.id != null ? field(gh.id, ghSrc, now, "api") : unk();
     for (const [k, v] of [

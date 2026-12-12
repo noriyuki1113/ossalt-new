@@ -9,7 +9,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "ライセンスの種類から探す",
   description:
-    "掲載しているオープンソースのツールを、許容型・コピーレフト・ネットワーク型コピーレフト・ソース公開型などライセンスの種類ごとに一覧できます。",
+    "掲載している自前運用ツールを、許容型・コピーレフト・ネットワーク型コピーレフト・ソース公開型などライセンスの種類ごとに一覧できます。",
   path: "/licenses/",
 });
 

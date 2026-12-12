@@ -17,6 +17,8 @@ type FaqTool = Pick<
   | "id"
   | "name"
   | "license"
+  | "license_note"
+  | "license_evidence"
   | "ja_ui"
   | "ja_docs"
   | "docker_available"
@@ -77,8 +79,9 @@ export function buildToolFaq(
   faq.push({
     q: `${name}は無料で使えますか？ 業務で使ってもよいですか？`,
     a:
-      `ライセンスは${tool.license ?? "未取得"}（${LICENSE_CLASS_LABELS[cls]}）です。` +
-      LICENSE_USE[cls] +
+      (tool.license_evidence && tool.license_note
+        ? tool.license_note
+        : `ライセンスは${tool.license ?? "未取得"}（${LICENSE_CLASS_LABELS[cls]}）です。` + LICENSE_USE[cls]) +
       "自分のサーバーで動かす場合も、サーバー代と、アップデートやバックアップなどの運用の手間がかかります。また、一部の機能を有料版だけで提供しているツールもあります。",
   });
 

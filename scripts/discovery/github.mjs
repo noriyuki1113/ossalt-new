@@ -13,6 +13,8 @@
  * 出力のファイルやログに書かない。
  */
 
+import { assessGitHubLicense, hasGitHubSpdxHint } from "../license-evidence.mjs";
+
 export class BudgetExceeded extends Error {
   constructor(reason) {
     super(`GitHub API の予算切れ: ${reason}`);
@@ -113,20 +115,26 @@ export function nextLink(link) {
 }
 
 /**
- * 1つのリポジトリの情報を取る（GET /repos/{owner}/{repo} と、最新のリリース）。
+ * リポジトリ情報と最新リリースを取得。SPDX がある場合は root LICENSE を照合し、候補としてのみ扱う。
  * 名前の変更・移転は、返ってきた full_name で分かる（GitHub は旧名でも新しいリポジトリを返す）。
  */
 export async function fetchRepoFacts(client, repo) {
   const r = await client.request(`https://api.github.com/repos/${repo}`);
   if (!r.ok) return { ok: false, status: r.status };
   const d = r.data;
+  const hint = d.license?.spdx_id ?? null;
+  const licenseUrl = `https://api.github.com/repos/${repo}/license`;
+  const licenseFile = hasGitHubSpdxHint(hint) ? await client.request(licenseUrl) : null;
+  const license = assessGitHubLicense(hint, licenseFile?.ok ? licenseFile.data : null);
   const facts = {
     id: d.id ?? null,
     full_name: (d.full_name ?? "").toLowerCase() || null,
     description: d.description ?? null,
     homepage: d.homepage || null,
-    license_spdx: d.license?.spdx_id && d.license.spdx_id !== "NOASSERTION" ? d.license.spdx_id : null,
-    license_raw: d.license?.spdx_id ?? null,
+    license_spdx: license.spdx,
+    license_raw: hint,
+    license_scope: license.scope,
+    license_source_url: licenseFile?.ok ? licenseUrl : null,
     stars: d.stargazers_count ?? null,
     forks: d.forks_count ?? null,
     pushed_at: d.pushed_at ?? null,

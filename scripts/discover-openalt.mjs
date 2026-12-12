@@ -99,8 +99,8 @@ function renderMarkdown(q, s) {
   };
   let md = `# OpenAlternative 候補の確認キュー（自動収集・非掲載）\n\n`;
   md += `このファイルは \`scripts/discover-openalt.mjs\` が作ります。**ここに載っていても、サイトには公開されません。**\n`;
-  md += `一覧（OpenAlternative）の記載は第三者の情報です。**ライセンス・更新状況は公式リポジトリ（GitHub API）で確かめた値だけを信頼し**、日本語の説明と代替SaaSは人が書きます。手順：docs/discovery/OPENALT_QUEUE.md\n\n`;
-  md += `- 一覧 ${s.readme_entries}件 → キュー ${s.queue}件（確認待ち ${s.needs_review}・止める問題あり ${s.blocked}・承認済み ${s.approved}（うち貼れる状態 ${s.ready}）・保留 ${s.hold}・却下 ${s.rejected}）\n`;
+  md += `一覧（OpenAlternative）の記載は第三者の情報です。ライセンス（GitHub）はルートファイルの候補で、製品全体の確認ではありません。掲載前に一次情報を読み、確認結果を overrides.json に記録します。日本語の説明と代替SaaSは人が書きます。手順：docs/discovery/OPENALT_QUEUE.md\n\n`;
+  md += `- 一覧 ${s.readme_entries}件 → キュー ${s.queue}件（確認待ち ${s.needs_review}・止める問題あり ${s.blocked}・承認済み ${s.approved}（下書きチェック通過 ${s.ready}、ライセンスの独立確認は別途）・保留 ${s.hold}・却下 ${s.rejected}）\n`;
   md += `- 掲載済み・除外などで外したもの ${s.skipped}件 ${JSON.stringify(s.skipped_by_reason)}／未処理 ${s.unprocessed}件（次回の続きで処理）\n\n`;
   md += `| 候補 | 公式リポジトリ | ライセンス（GitHub） | Star（GitHub） | 最終push | 状態 | 注意 |\n|---|---|---|---|---|---|---|\n`;
   for (const c of q.candidates.filter((x) => x.review.state !== "listed")) {

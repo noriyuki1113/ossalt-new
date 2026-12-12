@@ -52,7 +52,7 @@ export const LICENSE_PAGES: LicensePageDef[] = [
   {
     slug: "source-available",
     title: "ソース公開型（一般的なオープンソースではない）",
-    examples: "BUSL、Elastic License、FSL、独自ライセンス",
+    examples: "BUSL、Elastic License、FSL、PolyForm Shield",
     summary:
       "ソースコードは読めますが、一般的なオープンソースライセンスの条件を満たさないものです。多くは「そのソフトを使って、競合するサービスを他者に提供すること」などを制限しています。",
     caution: "社内で使う分には問題になりにくいものの、条件は製品ごとに異なります。社外に提供するサービスに使う場合は、必ず原文を確認してください。",

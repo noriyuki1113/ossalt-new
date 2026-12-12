@@ -395,7 +395,9 @@ export default async function ToolDetailPage({
                 <p className="license-verdict__reason">
                   {tool.license_note ?? licenseReason(tool.license)}
                   {tool.license_source === "github" && " 出典：GitHub APIのライセンス判定（SPDX）。"}
-                  {tool.license_source === "manual" && " 出典：OSSALTがリポジトリのLICENSEファイルを確認して設定。"}
+                  {tool.license_evidence ? (
+                    <> 出典：<a href={tool.license_evidence.source_url}>公式ライセンス本文</a>（{tool.license_evidence.checked_at}確認）。</>
+                  ) : tool.license_source === "manual" && " 出典：OSSALTがリポジトリのLICENSEファイルを確認して設定。"}
                 </p>
               </div>
             </section>
@@ -573,7 +575,7 @@ export default async function ToolDetailPage({
           url: tool.url,
           applicationCategory: category?.nameJa ?? "BusinessApplication",
           description: tool.description_ja ?? undefined,
-          license: tool.license ?? undefined,
+          license: tool.license_evidence?.source_url ?? tool.license ?? undefined,
           sameAs: tool.github_url,
           offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
           // OpenSSF Scorecard は第三者の自動の採点で、利用者のレビューではないため、

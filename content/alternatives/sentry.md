@@ -1,6 +1,6 @@
 ---
 description: "Sentryの代わりに自前で動かせるエラー監視ツール。Sentry自体の自前運用と、Sentry互換で軽いGlitchTip・Bugsinkを、規模と運用の手間から比較します。"
-updated: "2026-09-26"
+updated: "2026-12-13"
 intro: "Sentryの代替は、アプリのエラーの収集と通知を自前で行いたい場合の選択肢です。エラーの記録には利用者の情報が含まれることがあるため、保存先を自社で管理できる利点があります。Sentry互換のツールなら、アプリ側の変更をほとんどせずに乗り換えられます。"
 picks:
   - tool: bugsink
@@ -15,7 +15,7 @@ picks:
 
 - **Sentry自体を自前で動かす**：機能はもっとも充実していますが、多くの部品で構成されており、必要なサーバーの性能も高めです。
 - **Sentry互換の軽いツール**：GlitchTipとBugsinkはSentryのSDKからの送信を受け取れるため、送り先を変えるだけで使えます。構成が小さく、運用の手間を抑えられます。
-- **ライセンス**：GlitchTipはMIT、BugsinkはBSD-3-Clauseです。SentryはFSL 1.1で、一般的なオープンソースライセンスではありません。
+- **ライセンス**：GlitchTipはMITです。Bugsink本体は[PolyForm Shield License 1.0.0](https://github.com/bugsink/bugsink/blob/1ea365e146f5ade1aa84171533056328a7547e75/LICENSE)のソース公開型（OSI非承認）で、競合する製品・サービスの提供に制限があります。BSD-3-Clauseは同梱のSentry由来コード（`sentry/`）に限られます。SentryはFSL 1.1で、一般的なオープンソースライセンスではありません。
 
 ## 移行するときの注意
 

@@ -4,13 +4,16 @@
  *   node scripts/export-approved.mjs            … 貼れる状態の行と、足りないものの一覧を表示
  *   node scripts/export-approved.mjs --out file … 1行版をファイルにも書く
  * 貼れる条件：decisions.json で state=approved、日本語説明・代替SaaS・カテゴリ・id が揃っている、
- *            公式リポジトリの確認（api）が済み、ライセンスが OSI、アーカイブされていない、掲載済みでない。
+ *            公式リポジトリの確認（api）・一次出典つきのライセンスの独立確認が済み、
+ *            アーカイブされていない、掲載済みでない。
  */
 import fs from "node:fs";
 import path from "node:path";
 import { formatAddToolsLine } from "./discovery/openalt.mjs";
 import { decisionKey } from "./discovery/openalt-run.mjs";
 import { indexTools } from "./discovery/lib.mjs";
+import { getReviewedLicense } from "./license-evidence.mjs";
+import { loadOverrides } from "./overrides.mjs";
 
 const ROOT = process.cwd();
 const readJson = (f, fb) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : fb);
@@ -24,6 +27,7 @@ const tools = Array.isArray(toolsRaw) ? toolsRaw : toolsRaw.tools;
 const toolIdx = indexTools(tools);
 const toolIds = new Set(tools.map((t) => t.id));
 
+const overrides = loadOverrides();
 const ready = [];
 const notReady = [];
 for (const c of queue.candidates) {
@@ -33,6 +37,7 @@ for (const c of queue.candidates) {
   const problems = [...c.review.blocking.map((b) => `掲載を止める問題: ${b}`), ...c.review.draft_problems];
   if (c.review.state === "listed" || (c.repo && toolIdx.has(c.repo)) || (d.id && toolIds.has(d.id))) problems.push("すでに掲載済み（tools.json に同じ公式リポジトリまたは id がある）");
   if (!c.repo) problems.push("公式リポジトリが未確定");
+  if (!getReviewedLicense(overrides.patch[d.id])) problems.push("製品全体のライセンス審査待ち（overrides.json の一次出典・確認日が必要）");
   if (!officialUrl || !/^https:\/\//.test(officialUrl)) problems.push("公式URL（official_url または GitHub の homepage）が https:// で取れていない");
   if (problems.length) { notReady.push({ slug: c.slug, problems }); continue; }
   ready.push(formatAddToolsLine({

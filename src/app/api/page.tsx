@@ -107,6 +107,7 @@ export default function ApiPage() {
               <li>
                 <strong>license_class</strong>：ライセンスの種類です。<code>source-available</code>
                 は、ソースコードは公開されていても一般的なオープンソースライセンスではないものです（BUSL・Sustainable Use License など）。
+                <code>license_osi_approved</code> は承認済みなら true、非承認なら false、未確認・混在なら null です。
               </li>
               <li>
                 <strong>scorecard</strong>：OpenSSF Scorecard の点数（0〜10）です。null は未評価です。

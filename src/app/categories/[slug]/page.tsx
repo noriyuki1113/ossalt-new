@@ -7,7 +7,7 @@ import { getActiveTools, getCompetitors, getIndexedComparePairs, getMeta } from 
 import { CATEGORIES, getCategory } from "@/lib/categories";
 import { t } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
-import { categoryDescription, categoryTitle } from "@/lib/seo-copy";
+import { categoryDescription, categoryTitle, categoryToolKind } from "@/lib/seo-copy";
 import { getCategoryGuide } from "@/lib/category-guides";
 import { formatDate } from "@/lib/tools";
 import { SponsorSlot } from "@/components/sponsor-slot";
@@ -67,7 +67,7 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
             { label: category.nameJa },
           ]}
         />
-        <h1 className="h2">{category.nameJa}のオープンソース</h1>
+        <h1 className="h2">{category.nameJa}の{categoryToolKind(items)}</h1>
         <p className="lede">
           {category.ledeJa} 現在{t("cat.count", { n: items.length })}を収録しています。
         </p>
@@ -84,7 +84,7 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
 
         {guide && (
           <section className="mt2">
-            <h2 className="h3">{`${category.nameJa}のオープンソースの選び方`}</h2>
+            <h2 className="h3">{`${category.nameJa}の${categoryToolKind(items)}の選び方`}</h2>
             <div className="prose" dangerouslySetInnerHTML={{ __html: guide.contentHtml }} />
             {guide.updated && (
               <p className="muted" style={{ fontSize: "0.75rem" }}>
@@ -97,7 +97,7 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
         {competitors.length > 0 && (
           <section className="mt2">
             <h2 className="h3">代替するSaaSから探す</h2>
-            <p className="muted">いま使っているサービスの名前から、代わりになるオープンソースをまとめて比べられます。</p>
+            <p className="muted">いま使っているサービスの名前から、代わりになるツールをまとめて比べられます。</p>
             <div className="chips">
               {competitors.map((c) => (
                 <Link key={c.slug} className="chip" href={`/alternatives/${c.slug}/`}>

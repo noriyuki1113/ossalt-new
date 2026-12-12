@@ -13,6 +13,6 @@ updated: "2026-10-01"
 ### 選ぶときのポイント
 
 - **監視の仕組みを、監視対象と同じ場所に置かない**：監視しているサーバーが止まると、通知も止まってしまいます。
-- **ライセンス**：SentryはFSL 1.1で、一般的なオープンソースライセンスではありません。
+- **ライセンス**：SentryはFSL 1.1、Bugsink本体はPolyForm Shield License 1.0.0です。どちらもソース公開型で、OSI承認のオープンソースとは区別しています。Bugsinkは競合製品・サービスの提供に制限があります。
 
 [Datadogの代替](/alternatives/datadog/)や[Sentryの代替](/alternatives/sentry/)のページも参考にしてください。

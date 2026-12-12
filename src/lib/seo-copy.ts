@@ -17,7 +17,7 @@ export function isSourceAvailable(license: string | null | undefined): boolean {
 
 type SeoTool = Pick<
   Tool,
-  "name" | "description_ja" | "license" | "ja_ui" | "ja_docs" | "docker_available" | "primary_competitor" | "primary_competitor_ja"
+  "name" | "description_ja" | "license" | "license_evidence" | "ja_ui" | "ja_docs" | "docker_available" | "primary_competitor" | "primary_competitor_ja"
 >;
 
 function hasJa(t: Pick<Tool, "ja_ui" | "ja_docs">): boolean {
@@ -117,10 +117,15 @@ export function topCompetitors(tools: SeoTool[], n = 3): string[] {
     .map(([name]) => name);
 }
 
+/** ソース公開型を含む一覧全体を「オープンソース」と呼ばない。 */
+export function categoryToolKind(tools: Array<Pick<SeoTool, "license" | "license_evidence">>): string {
+  return tools.some((t) => t.license_evidence && isSourceAvailable(t.license)) ? "自前運用ツール" : "オープンソース";
+}
+
 export function categoryTitle(nameJa: string, tools: SeoTool[]): string {
   const comps = topCompetitors(tools, 2);
   const tail = comps.length ? `｜${comps.join("・")}の代替を比較` : "｜SaaSの代替を比較";
-  return `${nameJa}のオープンソース${tools.length}選${tail}`;
+  return `${nameJa}の${categoryToolKind(tools)}${tools.length}選${tail}`;
 }
 
 export function categoryDescription(nameJa: string, lede: string, tools: SeoTool[]): string {
@@ -129,7 +134,7 @@ export function categoryDescription(nameJa: string, lede: string, tools: SeoTool
   const compText = comps.length ? `${listNames(comps)}の代わりになる` : "SaaSの代わりになる";
   const jaText = ja > 0 ? `日本語対応は${ja}件。` : "";
   return clampText(
-    `${lede}${compText}${nameJa}のオープンソース${tools.length}件を、ライセンス・更新状況・日本語対応で比較できます。${jaText}`,
+    `${lede}${compText}${nameJa}の${categoryToolKind(tools)}${tools.length}件を、ライセンス・更新状況・日本語対応で比較できます。${jaText}`,
     160,
   );
 }
