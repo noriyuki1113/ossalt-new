@@ -19,7 +19,7 @@ import {
   KeyFacts,
   SpecTable,
 } from "@/components/tool-views";
-import { getActiveTools, getIndexedComparePairsForTool, getMeta, getRequirement, getTool, getTools } from "@/lib/data";
+import { getActiveTools, getCompetitor, getIndexedComparePairsForTool, getMeta, getRequirement, getTool, getTools } from "@/lib/data";
 import { RequirementPanel } from "@/components/requirement-panel";
 import { getBlogPosts } from "@/lib/blog";
 import { getCategory } from "@/lib/categories";
@@ -108,6 +108,18 @@ export default async function ToolDetailPage({
     .slice(0, 6);
 
   const compareSet = [tool, ...alternatives];
+  const sameCategoryCount = category ? getActiveTools().filter((tl) => tl.category === tool.category).length : 0;
+
+  // 内部リンク「同じ代替先の他ツール」：主な代替対象と、編集部が指定した代替対象（also_competitors）ごとに、
+  // 同じSaaSの代わりになる他のツール（掲載中のもの。代替ページと同じ健全度の高い順）へリンクする
+  const SAME_TARGET_MAX = 8;
+  const sameTargets = [tool.primary_competitor, ...(tool.also_competitors ?? [])]
+    .map((raw) => slugifyCompetitor(raw))
+    .filter((s, i, arr): s is string => Boolean(s) && arr.indexOf(s) === i)
+    .map((s) => getCompetitor(s))
+    .filter((g): g is NonNullable<typeof g> => Boolean(g))
+    .map((g) => ({ slug: g.slug, name: g.name, total: g.tools.length, others: g.tools.filter((tl) => tl.id !== tool.id) }))
+    .filter((g) => g.others.length > 0);
 
   // 代替ページの「用途別の候補」に書いた一言（編集部の手書き）を、このツールの位置づけとして出す
   const positions = [
@@ -507,6 +519,27 @@ export default async function ToolDetailPage({
           </section>
         )}
 
+        {sameTargets.length > 0 && (
+          <section className="mt2" aria-labelledby="same-target-h">
+            <h2 id="same-target-h" className="h3">同じ代替先の他ツール</h2>
+            {sameTargets.map((g) => (
+              <div key={g.slug}>
+                <h3 className="h4" style={{ fontSize: "1rem", margin: "1rem 0 0.25rem" }}>{`${g.name}の代わりになる他のツール`}</h3>
+                <ul>
+                  {g.others.slice(0, SAME_TARGET_MAX).map((tl) => (
+                    <li key={tl.id}>
+                      <Link href={`/tools/${tl.id}/`}>{tl.name}</Link>
+                    </li>
+                  ))}
+                </ul>
+                <p style={{ margin: "0.25rem 0 0" }}>
+                  <Link href={`/alternatives/${g.slug}/`}>{`${g.name}の代替${g.total}件をすべて比較する`}</Link>
+                </p>
+              </div>
+            ))}
+          </section>
+        )}
+
         {sameCategory.length > 0 && (
           <section className="mt2">
             <h2 className="h3">同じカテゴリのツール</h2>
@@ -520,6 +553,11 @@ export default async function ToolDetailPage({
                 </li>
               ))}
             </ul>
+            {category && (
+              <p style={{ margin: "0.25rem 0 0" }}>
+                <Link href={`/categories/${category.slug}/`}>{`${category.nameJa}のツールをすべて見る（${sameCategoryCount}件）`}</Link>
+              </p>
+            )}
           </section>
         )}
         {!tool.github_archived && <ListingBadge toolId={tool.id} toolName={tool.name} />}
@@ -530,6 +568,8 @@ export default async function ToolDetailPage({
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
           name: tool.name,
+          // このページが、このソフトウェアについてのページであること（url は公式サイト）
+          mainEntityOfPage: `${SITE.url}/tools/${tool.id}/`,
           url: tool.url,
           applicationCategory: category?.nameJa ?? "BusinessApplication",
           description: tool.description_ja ?? undefined,
