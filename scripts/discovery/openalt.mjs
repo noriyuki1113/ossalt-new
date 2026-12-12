@@ -127,8 +127,9 @@ export function buildOpenAltCandidate({ entry, page, gh, now, firstSeen = now })
   f.name = field(entry.name, listSrc, now, "claimed");
   f.description_en = gh?.description ? field(gh.description, ghSrc, now, "api") : entry.description ? field(entry.description, listSrc, now, "claimed") : unk();
   f.description_claimed = entry.description ? field(entry.description, listSrc, now, "claimed") : unk();
-  // ライセンス：公式リポジトリ（GitHub API）の値だけを「確認済み」にする。一覧の記載は別の項目に残す
-  f.license = gh?.license_spdx ? field(gh.license_spdx, ghSrc, now, "api") : unk();
+  // GitHub の root LICENSE を見た候補です。製品全体の適用範囲は編集審査で確認する。
+  f.license = gh?.license_spdx ? field(gh.license_spdx, gh.license_source_url ?? ghSrc, now, "api") : unk();
+  if (gh?.license_scope) f.license_scope = field(gh.license_scope, gh.license_source_url ?? ghSrc, now, "api");
   f.license_claimed = entry.license_hint ? field(entry.license_hint, listSrc, now, "claimed") : unk();
   f.stars_claimed = entry.stars_hint ? field(entry.stars_hint, listSrc, now, "claimed") : unk();
   f.canonical_repo = gh?.full_name ? field(gh.full_name, ghSrc, now, "api") : unk();

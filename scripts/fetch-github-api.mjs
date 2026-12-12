@@ -4,7 +4,7 @@
  *
  * 補完する項目:
  *   contributors / watchers / last_commit / created_at / language /
- *   license / stars_num / forks_num / github_archived / topics /
+ *   stars_num / forks_num / github_archived / topics /
  *   scorecard_score / scorecard_date / scorecard_checks /
  *   security_md / dependabot_configured / latest_release_at /
  *   releases_12mo / advisories_count / docker_available / ja_docs / ja_ui
@@ -69,143 +69,8 @@ const ONLY = flag("--only", null);
 const DRY_RUN = argv.includes("--dry-run");
 const SHARDS = Math.max(1, Number(process.env.FETCH_SHARDS || flag("--shards", 0)) || 1);
 
-/**
- * GitHub API が license を取得できない（spdx_id が無い、または "NOASSERTION"）
- * ツールの手動上書き表。
- *
- * 「NOASSERTION」は主に2パターンで起きる:
- *   (a) GitHubのライセンス検出器が単純に読み取れなかった（実体は標準ライセンス）
- *   (b) 標準SPDXに無い独自ライセンス（fair-code / BUSL / SSPL / Elastic License 等）
- *
- * ここに入れる値は、各リポジトリの実際の LICENSE ファイルを直接読んで確認したものだけ。
- * 推測は入れない（確認できなかったものは対象外のまま null にする）。
- * 各行のコメントが確認に使った実ファイルのURL。
- *
- * (a) 標準ライセンスだが検出器が拾えなかったもの → 通常のSPDX表記で上書き
- * (b) 独自ライセンス → そのライセンスの名称をそのまま表示する
- *     （フィルタのライセンス欄にSPDXと違う名前で並ぶため、それ自体が
- *     「標準OSSライセンスではない」ことの目印になる）
- */
-const LICENSE_OVERRIDES = {
-  // --- (a) 標準ライセンスなのに NOASSERTION だったもの ---
-  "stirling-pdf": "MIT", // https://raw.githubusercontent.com/Stirling-Tools/Stirling-PDF/HEAD/LICENSE
-  affine: "MIT", // https://raw.githubusercontent.com/toeverything/AFFiNE/HEAD/LICENSE
-  twenty: "AGPL-3.0", // https://raw.githubusercontent.com/twentyhq/twenty/HEAD/LICENSE
-  "rocket-chat": "MIT", // https://raw.githubusercontent.com/RocketChat/Rocket.Chat/HEAD/LICENSE
-  posthog: "MIT", // https://raw.githubusercontent.com/PostHog/posthog/HEAD/LICENSE
-  mattermost: "Apache-2.0", // https://raw.githubusercontent.com/mattermost/mattermost/HEAD/LICENSE.txt
-  chatwoot: "MIT", // https://raw.githubusercontent.com/chatwoot/chatwoot/HEAD/LICENSE
-  activepieces: "MIT", // https://raw.githubusercontent.com/activepieces/activepieces/HEAD/LICENSE
-  formbricks: "AGPL-3.0", // https://raw.githubusercontent.com/formbricks/formbricks/HEAD/LICENSE
-  baserow: "MIT", // https://raw.githubusercontent.com/baserow/baserow/HEAD/LICENSE
-  // joplinのLICENSEは「ディレクトリ単位の例外を除きAGPL-3.0-or-later」という文面
-  joplin: "AGPL-3.0", // https://raw.githubusercontent.com/laurent22/joplin/HEAD/LICENSE
-  mediawiki: "GPL-2.0", // https://raw.githubusercontent.com/wikimedia/mediawiki/HEAD/COPYING（v2 or later）
-  // COPYINGはMPLの1条項通知のみだが、内容よりMPL-2.0であることは明記されている
-  "collabora-online": "MPL-2.0", // https://raw.githubusercontent.com/CollaboraOnline/online/HEAD/COPYING
-  odoo: "LGPL-3.0", // https://raw.githubusercontent.com/odoo/odoo/HEAD/LICENSE
-  revolt: "AGPL-3.0", // https://raw.githubusercontent.com/stoatchat/stoatchat/HEAD/LICENSE
-  focalboard: "Apache-2.0", // https://raw.githubusercontent.com/mattermost-community/focalboard/HEAD/LICENSE.txt
-  // COPYINGは3条項のBSDスタイル（再配布・無保証・無endorsement）
-  trac: "BSD-3-Clause", // https://raw.githubusercontent.com/edgewall/trac/HEAD/COPYING
-  lightdash: "MIT", // https://raw.githubusercontent.com/lightdash/lightdash/HEAD/LICENSE
-  openreplay: "AGPL-3.0", // https://raw.githubusercontent.com/openreplay/openreplay/HEAD/LICENSE
-  signoz: "MIT", // https://raw.githubusercontent.com/SigNoz/signoz/HEAD/LICENSE
-  bugsink: "BSD-3-Clause", // https://raw.githubusercontent.com/bugsink/bugsink/HEAD/LICENSE
-  supertokens: "Apache-2.0", // https://raw.githubusercontent.com/supertokens/supertokens-core/HEAD/LICENSE.md
-  seafile: "GPL-2.0", // https://raw.githubusercontent.com/haiwen/seafile/HEAD/LICENSE.txt
-  photoprism: "AGPL-3.0", // https://raw.githubusercontent.com/photoprism/photoprism/HEAD/LICENSE
-  borg: "BSD-3-Clause", // https://raw.githubusercontent.com/borgbackup/borg/HEAD/LICENSE（3条項確認済み）
-  openshot: "GPL-3.0", // https://raw.githubusercontent.com/OpenShot/openshot-qt/HEAD/COPYING
-  audacity: "GPL-3.0", // https://raw.githubusercontent.com/audacity/audacity/HEAD/LICENSE.txt
-  caprover: "Apache-2.0", // https://raw.githubusercontent.com/caprover/caprover/HEAD/LICENSE
-  gnucash: "GPL-2.0", // https://raw.githubusercontent.com/Gnucash/gnucash/HEAD/LICENSE
-  opensign: "AGPL-3.0", // https://raw.githubusercontent.com/OpenSignLabs/OpenSign/HEAD/LICENSE
-  limesurvey: "GPL-2.0", // https://raw.githubusercontent.com/LimeSurvey/LimeSurvey/HEAD/LICENSE
-  mautic: "GPL-3.0", // https://raw.githubusercontent.com/mautic/mautic/HEAD/LICENSE.txt
-  vendure: "GPL-3.0", // https://raw.githubusercontent.com/vendurehq/vendure/HEAD/LICENSE.md
-  opencart: "GPL-3.0", // https://raw.githubusercontent.com/opencart/opencart/HEAD/LICENSE.md
-  flowise: "Apache-2.0", // https://raw.githubusercontent.com/FlowiseAI/Flowise/HEAD/LICENSE.md
-  quivr: "Apache-2.0", // https://raw.githubusercontent.com/The-Vibe-Company/quivr/HEAD/LICENSE
-  // doc/license/GPL-license.txt の実体はGPL v2（"or later"の明記は無い）
-  blender: "GPL-2.0", // https://raw.githubusercontent.com/blender/blender/HEAD/COPYING
-  jan: "Apache-2.0", // https://raw.githubusercontent.com/janhq/jan/HEAD/LICENSE
-  pgadmin: "PostgreSQL", // https://raw.githubusercontent.com/pgadmin-org/pgadmin4/HEAD/LICENSE
-  pgvector: "PostgreSQL", // https://raw.githubusercontent.com/pgvector/pgvector/HEAD/LICENSE
-  strapi: "MIT", // https://raw.githubusercontent.com/strapi/strapi/HEAD/LICENSE
-  // license.txt（小文字）に本文。v2 or later
-  woocommerce: "GPL-2.0", // https://raw.githubusercontent.com/woocommerce/woocommerce/HEAD/license.txt
-
-  // --- (b) 標準SPDXに無い独自ライセンス（名称をそのまま表示） ---
-  n8n: "Sustainable Use License", // https://raw.githubusercontent.com/n8n-io/n8n/HEAD/LICENSE.md
-  nocodb: "Sustainable Use License", // https://raw.githubusercontent.com/nocodb/nocodb/HEAD/LICENSE.md
-  metabase: "AGPL-3.0 / Metabase Commercial", // https://raw.githubusercontent.com/metabase/metabase/HEAD/LICENSE.txt（デュアル）
-  outline: "BUSL 1.1", // https://raw.githubusercontent.com/outline/outline/HEAD/LICENSE
-  budibase: "BUSL 1.1", // https://raw.githubusercontent.com/Budibase/budibase/HEAD/LICENSE
-  nocobase: "NocoBase License", // https://raw.githubusercontent.com/nocobase/nocobase/HEAD/LICENSE.txt
-  anytype: "Any Source Available License", // https://raw.githubusercontent.com/anyproto/anytype-ts/HEAD/LICENSE.md
-  planka: "PLANKA Community License", // https://raw.githubusercontent.com/plankanban/planka/HEAD/LICENSE.md
-  goatcounter: "EUPL派生（独自条項）", // https://raw.githubusercontent.com/arp242/goatcounter/HEAD/LICENSE
-  countly: "Countly Lite License", // https://raw.githubusercontent.com/Countly/countly-server/HEAD/LICENSE.md
-  rudderstack: "Elastic License 2.0", // https://raw.githubusercontent.com/rudderlabs/rudder-server/HEAD/LICENSE
-  sentry: "FSL 1.1", // https://raw.githubusercontent.com/getsentry/sentry/HEAD/LICENSE.md
-  graylog: "SSPL 1.0", // https://raw.githubusercontent.com/Graylog2/graylog2-server/HEAD/LICENSE
-  cachet: "Cachet License", // https://raw.githubusercontent.com/cachethq/cachet/HEAD/LICENSE.md
-  vault: "BUSL 1.1", // https://raw.githubusercontent.com/hashicorp/vault/HEAD/LICENSE
-  terraform: "BUSL 1.1", // https://raw.githubusercontent.com/hashicorp/terraform/HEAD/LICENSE
-  // トリプルライセンス（既定はAGPL/SSPL/Elasticのいずれか選択制、x-pack配下のみElastic固定）
-  elasticsearch: "AGPL-3.0 / SSPL / Elastic-2.0", // https://raw.githubusercontent.com/elastic/elasticsearch/HEAD/LICENSE.txt
-  adminer: "Apache-2.0 / GPL-2.0", // https://raw.githubusercontent.com/vrana/adminer/HEAD/LICENSE（デュアル）
-  "open-webui": "Open WebUI License", // https://raw.githubusercontent.com/open-webui/open-webui/HEAD/LICENSE
-  lobechat: "LobeHub Community License", // https://raw.githubusercontent.com/lobehub/lobehub/HEAD/LICENSE
-  dify: "Apache-2.0（改変条項あり）", // https://raw.githubusercontent.com/langgenius/dify/HEAD/LICENSE
-  "arize-phoenix": "Elastic License 2.0", // https://raw.githubusercontent.com/Arize-ai/phoenix/HEAD/LICENSE
-  "invoice-ninja": "Elastic License 2.0", // https://raw.githubusercontent.com/invoiceninja/invoiceninja/HEAD/LICENSE
-  akaunting: "BUSL 1.1", // https://raw.githubusercontent.com/akaunting/akaunting/HEAD/LICENSE.txt
-  tldraw: "tldraw License", // https://raw.githubusercontent.com/tldraw/tldraw/HEAD/LICENSE.md
-  prestashop: "OSL-3.0（コアのみ）", // https://raw.githubusercontent.com/PrestaShop/PrestaShop/HEAD/LICENSE.md
-
-  // --- 2026-09追加分（48件のうち、GitHub APIがNOASSERTIONを返したもの） ---
-  // リポジトリ直下ではなく doc/COPYING にライセンス本文があった
-  redmine: "GPL-2.0", // https://raw.githubusercontent.com/redmine/redmine/HEAD/doc/COPYING
-  // モノレポでリポジトリ直下にLICENSEが無いが、主要パッケージ trytond に
-  // GPL-3.0の本文があり、他のパッケージ（例: modules/sale）にも同じ
-  // LICENSEファイルが個別に置かれている（実在確認済み）
-  tryton: "GPL-3.0", // https://raw.githubusercontent.com/tryton/tryton/HEAD/trytond/LICENSE
-
-  // --- 2026-09追加分（48件のうち、上記以外でNOASSERTIONだった13件） ---
-  gotify: "MIT", // https://raw.githubusercontent.com/gotify/server/HEAD/LICENSE
-  "cockpit-cms": "MIT", // https://raw.githubusercontent.com/Cockpit-HQ/Cockpit/HEAD/LICENSE
-  automatisch: "AGPL-3.0", // https://raw.githubusercontent.com/automatisch/automatisch/HEAD/LICENSE（.eeファイルのみ別ライセンス）
-  trudesk: "Apache-2.0", // https://raw.githubusercontent.com/polonel/Trudesk/HEAD/LICENSE
-  // 実際のコードライセンスはMIT。別セクションにある「InvoicePlane」という
-  // 名称・ロゴの商標に関する制限は、コード自体のライセンスとは別
-  invoiceplane: "MIT", // https://raw.githubusercontent.com/InvoicePlane/InvoicePlane/HEAD/LICENSE.txt
-  // 「content outside pro/ ... のみ商用ライセンス」で、pro/配下は別ライセンス
-  peppermint: "AGPL-3.0", // https://raw.githubusercontent.com/Peppermint-Lab/Peppermint/HEAD/license
-  // GPLの "version 2 or (at your option) version 3" という文言のため、
-  // 単一のSPDX標準識別子ではなくデュアルとして表示する
-  keepassxc: "GPL-2.0 / GPL-3.0", // https://raw.githubusercontent.com/keepassxreboot/keepassxc/HEAD/COPYING
-  typebot: "FSL 1.1", // https://raw.githubusercontent.com/baptisteArno/typebot.io/HEAD/LICENSE
-  surrealdb: "BUSL 1.1", // https://raw.githubusercontent.com/surrealdb/surrealdb/HEAD/LICENSE
-  // "pro/" 配下（商用機能）のみ別ライセンス。それ以外はApache-2.0
-  netmaker: "Apache-2.0（pro/配下は別ライセンス）", // https://raw.githubusercontent.com/gravitl/netmaker/HEAD/LICENSE.md
-  // "highlight.io/"・"enterprise/" 配下のみ別ライセンス。それ以外はApache-2.0
-  highlight: "Apache-2.0（一部は別ライセンス）", // https://raw.githubusercontent.com/highlight/highlight/HEAD/LICENSE
-  // ベースはAGPL-3.0だが、Commons Clause（商用販売の禁止条項）が付いている
-  chaskiq: "AGPL-3.0 + Commons Clause", // https://raw.githubusercontent.com/chaskiq/chaskiq/HEAD/LICENSE.txt
-  // コンポーネントごとに異なる4つのライセンスが混在（単一のライセンスではない）
-  tracim: "AGPL-3.0 / LGPL-3.0 / MIT（構成要素により異なる）", // https://raw.githubusercontent.com/tracim/tracim/HEAD/LICENSE.md
-
-  // Monospace Sustainable Core License 1.0（ソース公開型。競合する提供を禁止、
-  // 4年後にGPL-3.0へ移行）。リポジトリ直下の小文字の license に本文（2026-10-06確認）
-  directus: "MSCL 1.0", // https://raw.githubusercontent.com/directus/directus/main/license
-  // 基本はApache-2.0。/proprietary ディレクトリがある場合、その部分だけ別ライセンス（2026-10-06確認）
-  dokploy: "Apache-2.0（/proprietary 部分は別ライセンス）", // https://raw.githubusercontent.com/Dokploy/dokploy/canary/LICENSE.MD
-
-  // inkscape は開発本体がGitLab側で、GitHubは同期用ミラーのため、
-  // 確認できないまま null（未取得）にしている。ここには入れない。
-};
+// ライセンスは編集データ。GitHub SPDX や過去の推測値は自動更新に使わない。
+// data-source/overrides.json の確認済み値は build-data で最優先して適用する。
 
 const HEADERS = {
   Accept: "application/vnd.github+json",
@@ -601,7 +466,7 @@ async function fetchAdvisoriesCount(base) {
   return sawAny ? total : 0;
 }
 
-async function fetchOne(slug, id, tool) {
+async function fetchOne(slug, tool) {
   const base = `https://api.github.com/repos/${slug}`;
   const repoRes = await ghFetch(base);
 
@@ -645,15 +510,6 @@ async function fetchOne(slug, id, tool) {
       last_commit: repo.pushed_at || null,
       created_at: repo.created_at || null,
       language: repo.language || null,
-      license:
-        repo.license?.spdx_id && repo.license.spdx_id !== "NOASSERTION"
-          ? repo.license.spdx_id
-          : LICENSE_OVERRIDES[id] ?? null,
-      // ライセンスの出典（詳細ページの判定理由に表示）。取得できなければ null のまま
-      license_source:
-        repo.license?.spdx_id && repo.license.spdx_id !== "NOASSERTION"
-          ? "github"
-          : LICENSE_OVERRIDES[id] ? "manual" : null,
       github_archived: repo.archived === true,
       ...(Array.isArray(repo.topics) && repo.topics.length ? { topics: repo.topics } : {}),
       scorecard_score: scorecard.score,
@@ -731,13 +587,13 @@ async function main() {
     while (queue.length) {
       const tool = queue.shift();
       const parsed = parseRepo(tool.github_url);
-      const res = await fetchOne(parsed.slug, tool.id, tool);
+      const res = await fetchOne(parsed.slug, tool);
       done += 1;
 
       if (!res.ok) {
         failed.push({ id: tool.id, url: tool.github_url, reason: res.reason });
       } else {
-        // API が null を返した項目（例: ライセンスが NOASSERTION）は、既に入っている値を消さない。
+        // API が null を返した項目は、既に入っている値を消さない。
         // 「未取得を補完する」スクリプトなので、取得できなかったことを理由に既知の値を捨てない。
         for (const [k, v] of Object.entries(res.data)) {
           // docker_available / ja_docs / ja_ui の null は「判定した結果、痕跡が無かった（未確認）」

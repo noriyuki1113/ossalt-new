@@ -28972,7 +28972,7 @@
   "contributors_num": 48,
   "watchers_num": 4,
   "language": "Python",
-  "license": "BSD-3-Clause",
+  "license": "PolyForm Shield License 1.0.0",
   "license_source": "manual",
   "last_commit": "2026-12-09T20:48:35Z",
   "created_at": "2024-08-21T06:19:56Z",
@@ -29012,6 +29012,11 @@
    "source": "official",
    "width": 800,
    "height": 458
+  },
+  "license_note": "Bugsink本体はPolyForm Shield License 1.0.0のソース公開型で、OSI承認ではありません。競合製品・サービスの提供に使うことは原則認められていません。対象はBugsink自体、または権利者・関連会社がBugsinkを用いて提供する製品との競合です。BSD-3-Clauseは同梱のSentry由来コード（sentry/）だけに適用され、本体には適用されません。",
+  "license_evidence": {
+   "source_url": "https://github.com/bugsink/bugsink/blob/1ea365e146f5ade1aa84171533056328a7547e75/LICENSE",
+   "checked_at": "2026-12-13"
   }
  },
  {

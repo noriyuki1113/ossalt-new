@@ -51,12 +51,17 @@ const TOOLS = [
 function makeClient(log = []) {
   const fetchImpl = async (url) => {
     log.push(url);
-    const m = url.match(/^https:\/\/api\.github\.com\/repos\/([^/]+\/[^/]+)(\/releases\/latest)?$/);
+    const m = url.match(/^https:\/\/api\.github\.com\/repos\/([^/]+\/[^/]+)(\/releases\/latest|\/license)?$/);
     const repo = m?.[1]?.toLowerCase();
     const data = repo && (REPOS[repo] ?? null);
     const headers = new Map([["x-ratelimit-remaining", "4000"]]);
-    if (!data || m[2]) return { ok: false, status: 404, headers: { get: (k) => headers.get(k) ?? null } };
-    return { ok: true, status: 200, headers: { get: (k) => headers.get(k) ?? null }, json: async () => data };
+    if (!data || m[2] === "/releases/latest") return { ok: false, status: 404, headers: { get: (k) => headers.get(k) ?? null } };
+    const text = data.license.spdx_id === "MIT" ? "MIT License\nTest fixture." : "GNU AFFERO GENERAL PUBLIC LICENSE\nVersion 3; test fixture.";
+    const response = m[2] === "/license" ? {
+      path: "LICENSE", encoding: "base64", size: Buffer.byteLength(text),
+      content: Buffer.from(text).toString("base64"), license: data.license,
+    } : data;
+    return { ok: true, status: 200, headers: { get: (k) => headers.get(k) ?? null }, json: async () => response };
   };
   return createGitHubClient({ token: "t", fetchImpl, sleep: async () => {} });
 }

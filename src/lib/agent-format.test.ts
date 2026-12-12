@@ -40,3 +40,17 @@ test("Markdown版：未確認と書き、出典を付ける", () => {
   const alt = alternativeMarkdown("Notion", "https://ossalt.jp/alternatives/notion/", [r], { builtAt: "2026-10-02" });
   assert.match(alt, /\| \[X\]\(https:\/\/ossalt\.jp\/md\/tools\/x\.md\) \| BUSL 1\.1 \|/);
 });
+
+test("PolyForm Shield はソース公開型、OSI非承認。一次情報付きの補足を API / Markdown へ出す", () => {
+  const source_url = "https://github.com/bugsink/bugsink/blob/main/LICENSE";
+  const license = "PolyForm Shield License 1.0.0";
+  const reviewed = toolRecord({ ...tool, license, license_note: "BSD-3-Clauseは一部のみ。", license_evidence: { source_url, checked_at: "2026-12-13" } }, { base: "https://ossalt.jp", categoryName: null });
+  assert.equal(reviewed.license_class, "source-available");
+  assert.equal(reviewed.license_osi_approved, false);
+  assert.equal(toolSummary(reviewed).license_osi_approved, false);
+  const md = toolMarkdown(reviewed, { builtAt: "2026-12-13" });
+  assert.match(md, /BSD-3-Clauseは一部のみ/);
+  assert.ok(md.includes(source_url));
+  assert.doesNotMatch(md, /代わりになるオープンソース/);
+  assert.equal(toolRecord({ ...tool, license: null }, { base: "https://ossalt.jp", categoryName: null }).license_osi_approved, null);
+});

@@ -7,7 +7,8 @@
  *   ↓
  *   1. 形式チェック（7フィールド・id・リポジトリ形式・カテゴリ）
  *   2. 重複チェック（既存 tools.json の id と GitHub リポジトリ名の両方）
- *   3. 実在チェック（raw.githubusercontent.com への HEAD リクエスト）
+ *   3. overrides.json に人が確認したライセンス・一次出典・確認日の記録があること
+ *   4. 実在チェック（raw.githubusercontent.com への HEAD リクエスト）
  *   ↓ 合格分のみ
  *   data-source/tools.json へ追記
  *
@@ -26,6 +27,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { loadOverrides } from "./overrides.mjs";
 import { evaluateGates, fetchRepoInfo } from "./add-tools-gates.mjs";
+import { getReviewedLicense } from "./license-evidence.mjs";
 
 const ROOT = process.cwd();
 const CAND = path.join(ROOT, "scripts", "candidates");
@@ -166,8 +168,13 @@ for (const raw of lines) {
     fail(`リポジトリが掲載済み: ${gh}`);
     continue;
   }
+  const reviewedLicense = getReviewedLicense(overrides.patch[id]);
+  if (!reviewedLicense) {
+    fail("製品全体のライセンス審査待ち（overrides.json に一次出典と確認日が必要。GitHub SPDX だけでは掲載不可）");
+    continue;
+  }
   seenIds.add(id);
-  accepted.push({ name, id, competitor, gh, url, category, descJa });
+  accepted.push({ name, id, competitor, gh, url, category, descJa, reviewedLicense });
 }
 
 /* ---------------- 実在確認 ---------------- */
@@ -189,7 +196,7 @@ const apiToken = process.env.DATA_FETCH_TOKEN || process.env.GITHUB_TOKEN || "";
 const gated = await mapLimit(checked, CONCURRENCY, async (c) => {
   if (!c.exists) return { ...c, gates: null };
   const info = await fetchRepoInfo(c.gh, { token: apiToken });
-  return { ...c, gates: evaluateGates(info, { description: c.descJa }) };
+  return { ...c, gates: evaluateGates(info && { ...info, license: c.reviewedLicense.license }, { description: c.descJa }) };
 });
 
 const toAdd = [];
@@ -228,7 +235,7 @@ for (const c of toAdd) {
     primary_competitor_ja: null,
     stars_num: null,
     language: null,
-    license: null,
+    ...c.reviewedLicense,
     forks_num: null,
     last_commit: null,
     created_at: null,

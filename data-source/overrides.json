@@ -12,6 +12,14 @@
     "crater"
   ],
   "patch": {
+    "bugsink": {
+      "license": "PolyForm Shield License 1.0.0",
+      "license_note": "Bugsink本体はPolyForm Shield License 1.0.0のソース公開型で、OSI承認ではありません。競合製品・サービスの提供に使うことは原則認められていません。対象はBugsink自体、または権利者・関連会社がBugsinkを用いて提供する製品との競合です。BSD-3-Clauseは同梱のSentry由来コード（sentry/）だけに適用され、本体には適用されません。",
+      "license_evidence": {
+        "source_url": "https://github.com/bugsink/bugsink/blob/1ea365e146f5ade1aa84171533056328a7547e75/LICENSE",
+        "checked_at": "2026-12-13"
+      }
+    },
     "weblate": {
       "primary_competitor": "Crowdin"
     },

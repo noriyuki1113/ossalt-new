@@ -136,6 +136,19 @@ for (const g of ghList) {
   }
 }
 
+function sanitizeLicenseEvidence(raw) {
+  if (typeof raw?.source_url !== "string" || typeof raw?.checked_at !== "string") return null;
+  try {
+    const url = new URL(raw.source_url);
+    if (url.protocol !== "https:" || url.username || url.password) return null;
+    const day = raw.checked_at;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || new Date(day).toISOString().slice(0, 10) !== day) return null;
+    return { source_url: url.href, checked_at: day };
+  } catch {
+    return null;
+  }
+}
+
 const now = Date.now();
 const tools = raw.map((t) => {
   const id = String(t.id ?? t.slug);
@@ -146,6 +159,7 @@ const tools = raw.map((t) => {
     t = { ...t };
     for (const f of MIRROR_UNRELIABLE_FIELDS) t[f] = null;
   }
+  const licenseEvidence = t.license_source === "manual" ? sanitizeLicenseEvidence(t.license_evidence) : null;
   const lastCommit = pick(t, ["last_commit", "lastCommit"]) ?? null;
   const freshness =
     extra.freshness_days ??
@@ -176,6 +190,7 @@ const tools = raw.map((t) => {
     license: t.license ?? null,
     license_source: t.license_source ?? null,
     ...(t.license_note ? { license_note: t.license_note } : {}),
+    ...(licenseEvidence ? { license_evidence: licenseEvidence } : {}),
     ...(mirror ? { source_mirror: mirror } : {}),
     // 公式が出している保守停止などの警告（overrides.json の patch で手動設定。出典URLと確認日つき）
     // 開発場所の移転（公式の発表・移転先つき。overrides.json の patch で手動設定。そろっていなければ出さない）

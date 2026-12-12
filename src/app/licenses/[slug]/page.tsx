@@ -19,9 +19,10 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const def = getLicensePage(slug);
   if (!def) return { title: "ページが見つかりません" };
   const n = getToolsByLicenseClass(def.slug).length;
+  const toolKind = def.slug === "source-available" ? "ソフトウェア" : "オープンソース";
   return pageMeta({
-    title: `${def.title}ライセンスのオープンソース ${n}件`,
-    description: `${def.examples}など、${def.title}のライセンスで公開されているオープンソースのツール${n}件の一覧。ライセンスの性格と、使うときの注意点もまとめています。`,
+    title: `${def.title}ライセンスの${toolKind} ${n}件`,
+    description: `${def.examples}など、${def.title}のライセンスで公開されている${toolKind}のツール${n}件の一覧。ライセンスの性格と、使うときの注意点もまとめています。`,
     path: `/licenses/${def.slug}/`,
   });
 }

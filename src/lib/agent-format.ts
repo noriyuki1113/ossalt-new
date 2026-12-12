@@ -8,7 +8,7 @@
  * node:test から直接読み込めるよう、compare.ts（純粋関数）以外のimportを持たない。
  */
 import type { Tool } from "./tools.ts";
-import { classifyLicense, type LicenseClass } from "./compare.ts";
+import { classifyLicense, licenseGroupOf, type LicenseClass } from "./compare.ts";
 
 export const API_VERSION = "v1";
 
@@ -27,6 +27,10 @@ export type ToolRecord = {
   alternative_to: string[];
   license: string | null;
   license_class: LicenseClass;
+  /** true = OSI承認、false = 非承認、null = 未確認または構成により異なる */
+  license_osi_approved: boolean | null;
+  license_note: string | null;
+  license_evidence: Tool["license_evidence"] | null;
   /** true = 画面の日本語翻訳ファイルを確認できた。null = 未確認（非対応という意味ではない） */
   ja_ui: true | null;
   /** "official" / "community" = 日本語のドキュメントを確認できた。null = 未確認 */
@@ -57,6 +61,7 @@ export function toolRecord(
   const competitors = [t.primary_competitor_ja || t.primary_competitor, ...(t.also_competitors ?? [])].filter(
     (x): x is string => Boolean(x),
   );
+  const licenseGroup = licenseGroupOf(t.license);
   return {
     id: t.id,
     name: t.name,
@@ -69,6 +74,9 @@ export function toolRecord(
     alternative_to: [...new Set(competitors)],
     license: nn(t.license),
     license_class: classifyLicense(t.license),
+    license_osi_approved: licenseGroup === "osi" ? true : licenseGroup === "source-available" ? false : null,
+    license_note: nn(t.license_note),
+    license_evidence: nn(t.license_evidence),
     ja_ui: t.ja_ui === true ? true : null,
     ja_docs: t.ja_docs === "official" || t.ja_docs === "community" ? t.ja_docs : null,
     docker: t.docker_available === true ? true : null,
@@ -96,6 +104,7 @@ export function toolSummary(r: ToolRecord) {
     alternative_to: r.alternative_to,
     license: r.license,
     license_class: r.license_class,
+    license_osi_approved: r.license_osi_approved,
     ja_ui: r.ja_ui,
     docker: r.docker,
     stars: r.stars,
@@ -125,7 +134,7 @@ export function toolMarkdown(
   const lines = [
     `# ${r.name}`,
     "",
-    `${r.alternative_to[0] ?? ""}の代わりになるオープンソース。${r.description_ja ?? ""}`.trim(),
+    `${r.alternative_to[0] ?? ""}の代わりになる${r.license_osi_approved === true ? "オープンソース" : r.license_class === "source-available" ? "ソース公開型のソフトウェア" : "ソフトウェア"}。${r.description_ja ?? ""}`.trim(),
     "",
     `- ossalt.jp のページ: ${r.page_url}`,
     `- 公式サイト: ${r.official_url ?? "未取得"}`,
@@ -133,6 +142,7 @@ export function toolMarkdown(
     `- 代わりになるSaaS: ${r.alternative_to.join("、") || "未設定"}`,
     `- カテゴリ: ${r.category.name_ja ?? r.category.slug}`,
     `- ライセンス: ${r.license ?? "未取得"}（${LICENSE_CLASS_JA[r.license_class]}）`,
+    r.license_evidence && r.license_note ? `- ライセンスの補足: ${r.license_note} [公式原文](${r.license_evidence.source_url})（${r.license_evidence.checked_at}確認）` : null,
     `- 画面の日本語翻訳: ${yn(r.ja_ui, "あり")}`,
     `- 日本語のドキュメント: ${yn(r.ja_docs, "あり")}`,
     `- Dockerでの導入: ${yn(r.docker, "あり")}`,
@@ -162,7 +172,8 @@ export function alternativeMarkdown(
   records: ToolRecord[],
   opts: { intro?: string; guideMarkdown?: string; builtAt: string },
 ): string {
-  const lines = [`# ${name}の代わりになるオープンソース（${records.length}件）`, "", `ossalt.jp のページ: ${pageUrl}`, ""];
+  const kind = records.every((r) => r.license_osi_approved === true) ? "オープンソース" : "ソフトウェア";
+  const lines = [`# ${name}の代わりになる${kind}（${records.length}件）`, "", `ossalt.jp のページ: ${pageUrl}`, ""];
   if (opts.intro) lines.push(opts.intro, "");
   lines.push("| ツール | ライセンス | 日本語の画面 | Docker | スター | 最終コミット | Scorecard |", "|---|---|---|---|---|---|---|");
   for (const r of records) {

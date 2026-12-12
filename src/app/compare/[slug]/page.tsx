@@ -8,7 +8,7 @@ import { ToolLogo } from "@/components/tool-logo";
 import { VpsRecommendation } from "@/components/vps-recommendation";
 import { vpsLedeFor, vpsPlacementForTools } from "@/lib/affiliate-context";
 import { getComparePairs, getIndexedComparePairs, getMeta, getTool } from "@/lib/data";
-import { LICENSE_CLASS_LABELS, buildDifferences, classifyLicense, licenseCaveat } from "@/lib/compare";
+import { LICENSE_CLASS_LABELS, buildDifferences, classifyLicense, licenseCaveat, licenseGroupOf } from "@/lib/compare";
 import { SAAS_IDS, SAAS_LABELS } from "@/lib/diagnosis-types";
 import { FEATURES, SITE } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
@@ -50,11 +50,12 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const r = resolve(slug);
   if (!r) return { title: "比較が見つかりません" };
   const { a, b, competitor } = r;
+  const hasReviewedSourceAvailable = [a, b].some((t) => t.license_evidence && licenseGroupOf(t.license) === "source-available");
   return pageMeta({
-    title: `${a.name} と ${b.name} の違い — ${competitor} の代替OSSを比較`,
+    title: `${a.name} と ${b.name} の違い — ${competitor} の${hasReviewedSourceAvailable ? "自前運用の候補" : "代替OSS"}を比較`,
     description:
       getCompareGuide(slug)?.description ||
-      `${competitor}の代わりになるオープンソース、${a.name}と${b.name}を、ライセンス・更新状況・Docker対応・日本語対応・セキュリティの公開データで比べます。`,
+      `${competitor}の代わりになる${hasReviewedSourceAvailable ? "ソフトウェア" : "オープンソース"}、${a.name}と${b.name}を、ライセンス・更新状況・Docker対応・日本語対応・セキュリティの公開データで比べます。`,
     path: `/compare/${slug}/`,
     type: "article",
     markdown: getCompareGuide(slug) ? `/md/compare/${slug}.md` : undefined,
@@ -75,6 +76,7 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
   if (!r) notFound();
   const guide = getCompareGuide(slug);
   const { pair, a, b, competitor } = r;
+  const hasReviewedSourceAvailable = [a, b].some((t) => t.license_evidence && licenseGroupOf(t.license) === "source-available");
   const meta = getMeta();
   const differences = buildDifferences(a, b);
   const competitorSlug = slugifyCompetitor(a.primary_competitor);
@@ -132,7 +134,7 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
           {a.name} と {b.name} の違い
         </h1>
         <p className="lede">
-          <Ja>{`どちらも${competitor}の代わりになるオープンソースです。当サイトが公開データから取得したライセンス・更新状況・Docker対応・日本語対応・セキュリティの情報を並べて比べます。`}</Ja>
+          <Ja>{`どちらも${competitor}の代わりになる${hasReviewedSourceAvailable ? "自前運用の候補" : "オープンソース"}です。当サイトが公開データから取得したライセンス・更新状況・Docker対応・日本語対応・セキュリティの情報を並べて比べます。`}</Ja>
         </p>
 
         <div className="compare-heads">
