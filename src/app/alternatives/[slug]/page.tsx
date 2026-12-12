@@ -22,7 +22,7 @@ import { SITE, t } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { ALT_OG_SIZE, alternativeOgPath } from "@/lib/alternative-og";
 import { alternativeDescription, alternativeTitle, fillAlternativeTitle } from "@/lib/seo-copy";
-import { buildAlternativeFaq } from "@/lib/alternative-faq";
+import { buildAlternativeFaq, faqPageJsonLd } from "@/lib/alternative-faq";
 import { JAPAN_SAAS_GROUPS } from "@/lib/japan-saas";
 import { formatDate } from "@/lib/tools";
 import { isAlternativeNoindex } from "@/lib/alternative-index";
@@ -86,6 +86,8 @@ export default async function AlternativeDetailPage({
   // 解説のある（index の）比較だけ
   const comparePairs = getIndexedComparePairs().filter((p) => toolIds.has(p.a) && toolIds.has(p.b));
   const faq = buildAlternativeFaq(c.name, c.tools);
+  // 画面のFAQと同じ内容の構造化データ（質問が無ければ出さない）
+  const faqLd = faqPageJsonLd(faq);
   const relations = getRelations(slug);
   const classified = c.tools.filter((tl) => relations[tl.id]);
   // 国内VPSの紹介枠：候補のうち1件でもサーバーで動かすものがあれば出す（特定の候補は名指ししない）
@@ -300,6 +302,8 @@ export default async function AlternativeDetailPage({
           numberOfItems: c.tools.length,
           inLanguage: "ja",
           isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.url },
+          // 比較一覧（全候補の比較表）と同じ順・同じツール
+          url: `${SITE.url}/alternatives/${c.slug}/`,
           itemListElement: c.tools.map((tool, i) => ({
             "@type": "ListItem",
             position: i + 1,
@@ -308,6 +312,7 @@ export default async function AlternativeDetailPage({
           })),
         }}
       />
+      {faqLd && <JsonLd data={faqLd} />}
     </>
   );
 }

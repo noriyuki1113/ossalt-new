@@ -122,3 +122,22 @@ export function buildAlternativeFaq(competitor: string, input: FaqTool[]): FaqIt
 
   return faq;
 }
+
+/**
+ * 画面に出している「よくある質問」を、そのまま FAQPage の構造化データにする（schema.org）。
+ * 構造化データの内容は、画面の文と一字一句同じにする（Googleの構造化データの指針：ページに表示している内容だけを書く）。
+ * 質問が無いときは null（空の FAQPage は出さない）。
+ */
+export function faqPageJsonLd(items: FaqItem[]): Record<string, unknown> | null {
+  if (items.length === 0) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: "ja",
+    mainEntity: items.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}
