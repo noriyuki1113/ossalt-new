@@ -8,7 +8,7 @@ import { useViewable } from "@/lib/use-viewable";
 import { AdLabel } from "@/components/affiliate-disclosure";
 
 /** スポンサーの遷移リンクの rel（有料のリンクなので sponsored。Googleの有料リンクの指針） */
-export const SPONSOR_REL = "sponsored noopener noreferrer";
+export const SPONSOR_REL = "sponsored nofollow noopener noreferrer";
 
 /**
  * スポンサー枠の表示。中身はビルドの時点で選ばれている（毎日再ビルド）。

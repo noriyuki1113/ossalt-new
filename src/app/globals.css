@@ -2730,3 +2730,7 @@ details.more > summary {
 .consult__hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .consult button[disabled] { opacity: 0.55; cursor: not-allowed; }
 .turnstile { min-height: 65px; }
+
+/* VPSの紹介枠（広告）の見出しの上の表記。「広告を含みます」を見落とされない大きさで出す */
+.vps-reco__eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 0.25rem; font-size: 0.8125rem; font-weight: 700; color: var(--ink-2, var(--ink)); }
+.vps-reco__notice { font-size: 0.75rem; font-weight: 700; padding: 0.05rem 0.45rem; border: 1px solid var(--rule-strong); border-radius: 2px; color: var(--ink); background: var(--paper-deep, transparent); }

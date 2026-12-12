@@ -100,5 +100,12 @@ export function getTrackingImageUrl(id: AffiliateVps["id"]): string | undefined 
   return AFFILIATE_VPS.find((v) => v.id === id)?.trackingImageUrl;
 }
 
-/** 外部アフィリエイトリンクに付与する rel 属性（Googleのsponsored要件） */
-export const AFFILIATE_REL = "sponsored noopener noreferrer";
+/**
+ * 外部アフィリエイトリンクに付与する rel 属性。
+ * sponsored（Googleの有料リンクの指針）に加え、nofollow も付ける（sponsored を解釈しない検索エンジン向け。
+ * Googleは複数の値の併記を認めている）。
+ */
+export const AFFILIATE_REL = "sponsored nofollow noopener noreferrer";
+
+/** 広告の枠に必ず添える短い表記（見出しの近くに出す） */
+export const AD_NOTICE = "広告を含みます";

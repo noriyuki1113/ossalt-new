@@ -1,6 +1,6 @@
 "use client";
 
-import { AFFILIATE_REL, AFFILIATE_VPS, getAffiliateHref, getTrackingImageUrl } from "@/lib/affiliates";
+import { AD_NOTICE, AFFILIATE_REL, AFFILIATE_VPS, getAffiliateHref, getTrackingImageUrl } from "@/lib/affiliates";
 import { trackAffiliateClick, trackAffiliateViewable } from "@/lib/affiliate-track";
 import { useState } from "react";
 import { useViewable } from "@/lib/use-viewable";
@@ -26,7 +26,10 @@ export function VpsRecommendation({
   const ref = useViewable<HTMLElement>(() => trackAffiliateViewable({ path, placement, ...(variant ? { variant } : {}) }));
 
   return (
-    <section ref={ref} className="mt2 vps-reco" aria-label="広告（アフィリエイト）：国内VPSの紹介">
+    <section ref={ref} className="mt2 vps-reco" aria-label="広告（アフィリエイト）：構築できるサーバー（国内VPSの紹介）">
+      <p className="vps-reco__eyebrow">
+        構築できるサーバー<span className="vps-reco__notice">{AD_NOTICE}</span>
+      </p>
       <h2 className="h3">
         {title} <AdLabel />
       </h2>
