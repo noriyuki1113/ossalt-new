@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CompactLicense } from "@/components/compact-license";
 import { Ja } from "@/components/ja";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -91,10 +92,10 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
     ["ライセンス", (t) => {
       const caveat = licenseCaveat(t.license, t.license_note);
       return (
-        <>
+        <CompactLicense tool={t}>
           {`${licenseLabel(t.license)}（${LICENSE_CLASS_LABELS[classifyLicense(t.license)]}）`}
           {caveat && <small className="muted license-caveat">{caveat}</small>}
-        </>
+        </CompactLicense>
       );
     }],
     ["GitHubのスター", (t) => formatFull(t.stars_num)],

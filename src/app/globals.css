@@ -925,6 +925,13 @@ hr {
   inset: 0;
 }
 
+/* リンクのタップ先を、行全体に広げたリンクより前に置く。 */
+.ctable__license-link {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+
 .ctable__link:focus-visible {
   outline: 2px solid var(--indigo);
   outline-offset: -2px;

@@ -16,7 +16,7 @@ test("Bugsink is source-available across product, comparison and lists", async (
 
   for (const route of ["/alternatives/sentry/", "/compare/bugsink-vs-sentry/", "/categories/observability/", "/licenses/source-available/"]) {
     await page.goto(route);
-    await expect(page.locator("main")).toContainText(license);
+    if (!route.startsWith("/compare/")) await expect(page.locator("main")).toContainText(license);
     await expect(page.locator("main")).not.toContainText("BugsinkはBSD-3-Clause");
     expect(await horizontalOverflow(page)).toBe(0);
   }
@@ -36,4 +36,26 @@ test("Bugsink API and For You do not reclassify as OSI or permissive", async ({p
   await expect(page.locator(".fy-card__name").filter({hasText:"Bugsink"})).toHaveCount(0);
   await page.getByText(/条件に合わず除外した候補/).click();
   await expect(page.locator(".fy-excluded")).toContainText(license);
+});
+
+
+test("Bugsink comparison stays compact on narrow screens and keeps the license source one tap away", async ({page, problems}, info) => {
+  for (const width of [320, 375, 390]) {
+    await page.setViewportSize({width, height:844});
+    for (const route of ["/alternatives/sentry/", "/compare/bugsink-vs-sentry/"]) {
+      await page.goto(route);
+      const link = page.getByRole("link", {name:"Bugsinkのライセンス利用条件"});
+      const cell = link.locator("..").locator("..");
+      await expect(cell).toHaveText(/ソース公開型\s*利用条件/);
+      await expect(cell).not.toContainText("BSD-3-Clause");
+      expect((await cell.boundingBox())!.height).toBeLessThan(180);
+      expect(await horizontalOverflow(page)).toBe(0);
+      if (info.project.name === "mobile") await link.tap();
+      else await link.click();
+      await expect(page).toHaveURL(/\/tools\/bugsink\/#spec$/);
+      await expect(page.locator("#spec")).toContainText(license);
+      await expect(page.locator("#spec")).toContainText("BSD-3-Clause");
+    }
+  }
+  expect(problems).toEqual([]);
 });

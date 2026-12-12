@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CompactLicense } from "@/components/compact-license";
 import type { AlternativeDecision } from "@/lib/alternative-decision";
 import type { GuidePick } from "@/lib/alternative-guides";
 import { ToolLogo } from "@/components/tool-logo";
@@ -105,8 +106,10 @@ export function AlternativeDecisionPanel({
               <tr key={r.tool.id} className="ctable__row">
                 <td className="name"><Link href={`/tools/${r.tool.id}/`} className="ctable__link">{r.tool.name}</Link></td>
                 <td>
-                  {r.licenseLabel}
-                  {r.licenseCaveat && <small className="muted license-caveat">{r.licenseCaveat}</small>}
+                  <CompactLicense tool={r.tool}>
+                    {r.licenseLabel}
+                    {r.licenseCaveat && <small className="muted license-caveat">{r.licenseCaveat}</small>}
+                  </CompactLicense>
                 </td>
                 <td>{r.difficultyLabel}</td>
                 <td>{r.docker}</td>
