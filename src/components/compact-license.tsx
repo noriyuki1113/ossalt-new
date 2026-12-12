@@ -13,7 +13,7 @@ export function CompactLicense({ tool, children }: {
     <>
       ソース公開型
       <small className="license-caveat">
-        <Link href={`/tools/${tool.id}/#spec`} aria-label={`${tool.name}のライセンス利用条件`}>利用条件</Link>
+        <Link className="ctable__license-link" href={`/tools/${tool.id}/#spec`} aria-label={`${tool.name}のライセンス利用条件`}>利用条件</Link>
       </small>
     </>
   );

@@ -39,7 +39,7 @@ test("Bugsink API and For You do not reclassify as OSI or permissive", async ({p
 });
 
 
-test("Bugsink comparison stays compact on narrow screens and keeps the license source one tap away", async ({page, problems}) => {
+test("Bugsink comparison stays compact on narrow screens and keeps the license source one tap away", async ({page, problems}, info) => {
   for (const width of [320, 375, 390]) {
     await page.setViewportSize({width, height:844});
     for (const route of ["/alternatives/sentry/", "/compare/bugsink-vs-sentry/"]) {
@@ -50,7 +50,8 @@ test("Bugsink comparison stays compact on narrow screens and keeps the license s
       await expect(cell).not.toContainText("BSD-3-Clause");
       expect((await cell.boundingBox())!.height).toBeLessThan(180);
       expect(await horizontalOverflow(page)).toBe(0);
-      await link.click();
+      if (info.project.name === "mobile") await link.tap();
+      else await link.click();
       await expect(page).toHaveURL(/\/tools\/bugsink\/#spec$/);
       await expect(page.locator("#spec")).toContainText(license);
       await expect(page.locator("#spec")).toContainText("BSD-3-Clause");
