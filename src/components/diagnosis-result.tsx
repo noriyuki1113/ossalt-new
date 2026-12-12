@@ -5,6 +5,8 @@ import { Suspense, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { trackEvent } from "@/lib/analytics";
 import { TrackView } from "@/components/track-view";
+import { ConsultCta } from "@/components/consult-cta";
+import { teamSizeFromDiagnosis } from "@/lib/forms";
 import { FEATURES } from "@/lib/site";
 import { encodeQuery, queryFromDiagnosis } from "@/lib/recommend/query";
 import {
@@ -127,6 +129,13 @@ function DiagnosisResultInner({ toolInputs, healthPercentiles, toolFacts, compar
 
       {all.length > 1 && <CompareTable candidates={all} toolFacts={toolFacts} />}
       {all.length > 1 && <CompareLinks candidates={all} compareSlugs={compareSlugs} />}
+
+      <ConsultCta
+        from="diagnosis"
+        target={`${saasLabel} から ${result.primary.name}`}
+        teamSize={teamSizeFromDiagnosis(answers.teamSize)}
+        lede={`診断の結果をもとに、${saasLabel}からの乗り換えや導入の進め方を、運営者に相談できます。`}
+      />
 
       <div className="diag-share">
         <ShareButton

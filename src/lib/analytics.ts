@@ -46,6 +46,11 @@ export const EVENTS = [
   // サイト内の誘導（収益ではない）
   "house_ad_impression",
   "house_ad_click",
+  // 導入・移行の相談（入力した内容は送らない。送るのは入口の名前 from だけ）
+  "consult_entry", // 相談ページへの入口を押した（from: tool / diagnosis）
+  "consult_submit", // 相談フォームの送信が受け付けられた（from）
+  // ニュースレター（メールアドレスは送らない）
+  "newsletter_submit", // 購読の申し込みが受け付けられた（from）
   // OSSALT For You（個人を特定しない集計だけ。送るのは変えた項目の名前・押した順位のみ）
   "for_you_update",
   "for_you_click",

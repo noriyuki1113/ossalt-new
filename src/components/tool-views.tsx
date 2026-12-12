@@ -19,6 +19,7 @@ import {
   hasJapanese,
   licenseLabel,
   releaseInfoLabel,
+  scorecardCoverageText,
   scorecardState,
   scorecardStatusText,
   securityMdLabel,
@@ -154,7 +155,7 @@ function scorecardCheckText(score: number): string {
   return `${score} / 10`;
 }
 
-export function ScorecardPanel({ tool }: { tool: Tool }) {
+export function ScorecardPanel({ tool, coverage }: { tool: Tool; coverage?: { scored: number; total: number } }) {
   const state = scorecardState(tool);
   const tier = getScorecardTier(tool.scorecard_score);
   const checks = tool.scorecard_checks ?? {};
@@ -186,9 +187,19 @@ export function ScorecardPanel({ tool }: { tool: Tool }) {
           <>
             <ScorecardBadge tool={tool} />
             <p className="mt1" style={{ marginBottom: "0.5rem" }}>
-              {state === "mirror" ? t("security.mirrorReason") : t("security.unratedReason")}
+              <strong>{state === "mirror" ? t("security.mirrorReason") : t("security.unratedReason")}</strong>
             </p>
-            <p className="muted" style={{ fontSize: "0.875rem", marginTop: 0 }}>
+            {state === "unrated" && (
+              <div className="sc-why">
+                <h4 className="sc-why__title">未評価の理由</h4>
+                <p style={{ margin: "0 0 0.5rem" }}>{t("security.unratedWhy")}</p>
+                <p className="muted" style={{ fontSize: "0.8125rem", margin: 0 }}>
+                  {t("security.unratedSelfCheck")}{" "}
+                  <a href="https://github.com/ossf/scorecard" rel="noopener">OpenSSF Scorecard（GitHub）</a>
+                </p>
+              </div>
+            )}
+            <p className="muted" style={{ fontSize: "0.875rem", marginTop: "0.5rem" }}>
               {t("security.unratedCaution")}
             </p>
           </>
@@ -219,6 +230,13 @@ export function ScorecardPanel({ tool }: { tool: Tool }) {
               </>
             )}
           </>
+        )}
+        {coverage && (
+          <p className="sc-coverage">
+            <span className="sc-coverage__label">{t("security.coverageTitle")}</span>
+            <span className="sc-coverage__value">{scorecardCoverageText(coverage.scored, coverage.total)}</span>
+            <Link href="/tools/" className="sc-coverage__link">一覧で見る</Link>
+          </p>
         )}
         <p className="muted" style={{ fontSize: "0.75rem" }}>
           {t("security.what")}

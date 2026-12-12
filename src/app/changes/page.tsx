@@ -11,6 +11,7 @@ import { buildOwnReport, FRESH_HOURS, RATE_MIN_BASE, RECENT_RELEASE_DAYS, signed
 import styles from "./changes.module.css";
 import { fmt, period, StarItem } from "./items";
 import { LazyList } from "./lazy-list";
+import { NewsletterForm } from "@/components/newsletter-form";
 
 // Starの増加で、ページに最初から出す件数（残りは折りたたみを開いたときにブラウザで作る）
 const STAR_TOP = 20;
@@ -253,6 +254,8 @@ export default function ChangesPage() {
             <a href={FEED_PATH}>RSS</a>
             {"（ブログの新しい記事と、最近更新されたツールの情報）でも受け取れます。"}
           </p>
+          {/* 送信先が未設定なら何も出さない（src/lib/newsletter.ts） */}
+          <NewsletterForm from="changes" />
         </aside>
       </main>
       <SiteFooter meta={meta} />

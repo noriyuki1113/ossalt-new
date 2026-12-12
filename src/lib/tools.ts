@@ -421,6 +421,16 @@ export function scorecardStatusText(tool: Pick<Tool, "scorecard_score" | "source
   return "未評価";
 }
 
+/**
+ * セキュリティ評価（Scorecard）を取得できた件数の表示。数は meta.json（scored_count / tool_count。掲載中のツール）から。
+ * 例：「掲載中の391件のうち223件（57%）で取得済み」
+ */
+export function scorecardCoverageText(scored: number, total: number): string {
+  if (!(total > 0) || scored < 0 || scored > total) return "取得状況は未確認";
+  const pct = Math.round((scored / total) * 100);
+  return `掲載中の${total}件のうち${scored}件（${pct}%）で取得済み`;
+}
+
 export function dependabotLabel(v: boolean | null | undefined): string {
   if (v === true) return "設定あり";
   if (v === false) return "未設定";

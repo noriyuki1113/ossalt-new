@@ -1,5 +1,9 @@
 import type { MetadataRoute } from "next";
-import { getActiveTools, getComparePairs, getCompetitors } from "@/lib/data";
+import { getActiveTools, getComparePairs, getCompetitors, getMeta, getTool } from "@/lib/data";
+import { getAlternativeGuide } from "@/lib/alternative-guides";
+import { getCategoryGuide } from "@/lib/category-guides";
+import { getToolGuide } from "@/lib/tool-guides";
+import { latestDate } from "@/lib/sitemap-dates";
 import { getBlogPosts } from "@/lib/blog";
 import { CATEGORIES } from "@/lib/categories";
 import { FEATURES, SITE } from "@/lib/site";
@@ -12,6 +16,10 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE.url.replace(/\/$/, "");
+  // lastmod は掲載データの日付から決める（解説の更新日・ツールの最終コミット日。src/lib/sitemap-dates.ts）。
+  // 日付の無いページ（固定ページ・ライセンス）には付けない。未来の日付はデータの取得日までに切り詰める。
+  const builtAt = getMeta().built_at;
+  const active = getActiveTools();
 
   const staticPages = ["/", "/tools/", "/categories/", "/alternatives/", "/alternatives/japan/", "/compare/", "/licenses/", "/japanese/", "/trending/", "/rankings/", "/changes/", "/api/", "/guide/", "/diagnosis/", ...(FEATURES.forYou ? ["/for-you/"] : []), "/cost-lab/", "/blog/", "/about/", "/editorial/", "/contact/", "/submit/", "/badge/", "/advertise/", "/privacy/", "/terms/", "/disclaimer/"];
 
@@ -29,6 +37,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...CATEGORIES.map((c) => ({
       url: `${base}/categories/${c.slug}/`,
+      lastModified: latestDate(
+        [getCategoryGuide(c.slug)?.updated, ...active.filter((t) => t.category === c.slug).map((t) => t.last_commit)],
+        builtAt,
+      ),
       changeFrequency: "weekly" as const,
       priority: 0.6,
     })),
@@ -38,7 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // 解説がなく検索の需要もないページ（noindex。src/lib/search-index.ts）も載せない。
     ...getActiveTools().filter((t) => !isToolNoindex(t.id)).map((t) => ({
       url: `${base}/tools/${t.id}/`,
-      lastModified: t.last_commit ? new Date(t.last_commit) : undefined,
+      lastModified: latestDate([t.last_commit, getToolGuide(t.id)?.updated], builtAt),
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
@@ -50,12 +62,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // 手書きの解説がある組だけ（解説のない組は noindex。src/app/compare/[slug]/page.tsx）
     ...getComparePairs().filter((p) => getCompareGuide(p.slug)).map((p) => ({
       url: `${base}/compare/${p.slug}/`,
+      lastModified: latestDate([getCompareGuide(p.slug)?.updated, getTool(p.a)?.last_commit, getTool(p.b)?.last_commit], builtAt),
       changeFrequency: "weekly" as const,
       priority: 0.6,
     })),
     // 候補が1件しかなく検索の需要もない代替ページ（noindex。src/lib/alternative-index.ts）は載せない
     ...getCompetitors().filter((c) => !isAlternativeNoindex(c.slug, c.tools.length)).map((c) => ({
       url: `${base}/alternatives/${c.slug}/`,
+      lastModified: latestDate([getAlternativeGuide(c.slug)?.updated, ...c.tools.map((t) => t.last_commit)], builtAt),
       changeFrequency: "weekly" as const,
       priority: 0.7,
     })),

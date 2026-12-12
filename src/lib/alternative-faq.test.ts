@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildAlternativeFaq } from "./alternative-faq.ts";
+import { buildAlternativeFaq, faqPageJsonLd } from "./alternative-faq.ts";
 
 const base = {
   license: "MIT",
@@ -69,4 +69,16 @@ test("1件だけのときは、件数の言い回しを使わない", () => {
   assert.equal(find(faq, "ライセンス"), "AlphaのライセンスはMIT（許容型）です。社内で使うだけなら多くの場合は問題になりませんが、改変して外部に提供する場合などは、各ライセンスの条件を確認してください。");
   assert.match(find(faq, "開発"), /^Alphaの最後の更新は140日前です。/);
   assert.doesNotMatch(find(faq, "Docker"), /（1件）/);
+});
+
+test("FAQPage の構造化データは、画面のFAQと同じ質問・回答だけを持つ", () => {
+  const faq = buildAlternativeFaq("Notion", tools);
+  const ld = faqPageJsonLd(faq) as { "@type": string; mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }> };
+  assert.equal(ld["@type"], "FAQPage");
+  assert.equal(ld.mainEntity.length, faq.length);
+  ld.mainEntity.forEach((m, i) => {
+    assert.equal(m.name, faq[i].q);
+    assert.equal(m.acceptedAnswer.text, faq[i].a);
+  });
+  assert.equal(faqPageJsonLd([]), null);
 });

@@ -62,6 +62,12 @@ jobs:
           # Personal API Key（phx_）は絶対に入れない。未設定のままなら、同意バナーも通信も出ない。
           NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: ${{ vars.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN }}
           NEXT_PUBLIC_POSTHOG_HOST: ${{ vars.NEXT_PUBLIC_POSTHOG_HOST }}
+          # 導入・移行の相談フォームとニュースレター登録の送信先（公開値。forms/README.md）。
+          # 送信先と Turnstile のサイトキーの両方が未設定の間は、相談ボタン・購読フォームを出さない。
+          NEXT_PUBLIC_CONSULT_ENDPOINT: ${{ vars.NEXT_PUBLIC_CONSULT_ENDPOINT }}
+          NEXT_PUBLIC_NEWSLETTER_ENDPOINT: ${{ vars.NEXT_PUBLIC_NEWSLETTER_ENDPOINT }}
+          NEXT_PUBLIC_NEWSLETTER_PROVIDER: ${{ vars.NEXT_PUBLIC_NEWSLETTER_PROVIDER }}
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
           # 検索エンジンの所有権確認のメタタグ（任意。通常は不要）
           NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }}
           NEXT_PUBLIC_BING_SITE_VERIFICATION: ${{ vars.NEXT_PUBLIC_BING_SITE_VERIFICATION }}

@@ -155,6 +155,11 @@ export const MESSAGES = {
     "security.unrated": "未評価",
     "security.unratedReason":
       "OSSALTは、このリポジトリの OpenSSF Scorecard の結果を取得できていません（未評価）。",
+    "security.unratedWhy":
+      "OSSALTは、OpenSSF が公開している Scorecard の結果（api.securityscorecards.dev）を、毎日のデータ更新で取得しています。公開されている結果は、OpenSSF が採点したリポジトリの分だけで、すべてのリポジトリが含まれるわけではありません。このリポジトリは、その公開結果が見つからなかったか、取得に失敗したため、未評価としています。",
+    "security.unratedSelfCheck":
+      "Scorecard は、公式のツール（github.com/ossf/scorecard）で、誰でもリポジトリを指定して実行できます。",
+    "security.coverageTitle": "OSSALT全体の評価状況",
     "security.unratedCaution":
       "スコアが無いことを「安全」とも「危険」とも判断していません。導入を検討する際は、下の報告窓口やリリースの状況もあわせてご確認ください。",
     "security.mirrorReason":

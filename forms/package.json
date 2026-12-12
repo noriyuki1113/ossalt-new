@@ -1,0 +1,7 @@
+{
+  "name": "ossalt-forms",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ossalt.jp の相談フォーム・ニュースレター登録の受け口（Cloudflare Workers）",
+  "type": "module"
+}

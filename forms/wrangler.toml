@@ -1,0 +1,24 @@
+# Cloudflare Workers の設定（フォームの受け口）
+# 公開は手動（cd forms && npx wrangler@4 deploy）。手順と必要な設定は README.md を参照。
+name = "ossalt-forms"
+main = "src/worker.mjs"
+compatibility_date = "2026-11-01"
+
+# https://forms.ossalt.jp で公開する（ossalt.jp のゾーンにサブドメインを自動で作る）
+routes = [{ pattern = "forms.ossalt.jp", custom_domain = true }]
+workers_dev = false
+preview_urls = false
+
+# Cloudflare Email Service のメール送信。宛先は確認済みの宛先アドレス（Email Routing）にする
+[[send_email]]
+name = "EMAIL"
+
+[vars]
+# 受け付けるサイトの Origin（カンマ区切り）
+ALLOWED_ORIGINS = "https://ossalt.jp"
+# 送信元のアドレス（Email Routing を有効にした ossalt.jp のアドレス。公開されているドメインの値なので vars に置く）
+NOTIFY_FROM = "forms@ossalt.jp"
+
+# シークレット（リポジトリに書かない。wrangler secret put で入れる）
+#   TURNSTILE_SECRET_KEY … Turnstile のシークレットキー
+#   NOTIFY_TO            … 通知の宛先（確認済みの宛先アドレス）
