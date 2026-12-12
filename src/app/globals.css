@@ -2740,3 +2740,11 @@ details.more > summary {
 .newsletter__form .input { flex: 1 1 16rem; }
 .newsletter__form .turnstile { flex-basis: 100%; }
 .newsletter__form button[disabled] { opacity: 0.55; cursor: not-allowed; }
+
+/* セキュリティ欄：「未評価の理由」と、OSSALT全体の評価状況（ツールの詳細ページ） */
+.sc-why { padding: 0.75rem 0.875rem; border: 1px solid var(--rule-strong); border-left: 4px solid var(--indigo); border-radius: var(--radius); background: var(--paper-deep); font-size: 0.875rem; }
+.sc-why__title { margin: 0 0 0.35rem; font-size: 0.875rem; font-weight: 700; }
+.sc-coverage { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; margin: 0.75rem 0 0.5rem; padding: 0.6rem 0.75rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); }
+.sc-coverage__label { font-size: 0.75rem; font-weight: 700; color: var(--ink-3); }
+.sc-coverage__value { font-size: 0.9375rem; font-weight: 700; }
+.sc-coverage__link { font-size: 0.8125rem; }

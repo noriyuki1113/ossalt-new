@@ -453,7 +453,7 @@ export default async function ToolDetailPage({
           </div>
 
           <aside id="security" className="detail-aside stack">
-            <ScorecardPanel tool={tool} />
+            <ScorecardPanel tool={tool} coverage={{ scored: meta.scored_count, total: meta.tool_count }} />
             <p className="muted" style={{ fontSize: "0.75rem", margin: 0 }}>
               {t("footer.disclaimer")}
             </p>

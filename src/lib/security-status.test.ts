@@ -30,3 +30,10 @@ test("報告窓口: SECURITY.md が見つからないことを「窓口が無い
   const fb = getSecurityFallback({ github_archived: false, advisories_count: null, security_md: false, archive_reason: null } as unknown as Tool);
   assert.ok(!fb.text.includes("窓口なし"));
 });
+
+test("評価状況: 件数と割合を、掲載データの数だけで書く", async () => {
+  const { scorecardCoverageText } = await import("./tools.ts");
+  assert.equal(scorecardCoverageText(223, 391), "掲載中の391件のうち223件（57%）で取得済み");
+  assert.equal(scorecardCoverageText(0, 0), "取得状況は未確認");
+  assert.equal(scorecardCoverageText(5, 3), "取得状況は未確認");
+});
