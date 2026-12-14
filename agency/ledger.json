@@ -644,6 +644,76 @@
       "outcome28": null,
       "outcome90": null,
       "note": "マージ（本番反映）はオーナーの承認後。日付は承認日ではなく判断日。title・canonical・URLは変更なし。"
+    },
+    {
+      "id": 47,
+      "date": "2026-12-14",
+      "url": "https://ossalt.jp/tools/audiobookshelf/",
+      "query": "（対象外：解説の追加）",
+      "change": "Audiobookshelfの手書き解説を追加（content/tools/audiobookshelf.md）。根拠は公式GitHubと公式ドキュメント。停止期間中の「先に解説を書く」の範囲（週5件まで）",
+      "pr": null,
+      "window": "対象外（順位改善を狙った変更ではない。インデックス登録とツールページの表示の推移を見る）",
+      "check28": "2027-01-11",
+      "check90": "2027-03-14",
+      "outcome28": null,
+      "outcome90": null,
+      "note": "マージ（本番反映）はオーナーの包括的な任せ（2026-12-11）による。日付は判断日。title・canonical・URLは変更なし。"
+    },
+    {
+      "id": 48,
+      "date": "2026-12-14",
+      "url": "https://ossalt.jp/tools/logto/",
+      "query": "（対象外：解説の追加）",
+      "change": "Logtoの手書き解説を追加（content/tools/logto.md）。根拠は公式GitHubと公式ドキュメント。停止期間中の「先に解説を書く」の範囲（週5件まで）",
+      "pr": null,
+      "window": "対象外（順位改善を狙った変更ではない。インデックス登録とツールページの表示の推移を見る）",
+      "check28": "2027-01-11",
+      "check90": "2027-03-14",
+      "outcome28": null,
+      "outcome90": null,
+      "note": "マージ（本番反映）はオーナーの包括的な任せ（2026-12-11）による。日付は判断日。title・canonical・URLは変更なし。"
+    },
+    {
+      "id": 49,
+      "date": "2026-12-14",
+      "url": "https://ossalt.jp/tools/mailu/",
+      "query": "（対象外：解説の追加）",
+      "change": "Mailuの手書き解説を追加（content/tools/mailu.md）。根拠は公式GitHubとリポジトリ内の公式ドキュメント。停止期間中の「先に解説を書く」の範囲（週5件まで）",
+      "pr": null,
+      "window": "対象外（順位改善を狙った変更ではない。インデックス登録とツールページの表示の推移を見る）",
+      "check28": "2027-01-11",
+      "check90": "2027-03-14",
+      "outcome28": null,
+      "outcome90": null,
+      "note": "マージ（本番反映）はオーナーの包括的な任せ（2026-12-11）による。日付は判断日。title・canonical・URLは変更なし。"
+    },
+    {
+      "id": 50,
+      "date": "2026-12-14",
+      "url": "https://ossalt.jp/tools/guacamole/",
+      "query": "（対象外：解説の追加）",
+      "change": "Apache Guacamoleの手書き解説を追加（content/tools/guacamole.md）。根拠は公式GitHubと公式マニュアル。停止期間中の「先に解説を書く」の範囲（週5件まで）",
+      "pr": null,
+      "window": "対象外（順位改善を狙った変更ではない。インデックス登録とツールページの表示の推移を見る）",
+      "check28": "2027-01-11",
+      "check90": "2027-03-14",
+      "outcome28": null,
+      "outcome90": null,
+      "note": "マージ（本番反映）はオーナーの包括的な任せ（2026-12-11）による。日付は判断日。title・canonical・URLは変更なし。"
+    },
+    {
+      "id": 51,
+      "date": "2026-12-14",
+      "url": "https://ossalt.jp/tools/xwiki/",
+      "query": "（対象外：解説の追加）",
+      "change": "XWikiの手書き解説を追加（content/tools/xwiki.md）。根拠は公式GitHub、公式サイト、開発元の説明と公式ストア。停止期間中の「先に解説を書く」の範囲（週5件まで）",
+      "pr": null,
+      "window": "対象外（順位改善を狙った変更ではない。インデックス登録とツールページの表示の推移を見る）",
+      "check28": "2027-01-11",
+      "check90": "2027-03-14",
+      "outcome28": null,
+      "outcome90": null,
+      "note": "マージ（本番反映）はオーナーの包括的な任せ（2026-12-11）による。日付は判断日。title・canonical・URLは変更なし。"
     }
   ]
 }
