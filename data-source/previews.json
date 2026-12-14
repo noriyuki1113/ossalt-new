@@ -2089,7 +2089,7 @@
  },
  "papermerge": {
   "file": null,
-  "checked_at": "2026-11-08T22:52:23.031Z"
+  "checked_at": "2026-12-14T08:35:14.761Z"
  },
  "parse": {
   "file": null,
@@ -2175,7 +2175,7 @@
  },
  "piper": {
   "file": null,
-  "checked_at": "2026-11-08T22:52:23.003Z"
+  "checked_at": "2026-12-14T08:35:14.737Z"
  },
  "piwigo": {
   "file": null,
@@ -2820,10 +2820,6 @@
   "height": 420,
   "bytes": 12358,
   "checked_at": "2026-12-07T01:12:30.167Z"
- },
- "traggo": {
-  "file": null,
-  "checked_at": "2026-12-07T01:12:45.626Z"
  },
  "trilium": {
   "file": null,
