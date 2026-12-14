@@ -158,6 +158,11 @@
     "/compare/grafana-vs-datadog/": "/alternatives/datadog/",
     "/compare/nextcloud-vs-google-drive/": "/alternatives/google-drive/",
     "/compare/keycloak-vs-auth0/": "/alternatives/auth0/",
-    "/compare/mailhog-vs-mailpit/": "/tools/mailpit/"
+    "/compare/mailhog-vs-mailpit/": "/tools/mailpit/",
+    "/compare/akaunting-vs-crater/": "/alternatives/freee/",
+    "/compare/chaskiq-vs-papercups/": "/alternatives/intercom/",
+    "/compare/chatwoot-vs-papercups/": "/alternatives/intercom/",
+    "/compare/crater-vs-invoice-ninja/": "/alternatives/freee/",
+    "/compare/kimai-vs-traggo/": "/alternatives/king-of-time/"
   }
 }

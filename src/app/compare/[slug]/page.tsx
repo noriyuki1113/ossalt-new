@@ -8,7 +8,7 @@ import { Breadcrumbs, JsonLd, SiteFooter, SiteHeader } from "@/components/site-c
 import { ToolLogo } from "@/components/tool-logo";
 import { VpsRecommendation } from "@/components/vps-recommendation";
 import { vpsLedeFor, vpsPlacementForTools } from "@/lib/affiliate-context";
-import { getComparePairs, getIndexedComparePairs, getMeta, getTool } from "@/lib/data";
+import { getIndexedComparePairs, getMeta, getPublishedComparePairs, getTool } from "@/lib/data";
 import { LICENSE_CLASS_LABELS, buildDifferences, classifyLicense, licenseCaveat, licenseGroupOf } from "@/lib/compare";
 import { SAAS_IDS, SAAS_LABELS } from "@/lib/diagnosis-types";
 import { FEATURES, SITE } from "@/lib/site";
@@ -33,11 +33,11 @@ import {
 type Params = { slug: string };
 
 export function generateStaticParams(): Params[] {
-  return getComparePairs().map((p) => ({ slug: p.slug }));
+  return getPublishedComparePairs().map((p) => ({ slug: p.slug }));
 }
 
 function resolve(slug: string) {
-  const pair = getComparePairs().find((p) => p.slug === slug);
+  const pair = getPublishedComparePairs().find((p) => p.slug === slug);
   if (!pair) return null;
   const a = getTool(pair.a);
   const b = getTool(pair.b);
