@@ -100,6 +100,27 @@ export function getComparePairs(): ComparePair[] {
   return buildComparePairs(getActiveTools(), COMPARE_TOP_N, listCompareGuideSlugs());
 }
 
+/**
+ * 比較ページとして生成する組（/compare/<slug>/ のページを作る組）。
+ * getComparePairs() に加えて、一度公開した組（data-source/compare-published.json の台帳）を、
+ * 上位N件から外れても残す。健全度は毎日変わり、上位N件の入れ替わりでページが出たり消えたり
+ * （404に）していたため。台帳から残した組は、一覧・文中リンクには出さない（URLを残すだけ。
+ * 解説が無ければ noindex のまま）。台帳の更新は scripts/record-compare-pages.mjs。
+ */
+export function getPublishedComparePairs(): ComparePair[] {
+  const keep = new Set([...listCompareGuideSlugs(), ...readComparePublished()]);
+  return buildComparePairs(getActiveTools(), COMPARE_TOP_N, keep);
+}
+
+function readComparePublished(): string[] {
+  try {
+    const raw = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data-source", "compare-published.json"), "utf8"));
+    return Array.isArray(raw?.slugs) ? raw.slugs.filter((s: unknown): s is string => typeof s === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
 /** 指定したツールが含まれる比較ページ */
 export function getComparePairsForTool(toolId: string): ComparePair[] {
   return getComparePairs().filter((p) => p.a === toolId || p.b === toolId);
