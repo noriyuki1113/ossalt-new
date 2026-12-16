@@ -9,8 +9,10 @@ Cloudflare の ossalt.jp のゾーンで、レスポンスヘッダーを変更�
 対象の式：
 
 ```text
-(http.host eq "ossalt.jp" and (starts_with(http.request.uri.path, "/md/") or starts_with(http.request.uri.path, "/api/")))
+(http.host eq "ossalt.jp" and (starts_with(http.request.uri.path, "/md/") or starts_with(http.request.uri.path, "/api/v1/")))
 ```
+
+2026-12-17 に、対象を `/api/` から `/api/v1/` に狭めた。`/api/`（データAPIの案内ページ、HTML）はサイトマップに載せている公開ページで、`/api/` 全体を対象にすると、このページにも `noindex` が付いていたため。JSONは `/api/v1/` の下にだけある。
 
 対象のレスポンスに、静的なヘッダー `X-Robots-Tag` を値 `noindex` で設定する。ページ本文・JSON・Markdown の配信は続ける。`robots.txt` でこれらのパスのクロールを禁止すると、検索エンジンが noindex を読めなくなるため、クロールは禁止しない。
 

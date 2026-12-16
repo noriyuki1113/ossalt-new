@@ -1,4 +1,4 @@
-import { test, expect, horizontalOverflow } from "./fixtures";
+import { test, expect, horizontalOverflow, readJsonLd } from "./fixtures";
 
 test.describe("トップページとナビゲーション", () => {
   test("トップページが表示される", async ({ page, problems }) => {
@@ -59,4 +59,18 @@ test.describe("表示崩れ（横スクロール）", () => {
       expect(problems).toEqual([]);
     });
   }
+});
+
+test.describe("ブログ記事の構造化データ", () => {
+  test("記事に BlogPosting があり、公開日・更新日・著者を持つ", async ({ page }) => {
+    await page.goto("/blog/docker-checklist/");
+    const post = (await readJsonLd(page)).find((j) => j["@type"] === "BlogPosting");
+    expect(post).toBeTruthy();
+    expect(post?.["@context"]).toBe("https://schema.org");
+    expect(post?.headline).toBeTruthy();
+    expect(String(post?.datePublished)).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(String(post?.dateModified)).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect((post?.author as Record<string, unknown>)?.["@type"]).toBe("Organization");
+    expect(post?.mainEntityOfPage).toBe("https://ossalt.jp/blog/docker-checklist/");
+  });
 });

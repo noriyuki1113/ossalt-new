@@ -33,6 +33,8 @@ export function AlternativeDecisionPanel({
   const { rows, matrix, recommended, fromData, general } = decision;
   if (rows.length === 0) return null;
   const rowByTool = new Map(rows.map((r) => [r.tool.id, r]));
+  // 診断データのないSaaSでは全行が「未評価」になるため、その列は出さない
+  const hasDifficulty = rows.some((r) => r.difficulty != null);
 
   return (
     <section id="choose" className="section decide" aria-labelledby="choose-h">
@@ -56,7 +58,9 @@ export function AlternativeDecisionPanel({
                   <span>{p.fit}</span>
                   {r && (
                     <small>
-                      {`ライセンス：${r.licenseLabel}／導入・運用：${r.difficultyLabel}／日本語：${r.japanese}`}
+                      {r.difficulty != null
+                        ? `ライセンス：${r.licenseLabel}／導入・運用：${r.difficultyLabel}／日本語：${r.japanese}`
+                        : `ライセンス：${r.licenseLabel}／日本語：${r.japanese}`}
                     </small>
                   )}
                 </li>
@@ -93,7 +97,7 @@ export function AlternativeDecisionPanel({
             <tr>
               <th scope="col">ツール</th>
               <th scope="col">ライセンス</th>
-              <th scope="col">導入・運用の負担</th>
+              {hasDifficulty && <th scope="col">導入・運用の負担</th>}
               <th scope="col">Docker</th>
               <th scope="col">日本語</th>
               <th scope="col">最終コミット</th>
@@ -111,7 +115,7 @@ export function AlternativeDecisionPanel({
                     {r.licenseCaveat && <small className="muted license-caveat">{r.licenseCaveat}</small>}
                   </CompactLicense>
                 </td>
-                <td>{r.difficultyLabel}</td>
+                {hasDifficulty && <td>{r.difficultyLabel}</td>}
                 <td>{r.docker}</td>
                 <td>{r.japanese}</td>
                 <td>{r.update}</td>
@@ -123,7 +127,8 @@ export function AlternativeDecisionPanel({
         </table>
       </div>
       <p className="muted" style={{ fontSize: "0.75rem" }}>
-        導入・運用の負担は、診断データのある5つのSaaS（Notion・Slack・Zapier・Trello・Google Analytics）の代替だけ評価しています。人気・成長は掲載中の全ツールの中での順位です（<Link href="/rankings/">計算の根拠</Link>）。
+        {hasDifficulty && "導入・運用の負担は、診断データのある5つのSaaS（Notion・Slack・Zapier・Trello・Google Analytics）の代替だけ評価しています。"}
+        人気・成長は掲載中の全ツールの中での順位です（<Link href="/rankings/">計算の根拠</Link>）。
       </p>
 
       {matrix ? (
