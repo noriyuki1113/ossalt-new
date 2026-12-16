@@ -42,7 +42,11 @@ test.describe("SaaS代替ページ：結局どれを選ぶか", () => {
     await expect(sec.locator(".decide__matrix")).toHaveCount(0);
     await expect(sec).not.toContainText("おすすめの目安");
     await expect(sec).toContainText("機能データのある5つのSaaS");
-    await expect(sec.getByRole("table", { name: "候補の判断の早見表" })).toBeVisible();
+    const table = sec.getByRole("table", { name: "候補の判断の早見表" });
+    await expect(table).toBeVisible();
+    // 診断データがないので、全行が「未評価」になる列は出さない
+    await expect(table).not.toContainText("導入・運用の負担");
+    await expect(table).not.toContainText("未評価");
   });
 
   test("手書きの解説の「移行するときの注意」へ、要約から移動できる", async ({ page }) => {

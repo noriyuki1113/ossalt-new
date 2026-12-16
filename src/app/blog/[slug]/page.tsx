@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { Breadcrumbs, JsonLd, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { ToolRow } from "@/components/tool-views";
 import { HouseAd } from "@/components/house-ad";
 import { SponsorSlot } from "@/components/sponsor-slot";
@@ -40,6 +40,8 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
   if (!post) notFound();
 
   const meta = getMeta();
+  const base = SITE.url.replace(/\/$/, "");
+  const url = `${base}/blog/${post.slug}/`;
   const relatedTools = post.relatedTools
     .map((id) => getTool(id))
     .filter((tool): tool is NonNullable<typeof tool> => Boolean(tool));
@@ -47,6 +49,22 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
   return (
     <>
       <SiteHeader current="/blog" />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          headline: post.title,
+          description: post.description,
+          url,
+          mainEntityOfPage: url,
+          inLanguage: "ja",
+          image: `${base}/og/default.png`,
+          ...(post.date ? { datePublished: post.date } : {}),
+          ...(post.updated || post.date ? { dateModified: post.updated || post.date } : {}),
+          author: { "@type": "Organization", "@id": `${base}/#organization`, name: SITE.name, url: `${base}/` },
+          publisher: { "@type": "Organization", "@id": `${base}/#organization`, name: SITE.name, url: `${base}/` },
+        }}
+      />
       <main className="wrap page">
         <Breadcrumbs
           items={[
@@ -84,7 +102,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
         <PostActions
           slug={post.slug}
           title={post.title}
-          url={`${SITE.url.replace(/\/$/, "")}/blog/${post.slug}/`}
+          url={url}
         />
 
         {relatedTools.length > 0 && (
