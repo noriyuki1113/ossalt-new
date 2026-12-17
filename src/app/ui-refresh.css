@@ -510,6 +510,32 @@
   }
 }
 
+/* 広い画面で、ヒーローだけで最初の画面が埋まらないよう縦を詰める（下の「用途から探す」が見えるように） */
+@media (min-width: 768px) {
+  .home-page .hero {
+    margin-top: 1.25rem;
+    padding-block: 2rem 1.75rem;
+  }
+  .home-page .hero__eyebrow {
+    margin-bottom: 0.6rem;
+  }
+  .home-page .hero__title {
+    font-size: clamp(2.25rem, 4.4vw, 3.25rem);
+    margin-bottom: 0.25rem;
+  }
+  .home-page .saas-search {
+    margin-top: 1rem;
+  }
+  .home-page .saas-popular {
+    margin-bottom: 0.75rem;
+  }
+  .home-page .hero__lede {
+    font-size: var(--step-0);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+}
+
 /* 見出しは「自分のサーバで」「動かせる。」の2かたまりで折り返す（「で」だけが次の行に残らないように） */
 .home-page .hero__title .nb {
   display: inline-block;

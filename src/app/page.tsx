@@ -87,7 +87,8 @@ export default function HomePage() {
           <SaasSearch entries={saasEntries} />
           <PopularSaas entries={saasEntries} />
           <p className="hero__lede">
-            {t("home.lede", { n: meta.tool_count })}{"料金だけでは判断できない、ライセンス・セキュリティ・更新の勢いまで並べて出します。"}</p>
+            {t("home.lede", { n: meta.tool_count })}
+          </p>
           <div className="hero__actions">
             <Link className="btn" href="/tools/">
               {t("home.cta.browse")}
