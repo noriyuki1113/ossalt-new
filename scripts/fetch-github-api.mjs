@@ -7,7 +7,8 @@
  *   stars_num / forks_num / github_archived / github_owner_type / topics /
  *   scorecard_score / scorecard_date / scorecard_checks /
  *   security_md / dependabot_configured / latest_release_at /
- *   releases_12mo / advisories_count / docker_available / ja_docs / ja_ui
+ *   releases_12mo / advisories_count / docker_available / ja_docs / ja_ui /
+ *   activity（直近90日のPR・Issueの動き）
  *
  * セキュリティ関連の項目（2026-09-25追加）:
  *   - scorecard_*: OpenSSF Scorecard（api.securityscorecards.dev）。
@@ -466,6 +467,54 @@ async function fetchAdvisoriesCount(base) {
   return sawAny ? total : 0;
 }
 
+/**
+ * 直近90日のPR・Issueの動き（2026-12-17追加。メンテナンス状況 src/lib/maintenance.ts に使う）。
+ *
+ * issues API（state=all・作成日の新しい順・100件）を1リクエストだけ取る。この一覧にはPRも含まれ、
+ * PRには pull_request.merged_at が付くので、PRのマージ件数とIssueの反応を同じ1回で数えられる。
+ * - ボット（Dependabot・Renovate など。user.type が Bot、またはログイン名が [bot] で終わる）は数えない
+ * - Issueの「反応あり」は、コメントが1件以上ある、または閉じられている（解決・却下を含む）もの
+ * - 100件すべてが90日以内なら capped:true（件数は「以上」。数の多いプロジェクトでは満点の基準を超えている）
+ *
+ * 頻繁には変わらないため、前回から ACTIVITY_RECHECK_DAYS 日以内なら取り直さない（APIの上限を節約する）。
+ * 1ツールあたりの追加は、7日に1回・1リクエストだけ。
+ */
+const ACTIVITY_RECHECK_DAYS = 7;
+const ACTIVITY_WINDOW_DAYS = 90;
+const ACTIVITY_SAMPLE = 100;
+
+const isBot = (user) => user?.type === "Bot" || /\[bot\]$/i.test(user?.login ?? "");
+
+/** 判定本体（ネットワークに依存しない。テストしやすいよう分けている） */
+export function summarizeActivity(items, { now = Date.now(), hasIssues = null } = {}) {
+  const cutoff = now - ACTIVITY_WINDOW_DAYS * 86400000;
+  const list = Array.isArray(items) ? items : [];
+  const recent = list.filter((it) => it?.created_at && Date.parse(it.created_at) >= cutoff);
+  const humans = recent.filter((it) => !isBot(it.user));
+  const prs = humans.filter((it) => it.pull_request);
+  const issues = humans.filter((it) => !it.pull_request);
+  return {
+    prs_90d: prs.length,
+    prs_merged_90d: prs.filter((it) => it.pull_request?.merged_at).length,
+    issues_90d: issues.length,
+    issues_90d_responded: issues.filter((it) => (it.comments ?? 0) > 0 || it.state === "closed").length,
+    has_issues: typeof hasIssues === "boolean" ? hasIssues : null,
+    capped: list.length >= ACTIVITY_SAMPLE && recent.length === list.length,
+    checked_at: new Date(now).toISOString(),
+  };
+}
+
+/** 戻り値: 取得できたら activity、取り直さない・失敗したら null（既存の値を変えない） */
+async function fetchActivity(base, tool, repo) {
+  const last = tool.activity?.checked_at;
+  if (last && Date.now() - Date.parse(last) < ACTIVITY_RECHECK_DAYS * 86400000) return null;
+  const res = await ghFetch(`${base}/issues?state=all&sort=created&direction=desc&per_page=${ACTIVITY_SAMPLE}`);
+  if (!res || !res.ok) return null;
+  const items = await res.json().catch(() => null);
+  if (!Array.isArray(items)) return null;
+  return summarizeActivity(items, { hasIssues: repo.has_issues });
+}
+
 async function fetchOne(slug, tool) {
   const base = `https://api.github.com/repos/${slug}`;
   const repoRes = await ghFetch(base);
@@ -490,13 +539,14 @@ async function fetchOne(slug, tool) {
 
   // セキュリティ関連シグナル（タスク1）。既存の repo/contributors 取得とは
   // 独立しており、どれか1つが失敗しても他の項目・他のツールには影響しない。
-  const [scorecard, securityMd, dependabotConfigured, releaseInfo, advisoriesCount, signals] = await Promise.all([
+  const [scorecard, securityMd, dependabotConfigured, releaseInfo, advisoriesCount, signals, activity] = await Promise.all([
     fetchScorecard(...slug.split("/")),
     checkFileExists(base, "SECURITY.md"),
     checkFileExists(base, ".github/dependabot.yml"),
     fetchReleaseInfo(base),
     fetchAdvisoriesCount(base),
     repo.default_branch ? fetchRepoSignals(base, repo.default_branch, tool) : { checked: false },
+    fetchActivity(base, tool, repo),
   ]);
 
   return {
@@ -533,6 +583,8 @@ async function fetchOne(slug, tool) {
             ja_checked_at: new Date().toISOString(),
           }
         : {}),
+      // 取得できたときだけ入れる（7日以内に取得済み・失敗のときは前回の値のまま）
+      ...(activity ? { activity } : {}),
       github_checked_at: new Date().toISOString(),
     },
   };

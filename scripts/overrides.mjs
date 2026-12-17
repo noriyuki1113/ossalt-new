@@ -94,4 +94,4 @@ export function sanitizeSourceMirror(raw, today = new Date().toISOString().slice
 }
 
 /** ミラーの数値として「未確認（null）」にするフィールド */
-export const MIRROR_UNRELIABLE_FIELDS = ["scorecard_score", "scorecard_date", "scorecard_checks", "security_md", "dependabot_configured", "latest_release_at", "releases_12mo", "advisories_count"];
+export const MIRROR_UNRELIABLE_FIELDS = ["scorecard_score", "scorecard_date", "scorecard_checks", "security_md", "dependabot_configured", "latest_release_at", "releases_12mo", "advisories_count", "activity"];

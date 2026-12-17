@@ -5,6 +5,7 @@ import type { GuidePick } from "@/lib/alternative-guides";
 import { ToolLogo } from "@/components/tool-logo";
 import { LicenseCaveat } from "@/components/license-caveat";
 import { RECOMMEND_WEIGHTS } from "@/lib/rankings";
+import { MaintenanceBadge } from "@/components/maintenance-panel";
 
 const STATE_MARK = { true: "○", false: "×", unknown: "？" } as const;
 const STATE_TEXT = { true: "対応を確認", false: "対応していないことを確認", unknown: "未確認" } as const;
@@ -101,6 +102,7 @@ export function AlternativeDecisionPanel({
               {hasDifficulty && <th scope="col">導入・運用の負担</th>}
               <th scope="col">Docker</th>
               <th scope="col">日本語</th>
+              <th scope="col">メンテナンス</th>
               <th scope="col">最終コミット</th>
               <th scope="col">人気</th>
               <th scope="col">成長</th>
@@ -119,6 +121,7 @@ export function AlternativeDecisionPanel({
                 {hasDifficulty && <td>{r.difficultyLabel}</td>}
                 <td>{r.docker}</td>
                 <td>{r.japanese}</td>
+                <td><MaintenanceBadge result={r.maintenance} /></td>
                 <td>{r.update}</td>
                 <td className="num"><Rank n={r.popularRank} /></td>
                 <td className="num"><Rank n={r.growthRank} /></td>
@@ -129,6 +132,7 @@ export function AlternativeDecisionPanel({
       </div>
       <p className="muted" style={{ fontSize: "0.75rem" }}>
         {hasDifficulty && "導入・運用の負担は、診断データのある5つのSaaS（Notion・Slack・Zapier・Trello・Google Analytics）の代替だけ評価しています。"}
+        メンテナンスは、更新・リリース・PRの取り込み・Issueへの反応・貢献者から出した100点満点の目安です（内訳は各ツールのページ）。
         人気・成長は掲載中の全ツールの中での順位です（<Link href="/rankings/">計算の根拠</Link>）。
       </p>
 

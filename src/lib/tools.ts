@@ -70,6 +70,20 @@ export type Tool = {
   releases_12mo: number | null;
   /** 公開されているセキュリティアドバイザリの件数。取得できなければ null。 */
   advisories_count: number | null;
+  /**
+   * 直近90日のPR・Issueの動き（ボットを除く。fetch-github-api.mjs が7日ごとに取得）。
+   * 新しい順に最大100件の記録から数える。100件すべてが90日以内なら capped（件数は「以上」）。
+   * 未取得・ミラーは null。メンテナンス状況（src/lib/maintenance.ts）に使う
+   */
+  activity?: {
+    prs_90d: number;
+    prs_merged_90d: number;
+    issues_90d: number;
+    issues_90d_responded: number;
+    has_issues: boolean | null;
+    capped: boolean;
+    checked_at: string;
+  } | null;
 
   docker_available: boolean | null;
   github_archived: boolean;

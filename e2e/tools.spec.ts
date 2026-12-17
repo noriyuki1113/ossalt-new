@@ -167,6 +167,26 @@ test.describe("OSS一覧 Phase 2 — カード表示と大量データ", () => {
     await expect(page.getByText("更新が1年以上ありません")).toHaveCount(0);
   });
 
+  test("メンテナンス状況：根拠つきで表示し、アーカイブ済み・GitHubがミラーのものは点数を出さない", async ({ page }) => {
+    await page.goto("/tools/n8n/");
+    const panel = page.locator("#maintenance");
+    await expect(panel).toBeVisible();
+    await expect(panel.getByRole("heading", { name: "メンテナンス状況" })).toBeVisible();
+    // 点数（○/100）か、PR・Issueの記録を集めている間は「集計中」
+    await expect(panel).toContainText(/\/100|集計中/);
+    await expect(panel.locator(".mt-parts li")).toHaveCount(5);
+    await expect(panel).toContainText("最終コミット");
+    await expect(panel.locator("summary", { hasText: "計算方法" })).toBeVisible();
+    await expect(page.locator(".toc a[href='#maintenance']")).toHaveCount(await page.locator(".toc").count());
+
+    await page.goto("/tools/flowise/");
+    await expect(page.locator("#maintenance")).toContainText("アーカイブ済み");
+    await expect(page.locator("#maintenance")).not.toContainText("/100");
+
+    await page.goto("/tools/ffmpeg/");
+    await expect(page.locator("#maintenance")).toContainText("対象外");
+  });
+
   test("検索欄とカテゴリ列が画面幅に収まる（チップ列は横スクロール）", async ({ page }) => {
     await page.goto("/tools/");
     const vw = page.viewportSize()!.width;
