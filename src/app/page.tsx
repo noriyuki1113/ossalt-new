@@ -63,7 +63,8 @@ export default function HomePage() {
     label: SAAS_LABELS[s],
     rows: rec.bySaas[s]!.slice(0, 3).map((r) => row(r.tool, `${r.score}点`, "100点満点")),
   }));
-  const trendingTools = buildGrowth(tools).rows.slice(0, 6).map((r) => r.tool);
+  // カードの指標は、選んだ理由そのもの（7日の純増）にする。Scorecard 未評価が並ぶと「評価済み」の数字と食い違って見えるため
+  const trendingRows = buildGrowth(tools).rows.slice(0, 6);
   const categoriesWithCount = CATEGORIES.map((c) => ({
     ...c,
     count: tools.filter((tl) => tl.category === c.slug).length,
@@ -124,8 +125,12 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="browse-grid">
-            {trendingTools.map((tool) => (
-              <ToolCard key={tool.id} tool={tool} />
+            {trendingRows.map((r) => (
+              <ToolCard
+                key={r.tool.id}
+                tool={r.tool}
+                metric={{ label: `7日の★純増（実測${r.window7.days}日）`, value: `★ ${r.parts[0].value}` }}
+              />
             ))}
           </div>
         </section>

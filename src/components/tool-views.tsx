@@ -346,7 +346,14 @@ export function ToolRow({ tool }: { tool: Tool }) {
  * 公式で確認できた情報だけを表示し、未評価を0点扱いしない。
  * ------------------------------------------------------------------ */
 
-export function ToolCard({ tool }: { tool: Tool }) {
+export function ToolCard({
+  tool,
+  metric,
+}: {
+  tool: Tool;
+  /** Scorecard の代わりに見せる指標（トップの「いま伸びているOSS」では7日の純増） */
+  metric?: { label: string; value: string };
+}) {
   return (
     <article className="browse-card row--linked">
       <div className="browse-card__heading">
@@ -377,10 +384,17 @@ export function ToolCard({ tool }: { tool: Tool }) {
           <span className="browse-card__metric-label">GitHub Stars</span>
           <strong className="browse-card__metric-value">★ {formatCompactJa(tool.stars_num)}</strong>
         </div>
-        <div>
-          <span className="browse-card__metric-label">Scorecard</span>
-          <SecurityListBadge tool={tool} />
-        </div>
+        {metric ? (
+          <div>
+            <span className="browse-card__metric-label">{metric.label}</span>
+            <strong className="browse-card__metric-value">{metric.value}</strong>
+          </div>
+        ) : (
+          <div>
+            <span className="browse-card__metric-label">Scorecard</span>
+            <SecurityListBadge tool={tool} />
+          </div>
+        )}
       </div>
     </article>
   );
