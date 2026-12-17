@@ -42,6 +42,7 @@ import { getLicensePage } from "@/lib/licenses";
 import { formatDate, getMaintenanceWarning, slugifyCompetitor } from "@/lib/tools";
 import { vpsPlacementFor } from "@/lib/affiliate-context";
 import { toSearchParams as costLabParams } from "@/lib/cost-lab";
+import { TOOL_OG_SIZE, toolOgPath } from "@/lib/tool-og";
 
 const toCostLabParams = (saas: string, oss: string) => costLabParams({}, { saas, oss });
 
@@ -62,7 +63,8 @@ export async function generateMetadata({
   return pageMeta({
     title: toolTitle(tool),
     description: getToolGuide(tool.id)?.description || toolDescription(tool),
-    image: tool.preview ?? null,
+    // ツールごとの共有用画像（src/app/og/tools/[slug]/image.png。ビルド時に作る）。公式サイトの画像はページ内の図としてだけ使う
+    image: { src: toolOgPath(tool.id), ...TOOL_OG_SIZE },
     markdown: tool.github_archived ? undefined : `/md/tools/${tool.id}.md`,
     path: `/tools/${tool.id}/`,
     type: "article",

@@ -31,3 +31,22 @@ test("代替ページの画像の文言は、件数と健全度の上位3件か�
   assert.equal(alternativeOgText("X", ["A"]).top, "健全度の上位：A");
   assert.equal(alternativeOgPath("notion"), "/og/alternatives/notion/image.png");
 });
+
+test("ツールページの画像の文言は、掲載データだけから作る", async () => {
+  const { toolOgText, toolOgPath } = await import("./tool-og.ts");
+  const o = toolOgText({ name: "n8n", category: "自動化", competitor: "Zapier", license: "Sustainable Use License", stars: 214081, docker: true, archived: false });
+  assert.equal(o.eyebrow, "オープンソース｜自動化");
+  assert.equal(o.subtitle, "Zapierの代わりになるOSS");
+  assert.deepEqual(o.facts, ["ライセンス Sustainable Use License", "GitHubスター 21.4万", "Docker対応"]);
+  assert.equal(o.warning, "");
+  assert.equal(toolOgPath("n8n"), "/og/tools/n8n/image.png");
+  // 補足つきのライセンスは識別子だけ、長いものは省略。代わりのSaaSが無いときは副題を出さない
+  const p = toolOgText({ name: "X", category: null, competitor: null, license: "AGPL-3.0（ee/ 配下は別ライセンス）", stars: null, docker: false, archived: true });
+  assert.equal(p.eyebrow, "オープンソースのツール");
+  assert.equal(p.subtitle, "");
+  assert.deepEqual(p.facts, ["ライセンス AGPL-3.0"]);
+  assert.equal(p.warning, "開発停止（アーカイブ済み）");
+  const long = toolOgText({ name: "Y", category: null, competitor: null, license: "A".repeat(40), stars: 0, docker: false, archived: false });
+  assert.equal(Array.from(long.facts[0]).length, "ライセンス ".length + 26);
+  assert.ok(long.facts[0].endsWith("…"));
+});
