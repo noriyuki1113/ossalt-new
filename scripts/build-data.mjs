@@ -217,6 +217,7 @@ const tools = raw.map((t) => {
     // true だけを残す（旧データの false には、公式にDocker配布しているツールが含まれていたため出さない）
     docker_available: t.docker_checked_at ? t.docker_available ?? null : t.docker_available === true ? true : null,
     github_archived: Boolean(t.github_archived),
+    github_owner_type: t.github_owner_type === "User" || t.github_owner_type === "Organization" ? t.github_owner_type : null,
     health_score: pick(t, ["health_score"]) ?? null,
     topics: Array.isArray(t.topics) ? t.topics : [],
     languages: Array.isArray(t.languages) ? t.languages : [],

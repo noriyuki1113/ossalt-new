@@ -3,6 +3,7 @@ import { CompactLicense } from "@/components/compact-license";
 import type { AlternativeDecision } from "@/lib/alternative-decision";
 import type { GuidePick } from "@/lib/alternative-guides";
 import { ToolLogo } from "@/components/tool-logo";
+import { LicenseCaveat } from "@/components/license-caveat";
 import { RECOMMEND_WEIGHTS } from "@/lib/rankings";
 
 const STATE_MARK = { true: "○", false: "×", unknown: "？" } as const;
@@ -52,7 +53,7 @@ export function AlternativeDecisionPanel({
               return (
                 <li key={p.tool}>
                   <div className="decide__pick-head">
-                    {r && <ToolLogo githubUrl={r.tool.github_url} name={p.name} size={36} />}
+                    {r && <ToolLogo githubUrl={r.tool.github_url} ownerType={r.tool.github_owner_type} name={p.name} size={36} />}
                     <Link href={`/tools/${p.tool}/`}><strong>{p.name}</strong></Link>
                   </div>
                   <span>{p.fit}</span>
@@ -112,7 +113,7 @@ export function AlternativeDecisionPanel({
                 <td>
                   <CompactLicense tool={r.tool}>
                     {r.licenseLabel}
-                    {r.licenseCaveat && <small className="muted license-caveat">{r.licenseCaveat}</small>}
+                    {r.licenseCaveat && <LicenseCaveat text={r.licenseCaveat} />}
                   </CompactLicense>
                 </td>
                 {hasDifficulty && <td>{r.difficultyLabel}</td>}

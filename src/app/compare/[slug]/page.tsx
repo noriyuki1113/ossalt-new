@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Breadcrumbs, JsonLd, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { ToolLogo } from "@/components/tool-logo";
+import { LicenseCaveat } from "@/components/license-caveat";
 import { VpsRecommendation } from "@/components/vps-recommendation";
 import { vpsLedeFor, vpsPlacementForTools } from "@/lib/affiliate-context";
 import { getIndexedComparePairs, getMeta, getPublishedComparePairs, getTool } from "@/lib/data";
@@ -94,7 +95,7 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
       return (
         <CompactLicense tool={t}>
           {`${licenseLabel(t.license)}（${LICENSE_CLASS_LABELS[classifyLicense(t.license)]}）`}
-          {caveat && <small className="muted license-caveat">{caveat}</small>}
+          {caveat && <LicenseCaveat text={caveat} />}
         </CompactLicense>
       );
     }],
@@ -141,7 +142,7 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
         <div className="compare-heads">
           {[a, b].map((t) => (
             <Link key={t.id} href={`/tools/${t.id}/`} className="compare-head">
-              <ToolLogo githubUrl={t.github_url} name={t.name} size={40} />
+              <ToolLogo githubUrl={t.github_url} ownerType={t.github_owner_type} name={t.name} size={40} />
               <span className="compare-head__name">{t.name}</span>
             </Link>
           ))}

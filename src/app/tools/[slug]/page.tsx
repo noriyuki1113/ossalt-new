@@ -166,7 +166,7 @@ export default async function ToolDetailPage({
               {category?.nameJa ?? "ツール"} / Open Source
             </p>
             <div className="detail-head">
-              <ToolLogo githubUrl={tool.github_url} name={tool.name} size={64} />
+              <ToolLogo githubUrl={tool.github_url} ownerType={tool.github_owner_type} name={tool.name} size={64} />
               <h1 className="h2" style={{ fontSize: "clamp(2rem, 5vw, 2.75rem)", margin: 0 }}>
                 {tool.name}
               </h1>

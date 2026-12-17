@@ -4,7 +4,7 @@
  *
  * 補完する項目:
  *   contributors / watchers / last_commit / created_at / language /
- *   stars_num / forks_num / github_archived / topics /
+ *   stars_num / forks_num / github_archived / github_owner_type / topics /
  *   scorecard_score / scorecard_date / scorecard_checks /
  *   security_md / dependabot_configured / latest_release_at /
  *   releases_12mo / advisories_count / docker_available / ja_docs / ja_ui
@@ -511,6 +511,9 @@ async function fetchOne(slug, tool) {
       created_at: repo.created_at || null,
       language: repo.language || null,
       github_archived: repo.archived === true,
+      // 持ち主が個人（User）か組織（Organization）か。個人のアバターは顔写真のことが多く、
+      // ロゴとして出さない（src/components/tool-logo.tsx）
+      github_owner_type: repo.owner?.type === "User" || repo.owner?.type === "Organization" ? repo.owner.type : null,
       ...(Array.isArray(repo.topics) && repo.topics.length ? { topics: repo.topics } : {}),
       scorecard_score: scorecard.score,
       scorecard_date: scorecard.date,

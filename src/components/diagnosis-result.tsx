@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { trackEvent } from "@/lib/analytics";
 import { TrackView } from "@/components/track-view";
 import { ConsultCta } from "@/components/consult-cta";
+import { LicenseCaveat } from "@/components/license-caveat";
 import { teamSizeFromDiagnosis } from "@/lib/forms";
 import { FEATURES } from "@/lib/site";
 import { encodeQuery, queryFromDiagnosis } from "@/lib/recommend/query";
@@ -309,7 +310,7 @@ function CompareTable({
                     {licenseLabel(fact?.license)}
                     <br />
                     <small className="muted">{LICENSE_GROUP_LABELS[licenseGroupOf(fact?.license)]}</small>
-                    {fact?.licenseCaveat && <small className="muted license-caveat">{fact.licenseCaveat}</small>}
+                    {fact?.licenseCaveat && <LicenseCaveat text={fact.licenseCaveat} />}
                   </td>
                 </tr>
               );
