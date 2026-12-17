@@ -2,9 +2,9 @@
 title: "2026年にGitHubのスターが伸びたOSS：掲載406件の記録から見る、注目のオープンソース"
 description: "SaaSの代わりになるオープンソース406件のうち、2026年にGitHubのスターが大きく伸びたものを、当サイトが毎日記録しているスター数から集計しました。増えた数・伸び率・新しく公開されたものの3つに分けて紹介します。"
 date: "2026-12-15"
-updated: "2026-12-15"
+updated: "2026-12-17"
 category: "report"
-relatedTools: ["comfyui", "univer", "rustdesk", "hermes-agent", "openseo"]
+relatedTools: ["comfyui", "univer", "rustdesk", "infisical", "hermes-agent", "openseo"]
 ---
 
 2026年も、たくさんのオープンソースが話題になりました。この記事では、当サイトに掲載している**SaaSの代わりになるオープンソース406件**について、GitHubのスターがどれだけ増えたかを、当サイトの記録から集計しました。
@@ -14,7 +14,7 @@ relatedTools: ["comfyui", "univer", "rustdesk", "hermes-agent", "openseo"]
 ## 集計の方法
 
 - **数字の出どころ**：当サイトが毎日GitHubから取得して記録しているスター数です。各ツールのページに表示している数字と同じものです。
-- **期間**：当サイトの記録は**2026年9月25日**から始まっています。そのため、この記事の「増えた数」は、**9月25日から、最新の記録（12月10日〜13日。ツールによって取得した日が違います）まで**の増加です。1月からの1年間の増加ではありません。
+- **期間**：当サイトの記録は**2026年9月25日**から始まっています。そのため、この記事の「増えた数」は、**9月25日から、最新の記録（ほとんどが12月13日〜17日。ツールによって取得した日が違います）まで**の増加です。1月からの1年間の増加ではありません。
 - **対象**：9月25日の時点から記録があり、開発が続いている（アーカイブされていない）374件です。10月以降に掲載したツールは、別の見出しで紹介します。
 
 ## 秋以降にスターが多く増えたOSS
@@ -23,16 +23,16 @@ relatedTools: ["comfyui", "univer", "rustdesk", "hermes-agent", "openseo"]
 
 | 順位 | ツール | 何の代わり | 増えたスター | 現在のスター |
 |---|---|---|---|---|
-| 1 | [ComfyUI](/tools/comfyui/) | Adobe Firefly | +15,947 | 150,852 |
-| 2 | [Univer](/tools/univer/) | Googleスプレッドシート | +14,626 | 32,627 |
+| 1 | [ComfyUI](/tools/comfyui/) | Adobe Firefly | +16,509 | 151,414 |
+| 2 | [Univer](/tools/univer/) | Googleスプレッドシート | +14,655 | 32,656 |
 | 3 | [RustDesk](/tools/rustdesk/) | TeamViewer | +10,513 | 135,003 |
-| 4 | [AFFiNE](/tools/affine/) | Notion | +9,747 | 82,701 |
+| 4 | [AFFiNE](/tools/affine/) | Notion | +9,935 | 82,889 |
 | 5 | [llama.cpp](/tools/llama-cpp/) | ChatGPT API | +9,561 | 139,035 |
-| 6 | [Ollama](/tools/ollama/) | ChatGPT | +8,256 | 189,921 |
-| 7 | [n8n](/tools/n8n/) | Zapier | +7,715 | 213,622 |
-| 8 | [Open WebUI](/tools/open-webui/) | ChatGPT | +7,658 | 160,781 |
-| 9 | [Postiz](/tools/postiz/) | Buffer | +7,149 | 43,455 |
-| 10 | [Immich](/tools/immich/) | Googleフォト | +6,238 | 121,238 |
+| 6 | [Ollama](/tools/ollama/) | ChatGPT | +8,736 | 190,401 |
+| 7 | [n8n](/tools/n8n/) | Zapier | +8,174 | 214,081 |
+| 8 | [Open WebUI](/tools/open-webui/) | ChatGPT | +8,003 | 161,126 |
+| 9 | [Postiz](/tools/postiz/) | Buffer | +7,432 | 43,738 |
+| 10 | [Immich](/tools/immich/) | Googleフォト | +6,633 | 121,633 |
 
 上位10件のうち4件（ComfyUI・llama.cpp・Ollama・Open WebUI）は、**AIを自分のパソコンやサーバーで動かすためのツール**です。画像を作るAI（ComfyUI）、文章のAIを動かす土台（llama.cpp・Ollama）、そのAIと話す画面（Open WebUI）と、役割はそれぞれ違います。自前でAIを動かす方法は「[社内でChatGPTのように使えるAIを自前で動かす](/blog/private-ai-chat-ollama/)」の記事で紹介しています。
 
@@ -44,16 +44,35 @@ AI以外では、表計算の[Univer](/tools/univer/)、リモートデスクト
 
 | ツール | 何の代わり | 伸び率 | スターの変化 |
 |---|---|---|---|
-| [Univer](/tools/univer/) | Googleスプレッドシート | 約81% | 18,001 → 32,627 |
-| [Postiz](/tools/postiz/) | Buffer | 約20% | 36,306 → 43,455 |
-| [Kokoro](/tools/kokoro/) | Voicepeak | 約20% | 8,996 → 10,751 |
+| [Univer](/tools/univer/) | Googleスプレッドシート | 約81% | 18,001 → 32,656 |
+| [Kokoro](/tools/kokoro/) | Voicepeak | 約21% | 8,996 → 10,847 |
+| [Postiz](/tools/postiz/) | Buffer | 約20% | 36,306 → 43,738 |
 | [draw.io](/tools/drawio/) | Visio | 約18% | 8,339 → 9,866 |
-| [Vikunja](/tools/vikunja/) | Asana | 約15% | 5,506 → 6,337 |
-| [Cap](/tools/cap/) | Loom | 約15% | 22,788 → 26,214 |
+| [Cap](/tools/cap/) | Loom | 約17% | 22,788 → 26,590 |
+| [Infisical](/tools/infisical/) | HashiCorp Vault | 約16% | 29,420 → 34,145 |
 
 [Univer](/tools/univer/)は、約2か月半でスターが1.8倍になりました。表計算・文書・スライドを扱う仕組みで、自分のWebアプリに組み込めるのが特徴です。Googleスプレッドシートの代わりとして使う方法は、公式の案内で確認してください。
 
+[Infisical](/tools/infisical/)は、環境変数やパスワードなどの秘密情報をまとめて管理するツールで、今回の更新で新しく上位に入りました。
+
 [Kokoro](/tools/kokoro/)は音声合成のモデルで、スターは伸びていますが、**GitHubの最終コミットは2025年8月6日**で、1年以上更新がありません。使う前に、開発の状況を確認してください。
+
+## カテゴリ別に見ると、AIがいちばん伸びた
+
+ツールをカテゴリごとにまとめて、スターの増えた数を足し合わせました。対象は、9月25日の時点から記録があり、カテゴリに分類して掲載している368件です。この368件で増えたスターは、合わせて**約41万**でした。
+
+| カテゴリ | 対象の件数 | 増えたスターの合計 | 伸び率 | 最も増えたツール |
+|---|---|---|---|---|
+| [AI・LLM基盤](/categories/ai/) | 35件 | +100,099 | 約4.3% | ComfyUI（+16,509） |
+| [認証・パスワード管理](/categories/security/) | 27件 | +32,930 | 約5.8% | Infisical（+4,725） |
+| [開発・デプロイ基盤](/categories/devtools/) | 45件 | +32,492 | 約2.1% | Coolify（+5,996） |
+| [ノート・ドキュメント](/categories/note-docs/) | 27件 | +26,725 | 約3.7% | AFFiNE（+9,935） |
+| [ビデオ会議・配信](/categories/video/) | 18件 | +22,885 | 約5.8% | FFmpeg（+4,924） |
+| [ファイル管理・写真](/categories/files/) | 17件 | +20,851 | 約4.0% | Immich（+6,633） |
+
+- **AI・LLM基盤**だけで、368件全体の増加の約4分の1（約24%）を占めました。ComfyUI・llama.cpp・Ollama・Open WebUIの4件で、それぞれ8千以上増えています。
+- **認証・パスワード管理**は、1つのツールが突出しているのではなく、Infisical（+4,725）、[Vaultwarden](/tools/vaultwarden/)（+4,514）、[Headscale](/tools/headscale/)（+2,703）など、多くのツールが少しずつ伸びたカテゴリです。
+- **伸び率**で見ると、[データベース・表作成](/categories/database/)（約9.4%）、[カスタマーサポート](/categories/support/)（約8.0%）、[マーケティング・フォーム](/categories/marketing/)（約7.8%）が大きくなりました。ただし、それぞれUniver・RustDesk・Postizの1件が、カテゴリの増加の大半を占めています。
 
 ## 2025〜2026年に公開され、短い期間で大きくなったOSS
 
@@ -61,12 +80,12 @@ AI以外では、表計算の[Univer](/tools/univer/)、リモートデスクト
 
 | ツール | GitHubで公開された日 | 現在のスター | 当サイトの記録での増加 |
 |---|---|---|---|
-| [OpenClaw](/tools/openclaw/) | 2025年11月24日 | 395,947 | +2,758（10月27日〜12月10日） |
-| [Hermes Agent](/tools/hermes-agent/) | 2025年7月22日 | 270,470 | +12,905（10月27日〜12月11日） |
-| [OpenSEO](/tools/openseo/) | 2026年2月27日 | 30,234 | +6,070（10月20日〜12月10日） |
+| [OpenClaw](/tools/openclaw/) | 2025年11月24日 | 396,132 | +2,943（10月27日〜12月14日） |
+| [Hermes Agent](/tools/hermes-agent/) | 2025年7月22日 | 272,669 | +15,104（10月27日〜12月15日） |
+| [OpenSEO](/tools/openseo/) | 2026年2月27日 | 30,573 | +6,409（10月20日〜12月14日） |
 
 - **[OpenClaw](/tools/openclaw/)** は、自分のパソコンやサーバーで動かすAIアシスタントです。公開から約1年で、当サイトの掲載ツールの中で最もスターが多いツールになりました。
-- **[Hermes Agent](/tools/hermes-agent/)** は、Nous Researchが開発するAIエージェントです。当サイトの記録では、10月27日からの約1か月半で1万2千以上スターが増えました。同じ期間で比べると、掲載ツールの中で最も多い増加です。
+- **[Hermes Agent](/tools/hermes-agent/)** は、Nous Researchが開発するAIエージェントです。当サイトの記録では、10月27日からの約1か月半で1万5千以上スターが増えました。同じ期間で比べると、掲載ツールの中で最も多い増加です。
 - **[OpenSEO](/tools/openseo/)** は、キーワード調査や順位の確認ができるSEOツールです。掲載ツールの中で、2026年にGitHubで公開されたのはこの1件だけで、**3万を超えるスターはすべて2026年に付いたもの**です。ただし、SEOのデータを取るには、DataForSEOのAPIキー（外部のサービスで、使った分だけ料金がかかります）が別に必要です。
 
 OpenClawとHermes Agentは、どちらも**コマンドの実行などができる、権限の広いAIエージェント**です。試すときは、それぞれの公式の案内にあるセキュリティの説明を先に読んでください。
@@ -79,12 +98,13 @@ OpenClawとHermes Agentは、どちらも**コマンドの実行などができ�
 
 ## まとめ
 
-- 9月下旬からの約2か月半で、スターが最も増えたのは**ComfyUI**（+15,947）、伸び率が最も大きかったのは**Univer**（約81%）でした。
+- 9月下旬からの約2か月半で、スターが最も増えたのは**ComfyUI**（+16,509）、伸び率が最も大きかったのは**Univer**（約81%）でした。
 - 上位には、**AIを自前で動かすためのツール**と、**表計算・リモートデスクトップ・メモなど毎日の仕事のツール**が並びました。
+- カテゴリ別では**AI・LLM基盤**の増加が最も多く、全体の約4分の1を占めました。
 - 2025〜2026年に公開された**OpenClaw**・**Hermes Agent**・**OpenSEO**は、短い期間で大きく伸びています。
 
 スターがいま伸びているツールは、「[急上昇中のオープンソース](/trending/)」のページで毎日更新しています。最新の数字は、各ツールのページで確認してください。
 
 ---
 
-集計日：2026年12月14日。数字は、当サイトが記録しているGitHubのスター数（2026年9月25日〜12月13日）から集計しました。
+集計日：2026年12月17日（12月15日の公開時から数字を更新し、カテゴリ別の集計を加えました）。数字は、当サイトが記録しているGitHubのスター数（2026年9月25日〜12月17日）から集計しました。
