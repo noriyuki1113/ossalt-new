@@ -2759,3 +2759,112 @@ details.more > summary {
 .sc-coverage__label { font-size: 0.75rem; font-weight: 700; color: var(--ink-3); }
 .sc-coverage__value { font-size: 0.9375rem; font-weight: 700; }
 .sc-coverage__link { font-size: 0.8125rem; }
+
+/* ---------- メンテナンス状況（src/components/maintenance-panel.tsx） ---------- */
+
+.mt-panel {
+  margin-top: 1rem;
+}
+
+.mt-panel__score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.6rem;
+  margin: 0 0 0.75rem;
+}
+
+.mt-panel__num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--step-3);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.mt-badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius);
+  font-size: var(--step--1);
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.mt-badge b {
+  font-family: var(--font-mono);
+}
+
+.mt-badge--active {
+  background: var(--midori-soft);
+  color: var(--midori);
+  border-color: var(--midori);
+}
+
+.mt-badge--steady {
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  border-color: var(--indigo);
+}
+
+.mt-badge--check {
+  background: var(--yamabuki-soft);
+  color: var(--yamabuki);
+  border-color: var(--yamabuki);
+}
+
+.mt-badge--stale {
+  background: var(--shu-soft);
+  color: var(--shu-ink);
+  border-color: var(--shu-ink);
+}
+
+.mt-badge--none {
+  background: var(--paper-deep);
+  color: var(--ink-2);
+  border-color: var(--rule-strong);
+  font-weight: 500;
+}
+
+.mt-parts {
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step--1);
+}
+
+.mt-parts li {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr auto;
+  gap: 0.5rem;
+  align-items: baseline;
+  border-top: 1px solid var(--rule);
+  padding: 0.4rem 0;
+}
+
+.mt-parts__k {
+  color: var(--ink-2);
+}
+
+.mt-parts__v {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mt-parts li.is-out .mt-parts__v,
+.mt-parts li.is-out .mt-parts__basis {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+@media (max-width: 480px) {
+  .mt-parts li {
+    grid-template-columns: 1fr auto;
+  }
+  .mt-parts__basis {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

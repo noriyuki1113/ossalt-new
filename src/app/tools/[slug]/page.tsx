@@ -43,6 +43,8 @@ import { formatDate, getMaintenanceWarning, slugifyCompetitor } from "@/lib/tool
 import { vpsPlacementFor } from "@/lib/affiliate-context";
 import { toSearchParams as costLabParams } from "@/lib/cost-lab";
 import { TOOL_OG_SIZE, toolOgPath } from "@/lib/tool-og";
+import { buildMaintenance } from "@/lib/maintenance";
+import { MaintenancePanel } from "@/components/maintenance-panel";
 
 const toCostLabParams = (saas: string, oss: string) => costLabParams({}, { saas, oss });
 
@@ -323,6 +325,7 @@ export default async function ToolDetailPage({
                 <ol>
                   <li><a href="#about">{`${tool.name}とは`}</a></li>
                   <li><a href="#health">健全度スコア</a></li>
+                  <li><a href="#maintenance">メンテナンス状況</a></li>
                   <li><a href="#spec">スペック</a></li>
                   <li><a href="#faq">よくある質問</a></li>
                   <li><a href="#security">セキュリティ</a></li>
@@ -372,6 +375,10 @@ export default async function ToolDetailPage({
                   </details>
                 </div>
               </div>
+              <MaintenancePanel
+                result={buildMaintenance(tool)}
+                asOf={tool.github_checked_at ? formatDate(tool.github_checked_at) : null}
+              />
             </section>
 
             <section id="spec">

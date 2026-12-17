@@ -13,6 +13,9 @@ test.describe("SaaS代替ページ：結局どれを選ぶか", () => {
     const table = sec.getByRole("table", { name: "候補の判断の早見表" });
     await expect(table).toContainText("導入・運用の負担");
     await expect(table.locator("tbody tr").first()).toContainText(/位|未観測/);
+    // メンテナンス状況（点数と区分、または点数を出さない理由）
+    await expect(table.getByRole("columnheader", { name: "メンテナンス" })).toBeVisible();
+    await expect(table.locator("tbody tr").first().locator(".mt-badge")).toHaveText(/\d+ (活発|安定|要確認|停滞気味)|集計中|判断材料が不足|対象外/);
     // 機能の比較：○×？の意味を説明
     await expect(sec.locator(".decide__matrix")).toBeVisible();
     await expect(sec).toContainText("「非対応」ではありません");

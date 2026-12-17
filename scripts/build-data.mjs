@@ -149,6 +149,24 @@ function sanitizeLicenseEvidence(raw) {
   }
 }
 
+/** fetch-github-api.mjs が書いた activity を、数値の形がそろっているときだけ通す（それ以外は未取得の null） */
+function sanitizeActivity(a) {
+  if (!a || typeof a !== "object") return null;
+  const nums = ["prs_90d", "prs_merged_90d", "issues_90d", "issues_90d_responded"];
+  if (!nums.every((k) => Number.isInteger(a[k]) && a[k] >= 0)) return null;
+  if (a.prs_merged_90d > a.prs_90d || a.issues_90d_responded > a.issues_90d) return null;
+  if (typeof a.checked_at !== "string") return null;
+  return {
+    prs_90d: a.prs_90d,
+    prs_merged_90d: a.prs_merged_90d,
+    issues_90d: a.issues_90d,
+    issues_90d_responded: a.issues_90d_responded,
+    has_issues: typeof a.has_issues === "boolean" ? a.has_issues : null,
+    capped: a.capped === true,
+    checked_at: a.checked_at,
+  };
+}
+
 const now = Date.now();
 const tools = raw.map((t) => {
   const id = String(t.id ?? t.slug);
@@ -213,6 +231,8 @@ const tools = raw.map((t) => {
     github_checked_at: t.github_checked_at ?? null,
     releases_12mo: t.releases_12mo ?? null,
     advisories_count: t.advisories_count ?? null,
+    // 直近90日のPR・Issueの動き（メンテナンス状況に使う）。形のそろったものだけ出す
+    activity: sanitizeActivity(t.activity),
     // 自動判定（fetch-github-api.mjs）済みならその値。未判定のものは旧データの手入力値のうち
     // true だけを残す（旧データの false には、公式にDocker配布しているツールが含まれていたため出さない）
     docker_available: t.docker_checked_at ? t.docker_available ?? null : t.docker_available === true ? true : null,

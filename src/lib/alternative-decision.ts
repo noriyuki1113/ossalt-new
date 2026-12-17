@@ -1,7 +1,7 @@
 /**
  * 「SaaSの代替」ページの判断の要約を、掲載データだけから作る（純粋関数）。
  *
- * - 「結局どれを選ぶか」に役立つ、候補ごとの早見表（ライセンス・導入・日本語・更新・人気/成長）
+ * - 「結局どれを選ぶか」に役立つ、候補ごとの早見表（ライセンス・導入・日本語・メンテナンス状況・更新・人気/成長）
  * - 機能の比較表とおすすめの目安：機能データがある5つのSaaS（診断データ）のみ
  * - 乗り換えない方がよいケース：データから言えるものだけ。一般的な目安は、データではなく編集方針として分けて示す
  * - 移行の難しさは、取り込み機能のデータが無いため点数にしない（案内だけ）
@@ -12,6 +12,7 @@ import { hasPartialException, licenseCaveat, licenseDisplay, licenseGroupOf, LIC
 import { DIFFICULTY_LABELS, getDifficulty, type Difficulty } from "./diagnosis.ts";
 import { SAAS_FEATURES, SAAS_IDS, type FeatureState, type SaasId, type ToolDiagnosisMeta } from "./diagnosis-types.ts";
 import { buildRecommended, type RecommendRow } from "./rankings.ts";
+import { buildMaintenance, type MaintenanceResult } from "./maintenance.ts";
 import type { Tool } from "./tools.ts";
 
 export type DecisionRow = {
@@ -25,6 +26,8 @@ export type DecisionRow = {
   docker: "あり" | "未確認" | "確認できていない";
   japanese: string;
   update: string;
+  /** メンテナンス状況（src/lib/maintenance.ts）。点数が出ないものは理由のラベル */
+  maintenance: MaintenanceResult;
   /** 人気・急成長ランキングでの順位（#40 と同じ計算）。無ければ未観測 */
   popularRank: number | null;
   growthRank: number | null;
@@ -80,6 +83,7 @@ export function buildAlternativeDecision(
       docker: tool.docker_available === true ? "あり" : tool.docker_available === false ? "確認できていない" : "未確認",
       japanese: tool.ja_ui === true ? "画面あり" : tool.ja_docs === "official" ? "公式ドキュメントあり" : tool.ja_docs === "community" ? "有志のドキュメントあり" : "未確認",
       update: tool.freshness_days == null ? "未取得" : `${tool.freshness_days}日前`,
+      maintenance: buildMaintenance(tool),
       popularRank: st.popular?.rank ?? null,
       growthRank: st.growth?.rank ?? null,
     };
