@@ -73,6 +73,8 @@ export type Tool = {
 
   docker_available: boolean | null;
   github_archived: boolean;
+  /** GitHub の持ち主が個人か組織か（未取得は null。古いデータには無い） */
+  github_owner_type?: "User" | "Organization" | null;
   health_score: number | null;
   topics: string[];
   languages: LanguageShare[];

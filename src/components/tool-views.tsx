@@ -289,7 +289,7 @@ export function ToolRow({ tool }: { tool: Tool }) {
     <article className="row row--linked">
       <div className="row__main">
         <div className="row__head">
-          <ToolLogo githubUrl={tool.github_url} name={tool.name} size={40} />
+          <ToolLogo githubUrl={tool.github_url} ownerType={tool.github_owner_type} name={tool.name} size={40} />
           <div className="row__headtext">
             <h3 className="row__name">
               <Link href={`/tools/${tool.id}/`} className="row__link">
@@ -350,7 +350,7 @@ export function ToolCard({ tool }: { tool: Tool }) {
   return (
     <article className="browse-card row--linked">
       <div className="browse-card__heading">
-        <ToolLogo githubUrl={tool.github_url} name={tool.name} size={44} />
+        <ToolLogo githubUrl={tool.github_url} ownerType={tool.github_owner_type} name={tool.name} size={44} />
         <div className="browse-card__heading-copy">
           <h3 className="browse-card__name">
             <Link className="row__link" href={`/tools/${tool.id}/`}>{tool.name}</Link>
@@ -567,7 +567,7 @@ export function ComparisonTable({ tools }: { tools: Tool[] }) {
             <tr key={tool.id} className="ctable__row">
               <td className="name">
                 <span className="ctable__name">
-                  <ToolLogo githubUrl={tool.github_url} name={tool.name} size={24} />
+                  <ToolLogo githubUrl={tool.github_url} ownerType={tool.github_owner_type} name={tool.name} size={24} />
                   <Link href={`/tools/${tool.id}/`} className="ctable__link">
                     {tool.name}
                   </Link>

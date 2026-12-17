@@ -141,7 +141,7 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
         <div className="compare-heads">
           {[a, b].map((t) => (
             <Link key={t.id} href={`/tools/${t.id}/`} className="compare-head">
-              <ToolLogo githubUrl={t.github_url} name={t.name} size={40} />
+              <ToolLogo githubUrl={t.github_url} ownerType={t.github_owner_type} name={t.name} size={40} />
               <span className="compare-head__name">{t.name}</span>
             </Link>
           ))}

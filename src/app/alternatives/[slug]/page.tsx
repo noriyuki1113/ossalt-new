@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ToolLogo } from "@/components/tool-logo";
 import { ForYouLink } from "@/components/for-you-link";
 import Link from "next/link";
 import { Ja } from "@/components/ja";
@@ -126,6 +127,7 @@ export default async function AlternativeDetailPage({
               {guide.picks.map((p) => (
                 <li key={p.tool}>
                   <span className="alt-picks__head">
+                    <ToolLogo githubUrl={getTool(p.tool)?.github_url ?? null} ownerType={getTool(p.tool)?.github_owner_type} name={getTool(p.tool)?.name ?? p.tool} size={28} />
                     <Link href={`/tools/${p.tool}/`} className="alt-picks__name">{getTool(p.tool)?.name ?? p.tool}</Link>
                     {relations[p.tool] && (
                       <a href="#relations" className={`rel-badge rel-badge--${relations[p.tool].relation}`}>{RELATION_LABELS[relations[p.tool].relation]}</a>

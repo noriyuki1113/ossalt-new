@@ -52,7 +52,7 @@ export function AlternativeDecisionPanel({
               return (
                 <li key={p.tool}>
                   <div className="decide__pick-head">
-                    {r && <ToolLogo githubUrl={r.tool.github_url} name={p.name} size={36} />}
+                    {r && <ToolLogo githubUrl={r.tool.github_url} ownerType={r.tool.github_owner_type} name={p.name} size={36} />}
                     <Link href={`/tools/${p.tool}/`}><strong>{p.name}</strong></Link>
                   </div>
                   <span>{p.fit}</span>
