@@ -2546,6 +2546,10 @@ details.more > summary {
 .license-verdict__reason { color: var(--ink-2); margin-top: 0.25rem !important; }
 /* ライセンスの注意（例外・条件）。比較・代替・推薦の表で、表示名の下に小さく出す */
 .license-caveat { display: block; margin-top: 0.25rem; line-height: 1.5; font-size: 0.75rem; }
+/* 長い注意は折りたたむ（スマホで表の行が縦に伸びないように）。開いたときはセルの幅で折り返す */
+.license-caveat--fold summary { cursor: pointer; color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
+.license-caveat--fold[open] summary { margin-bottom: 0.25rem; }
+.license-caveat--fold small { display: block; max-width: 28rem; }
 
 /* ---------- ランキング（人気・急成長・おすすめ） ---------- */
 .rank-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin: 1rem 0 1.25rem; }
