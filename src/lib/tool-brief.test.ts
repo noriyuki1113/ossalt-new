@@ -93,3 +93,10 @@ test("実データ：全ツールで要約が作れ、根拠のない項目が�
     assert.ok(b.links.some((l) => l.label === "GitHubのREADME"), t.id);
   }
 });
+
+test("根拠の最終コミット日は、ページの他の場所と同じ日本時間で出す", () => {
+  // 2026-12-17T18:28Z は日本時間では 2026/12/18
+  const b = buildToolBrief(tool({ last_commit: "2026-12-17T18:28:22Z", freshness_days: 0 }), undefined, none);
+  const basis = b.strengths.find((x) => /直近30日以内に更新/.test(x.text))?.basis ?? "";
+  assert.equal(basis, "最終コミット 2026/12/18");
+});
