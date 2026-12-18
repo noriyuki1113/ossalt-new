@@ -18,6 +18,7 @@
 import type { Tool } from "./tools.ts";
 import { toolRecord } from "./agent-format.ts";
 import { buildMaintenance, type MaintenanceBand } from "./maintenance.ts";
+import type { QuickStartMethod } from "./quick-start.ts";
 
 export const OPEN_DATA_REPO = "https://github.com/noriyuki1113/awesome-oss-alternatives-ja";
 
@@ -53,6 +54,11 @@ export type OpenTool = {
   ja_docs: "official" | "community" | null;
   /** true = Dockerでの導入方法を確認できた。null = 未確認 */
   docker: true | null;
+  /**
+   * すぐ試せる方法："compose"（利用者向けの Docker Compose ファイル、または README の Compose 手順）、
+   * "docker-run"（README の docker run 手順）、"helm"（Helm チャート）。リポジトリと README から自動で判定。null = 未確認・見つからない
+   */
+  quick_start: QuickStartMethod[] | null;
   stars: number | null;
   last_commit: string | null;
   releases_last_12_months: number | null;
@@ -95,6 +101,7 @@ export function openToolRecord(t: Tool, opts: { base: string; categoryName: stri
     ja_ui: r.ja_ui,
     ja_docs: r.ja_docs,
     docker: r.docker,
+    quick_start: t.quick_start?.length ? [...t.quick_start] : null,
     stars: r.stars,
     last_commit: r.last_commit,
     releases_last_12_months: r.releases_last_12_months,
@@ -144,6 +151,7 @@ export const CSV_COLUMNS = [
   "ja_ui",
   "ja_docs",
   "docker",
+  "quick_start",
   "stars",
   "last_commit",
   "releases_last_12_months",
@@ -159,12 +167,13 @@ function csvCell(v: unknown): string {
   return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-/** CSV（UTF-8・BOMなし・改行LF）。alternative_to は「|」区切り。null は空欄 */
+/** CSV（UTF-8・BOMなし・改行LF）。alternative_to・quick_start は「|」区切り。null は空欄 */
 export function openCsv(list: OpenTool[]): string {
   const rows = list.map((t) => {
     const row: Record<(typeof CSV_COLUMNS)[number], unknown> = {
       ...t,
       alternative_to: t.alternative_to.join("|"),
+      quick_start: t.quick_start?.join("|") ?? null,
       maintenance_score: t.maintenance.score,
       maintenance_label: t.maintenance.label,
     } as Record<(typeof CSV_COLUMNS)[number], unknown>;
@@ -227,10 +236,10 @@ export function openReadme(
     "| ファイル | 内容 |",
     "| --- | --- |",
     "| [data/tools.json](data/tools.json) | 全ツール（JSON） |",
-    "| [data/tools.csv](data/tools.csv) | 全ツール（CSV・UTF-8。代替対象は「\\|」区切り） |",
+    "| [data/tools.csv](data/tools.csv) | 全ツール（CSV・UTF-8。代替対象と quick_start は「\\|」区切り） |",
     "| [data/categories.json](data/categories.json) | カテゴリ |",
     "",
-    "主な項目：`description_ja`（日本語の説明）、`alternative_to`（代わりになるSaaS）、`license` と `license_osi_approved`（OSI承認なら true、ソース公開型なら false）、`ja_ui`（画面の日本語翻訳）、`ja_docs`（日本語のドキュメント）、`docker`（Dockerでの導入）、`stars`、`last_commit`、`scorecard`（OpenSSF Scorecard、0〜10）、`maintenance`（メンテナンス状況、0〜100）、`ossalt_url`（ossalt.jp のページ）。",
+    "主な項目：`description_ja`（日本語の説明）、`alternative_to`（代わりになるSaaS）、`license` と `license_osi_approved`（OSI承認なら true、ソース公開型なら false）、`ja_ui`（画面の日本語翻訳）、`ja_docs`（日本語のドキュメント）、`docker`（Dockerでの導入）、`quick_start`（すぐ試せる方法：`compose`・`docker-run`・`helm`。リポジトリと README から自動で判定）、`stars`、`last_commit`、`scorecard`（OpenSSF Scorecard、0〜10）、`maintenance`（メンテナンス状況、0〜100）、`ossalt_url`（ossalt.jp のページ）。",
     "",
     "`null`（CSVでは空欄）は「確認できていない」という意味で、「非対応」という意味ではありません。メンテナンス状況は、点数が出ないときに `label` で理由（集計中・アーカイブ済みなど）を示します。",
     "",

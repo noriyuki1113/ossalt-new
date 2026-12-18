@@ -5,7 +5,7 @@
  *   data-source/tools.json   … パイプラインの出力（正規化済みツールデータ）
  *   data-source/github.json  … （任意）GitHubメタデータの追加分
  *   ↓
- *   public/data/tools.json / categories.json / meta.json
+ *   public/data/tools.json / categories.json / meta.json / quick-start.json
  *
  * 使い方:
  *   node scripts/build-data.mjs
@@ -17,6 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { loadOverrides, sanitizeArchiveReason, sanitizeDevelopmentMove, sanitizeSourceMirror, MIRROR_UNRELIABLE_FIELDS } from "./overrides.mjs";
 import { appendHistory, jstDate, pruneHistory, starGain } from "./star-history-lib.mjs";
+import { sanitizeQuickstart } from "./quickstart-lib.mjs";
 
 const ROOT = process.cwd();
 const SRC = path.join(ROOT, "data-source");
@@ -246,6 +247,9 @@ const tools = raw.map((t) => {
     // README だけを見て決めたもので断定が強すぎるため出さない（未確認にする）
     ja_docs: t.ja_checked_at ? t.ja_docs ?? null : t.ja_docs === "official" ? "official" : null,
     ja_ui: t.ja_checked_at ? t.ja_ui ?? null : null,
+    // すぐ試せる（fetch-github-api.mjs の自動判定）。一覧でも使うため、方法の種類だけをここに入れる。
+    // README から抜き出した起動手順などの詳細は quick-start.json（ツールページだけが読む）に分ける
+    quick_start: sanitizeQuickstart(t.quickstart, t.quickstart_checked_at)?.methods ?? null,
     aliases: Array.isArray(t.aliases) ? t.aliases : [],
     also_competitors: [],
   };
@@ -460,6 +464,21 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, "tools.json"), JSON.stringify(tools, null, 1));
 fs.writeFileSync(path.join(OUT, "categories.json"), JSON.stringify(categories, null, 1));
 fs.writeFileSync(path.join(OUT, "meta.json"), JSON.stringify(meta, null, 1));
+
+// すぐ試せる：ツールページの「すぐ試すには」に出す詳細（README の起動手順・設定ファイルの場所）。
+// 一覧の画面がブラウザで読む tools.json を重くしないよう、別のファイルにする
+{
+  const outIds = new Set(tools.map((t) => t.id));
+  const qs = {};
+  for (const t of raw) {
+    const id = String(t.id ?? t.slug);
+    if (!outIds.has(id)) continue;
+    const q = sanitizeQuickstart(t.quickstart, t.quickstart_checked_at);
+    if (q) qs[id] = q;
+  }
+  const sorted = Object.fromEntries(Object.keys(qs).sort().map((k) => [k, qs[k]]));
+  fs.writeFileSync(path.join(OUT, "quick-start.json"), JSON.stringify(sorted, null, 1) + "\n");
+}
 
 // 為替レート（円換算表示用）。基準日つきでそのまま公開データに含める。
 const fx = readJson(path.join(SRC, "fx.json"), null);

@@ -75,7 +75,7 @@ test("add-tools refuses SPDX-only candidates and a subsequent refresh cannot rep
   const root = mkdtempSync(join(tmpdir(), "ossalt-license-test-"));
   try {
     for (const directory of ["scripts/candidates", "data-source", "public/data"]) mkdirSync(join(root, directory), { recursive: true });
-    for (const file of ["add-tools.mjs", "add-tools-gates.mjs", "overrides.mjs", "license-evidence.mjs", "fetch-github-api.mjs"]) {
+    for (const file of ["add-tools.mjs", "add-tools-gates.mjs", "overrides.mjs", "license-evidence.mjs", "fetch-github-api.mjs", "quickstart-lib.mjs"]) {
       copyFileSync(new URL(`./${file}`, import.meta.url), join(root, "scripts", file));
     }
     const put = (p, data) => writeFileSync(join(root, p), JSON.stringify(data));

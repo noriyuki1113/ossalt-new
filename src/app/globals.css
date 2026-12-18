@@ -2868,3 +2868,92 @@ details.more > summary {
     grid-row: 2;
   }
 }
+
+/* ===== すぐ試せる（Docker Compose・docker run・Helm） ===== */
+.qs-badge {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--midori);
+  background: var(--midori-soft);
+  color: var(--midori);
+  font-size: var(--step--1);
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+a.qs-badge:hover,
+a.qs-badge:focus-visible {
+  text-decoration: underline;
+}
+
+.qs-badge--static {
+  margin-right: 0.5rem;
+  vertical-align: 0.1em;
+}
+
+.qs-panel {
+  margin-top: 0;
+}
+
+.qs-files {
+  margin: 0 0 0.85rem;
+  padding-left: 1.1rem;
+  font-size: 0.875rem;
+}
+
+.qs-files code {
+  overflow-wrap: anywhere;
+}
+
+.qs-steps {
+  margin-bottom: 0.85rem;
+}
+
+.qs-steps__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.qs-steps__title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.qs-steps__code {
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  background: var(--paper-deep);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.qs-steps__src {
+  margin: 0.4rem 0 0;
+  font-size: 0.75rem;
+}
+
+.qs-note {
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.qs-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: -0.5rem 0 1rem;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}

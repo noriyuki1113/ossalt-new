@@ -11,6 +11,7 @@ import type { Requirement } from "./requirements";
 import type { Sponsor } from "./sponsors";
 import { buildComparePairs, classifyLicense, COMPARE_TOP_N, type ComparePair, type LicenseClass } from "./compare";
 import { listCompareGuideSlugs } from "./compare-guides";
+import type { QuickStart } from "./quick-start";
 
 /**
  * JSONデータの読み込み（サーバー専用）
@@ -63,6 +64,16 @@ export function getMeta(): DataMeta {
 
 export function getTool(id: string): Tool | undefined {
   return getTools().find((t) => t.id === id);
+}
+
+/**
+ * すぐ試せる方法と README の起動手順（public/data/quick-start.json）。無ければ null。
+ * 手順は README の文字列をそのまま抜き出したもの（scripts/quickstart-lib.mjs）。
+ */
+export function getQuickStart(id: string): QuickStart | null {
+  const all = readJson<Record<string, QuickStart>>("quick-start.json", {});
+  const q = all[id];
+  return q && Array.isArray(q.methods) && q.methods.length ? q : null;
 }
 
 export function getCompetitors(): CompetitorGroup[] {
