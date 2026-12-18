@@ -63,10 +63,13 @@ const STRENGTH_DESCRIPTIONS: Record<Strength, string> = {
 
 const topPct = (rank: number, total: number) => Math.max(1, Math.ceil((rank / total) * 100));
 
+/** ページの他の場所（tools.ts の formatDate）と同じく、日本時間の「YYYY/MM/DD」で表す */
 function fmtDate(iso: string | null | undefined): string {
   if (!iso) return "不明";
   const d = new Date(iso);
-  return Number.isFinite(d.getTime()) ? `${d.getUTCFullYear()}/${d.getUTCMonth() + 1}/${d.getUTCDate()}` : "不明";
+  return Number.isFinite(d.getTime())
+    ? new Intl.DateTimeFormat("ja-JP", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Asia/Tokyo" }).format(d)
+    : "不明";
 }
 
 export function buildToolBrief(tool: Tool, diag: ToolDiagnosisMeta | undefined, standing: Standing): ToolBrief {
