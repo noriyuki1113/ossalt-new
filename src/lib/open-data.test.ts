@@ -64,6 +64,7 @@ test("README：Markdownの記号をエスケープ、ソース公開型の表示
   assert.ok(md.includes("## その他"));
   assert.ok(md.includes("最終更新：2026-12-18"));
   assert.ok(md.includes("CC BY 4.0"));
+  assert.ok(md.includes("[LICENSE](LICENSE)"));
 });
 
 test("README：各カテゴリの中はスターの多い順", () => {

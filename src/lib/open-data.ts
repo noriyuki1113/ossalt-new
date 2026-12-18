@@ -247,7 +247,7 @@ export function openReadme(
   out.push(
     "## ライセンス",
     "",
-    `この一覧（README.md）と data/ のファイルは、[${OPEN_DATA_LICENSE.name}](${OPEN_DATA_LICENSE.url}) で公開しています。出典を示せば、商用を含めて自由に使えます。出典は「${OPEN_DATA_ATTRIBUTION}」のように示してください。`,
+    `この一覧（README.md）と data/ のファイルは、[${OPEN_DATA_LICENSE.name}](${OPEN_DATA_LICENSE.url}) で公開しています（[LICENSE](LICENSE)）。出典を示せば、商用を含めて自由に使えます。出典は「${OPEN_DATA_ATTRIBUTION}」のように示してください。`,
     "",
     "- 更新用のスクリプト（.github/ 以下）は MIT ライセンスです（[LICENSE-CODE](LICENSE-CODE)）。",
     "- 各ソフトウェアの名前・ロゴは、それぞれのプロジェクトのものです。各ソフトウェアのライセンスは、このデータのライセンスとは別で、一覧の表示のとおりです。",
