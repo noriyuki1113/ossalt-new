@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { API_BASE, BASE } from "@/lib/agent-data";
 import { getMeta } from "@/lib/data";
+import { OPEN_DATA_ATTRIBUTION, OPEN_DATA_LICENSE, OPEN_DATA_REPO } from "@/lib/open-data";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -22,6 +23,9 @@ const ENDPOINTS: Array<[string, string]> = [
   [`${BASE}/md/tools/n8n.md`, "ツールのMarkdown版（例：n8n）"],
   [`${BASE}/md/alternatives/notion.md`, "代替ページのMarkdown版（例：Notion）"],
   [`${BASE}/llms.txt`, "AI向けのサイトの案内（llms.txt）"],
+  [`${API_BASE}/open-data/tools.json`, "オープンデータ：全ツール（JSON、CC BY 4.0）"],
+  [`${API_BASE}/open-data/tools.csv`, "オープンデータ：全ツール（CSV、CC BY 4.0）"],
+  [`${API_BASE}/open-data/categories.json`, "オープンデータ：カテゴリ（JSON、CC BY 4.0）"],
 ];
 
 export default function ApiPage() {
@@ -63,6 +67,24 @@ export default function ApiPage() {
           <p className="muted" style={{ fontSize: "0.8125rem" }}>
             {"ツールのページ（/tools/<id>/）と代替のページ（/alternatives/<slug>/）は、HTMLの中で対応するMarkdown版を案内しています（<link rel=\"alternate\" type=\"text/markdown\">）。"}
           </p>
+        </section>
+
+        <section className="section">
+          <h2 className="h3">オープンデータ（CC BY 4.0）</h2>
+          <div className="prose">
+            <p>
+              全ツールの名前・日本語の説明・カテゴリ・代わりになるSaaS・ライセンス・日本語対応・Docker・スター・メンテナンス状況などを、JSONとCSVにまとめて
+              <a href={OPEN_DATA_LICENSE.url}>{OPEN_DATA_LICENSE.name}</a>
+              で公開しています。出典を示せば、商用を含めて自由に使えます。カテゴリ別の一覧と同じデータは、GitHubのリポジトリ
+              <a href={OPEN_DATA_REPO}>{OPEN_DATA_REPO.replace("https://github.com/", "")}</a>
+              でも毎日更新しています。
+            </p>
+            <ul>
+              <li>{`出典は「${OPEN_DATA_ATTRIBUTION}」のように示してください。`}</li>
+              <li>各ソフトウェアのライセンスは、このデータのライセンスとは別です。</li>
+              <li>オープンデータに含まれないもの（解説・比較などの記事、各プロジェクトがGitHubに書いた英語の説明）は、下の利用条件のとおりです。</li>
+            </ul>
+          </div>
         </section>
 
         <section className="section">
