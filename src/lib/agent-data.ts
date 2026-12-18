@@ -11,6 +11,7 @@
  *   /md/tools/<id>.md               … ツールのMarkdown版
  *   /md/alternatives/<slug>.md      … 代替ページのMarkdown版
  *   /md/compare/<a>-vs-<b>.md       … 比較のまとめのMarkdown版（手書きのまとめがある組のみ）
+ *   /api/v1/open-data/*             … オープンデータ（CC BY 4.0。src/lib/open-data.ts）
  *
  * 整形は src/lib/agent-format.ts（テスト付き）。
  */
@@ -22,6 +23,7 @@ import { getToolGuide } from "./tool-guides";
 import { buildToolFaq } from "./tool-faq";
 import { SITE } from "./site";
 import { API_VERSION, alternativeMarkdown, toolMarkdown, toolRecord, toolSummary, type ToolRecord } from "./agent-format";
+import { openCsv, openEnvelope, openReadme, openToolRecord, sortOpenTools } from "./open-data";
 import type { Tool } from "./tools";
 
 export const BASE = SITE.url.replace(/\/$/, "");
@@ -149,4 +151,37 @@ export function compareMd(slug: string): string | null {
     "---",
     `ossalt.jp 編集部のまとめ（${guide.updated}）。機能や提供条件は変わることがあるため、導入前に公式の情報を確認してください。`,
   ].join("\n") + "\n";
+}
+
+// ---- オープンデータ（CC BY 4.0） ----
+
+function openTools() {
+  return sortOpenTools(
+    getActiveTools().map((t) => openToolRecord(t, { base: BASE, categoryName: getCategory(t.category)?.nameJa ?? null })),
+  );
+}
+
+export function openDataTools() {
+  const tools = openTools();
+  return { ...openEnvelope({ base: BASE, builtAt: builtAt() }), count: tools.length, tools };
+}
+
+export function openDataCategories() {
+  const tools = getActiveTools();
+  const categories = getCategories().map((c) => ({
+    slug: c.slug,
+    name_ja: c.nameJa,
+    description_ja: c.ledeJa,
+    count: tools.filter((t) => t.category === c.slug).length,
+    ossalt_url: `${BASE}/categories/${c.slug}/`,
+  }));
+  return { ...openEnvelope({ base: BASE, builtAt: builtAt() }), count: categories.length, categories };
+}
+
+export function openDataCsv(): string {
+  return openCsv(openTools());
+}
+
+export function openDataReadme(): string {
+  return openReadme(openTools(), getCategories(), { base: BASE, builtAt: builtAt() });
 }
