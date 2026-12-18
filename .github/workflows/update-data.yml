@@ -42,7 +42,9 @@ jobs:
       # ・DATA_FETCH_TOKEN（PAT・上限5,000リクエスト/時）があれば 1（全件一括）
       # ・無ければ ceil(ツール数×約8リクエスト÷900) で日またぎ分割
       #   （Docker判定の追加で約6→約8。Docker判定は30日に1回だけ取り直す。
-      #    PR・Issueの動きの取得は7日に1回・1リクエストで、平均では約8の内に収まる）
+      #    PR・Issueの動きの取得は7日に1回・1リクエストで、平均では約8の内に収まる。
+      #    「すぐ試せる」の判定は Docker判定と同じファイル一覧・README を使う。まだ判定していない
+      #    ツールの初回分は、残りリクエストが300を切ったら翌日以降に回す）
       #   例: 388件→4、700件→7、1000件→9 と自動で増える
       - name: シャード数の自動計算
         id: shard
@@ -89,7 +91,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data-source/tools.json data-source/star-history.json public/data/tools.json public/data/meta.json public/data/categories.json public/data/osswatch-signals.json data-source/compare-published.json data-source/redirects.json public/_redirects ops/cloudflare/ossalt-legacy-bulk-redirects.csv public/compare
+          git add data-source/tools.json data-source/star-history.json public/data/tools.json public/data/meta.json public/data/categories.json public/data/osswatch-signals.json public/data/quick-start.json data-source/compare-published.json data-source/redirects.json public/_redirects ops/cloudflare/ossalt-legacy-bulk-redirects.csv public/compare
           # 取り込みの成否・最終試行・最終成功（/changes/ が表示する）。失敗時も書かれる
           if [ -f public/data/osswatch-status.json ]; then git add public/data/osswatch-status.json; fi
           if git diff --cached --quiet; then

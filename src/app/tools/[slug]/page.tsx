@@ -19,7 +19,9 @@ import {
   KeyFacts,
   SpecTable,
 } from "@/components/tool-views";
-import { getActiveTools, getCompetitor, getIndexedComparePairsForTool, getMeta, getRequirement, getTool, getTools } from "@/lib/data";
+import { getActiveTools, getCompetitor, getIndexedComparePairsForTool, getMeta, getQuickStart, getRequirement, getTool, getTools } from "@/lib/data";
+import { QuickStartBadge, QuickStartPanel } from "@/components/quick-start-panel";
+import { quickStartMethodsLabel } from "@/lib/quick-start";
 import { RequirementPanel } from "@/components/requirement-panel";
 import { getBlogPosts } from "@/lib/blog";
 import { getCategory } from "@/lib/categories";
@@ -96,6 +98,8 @@ export default async function ToolDetailPage({
   const vps = vpsPlacementFor(tool);
   // 公式の資料に数値があるときだけ（推測で埋めない）
   const requirement = vps.show ? getRequirement(tool.id) : null;
+  // すぐ試せる方法（リポジトリの Compose・Helm と README の起動手順。自動で抜き出したもの）
+  const quickStart = getQuickStart(tool.id);
   // Cost Lab への導線も、サーバーで動かすツールにだけ出す（パソコンのアプリはサーバー代の比較にならない）
   const costLabHref =
     vps.show && competitorSlug ? `/cost-lab/?${toCostLabParams(competitorSlug, tool.id)}` : null;
@@ -177,6 +181,13 @@ export default async function ToolDetailPage({
               {isSourceAvailable(tool.license) ? `${competitor} の代替（ソース公開型のライセンス。OSI承認のオープンソースではありません）。` : `${competitor} のオープンソース代替。`}
               {tool.description_ja ? ` ${tool.description_ja}` : ""}
             </p>
+
+            {quickStart && (
+              <p className="qs-hero">
+                <QuickStartBadge />
+                <span>{`${quickStartMethodsLabel(quickStart.methods)} で試せます（リポジトリと README から自動で確認）`}</span>
+              </p>
+            )}
 
             <div className="hero__actions" style={{ marginBottom: "1.25rem" }}>
               <a className="btn btn--primary" href={tool.url} rel="noopener" data-ph-link="official" data-ph-slug={tool.id}>
@@ -326,6 +337,7 @@ export default async function ToolDetailPage({
                   <li><a href="#about">{`${tool.name}とは`}</a></li>
                   <li><a href="#health">健全度スコア</a></li>
                   <li><a href="#maintenance">メンテナンス状況</a></li>
+                  {quickStart && <li><a href="#quickstart">すぐ試すには</a></li>}
                   <li><a href="#spec">スペック</a></li>
                   <li><a href="#faq">よくある質問</a></li>
                   <li><a href="#security">セキュリティ</a></li>
@@ -380,6 +392,15 @@ export default async function ToolDetailPage({
                 asOf={tool.github_checked_at ? formatDate(tool.github_checked_at) : null}
               />
             </section>
+
+            {quickStart && (
+              <QuickStartPanel
+                name={tool.name}
+                githubUrl={tool.github_url}
+                q={quickStart}
+                asOf={quickStart.checked_at ? formatDate(quickStart.checked_at) : null}
+              />
+            )}
 
             <section id="spec">
               <h2 className="h3">スペック</h2>

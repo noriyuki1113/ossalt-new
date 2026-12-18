@@ -12,7 +12,7 @@ const tool = {
   also_competitors: ["Evernote"], license: "BUSL 1.1", ja_ui: true, ja_docs: "none", docker_available: true,
   stars_num: 1200, last_commit: "2026-09-30T00:00:00Z", freshness_days: 2, github_archived: false,
   scorecard_score: 6.5, scorecard_date: "2026-11-30", releases_12mo: 4, latest_release_at: "2026-09-01T00:00:00Z",
-  contributors_num: 12, health_score: 123.4, activity: null,
+  contributors_num: 12, health_score: 123.4, activity: null, quick_start: ["compose", "helm"],
 } as unknown as Tool;
 
 const r = openToolRecord(tool, { base, categoryName: "ノート・ドキュメント" });
@@ -31,6 +31,7 @@ test("項目の値：未確認は null、URL、メンテナンス状況", () => 
   assert.equal(r.ja_ui, true);
   assert.equal(r.ja_docs, null);
   assert.equal(r.docker, true);
+  assert.deepEqual(r.quick_start, ["compose", "helm"]);
   assert.equal(r.scorecard, 6.5);
   assert.equal(r.contributors, 12);
   assert.deepEqual(r.maintenance, { score: null, band: null, label: "集計中" });
@@ -42,6 +43,7 @@ test("CSV：見出し、引用符とカンマのエスケープ、null は空欄
   assert.equal(head, CSV_COLUMNS.join(","));
   assert.ok(row.startsWith('x,X,"ノートを書く, ""共有""する。",note-docs,ノート・ドキュメント,Notion|Evernote,'));
   assert.ok(row.endsWith(",集計中"));
+  assert.ok(row.includes(",true,compose|helm,1200,")); // docker, quick_start（「|」区切り）, stars
   assert.ok(row.includes(",,集計中")); // maintenance_score が空欄
   assert.ok(csv.endsWith("\n"));
 });
@@ -72,4 +74,14 @@ test("README：各カテゴリの中はスターの多い順", () => {
   const b = { ...r, id: "b", name: "B", stars: 300 };
   const md = openReadme([a, b], [{ slug: "note-docs", nameJa: "ノート", ledeJa: "" }], { base, builtAt: "2026-12-18" });
   assert.ok(md.indexOf("[B](") < md.indexOf("[A]("));
+});
+
+test("すぐ試せる方法：未確認・空は null", () => {
+  const none = openToolRecord({ ...tool, quick_start: null } as unknown as Tool, { base, categoryName: null });
+  assert.equal(none.quick_start, null);
+  const empty = openToolRecord({ ...tool, quick_start: [] } as unknown as Tool, { base, categoryName: null });
+  assert.equal(empty.quick_start, null);
+  const missing = openToolRecord({ ...tool, quick_start: undefined } as unknown as Tool, { base, categoryName: null });
+  assert.equal(missing.quick_start, null);
+  assert.ok(openCsv([none]).trimEnd().split("\n")[1].includes(",true,,1200,"));
 });

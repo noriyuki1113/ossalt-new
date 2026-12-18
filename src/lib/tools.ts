@@ -7,6 +7,7 @@
 
 import { archivedSecurityText, type ArchiveReason } from "./archive-reason.ts";
 import { licenseDisplay } from "./compare.ts";
+import type { QuickStartMethod } from "./quick-start.ts";
 
 export type LanguageShare = { name: string; pct: number; color: string };
 
@@ -86,6 +87,11 @@ export type Tool = {
   } | null;
 
   docker_available: boolean | null;
+  /**
+   * すぐ試せる方法（リポジトリに利用者向けの Docker Compose・Helm チャートがあるか、README に docker run などの起動手順があるか）。
+   * 未取得は null。詳しい手順は public/data/quick-start.json（src/lib/quick-start.ts）
+   */
+  quick_start?: QuickStartMethod[] | null;
   github_archived: boolean;
   /** GitHub の持ち主が個人か組織か（未取得は null。古いデータには無い） */
   github_owner_type?: "User" | "Organization" | null;

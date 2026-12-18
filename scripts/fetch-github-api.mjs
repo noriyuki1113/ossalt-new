@@ -8,7 +8,7 @@
  *   scorecard_score / scorecard_date / scorecard_checks /
  *   security_md / dependabot_configured / latest_release_at /
  *   releases_12mo / advisories_count / docker_available / ja_docs / ja_ui /
- *   activity（直近90日のPR・Issueの動き）
+ *   activity（直近90日のPR・Issueの動き） / quickstart（すぐ試せる：Compose・Helm・READMEの起動手順）
  *
  * セキュリティ関連の項目（2026-09-25追加）:
  *   - scorecard_*: OpenSSF Scorecard（api.securityscorecards.dev）。
@@ -52,6 +52,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { detectQuickstart } from "./quickstart-lib.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const TOOLS_PATH = path.join(ROOT, "data-source", "tools.json");
@@ -93,6 +94,9 @@ function parseRepo(url) {
   return { owner, repo, slug: `${owner}/${repo}` };
 }
 
+/** 最後の応答で分かった、残りのリクエスト数（x-ratelimit-remaining）。まだ分からなければ null */
+let rateRemaining = null;
+
 /** レート制限に当たったらリセット時刻まで待って1回だけ再試行する。 */
 /**
  * fetch() 自体にタイムアウトが無いと、接続が応答を返さないケースで
@@ -122,6 +126,8 @@ async function ghFetch(url) {
       }
       return null;
     }
+    const remaining = Number(res.headers.get("x-ratelimit-remaining"));
+    if (res.headers.get("x-ratelimit-remaining") != null && Number.isFinite(remaining)) rateRemaining = remaining;
     if (res.status === 200) return res;
     if (res.status === 404) return res;
     if (res.status === 403 || res.status === 429) {
@@ -245,7 +251,13 @@ async function checkFileExists(base, filePath) {
  * API呼び出しが失敗した場合は checked:false とし、既存の判定を変えない。
  */
 const DOCKER_RECHECK_DAYS = 30;
-const REPO_SIGNAL_KEYS = new Set(["docker_available", "ja_docs", "ja_ui"]);
+const REPO_SIGNAL_KEYS = new Set(["docker_available", "ja_docs", "ja_ui", "quickstart"]);
+/**
+ * 「すぐ試せる」（quickstart）を追加した直後は、Docker・日本語の判定がまだ新しいツールでも、
+ * まだ quickstart を調べていなければ取り直す（2リクエスト）。その日の上限を食い尽くさないよう、
+ * 残りのリクエスト数がこれを下回ったら、その日は取り直さず次の担当日に回す
+ */
+const QUICKSTART_BACKFILL_MIN_REMAINING = 300;
 const DOCKER_FILE_RE = /^(dockerfile(\..+)?|.+\.dockerfile|(docker-)?compose(\.[\w-]+)?\.ya?ml)$/i;
 // テスト・例示・CI・開発環境用のDockerfileは「利用者向けの配布」ではないので除外する
 const DOCKER_EXCLUDE_DIR_RE =
@@ -338,15 +350,19 @@ export function detectJapanese({ paths = [], readme = "" }) {
 }
 
 /**
- * リポジトリのファイル一覧と README から、Docker対応・日本語対応をまとめて判定する。
- * どちらも頻繁には変わらないため、前回から DOCKER_RECHECK_DAYS 日以内なら取り直さない。
- * 戻り値: { checked: boolean, docker: true|null, jaDocs: "official"|null, jaUi: true|null }
+ * リポジトリのファイル一覧と README から、Docker対応・日本語対応・すぐ試せる（quickstart）をまとめて判定する。
+ * どれも頻繁には変わらないため、前回から DOCKER_RECHECK_DAYS 日以内なら取り直さない。
+ * 戻り値: { checked: boolean, docker: true|null, jaDocs: "official"|null, jaUi: true|null, quickstart }
  * API呼び出しが失敗した場合は checked:false とし、既存の判定を変えない。
  */
 async function fetchRepoSignals(base, branch, tool) {
-  const skip = { checked: false, docker: null, jaDocs: null, jaUi: null };
+  const skip = { checked: false, docker: null, jaDocs: null, jaUi: null, quickstart: null };
   const fresh = (iso) => iso && Date.now() - Date.parse(iso) < DOCKER_RECHECK_DAYS * 86400000;
-  if (fresh(tool.docker_checked_at) && fresh(tool.ja_checked_at)) return skip;
+  if (fresh(tool.docker_checked_at) && fresh(tool.ja_checked_at)) {
+    if (fresh(tool.quickstart_checked_at)) return skip;
+    // quickstart だけが未取得（追加直後）。上限に余裕のあるときだけ取り直す
+    if (rateRemaining != null && rateRemaining < QUICKSTART_BACKFILL_MIN_REMAINING) return skip;
+  }
 
   const treeRes = await ghFetch(`${base}/git/trees/${encodeURIComponent(branch)}?recursive=1`);
   if (!treeRes || !treeRes.ok) return skip;
@@ -357,21 +373,27 @@ async function fetchRepoSignals(base, branch, tool) {
   let docker = detectDocker({ paths }) ? true : null;
   let ja = detectJapanese({ paths });
 
-  // ファイルだけで決まらなかった項目は README も見る。
-  // README は種類（.md / .rst / 拡張子なし）を問わず readme API で本文を取る
-  if (!docker || !ja.docs) {
-    const readmeRes = await ghFetch(`${base}/readme`);
-    if (!readmeRes) return skip;
-    if (readmeRes.status !== 404) {
-      if (!readmeRes.ok) return skip;
-      const body = await readmeRes.json().catch(() => null);
-      const readme =
-        body?.content && body.encoding === "base64" ? Buffer.from(body.content, "base64").toString("utf8") : "";
-      if (!docker && detectDocker({ readme })) docker = true;
-      if (!ja.docs) ja = { ...ja, docs: detectJapanese({ readme }).docs };
-    }
+  // README は種類（.md / .rst / 拡張子なし）を問わず readme API で本文を取る。
+  // すぐ試せる（README の起動手順）の判定に毎回使う
+  let readme = "";
+  let readmePath = null;
+  const readmeRes = await ghFetch(`${base}/readme`);
+  if (!readmeRes) return skip;
+  if (readmeRes.status !== 404) {
+    if (!readmeRes.ok) return skip;
+    const body = await readmeRes.json().catch(() => null);
+    readme = body?.content && body.encoding === "base64" ? Buffer.from(body.content, "base64").toString("utf8") : "";
+    readmePath = typeof body?.path === "string" ? body.path : null;
   }
-  return { checked: true, docker, jaDocs: ja.docs ? "official" : null, jaUi: ja.ui ? true : null };
+  // ファイルだけで決まらなかった項目は README も見る
+  if (!docker && detectDocker({ readme })) docker = true;
+  if (!ja.docs) ja = { ...ja, docs: detectJapanese({ readme }).docs };
+
+  const qs = detectQuickstart({ paths, readme, readmePath });
+  // Compose ファイルや README の起動手順があれば、Docker対応でもある
+  if (!docker && (qs.compose || qs.steps?.kind === "compose" || qs.steps?.kind === "docker-run")) docker = true;
+  const quickstart = qs.compose || qs.helm || qs.steps ? qs : null;
+  return { checked: true, docker, jaDocs: ja.docs ? "official" : null, jaUi: ja.ui ? true : null, quickstart };
 }
 
 /**
@@ -581,6 +603,8 @@ async function fetchOne(slug, tool) {
             ja_docs: signals.jaDocs,
             ja_ui: signals.jaUi,
             ja_checked_at: new Date().toISOString(),
+            quickstart: signals.quickstart,
+            quickstart_checked_at: new Date().toISOString(),
           }
         : {}),
       // 取得できたときだけ入れる（7日以内に取得済み・失敗のときは前回の値のまま）
@@ -651,7 +675,7 @@ async function main() {
         // API が null を返した項目は、既に入っている値を消さない。
         // 「未取得を補完する」スクリプトなので、取得できなかったことを理由に既知の値を捨てない。
         for (const [k, v] of Object.entries(res.data)) {
-          // docker_available / ja_docs / ja_ui の null は「判定した結果、痕跡が無かった（未確認）」
+          // docker_available / ja_docs / ja_ui / quickstart の null は「判定した結果、痕跡が無かった（未確認）」
           // なので、旧データの値（誤った false や、README だけで決めた "none" を含む）を残さず上書きする。
           if (v === null && tool[k] != null && !REPO_SIGNAL_KEYS.has(k)) continue;
           tool[k] = v;
