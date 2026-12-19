@@ -1,8 +1,8 @@
 ---
-updated: "2026-10-06"
+updated: "2026-12-19"
 ---
 
-AIのツールは数が多く、このカテゴリには35件を掲載しています。まず、目的ごとに見ていきましょう。
+AIのツールは数が多いので、まず目的ごとに見ていきましょう。
 
 - **AIモデルを手元で動かす**：[Ollama](/tools/ollama/)や[llama.cpp](/tools/llama-cpp/)が代表的です。画面から使いたいなら、デスクトップアプリの[Jan](/tools/jan/)があります。たくさんの人に提供する用途には[vLLM](/tools/vllm/)が向いています。
 - **ChatGPTのようなチャット画面**：[Open WebUI](/tools/open-webui/)、[LibreChat](/tools/librechat/)、[LobeChat](/tools/lobechat/)が候補です。
