@@ -53,6 +53,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { detectQuickstart } from "./quickstart-lib.mjs";
+import { detectJapanese, JA_DETECTOR_VERSION } from "./japanese-lib.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const TOOLS_PATH = path.join(ROOT, "data-source", "tools.json");
@@ -251,7 +252,7 @@ async function checkFileExists(base, filePath) {
  * API呼び出しが失敗した場合は checked:false とし、既存の判定を変えない。
  */
 const DOCKER_RECHECK_DAYS = 30;
-const REPO_SIGNAL_KEYS = new Set(["docker_available", "ja_docs", "ja_ui", "quickstart"]);
+const REPO_SIGNAL_KEYS = new Set(["docker_available", "ja_docs", "ja_ui", "ja_ui_file", "ja_docs_file", "quickstart"]);
 /**
  * 「すぐ試せる」（quickstart）を追加した直後は、Docker・日本語の判定がまだ新しいツールでも、
  * まだ quickstart を調べていなければ取り直す（2リクエスト）。その日の上限を食い尽くさないよう、
@@ -292,75 +293,23 @@ export function detectDocker({ paths = [], readme = "" }) {
   return null;
 }
 
-/**
- * 日本語対応の自動判定（2026-09-26追加）。Docker判定と同じファイル一覧・README を使う。
- *
- *   ja_docs = "official": 日本語の README / ドキュメントがリポジトリ内にある
- *     - README.ja.md・README_JP.md など日本語版 README
- *     - docs/ja/・i18n/ja/docusaurus-plugin-content-docs/ など、ドキュメント用フォルダ内の日本語版
- *     - メインの README に日本語版への言語切り替えリンクがある
- *   ja_ui = true: 画面の日本語翻訳ファイルがある
- *     - locales/ja.json・i18n/ja/…・values-ja/strings.xml・messages_ja.properties など
- *
- * 見つからなければどちらも null（未確認）。「英語のみ」「日本語非対応」とは断定しない。
- * 公式サイト側だけに日本語版がある、翻訳を別リポジトリ（Crowdin 等）で管理している、
- * といったケースがあるため。「翻訳ファイルがある」は「全画面が翻訳済み」を意味しないので、
- * 表示では「日本語の翻訳あり」と書き、「完全対応」とは書かない。
- */
-const JA_SEG = "(ja|jp|ja[-_]jp)";
-const JA_README_RE = new RegExp(`^readme[._-]${JA_SEG}\\.(md|markdown|rst|txt|adoc)$`, "i");
-const JA_DIR_RE = new RegExp(`^(values-)?${JA_SEG}$`, "i");
-const JA_FILE_RE = new RegExp(
-  `(^|[._-])${JA_SEG}\\.(json|ya?ml|po|mo|properties|xlf|xliff|arb|ts|js|mjs|resx|toml|ftl|ini|php|strings|xml|lang)$`,
-  "i"
-);
-const JA_DOC_DIR_RE = /^(docs?|documentation|website|site|guide|manual|docusaurus-plugin-content-docs)$/i;
-const JA_UI_DIR_RE = /^(locales?|i18n|l10n|lang|langs|languages|translations?|messages|res|intl|po)$/i;
-// 依存ライブラリをそのまま同梱したもの（日付ライブラリの ja.js 等）は数えない
-const JA_EXCLUDE_DIR_RE = /^(pdfjs[\w-]*|node_modules|vendor|third[_-]?party|external|deps|tests?|e2e|fixtures?|examples?)$/i;
-const JA_LINK_RE =
-  /\[\s*(日本語|Japanese)\s*\]\([^)]+\)|<a [^>]*>\s*(日本語|Japanese)\s*<\/a>|readme[._-](ja|jp|ja[-_]jp)\.md/i;
-
-export function detectJapanese({ paths = [], readme = "" }) {
-  let docs = null;
-  let ui = null;
-  for (const p of paths) {
-    const parts = p.split("/");
-    const name = parts[parts.length - 1];
-    const dirs = parts.slice(0, -1);
-    if (dirs.some((d) => JA_EXCLUDE_DIR_RE.test(d))) continue;
-
-    if (!docs && JA_README_RE.test(name)) docs = p;
-    const jaDirIdx = dirs.findIndex((d) => JA_DIR_RE.test(d));
-    const isJaFile = JA_FILE_RE.test(name);
-    if (jaDirIdx === -1 && !isJaFile) continue;
-
-    // 日本語のフォルダ・ファイルが、ドキュメント用か画面用かを、上位のフォルダ名で見分ける
-    const above = jaDirIdx === -1 ? dirs : dirs.slice(0, jaDirIdx);
-    const isDoc = above.some((d) => JA_DOC_DIR_RE.test(d)) || /\.(md|mdx|rst|adoc)$/i.test(name);
-    if (isDoc) {
-      if (!docs && /\.(md|mdx|rst|adoc|html?|txt)$/i.test(name)) docs = p;
-    } else if (!ui && (above.some((d) => JA_UI_DIR_RE.test(d)) || /^values-/i.test(dirs[jaDirIdx] ?? "") || isJaFile)) {
-      ui = p;
-    }
-    if (docs && ui) break;
-  }
-  if (!docs && readme && JA_LINK_RE.test(readme)) docs = "README内の日本語版リンク";
-  return { docs, ui };
-}
+// 日本語対応の判定は japanese-lib.mjs（根拠ファイルの記録・誤検出の除外を含む）。
+// 以前ここにあった detectJapanese を読み込むテスト・スクリプトのため、ここからも出す
+export { detectJapanese };
 
 /**
  * リポジトリのファイル一覧と README から、Docker対応・日本語対応・すぐ試せる（quickstart）をまとめて判定する。
  * どれも頻繁には変わらないため、前回から DOCKER_RECHECK_DAYS 日以内なら取り直さない。
- * 戻り値: { checked: boolean, docker: true|null, jaDocs: "official"|null, jaUi: true|null, quickstart }
+ * 戻り値: { checked: boolean, docker: true|null, jaDocs: "official"|null, jaUi: true|null, jaDocsFile, jaUiFile, quickstart }
  * API呼び出しが失敗した場合は checked:false とし、既存の判定を変えない。
  */
 async function fetchRepoSignals(base, branch, tool) {
-  const skip = { checked: false, docker: null, jaDocs: null, jaUi: null, quickstart: null };
+  const skip = { checked: false, docker: null, jaDocs: null, jaUi: null, jaDocsFile: null, jaUiFile: null, quickstart: null };
   const fresh = (iso) => iso && Date.now() - Date.parse(iso) < DOCKER_RECHECK_DAYS * 86400000;
   if (fresh(tool.docker_checked_at) && fresh(tool.ja_checked_at)) {
-    if (fresh(tool.quickstart_checked_at)) return skip;
-    // quickstart だけが未取得（追加直後）。上限に余裕のあるときだけ取り直す
+    // 日本語の判定方法を改めた（根拠ファイルの記録・誤検出の除外）ものは、新しい方法で取り直す
+    if (fresh(tool.quickstart_checked_at) && tool.ja_detector === JA_DETECTOR_VERSION) return skip;
+    // quickstart か新しい日本語判定だけが未取得。上限に余裕のあるときだけ取り直す
     if (rateRemaining != null && rateRemaining < QUICKSTART_BACKFILL_MIN_REMAINING) return skip;
   }
 
@@ -388,12 +337,21 @@ async function fetchRepoSignals(base, branch, tool) {
   // ファイルだけで決まらなかった項目は README も見る
   if (!docker && detectDocker({ readme })) docker = true;
   if (!ja.docs) ja = { ...ja, docs: detectJapanese({ readme }).docs };
+  // 根拠：README の中の日本語版リンクで判定したときは "README"、それ以外はファイルのパス
 
   const qs = detectQuickstart({ paths, readme, readmePath });
   // Compose ファイルや README の起動手順があれば、Docker対応でもある
   if (!docker && (qs.compose || qs.steps?.kind === "compose" || qs.steps?.kind === "docker-run")) docker = true;
   const quickstart = qs.compose || qs.helm || qs.steps ? qs : null;
-  return { checked: true, docker, jaDocs: ja.docs ? "official" : null, jaUi: ja.ui ? true : null, quickstart };
+  return {
+    checked: true,
+    docker,
+    jaDocs: ja.docs ? "official" : null,
+    jaUi: ja.ui ? true : null,
+    jaDocsFile: ja.docs ?? null,
+    jaUiFile: ja.ui ?? null,
+    quickstart,
+  };
 }
 
 /**
@@ -603,6 +561,10 @@ async function fetchOne(slug, tool) {
             ja_docs: signals.jaDocs,
             ja_ui: signals.jaUi,
             ja_checked_at: new Date().toISOString(),
+            // 判定の根拠（ツールページで GitHub のファイルへリンクする）と、判定方法の版
+            ja_ui_file: signals.jaUiFile,
+            ja_docs_file: signals.jaDocsFile,
+            ja_detector: JA_DETECTOR_VERSION,
             quickstart: signals.quickstart,
             quickstart_checked_at: new Date().toISOString(),
           }
@@ -675,7 +637,7 @@ async function main() {
         // API が null を返した項目は、既に入っている値を消さない。
         // 「未取得を補完する」スクリプトなので、取得できなかったことを理由に既知の値を捨てない。
         for (const [k, v] of Object.entries(res.data)) {
-          // docker_available / ja_docs / ja_ui / quickstart の null は「判定した結果、痕跡が無かった（未確認）」
+          // docker_available / ja_docs / ja_ui（と根拠のファイル） / quickstart の null は「判定した結果、痕跡が無かった（未確認）」
           // なので、旧データの値（誤った false や、README だけで決めた "none" を含む）を残さず上書きする。
           if (v === null && tool[k] != null && !REPO_SIGNAL_KEYS.has(k)) continue;
           tool[k] = v;

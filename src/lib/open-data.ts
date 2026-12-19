@@ -19,6 +19,7 @@ import type { Tool } from "./tools.ts";
 import { toolRecord } from "./agent-format.ts";
 import { buildMaintenance, type MaintenanceBand } from "./maintenance.ts";
 import type { QuickStartMethod } from "./quick-start.ts";
+import { jaEvidenceLinks } from "./ja-evidence.ts";
 
 export const OPEN_DATA_REPO = "https://github.com/noriyuki1113/awesome-oss-alternatives-ja";
 
@@ -52,6 +53,8 @@ export type OpenTool = {
   ja_ui: true | null;
   /** "official" / "community" = 日本語のドキュメントを確認できた。null = 未確認 */
   ja_docs: "official" | "community" | null;
+  /** 日本語対応の根拠：判定に使った GitHub のファイル（翻訳ファイル・日本語版ドキュメント）。null = 根拠を記録する前の判定、または未確認 */
+  ja_evidence: { ui: string | null; docs: string | null } | null;
   /** true = Dockerでの導入方法を確認できた。null = 未確認 */
   docker: true | null;
   /**
@@ -82,6 +85,11 @@ export type OpenEnvelope = {
 
 const nn = <T>(v: T | null | undefined): T | null => (v === undefined ? null : v);
 
+function openJaEvidence(t: Tool): OpenTool["ja_evidence"] {
+  const l = jaEvidenceLinks(t);
+  return l.ui || l.docs ? { ui: l.ui?.href ?? null, docs: l.docs?.href ?? null } : null;
+}
+
 export function openToolRecord(t: Tool, opts: { base: string; categoryName: string | null }): OpenTool {
   const r = toolRecord(t, opts);
   const m = buildMaintenance(t);
@@ -100,6 +108,7 @@ export function openToolRecord(t: Tool, opts: { base: string; categoryName: stri
     license_osi_approved: r.license_osi_approved,
     ja_ui: r.ja_ui,
     ja_docs: r.ja_docs,
+    ja_evidence: openJaEvidence(t),
     docker: r.docker,
     quick_start: t.quick_start?.length ? [...t.quick_start] : null,
     stars: r.stars,
@@ -239,7 +248,7 @@ export function openReadme(
     "| [data/tools.csv](data/tools.csv) | 全ツール（CSV・UTF-8。代替対象と quick_start は「\\|」区切り） |",
     "| [data/categories.json](data/categories.json) | カテゴリ |",
     "",
-    "主な項目：`description_ja`（日本語の説明）、`alternative_to`（代わりになるSaaS）、`license` と `license_osi_approved`（OSI承認なら true、ソース公開型なら false）、`ja_ui`（画面の日本語翻訳）、`ja_docs`（日本語のドキュメント）、`docker`（Dockerでの導入）、`quick_start`（すぐ試せる方法：`compose`・`docker-run`・`helm`。リポジトリと README から自動で判定）、`stars`、`last_commit`、`scorecard`（OpenSSF Scorecard、0〜10）、`maintenance`（メンテナンス状況、0〜100）、`ossalt_url`（ossalt.jp のページ）。",
+    "主な項目：`description_ja`（日本語の説明）、`alternative_to`（代わりになるSaaS）、`license` と `license_osi_approved`（OSI承認なら true、ソース公開型なら false）、`ja_ui`（画面の日本語翻訳）、`ja_docs`（日本語のドキュメント）、`ja_evidence`（日本語対応の根拠にした GitHub のファイル）、`docker`（Dockerでの導入）、`quick_start`（すぐ試せる方法：`compose`・`docker-run`・`helm`。リポジトリと README から自動で判定）、`stars`、`last_commit`、`scorecard`（OpenSSF Scorecard、0〜10）、`maintenance`（メンテナンス状況、0〜100）、`ossalt_url`（ossalt.jp のページ）。",
     "",
     "`null`（CSVでは空欄）は「確認できていない」という意味で、「非対応」という意味ではありません。メンテナンス状況は、点数が出ないときに `label` で理由（集計中・アーカイブ済みなど）を示します。",
     "",
