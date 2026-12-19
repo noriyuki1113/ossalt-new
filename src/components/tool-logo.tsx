@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { logoOwner } from "@/lib/tool-logo-owner";
 
 /**
  * GitHub のオーナーアバターをロゴとして表示する。
@@ -14,9 +15,6 @@ import { useState } from "react";
  * - alt="" はロゴが装飾であるため。ツール名は隣接テキストが既に伝えるので、
  *   alt に名前を入れるとスクリーンリーダーで二重に読み上げられる。
  */
-/** アバターが個人の顔写真だと目で確認した持ち主（小文字）。持ち主の種類のデータが入るまでのつなぎ */
-const PERSONAL_PHOTO_OWNERS = new Set(["abhinavxd"]);
-
 export function ToolLogo({
   githubUrl,
   name,
@@ -29,9 +27,8 @@ export function ToolLogo({
   ownerType?: "User" | "Organization" | null;
 }) {
   const [failed, setFailed] = useState(false);
-  const owner = githubUrl?.match(/github\.com\/([^/]+)\//)?.[1] ?? null;
-  const personal = ownerType === "User" || (owner != null && PERSONAL_PHOTO_OWNERS.has(owner.toLowerCase()));
-  const src = owner && !personal ? `https://github.com/${owner}.png` : null;
+  const owner = logoOwner(githubUrl, ownerType);
+  const src = owner ? `https://github.com/${owner}.png` : null;
 
   if (!src || failed) {
     return (
