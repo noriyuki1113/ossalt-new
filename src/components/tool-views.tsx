@@ -26,6 +26,7 @@ import {
   type Tool,
 } from "@/lib/tools";
 import { t } from "@/lib/site";
+import { jaEvidenceLinks, type JaEvidenceLink } from "@/lib/ja-evidence";
 import { archivedSecurityText } from "@/lib/archive-reason";
 import { classifyLicense, LICENSE_CLASS_LABELS, licenseGroupOf } from "@/lib/compare";
 import { freshnessState, type StarContext } from "@/lib/star-context";
@@ -464,7 +465,13 @@ export function KeyFacts({
 
   const facts: Array<{ key: string; value: ReactNode; sub?: ReactNode; warn?: boolean; good?: boolean }> = [
     { key: "ライセンス", value: licenseLabel(tool.license), sub: clsLabel, warn: licenseWarn },
-    { key: "日本語", value: ja, good: ja !== "未確認" },
+    {
+      key: "日本語",
+      value: ja,
+      // 翻訳ファイルの有無で判定しているため、すべての画面が訳されているとは限らないことを添える
+      sub: tool.ja_ui === true ? "翻訳ファイルで確認（全画面とは限らない）" : undefined,
+      good: ja !== "未確認",
+    },
     { key: "Docker", value: dockerLabel(tool.docker_available), good: tool.docker_available === true },
     {
       key: "最終更新",
@@ -509,7 +516,24 @@ export function KeyFacts({
   );
 }
 
+/** 日本語対応の値と、その根拠（判定に使ったリポジトリのファイル） */
+function JaValue({ label, evidence }: { label: string; evidence: JaEvidenceLink | null }) {
+  if (!evidence) return <>{label}</>;
+  return (
+    <>
+      {label}
+      <small>
+        {"根拠："}
+        <a href={evidence.href} rel="noopener" title={evidence.full}>
+          <code>{evidence.label}</code>
+        </a>
+      </small>
+    </>
+  );
+}
+
 export function SpecTable({ tool, compact = false }: { tool: Tool; compact?: boolean }) {
+  const ja = jaEvidenceLinks(tool);
   const rows: Array<[string, ReactNode]> = [
     // compact：健全度スコアの欄に同じ数字があるページでは、スター等の4項目と健全度を省く
     ...(compact
@@ -531,8 +555,8 @@ export function SpecTable({ tool, compact = false }: { tool: Tool; compact?: boo
     ],
     [t("metric.created"), formatDate(tool.created_at)],
     [t("metric.docker"), dockerLabel(tool.docker_available)],
-    [t("metric.jaUi"), jaUiLabel(tool.ja_ui)],
-    [t("metric.jaDocs"), jaDocsLabel(tool.ja_docs)],
+    [t("metric.jaUi"), <JaValue key="ja-ui" label={jaUiLabel(tool.ja_ui)} evidence={ja.ui} />],
+    [t("metric.jaDocs"), <JaValue key="ja-docs" label={jaDocsLabel(tool.ja_docs)} evidence={ja.docs} />],
     ...(compact
       ? []
       : ([[t("metric.health"), tool.health_score != null ? Math.round(tool.health_score).toLocaleString("ja-JP") : "—"]] as Array<

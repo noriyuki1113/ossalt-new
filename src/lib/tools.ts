@@ -109,6 +109,12 @@ export type Tool = {
   ja_docs: "official" | "community" | "none" | null;
   /** 画面の日本語翻訳ファイルがリポジトリにある（自動判定）。null は未確認 */
   ja_ui: boolean | null;
+  /**
+   * 日本語対応の根拠：判定に使ったリポジトリ内のファイル（scripts/japanese-lib.mjs）。
+   * docs が "README" のときは、メインの README の中の日本語版へのリンク。
+   * 新しい判定方法で調べ直す前のツールは null
+   */
+  ja_evidence?: { ui: string | null; docs: string | null } | null;
 
   /**
    * 検索用の別名（カタカナ表記・通称など）。例: excalidraw なら

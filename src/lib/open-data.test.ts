@@ -85,3 +85,14 @@ test("すぐ試せる方法：未確認・空は null", () => {
   assert.equal(missing.quick_start, null);
   assert.ok(openCsv([none]).trimEnd().split("\n")[1].includes(",true,,1200,"));
 });
+
+test("日本語対応の根拠：調べ直した後だけ GitHub のファイルへのリンクを載せる（CSVには載せない）", () => {
+  assert.equal(r.ja_evidence, null);
+  const withEv = openToolRecord(
+    { ...tool, ja_evidence: { ui: "web/locales/ja.json", docs: "README" } } as unknown as Tool,
+    { base, categoryName: null },
+  );
+  // ja_docs が "none"（旧データ）なので、ドキュメントの根拠は出さない
+  assert.deepEqual(withEv.ja_evidence, { ui: "https://github.com/a/x/blob/HEAD/web/locales/ja.json", docs: null });
+  assert.ok(!CSV_COLUMNS.includes("ja_evidence" as never));
+});

@@ -18,6 +18,7 @@ import path from "node:path";
 import { loadOverrides, sanitizeArchiveReason, sanitizeDevelopmentMove, sanitizeSourceMirror, MIRROR_UNRELIABLE_FIELDS } from "./overrides.mjs";
 import { appendHistory, jstDate, pruneHistory, starGain } from "./star-history-lib.mjs";
 import { sanitizeQuickstart } from "./quickstart-lib.mjs";
+import { sanitizeJaEvidence } from "./japanese-lib.mjs";
 
 const ROOT = process.cwd();
 const SRC = path.join(ROOT, "data-source");
@@ -247,6 +248,8 @@ const tools = raw.map((t) => {
     // README だけを見て決めたもので断定が強すぎるため出さない（未確認にする）
     ja_docs: t.ja_checked_at ? t.ja_docs ?? null : t.ja_docs === "official" ? "official" : null,
     ja_ui: t.ja_checked_at ? t.ja_ui ?? null : null,
+    // 日本語対応の根拠（どのファイルで判定したか）。新しい判定方法で調べ直したツールだけ
+    ja_evidence: sanitizeJaEvidence(t),
     // すぐ試せる（fetch-github-api.mjs の自動判定）。一覧でも使うため、方法の種類だけをここに入れる。
     // README から抜き出した起動手順などの詳細は quick-start.json（ツールページだけが読む）に分ける
     quick_start: sanitizeQuickstart(t.quickstart, t.quickstart_checked_at)?.methods ?? null,
