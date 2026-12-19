@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { logoOwner } from "@/lib/tool-logo-owner";
+import { logoSrc } from "@/lib/tool-logo-owner";
 
 /**
  * GitHub のオーナーアバターをロゴとして表示する。
@@ -10,6 +10,7 @@ import { logoOwner } from "@/lib/tool-logo-owner";
  *   （336件のライセンス・帰属管理を避けるための意図的な選択。README参照）。
  * - 取得できない／404のときは、崩れた画像アイコンを出さず頭文字のプレースホルダに切り替える。
  * - 持ち主が個人アカウントでも、アバター（顔写真のことがある）をそのまま表示する（オーナーの判断）。
+ *   アバターが製品ロゴと別物のツールだけ、公式ロゴのURLを tool-logo-owner.ts に登録して使う。
  * - alt="" はロゴが装飾であるため。ツール名は隣接テキストが既に伝えるので、
  *   alt に名前を入れるとスクリーンリーダーで二重に読み上げられる。
  */
@@ -25,8 +26,7 @@ export function ToolLogo({
   ownerType?: "User" | "Organization" | null;
 }) {
   const [failed, setFailed] = useState(false);
-  const owner = logoOwner(githubUrl);
-  const src = owner ? `https://github.com/${owner}.png` : null;
+  const src = logoSrc(githubUrl);
 
   if (!src || failed) {
     return (
