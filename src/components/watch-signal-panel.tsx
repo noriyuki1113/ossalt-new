@@ -1,5 +1,6 @@
 import { getSignalForTool, type WatchSignal } from "@/lib/watch-signals";
 import Link from "next/link";
+import { ReleaseTag } from "@/components/release-tag";
 
 /**
  * Independent observations support (never replace) OSSALT's tool catalog.
@@ -40,7 +41,7 @@ export function WatchSignalPanel({githubUrl}: {githubUrl: string}) {
           <p className="muted" style={{ fontSize: ".8125rem", lineHeight: 1.8, margin: 0 }}>
             {dateJst(signal.observed_at)}（日本時間）の観測：Star {signal.stars.toLocaleString("ja-JP")}
             {signal.release_status === "ok" && signal.latest_stable_release_tag
-              ? `、観測時点の安定版タグ ${signal.latest_stable_release_tag}（現在の最新とは限りません）` : ""}。
+              ? <>、観測時点の安定版タグ <ReleaseTag tag={signal.latest_stable_release_tag} />（現在の最新とは限りません）</> : ""}。
             {" "}この観測は更新が止まっています。現在のStar数は上の表（OSSALTが毎日取得）を、
             リリースは<a href={signal.source_url.replace("https://api.github.com/repos/", "https://github.com/") + "/releases"} target="_blank" rel="noopener noreferrer">GitHubのリリース ↗</a>を確認してください。
             {" "}<Link href="/changes/">OSSの変化レポート ↗</Link>
@@ -78,7 +79,7 @@ export function WatchSignalPanel({githubUrl}: {githubUrl: string}) {
             <dt className="muted" style={{fontSize:".75rem"}}>GitHubの最新安定版タグ</dt>
             <dd style={{margin:".35rem 0 0",fontWeight:700,overflowWrap:"anywhere"}}>
               {signal.release_status === "ok" && signal.latest_stable_release_tag
-                ? signal.latest_stable_release_tag : "取得なし／確認中"}
+                ? <ReleaseTag tag={signal.latest_stable_release_tag} /> : "取得なし／確認中"}
             </dd>
           </div>
         </dl>

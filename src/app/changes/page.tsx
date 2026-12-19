@@ -11,6 +11,7 @@ import { buildOwnReport, FRESH_HOURS, RATE_MIN_BASE, RECENT_RELEASE_DAYS, signed
 import styles from "./changes.module.css";
 import { fmt, period, StarItem } from "./items";
 import { LazyList } from "./lazy-list";
+import { ReleaseTag } from "@/components/release-tag";
 import { NewsletterForm } from "@/components/newsletter-form";
 
 // Starの増加で、ページに最初から出す件数（残りは折りたたみを開いたときにブラウザで作る）
@@ -45,7 +46,7 @@ function PastCard({ row }: { row: ActivityRow }) {
       <div className={styles.starNums}>
         <small>観測時のStar {fmt(obs.stars)}</small>
         <small>
-          観測時点のタグ：{obs.release_status === "ok" && obs.latest_stable_release_tag ? obs.latest_stable_release_tag : "未取得"}
+          観測時点のタグ：{obs.release_status === "ok" && obs.latest_stable_release_tag ? <ReleaseTag tag={obs.latest_stable_release_tag} /> : "未取得"}
           （現在の最新とは限りません）
         </small>
       </div>
