@@ -22,7 +22,7 @@ import { getCompetitor, getIndexedComparePairs, getCompetitors, getMeta, getTool
 import { SITE, t } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { ALT_OG_SIZE, alternativeOgPath } from "@/lib/alternative-og";
-import { alternativeDescription, alternativeTitle, fillAlternativeTitle } from "@/lib/seo-copy";
+import { alternativeDescription, alternativeTitle, clampText, fillAlternativeTitle } from "@/lib/seo-copy";
 import { buildAlternativeFaq, faqPageJsonLd } from "@/lib/alternative-faq";
 import { JAPAN_SAAS_GROUPS } from "@/lib/japan-saas";
 import { formatDate } from "@/lib/tools";
@@ -276,7 +276,7 @@ export default async function AlternativeDetailPage({
                 <Link href={`/tools/${tool.id}/`}>{tool.name}</Link>
                 <br />
                 <span className="muted" style={{ fontSize: "0.8125rem" }}>
-                  {tool.description_ja?.slice(0, 80) ?? ""}
+                  {tool.description_ja ? clampText(tool.description_ja, 80) : ""}
                 </span>
               </li>
             ))}
