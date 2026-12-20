@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import allTools from "../../public/data/tools.json" with { type: "json" };
 import {
   alternativeDescription,
   alternativeTitle,
@@ -115,4 +116,13 @@ test("toolTitle / toolDescription", () => {
   );
   // 未確認の項目は「なし」と書かない
   assert.doesNotMatch(toolDescription(tools[2]), /なし|非対応/);
+});
+
+test("clampText: 掲載の説明文を80字で切っても、語の途中で終わらない（句点か「…」で終わる）", () => {
+  for (const t of allTools as Array<{ id: string; description_ja: string | null }>) {
+    if (!t.description_ja || t.description_ja.trim().length <= 80) continue;
+    const s = clampText(t.description_ja, 80);
+    assert.ok(s.length <= 80, t.id);
+    assert.match(s, /[。…]$/, t.id);
+  }
 });
