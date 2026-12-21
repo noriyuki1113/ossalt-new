@@ -1,4 +1,13 @@
 {
+ "ackee": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker-compose.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:54:49.297Z"
+ },
  "activepieces": {
   "methods": [
    "compose",
@@ -8,6 +17,15 @@
   "helm_path": "deploy/activepieces-helm",
   "steps": null,
   "checked_at": "2026-12-20T20:55:02.980Z"
+ },
+ "actual": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker-compose.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:55:51.309Z"
  },
  "affine": {
   "methods": [
@@ -114,6 +132,15 @@
   "steps": null,
   "checked_at": "2026-12-20T20:55:33.874Z"
  },
+ "authentik": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "lifecycle/container/compose.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:54:58.859Z"
+ },
  "automatisch": {
   "methods": [
    "compose"
@@ -127,6 +154,21 @@
    "readme_path": "README.md"
   },
   "checked_at": "2026-12-18T21:27:10.249Z"
+ },
+ "bagisto": {
+  "methods": [
+   "compose",
+   "docker-run"
+  ],
+  "compose_path": "docker-compose.yml",
+  "helm_path": null,
+  "steps": {
+   "kind": "docker-run",
+   "code": "docker run -d --name bagisto -p 80:80 webkul/bagisto:latest",
+   "heading": "🐳 Run with Docker",
+   "readme_path": "README.md"
+  },
+  "checked_at": "2026-12-21T23:55:56.631Z"
  },
  "baserow": {
   "methods": [
@@ -261,6 +303,15 @@
   "steps": null,
   "checked_at": "2026-12-20T20:56:20.583Z"
  },
+ "chaskiq": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker-compose.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:56:02.166Z"
+ },
  "chatwoot": {
   "methods": [
    "compose"
@@ -280,6 +331,20 @@
   "steps": null,
   "checked_at": "2026-12-19T20:43:29.722Z"
  },
+ "cockpit-cms": {
+  "methods": [
+   "docker-run"
+  ],
+  "compose_path": null,
+  "helm_path": null,
+  "steps": {
+   "kind": "docker-run",
+   "code": "# Run Cockpit with persistent storage\ndocker run -d \\\n  --name cockpit \\\n  -p 8080:80 \\\n  -v cockpit_storage:/var/www/html/storage \\\n  cockpithq/cockpit:core-latest\n\n# Access at http://localhost:8080/install",
+   "heading": "Option 2: Docker (Recommended)",
+   "readme_path": "README.md"
+  },
+  "checked_at": "2026-12-21T23:56:03.449Z"
+ },
  "coder": {
   "methods": [
    "helm"
@@ -288,6 +353,16 @@
   "helm_path": "ci/helm-chart",
   "steps": null,
   "checked_at": "2026-12-19T20:43:17.210Z"
+ },
+ "coder-oss": {
+  "methods": [
+   "compose",
+   "helm"
+  ],
+  "compose_path": "compose.yaml",
+  "helm_path": "helm/ai-gateway",
+  "steps": null,
+  "checked_at": "2026-12-21T23:56:07.047Z"
  },
  "collabora-online": {
   "methods": [
@@ -298,6 +373,15 @@
   "steps": null,
   "checked_at": "2026-12-18T21:26:01.732Z"
  },
+ "coolify": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker-compose.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:54:32.879Z"
+ },
  "countly": {
   "methods": [
    "compose"
@@ -306,6 +390,15 @@
   "helm_path": null,
   "steps": null,
   "checked_at": "2026-12-19T20:42:51.410Z"
+ },
+ "cryptpad": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker-compose.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:54:41.476Z"
  },
  "dagster": {
   "methods": [
@@ -325,6 +418,20 @@
   "helm_path": "helm/defectdojo",
   "steps": null,
   "checked_at": "2026-12-19T20:42:58.724Z"
+ },
+ "dify": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker/docker-compose.yaml",
+  "helm_path": null,
+  "steps": {
+   "kind": "compose",
+   "code": "docker compose up -d\ndocker compose ps --all",
+   "heading": "Self-host with Docker Compose",
+   "readme_path": "README.md"
+  },
+  "checked_at": "2026-12-21T23:55:35.964Z"
  },
  "directus": {
   "methods": [
@@ -428,6 +535,16 @@
   },
   "checked_at": "2026-12-20T20:55:08.671Z"
  },
+ "ethercalc": {
+  "methods": [
+   "compose",
+   "helm"
+  ],
+  "compose_path": "docker-compose.yml",
+  "helm_path": "helm",
+  "steps": null,
+  "checked_at": "2026-12-21T23:54:48.236Z"
+ },
  "etherpad": {
   "methods": [
    "compose"
@@ -488,6 +605,57 @@
   },
   "checked_at": "2026-12-18T21:26:43.031Z"
  },
+ "focalboard": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker/docker-compose.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:54:46.194Z"
+ },
+ "formbricks": {
+  "methods": [
+   "compose",
+   "helm"
+  ],
+  "compose_path": "docker/docker-compose.yml",
+  "helm_path": "charts/formbricks",
+  "steps": null,
+  "checked_at": "2026-12-21T23:54:37.029Z"
+ },
+ "frappe-crm": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker/docker-compose.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:56:08.572Z"
+ },
+ "frappe-hr": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker/docker-compose.yml",
+  "helm_path": null,
+  "steps": {
+   "kind": "compose",
+   "code": "git clone https://github.com/frappe/hrms\ncd hrms/docker\ndocker-compose up",
+   "heading": "Docker",
+   "readme_path": "README.md"
+  },
+  "checked_at": "2026-12-21T23:55:59.414Z"
+ },
+ "freshrss": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "Docker/freshrss/docker-compose.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:56:04.420Z"
+ },
  "gatus": {
   "methods": [
    "compose",
@@ -525,6 +693,21 @@
    "readme_path": "README.md"
   },
   "checked_at": "2026-12-19T20:43:56.020Z"
+ },
+ "gitness": {
+  "methods": [
+   "docker-run",
+   "helm"
+  ],
+  "compose_path": null,
+  "helm_path": "charts/gitness",
+  "steps": {
+   "kind": "docker-run",
+   "code": "docker run -d \\\n  -p 3000:3000 \\\n  -p 3022:3022 \\\n  -v /var/run/docker.sock:/var/run/docker.sock \\\n  -v /tmp/harness:/data \\\n  --name harness \\\n  --restart always \\\n  harness/harness",
+   "heading": "Running Harness locally",
+   "readme_path": "README.md"
+  },
+  "checked_at": "2026-12-21T23:56:01.065Z"
  },
  "goatcounter": {
   "methods": [
@@ -677,6 +860,15 @@
   "steps": null,
   "checked_at": "2026-12-19T20:42:56.996Z"
  },
+ "invoiceplane": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "compose.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:56:07.524Z"
+ },
  "invokeai": {
   "methods": [
    "compose"
@@ -701,6 +893,16 @@
   },
   "checked_at": "2026-12-18T21:26:13.685Z"
  },
+ "jitsu": {
+  "methods": [
+   "compose",
+   "helm"
+  ],
+  "compose_path": "docker/docker-compose.yml",
+  "helm_path": "helm",
+  "steps": null,
+  "checked_at": "2026-12-21T23:54:51.389Z"
+ },
  "joplin": {
   "methods": [
    "compose"
@@ -709,6 +911,15 @@
   "helm_path": null,
   "steps": null,
   "checked_at": "2026-12-18T21:25:58.450Z"
+ },
+ "k3s": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker-compose.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:55:20.372Z"
  },
  "kanboard": {
   "methods": [
@@ -729,6 +940,15 @@
   "steps": null,
   "checked_at": "2026-12-20T20:56:24.249Z"
  },
+ "karakeep": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker/docker-compose.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:56:09.428Z"
+ },
  "kestra": {
   "methods": [
    "compose",
@@ -744,6 +964,29 @@
    "readme_path": "README.md"
   },
   "checked_at": "2026-12-20T20:55:49.964Z"
+ },
+ "khoj": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker-compose.yml",
+  "helm_path": null,
+  "steps": {
+   "kind": "compose",
+   "code": "mkdir ~/.khoj && cd ~/.khoj\nwget https://raw.githubusercontent.com/khoj-ai/khoj/master/docker-compose.yml\n# Edit docker-compose.yml to set KHOJ_ADMIN_PASSWORD and your LLM API key(s)\ndocker compose up",
+   "heading": "Docker (Recommended)",
+   "readme_path": "README.md"
+  },
+  "checked_at": "2026-12-21T23:55:37.070Z"
+ },
+ "kopia": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "tools/docker/docker-compose.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:55:10.201Z"
  },
  "la-suite-docs": {
   "methods": [
@@ -833,6 +1076,15 @@
   "steps": null,
   "checked_at": "2026-12-19T20:43:01.087Z"
  },
+ "libretranslate": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker-compose.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:55:41.807Z"
+ },
  "lightdash": {
   "methods": [
    "compose"
@@ -841,6 +1093,15 @@
   "helm_path": null,
   "steps": null,
   "checked_at": "2026-12-20T20:55:22.190Z"
+ },
+ "linkding": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker-compose.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:56:09.511Z"
  },
  "listmonk": {
   "methods": [
@@ -855,6 +1116,20 @@
    "readme_path": "README.md"
   },
   "checked_at": "2026-12-18T21:25:56.788Z"
+ },
+ "lobechat": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker-compose/deploy/docker-compose.yml",
+  "helm_path": null,
+  "steps": {
+   "kind": "compose",
+   "code": "mkdir lobehub && cd lobehub\nbash <(curl -fsSL https://lobe.li/setup.sh) -l en\ndocker compose up -d",
+   "heading": "A Docker Compose (recommended)",
+   "readme_path": "README.md"
+  },
+  "checked_at": "2026-12-21T23:55:34.139Z"
  },
  "localai": {
   "methods": [
@@ -925,6 +1200,15 @@
   "helm_path": null,
   "steps": null,
   "checked_at": "2026-12-20T20:56:00.380Z"
+ },
+ "mediawiki": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker-compose.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:54:40.989Z"
  },
  "meilisearch": {
   "methods": [
@@ -1043,6 +1327,20 @@
   },
   "checked_at": "2026-12-20T20:54:57.636Z"
  },
+ "nodebb": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker-compose.yml",
+  "helm_path": null,
+  "steps": {
+   "kind": "compose",
+   "code": "docker-compose up",
+   "heading": "Option 2: Docker Setup (Quick & Isolated)",
+   "readme_path": "README.md"
+  },
+  "checked_at": "2026-12-21T23:56:03.235Z"
+ },
  "ntfy": {
   "methods": [
    "compose"
@@ -1052,6 +1350,15 @@
   "steps": null,
   "checked_at": "2026-12-18T21:27:08.792Z"
  },
+ "nuclei": {
+  "methods": [
+   "helm"
+  ],
+  "compose_path": null,
+  "helm_path": "helm",
+  "steps": null,
+  "checked_at": "2026-12-21T23:55:05.237Z"
+ },
  "ohmyform": {
   "methods": [
    "compose"
@@ -1060,6 +1367,30 @@
   "helm_path": null,
   "steps": null,
   "checked_at": "2026-12-20T20:56:08.973Z"
+ },
+ "onedev": {
+  "methods": [
+   "compose",
+   "helm"
+  ],
+  "compose_path": "server-product/docker/docker-compose.yaml",
+  "helm_path": "server-product/helm",
+  "steps": null,
+  "checked_at": "2026-12-21T23:55:14.119Z"
+ },
+ "onlyoffice": {
+  "methods": [
+   "docker-run"
+  ],
+  "compose_path": null,
+  "helm_path": null,
+  "steps": {
+   "kind": "docker-run",
+   "code": "sudo docker run -i -t -d -p 80:80 -e JWT_SECRET=my_jwt_secret onlyoffice/documentserver",
+   "heading": "🐳 Quick start with Docker",
+   "readme_path": "Readme.md"
+  },
+  "checked_at": "2026-12-21T23:54:41.954Z"
  },
  "open-webui": {
   "methods": [
@@ -1094,6 +1425,29 @@
   "steps": null,
   "checked_at": "2026-12-18T21:27:20.958Z"
  },
+ "openobserve": {
+  "methods": [
+   "docker-run"
+  ],
+  "compose_path": null,
+  "helm_path": null,
+  "steps": {
+   "kind": "docker-run",
+   "code": "docker run -d \\\n      --name openobserve \\\n      -v $PWD/data:/data \\\n      -p 5080:5080 \\\n      -e ZO_ROOT_USER_EMAIL=\"root@example.com\" \\\n      -e ZO_ROOT_USER_PASSWORD=\"<YOUR_PASSWORD>\" \\\n      public.ecr.aws/zinclabs/openobserve:latest",
+   "heading": "🐳 Docker",
+   "readme_path": "README.md"
+  },
+  "checked_at": "2026-12-21T23:54:57.050Z"
+ },
+ "openpanel": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker-compose.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:56:10.363Z"
+ },
  "openproject": {
   "methods": [
    "compose"
@@ -1111,6 +1465,15 @@
   "helm_path": null,
   "steps": null,
   "checked_at": "2026-12-20T20:55:17.704Z"
+ },
+ "opensearch": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "distribution/docker/docker-compose.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:55:20.062Z"
  },
  "openseo": {
   "methods": [
@@ -1162,6 +1525,35 @@
   "steps": null,
   "checked_at": "2026-12-20T20:56:07.444Z"
  },
+ "papermerge": {
+  "methods": [
+   "compose",
+   "docker-run"
+  ],
+  "compose_path": "docker/oidc/docker-compose.yml",
+  "helm_path": null,
+  "steps": {
+   "kind": "docker-run",
+   "code": "docker run -p 8000:80 \\\n    -e PAPERMERGE__SECURITY__SECRET_KEY=abc \\\n    -e PAPERMERGE__AUTH__PASSWORD=123 \\\n    papermerge/papermerge:3.5.3",
+   "heading": "Docker Setup",
+   "readme_path": "README.md"
+  },
+  "checked_at": "2026-12-21T23:55:53.979Z"
+ },
+ "parse": {
+  "methods": [
+   "docker-run"
+  ],
+  "compose_path": null,
+  "helm_path": null,
+  "steps": {
+   "kind": "docker-run",
+   "code": "$ docker run --name my-parse-server -v config-vol:/parse-server/config -p 1337:1337 --link my-mongo:mongo -d parse-server --appId APPLICATION_ID --masterKey MASTER_KEY --databaseURI mongodb://mongo/test",
+   "heading": "Running the Parse Server Image",
+   "readme_path": "README.md"
+  },
+  "checked_at": "2026-12-21T23:55:16.923Z"
+ },
  "penpot": {
   "methods": [
    "compose"
@@ -1188,6 +1580,20 @@
   "helm_path": "pkg/helm",
   "steps": null,
   "checked_at": "2026-12-18T21:26:37.047Z"
+ },
+ "pgvector": {
+  "methods": [
+   "docker-run"
+  ],
+  "compose_path": null,
+  "helm_path": null,
+  "steps": {
+   "kind": "docker-run",
+   "code": "docker run --shm-size=1g ...",
+   "heading": "Docker",
+   "readme_path": "README.md"
+  },
+  "checked_at": "2026-12-21T23:55:40.950Z"
  },
  "photoprism": {
   "methods": [
@@ -1263,6 +1669,20 @@
   "steps": null,
   "checked_at": "2026-12-18T21:27:08.476Z"
  },
+ "prestashop": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker-compose.yml",
+  "helm_path": null,
+  "steps": {
+   "kind": "compose",
+   "code": "export ADMIN_MAIL=your-email@example.com\nexport ADMIN_PASSWD=Your-Secure-Password\ndocker compose up",
+   "heading": "Quick Start",
+   "readme_path": "README.md"
+  },
+  "checked_at": "2026-12-21T23:55:58.308Z"
+ },
  "prometheus": {
   "methods": [
    "docker-run"
@@ -1300,6 +1720,21 @@
   "steps": null,
   "checked_at": "2026-12-20T20:55:31.996Z"
  },
+ "qdrant": {
+  "methods": [
+   "compose",
+   "docker-run"
+  ],
+  "compose_path": "tools/compose/docker-compose.yaml",
+  "helm_path": null,
+  "steps": {
+   "kind": "docker-run",
+   "code": "docker run -p 6333:6333 qdrant/qdrant",
+   "heading": "Client-Server",
+   "readme_path": "README.md"
+  },
+  "checked_at": "2026-12-21T23:55:40.088Z"
+ },
  "quivr": {
   "methods": [
    "compose"
@@ -1308,6 +1743,15 @@
   "helm_path": null,
   "steps": null,
   "checked_at": "2026-12-18T21:26:44.333Z"
+ },
+ "radicale": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "compose.yaml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:54:42.378Z"
  },
  "ragflow": {
   "methods": [
@@ -1331,6 +1775,15 @@
   "helm_path": null,
   "steps": null,
   "checked_at": "2026-12-19T20:43:45.057Z"
+ },
+ "rclone": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "contrib/docker/docker-compose.dlna-server.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:55:08.601Z"
  },
  "redash": {
   "methods": [
@@ -1391,6 +1844,15 @@
   },
   "checked_at": "2026-12-20T20:55:28.950Z"
  },
+ "send": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker-compose.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:55:09.555Z"
+ },
  "seonaut": {
   "methods": [
    "compose"
@@ -1426,6 +1888,20 @@
   "helm_path": null,
   "steps": null,
   "checked_at": "2026-12-20T20:56:11.430Z"
+ },
+ "siyuan": {
+  "methods": [
+   "docker-run"
+  ],
+  "compose_path": null,
+  "helm_path": null,
+  "steps": {
+   "kind": "docker-run",
+   "code": "docker run -d \\\n  -v workspace_dir_host:workspace_dir_container \\\n  -p 6806:6806 \\\n  -e PUID=1001 -e PGID=1002 \\\n  b3log/siyuan \\\n  serve \\\n  --workspace=workspace_dir_container \\\n  --accessAuthCode=\"${AuthCode:?Set AuthCode}\"",
+   "heading": "Entrypoint",
+   "readme_path": "README.md"
+  },
+  "checked_at": "2026-12-21T23:54:40.486Z"
  },
  "solidinvoice": {
   "methods": [
@@ -1467,6 +1943,25 @@
   },
   "checked_at": "2026-12-18T21:25:49.511Z"
  },
+ "supabase": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker/docker-compose.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:54:31.853Z"
+ },
+ "super-productivity": {
+  "methods": [
+   "compose",
+   "helm"
+  ],
+  "compose_path": "docker-compose.yaml",
+  "helm_path": "packages/super-sync-server/helm/supersync",
+  "steps": null,
+  "checked_at": "2026-12-21T23:56:11.447Z"
+ },
  "superset": {
   "methods": [
    "compose",
@@ -1500,6 +1995,15 @@
   "steps": null,
   "checked_at": "2026-12-18T21:27:00.664Z"
  },
+ "synapse": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "contrib/docker_compose_workers/docker-compose.yaml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:54:43.184Z"
+ },
  "taiga": {
   "methods": [
    "compose"
@@ -1513,6 +2017,15 @@
    "readme_path": "README.md"
   },
   "checked_at": "2026-12-20T20:55:04.594Z"
+ },
+ "temporal": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "develop/docker-compose/docker-compose.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:55:24.256Z"
  },
  "text-generation-webui": {
   "methods": [
@@ -1568,6 +2081,20 @@
   },
   "checked_at": "2026-12-20T20:56:21.370Z"
  },
+ "traefik": {
+  "methods": [
+   "docker-run"
+  ],
+  "compose_path": null,
+  "helm_path": null,
+  "steps": {
+   "kind": "docker-run",
+   "code": "docker run -d -p 8080:8080 -p 80:80 -v $PWD/traefik.toml:/etc/traefik/traefik.toml traefik",
+   "heading": "Download",
+   "readme_path": "README.md"
+  },
+  "checked_at": "2026-12-21T23:55:17.236Z"
+ },
  "traggo": {
   "methods": [
    "compose"
@@ -1586,6 +2113,15 @@
   "steps": null,
   "checked_at": "2026-12-20T20:55:05.277Z"
  },
+ "trivy": {
+  "methods": [
+   "helm"
+  ],
+  "compose_path": null,
+  "helm_path": "helm/trivy",
+  "steps": null,
+  "checked_at": "2026-12-21T23:55:03.710Z"
+ },
  "trudesk": {
   "methods": [
    "compose"
@@ -1594,6 +2130,16 @@
   "helm_path": null,
   "steps": null,
   "checked_at": "2026-12-20T20:56:20.023Z"
+ },
+ "twenty": {
+  "methods": [
+   "compose",
+   "helm"
+  ],
+  "compose_path": "packages/twenty-docker/docker-compose.yml",
+  "helm_path": "packages/twenty-docker/helm/twenty",
+  "steps": null,
+  "checked_at": "2026-12-21T23:54:34.048Z"
  },
  "typebot": {
   "methods": [
@@ -1617,6 +2163,29 @@
    "readme_path": "README.md"
   },
   "checked_at": "2026-12-20T20:55:43.216Z"
+ },
+ "umami": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker-compose.yml",
+  "helm_path": null,
+  "steps": {
+   "kind": "compose",
+   "code": "docker compose up -d",
+   "heading": "🐳 Installing with Docker",
+   "readme_path": "README.md"
+  },
+  "checked_at": "2026-12-21T23:54:35.138Z"
+ },
+ "undb": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker-compose.yaml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:54:47.187Z"
  },
  "unleash": {
   "methods": [
@@ -1730,6 +2299,44 @@
   "helm_path": null,
   "steps": null,
   "checked_at": "2026-12-20T20:56:14.059Z"
+ },
+ "wekan": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker-compose.yml",
+  "helm_path": null,
+  "steps": null,
+  "checked_at": "2026-12-21T23:55:05.587Z"
+ },
+ "whisper-asr-webservice": {
+  "methods": [
+   "compose",
+   "docker-run"
+  ],
+  "compose_path": "docker-compose.yml",
+  "helm_path": null,
+  "steps": {
+   "kind": "docker-run",
+   "code": "docker run -d -p 9000:9000 \\\n  -e ASR_ENGINE=faster_whisper \\\n  -e ASR_MODEL=base \\\n  onerahmet/openai-whisper-asr-webservice:latest",
+   "heading": "Quick Start",
+   "readme_path": "README.md"
+  },
+  "checked_at": "2026-12-21T23:56:02.200Z"
+ },
+ "windmill": {
+  "methods": [
+   "compose"
+  ],
+  "compose_path": "docker-compose.yml",
+  "helm_path": null,
+  "steps": {
+   "kind": "compose",
+   "code": "curl https://raw.githubusercontent.com/windmill-labs/windmill/main/docker-compose.yml -o docker-compose.yml\ncurl https://raw.githubusercontent.com/windmill-labs/windmill/main/Caddyfile -o Caddyfile\ncurl https://raw.githubusercontent.com/windmill-labs/windmill/main/.env -o .env\n\ndocker compose up -d",
+   "heading": "Docker compose",
+   "readme_path": "README.md"
+  },
+  "checked_at": "2026-12-21T23:55:25.900Z"
  },
  "woodpecker": {
   "methods": [
