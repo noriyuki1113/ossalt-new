@@ -17,7 +17,8 @@ picks:
 
 - **AIモデルは別に用意する**：これらのツールは、AIモデルを呼び出して使う「組み立ての場」です。自前のモデル（[ChatGPTの代替](/alternatives/chatgpt/)を参照）か、外部のAPIを接続して使います。外部APIを使う場合、文書の内容はそのサービスに送られます。
 - **作る人は誰か**：DifyとLangflowは画面で組み立てられ、エンジニア以外も参加しやすい構成です。RAGFlowは文書の読み取り精度を重視しています。
-- **ライセンス**：DifyはApache-2.0に独自の改変条項が付いているため、商用で提供する場合は条件を確認してください。Text Generation WebUIとKhojはAGPL-3.0、LangflowはMIT、RAGFlow・PrivateGPT・QuivrはApache-2.0です。
+- **ライセンス**：DifyはApache-2.0に独自の改変条項が付いているため、商用で提供する場合は条件を確認してください。Text Generation WebUIとKhojはAGPL-3.0、LangflowとQuivrはMIT、RAGFlowとPrivateGPTはApache-2.0です。
+- **Khojは自分で動かす**：公式のクラウド版は、2026年4月に終了しました。
 
 ## 移行するときの注意
 
