@@ -1,6 +1,6 @@
 ---
 description: "Slackの代わりに自社サーバーで動かせるオープンソースのチャット。Mattermost・Rocket.Chat・Zulip・Matrix（Synapse/Element）を、操作感とライセンスの違いから比較します。"
-updated: "2026-10-01"
+updated: "2026-12-22"
 intro: "Slackの代替は、社内チャットを自社サーバーで運用したい、メッセージの保存期間や監査の要件を自分で決めたい、という場合の選択肢です。操作感がSlackに近いものから、会話の整理の仕方がまったく異なるものまであります。"
 picks:
   - tool: mattermost
@@ -18,7 +18,7 @@ picks:
 - **操作感を変えたくない**：MattermostとRocket.Chatは「チャンネル＋スレッド」というSlackと同じ形です。移行時に使い方を覚え直す負担が小さくなります。
 - **会話の流れ方を変えたい**：Zulipはすべての投稿が「トピック」に属するため、後から話題を追いやすい設計です。慣れるまで少し時間がかかります。
 - **Matrixを選ぶ場合**：Synapseがサーバー、Elementが利用者の画面（クライアント）で、2つを組み合わせて使います。組織をまたいだ連携ができる反面、構成要素が増えます。
-- **ライセンス**：MattermostとZulipはApache-2.0、Rocket.ChatはMIT、ElementとSynapseはAGPL-3.0です（サイトのデータ時点）。
+- **ライセンス**：MattermostとZulipはApache-2.0、Rocket.ChatはMIT中心（一部は別ライセンス）、ElementとSynapseはAGPL-3.0です（サイトのデータ時点）。
 
 ## 移行するときの注意
 

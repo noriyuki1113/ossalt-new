@@ -1,6 +1,6 @@
 ---
 description: "NetBirdとは、WireGuardを使って、離れた端末やサーバーどうしを安全につなぐ社内ネットワークを作れるオープンソースです。管理画面一式を自分で動かせます。できること、Tailscale・Headscaleとの違い、注意点を解説します。"
-updated: "2026-11-12"
+updated: "2026-12-22"
 verification:
   status: official
   checked_at: "2026-11-11"
@@ -33,6 +33,6 @@ Tailscaleは、同じ仕組みのネットワークを、サービスとして�
 
 - 自分で動かす場合、管理のサービス、シグナル、中継、管理画面、認証の基盤（IdP）などの部品で構成されます。公式のクイックスタートは、スクリプトでこれらをまとめて用意する手順です。公開ドメインを持つLinuxのサーバーと、Docker Composeが必要です。
 - 社内のネットワークへの入り口になるため、管理画面のログインの保護と、アクセスのルールの見直しを、定期的に行ってください。
-- ライセンスは、リポジトリ全体がBSD-3-Clauseです。ただし、management・signal・relay・combinedのディレクトリ（管理サービス、シグナル、中継）は、AGPL-3.0です。
+- ライセンスは、部分ごとに違います。management・signal・relay・combinedのディレクトリ（管理サービス、シグナル、中継など）はAGPL-3.0、それ以外はBSD-3-Clauseです。
 
 [Tailscaleの代替](/alternatives/tailscale/)のページで、ほかの候補も比べられます。

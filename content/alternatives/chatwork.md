@@ -1,6 +1,6 @@
 ---
 description: "Chatworkの代わりに自社サーバーで動かせるオープンソースのビジネスチャット。Mattermost・Rocket.Chat・Zulip・Elementを、社外とのやりとりやタスク管理の違いから比較します。"
-updated: "2026-10-01"
+updated: "2026-12-22"
 intro: "Chatworkの代替は、社内のチャットを自社のサーバーで運用したい、メッセージの保存や監査のルールを自分たちで決めたい、という場合の選択肢です。ここで紹介するツールは、どれも画面の日本語翻訳があります。"
 picks:
   - tool: mattermost
@@ -18,7 +18,7 @@ picks:
 - **操作の分かりやすさ**：MattermostとRocket.Chatは、チャンネルとダイレクトメッセージを中心にした、一般的なビジネスチャットの作りです。Chatworkの「グループチャット」に近い感覚で使えます。
 - **会話の整理の仕方**：Zulipは、チャンネルの中をさらに「話題」で分けます。会話が流れて埋もれにくい一方、慣れるまで少し時間がかかります。
 - **社外とのやりとり**：Elementが使っているMatrixという仕組みは、別の組織が運用するサーバーともつながります。取引先も同じ仕組みを使っていれば、組織をまたいだやりとりができます。
-- **ライセンス**：MattermostとZulipはApache-2.0、Rocket.ChatはMIT、ElementはAGPL-3.0です。
+- **ライセンス**：MattermostとZulipはApache-2.0、Rocket.ChatはMIT中心（一部は別ライセンス）、ElementはAGPL-3.0です。
 
 ## Chatworkのままのほうがよい場合
 

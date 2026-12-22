@@ -1,6 +1,6 @@
 ---
 description: "Tailscaleの代わりに自前で動かせるオープンソースの社内ネットワーク（VPN）。Headscale・NetBird・Netmakerを、仕組みと移行のしやすさから比較します。"
-updated: "2026-11-09"
+updated: "2026-12-22"
 intro: "Tailscaleの代替は、社員の端末や拠点のサーバーを安全につなぐ仕組みを、自前の管理サーバーで運用したい場合の選択肢です。どれもWireGuardという暗号化の仕組みを土台にしています。接続を管理するサーバーを自社で持つことで、外部サービスへの依存をなくせます。"
 picks:
   - tool: headscale
@@ -15,7 +15,7 @@ picks:
 
 - **Tailscaleのアプリを使い続ける**：Headscaleは、Tailscaleの管理サーバーを自前で動かすためのツールです。端末側はTailscaleの公式アプリのまま使えます。ただし非公式の実装のため、Tailscaleの新しい機能にすぐ対応するとは限りません。
 - **一式そろえる**：NetBirdは、管理画面や端末用のアプリまで含めて一式を提供します。
-- **ライセンス**：HeadscaleとNetBirdはBSD-3-Clause、NetmakerはApache-2.0（一部は別ライセンス）です。
+- **ライセンス**：HeadscaleはBSD-3-Clause、NetBirdはBSD-3-ClauseとAGPL-3.0（部分ごとに違う）、NetmakerはApache-2.0（一部は別ライセンス）です。
 
 ## 移行するときの注意
 
