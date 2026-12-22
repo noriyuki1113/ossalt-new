@@ -1,0 +1,351 @@
+{
+  "correct": {
+    "libreoffice": {
+      "note": "公式サイトは MPL 2.0 で提供すると説明。掲載は GPL-3.0。",
+      "url": "https://www.libreoffice.org/licenses/",
+      "quote": "LibreOffice is made available subject to the terms of the Mozilla Public License v2.0"
+    },
+    "ethercalc": {
+      "note": "部品ごとに条件が違い、CPAL と Artistic License 2.0 などが混在。掲載は MIT だけ。packages/ 以下の新しいコードの条件は未確認。",
+      "file": "LICENSE.txt",
+      "quote": "This product consists of components licensed under different licenses."
+    },
+    "budibase": {
+      "note": "全体は GPLv3 で、BUSL は有料機能（packages/pro）。掲載は BUSL 1.1 だけ。",
+      "file": "LICENSE",
+      "quote": "You can consider Budibase to be GPLv3 licensed overall."
+    },
+    "plasmic": {
+      "note": "MIT のほかに、platform 用の AGPL-3.0 の文書がある。掲載は MIT だけ。",
+      "file": "LICENSE.platform.md",
+      "quote": "GNU AFFERO GENERAL PUBLIC LICENSE"
+    },
+    "stirling-pdf": {
+      "note": "app/proprietary/、app/saas/、engine/ などは別ライセンス。",
+      "file": "LICENSE",
+      "quote": "All content that resides under the \"app/proprietary/\" directory of this repository, if that directory exists, is licensed under the license defined in \"app/proprietary/LICENSE\"."
+    },
+    "chatwoot": {
+      "note": "enterprise/ は別ライセンス。",
+      "file": "LICENSE",
+      "quote": "is licensed under the license defined in \"enterprise/LICENSE\"."
+    },
+    "medusa": {
+      "note": "rbac・auth-oidc・audit の各パッケージは有料版の別ライセンス。",
+      "file": "LICENSE",
+      "quote": "The Enterprise Edition materials are not licensed under the MIT License"
+    },
+    "langfuse": {
+      "note": "ee/、web/src/ee/、worker/src/ee/ などは別ライセンス。",
+      "file": "LICENSE",
+      "quote": "is licensed under the license defined in \"ee/LICENSE\"."
+    },
+    "infisical": {
+      "note": "ee/ という名前のフォルダーは別ライセンス。",
+      "file": "LICENSE",
+      "quote": "All content that resides under any \"ee/\" directory of this repository"
+    },
+    "signoz": {
+      "note": "ee/ と cmd/enterprise/ は別ライセンス。",
+      "file": "LICENSE",
+      "quote": "All content that resides under the \"ee/\" and the \"cmd/enterprise/\" directory of this repository"
+    },
+    "activepieces": {
+      "note": "packages/ee/ と packages/server/api/src/app/ee は別ライセンス。",
+      "file": "LICENSE",
+      "quote": "All content that resides under the \"packages/ee/\" and \"packages/server/api/src/app/ee\" directory of this repository"
+    },
+    "authentik": {
+      "note": "authentik/enterprise/ は別ライセンス。website/ は CC BY-SA 4.0。",
+      "file": "LICENSE",
+      "quote": "is licensed under the license defined in \"authentik/enterprise/LICENSE\"."
+    },
+    "duplicati": {
+      "note": "proprietary/ は別ライセンス。",
+      "file": "LICENSE",
+      "quote": "is licensed under the license defined in \"proprietary/LICENSE\"."
+    },
+    "lightdash": {
+      "note": "packages/backend/src/ee は別ライセンス。",
+      "file": "LICENSE",
+      "quote": "is licensed under the license defined in \"packages/backend/src/ee/LICENSE\"."
+    },
+    "onedev": {
+      "note": "有料版の部品（EE module）は商用ライセンス。",
+      "file": "server-product/system/license.txt",
+      "quote": "licensed under the commercial license described below"
+    },
+    "flowise": {
+      "note": "packages/server/src/enterprise と、著作権表示のある一部のファイルは商用ライセンス。",
+      "file": "LICENSE.md",
+      "quote": "directory and files with explicit copyright notice such as"
+    },
+    "casdoor": {
+      "note": "ee/ と web/src/ee/ は別ライセンス。",
+      "file": "README.md",
+      "quote": "except for the directories named `ee` (`ee/` and `web/src/ee/`)"
+    },
+    "supertokens": {
+      "note": "ee/ は別ライセンス。",
+      "file": "LICENSE.md",
+      "quote": "is licensed under the license defined in \"ee/LICENSE.md\"."
+    },
+    "drawio": {
+      "note": "ソースコードは Apache-2.0。アイコンや図形の素材は別の条件（Atlassian製品向けの利用を制限）。",
+      "file": "README.md",
+      "quote": "may not be used as software assets in, distributed for use with, or incorporated into Atlassian products"
+    },
+    "weaviate": {
+      "note": "wl/ は別ライセンス。",
+      "file": "LICENSE",
+      "quote": "Outside of the \"wl\" directory, source code in a given file is licensed under the BSD-3-Clause License"
+    },
+    "twenty": {
+      "note": "「@license Enterprise」と書かれたファイルは商用ライセンス。一部のパッケージは MIT。",
+      "file": "LICENSE",
+      "quote": "Certain files are licensed under a commercial license."
+    },
+    "joplin": {
+      "note": "個別の LICENSE があるフォルダーはその条件に従う。packages/server は個人利用向けの独自ライセンス。",
+      "file": "LICENSE",
+      "quote": "all code under the packages/server directory is licensed under that license"
+    },
+    "documenso": {
+      "note": "packages/ee は商用ライセンス。",
+      "file": "packages/ee/LICENSE",
+      "quote": "may only be used in production, if you (and any entity that you represent) have agreed to"
+    },
+    "windmill": {
+      "note": "有料版の機能は独自の商用ライセンス。APIクライアントなどは Apache-2.0。配布イメージのCommunity Editionには非公開の機能も含まれる。",
+      "file": "LICENSE",
+      "quote": "a proprietary license for certain enterprise features"
+    },
+    "coder-oss": {
+      "note": "enterprise/ は別ライセンス。",
+      "file": "LICENSE.enterprise",
+      "quote": "directory named \"enterprise\" (\"Enterprise Software\")"
+    },
+    "formbricks": {
+      "note": "apps/web/modules/ee は別ライセンス。一部のパッケージは別条件。",
+      "file": "LICENSE",
+      "quote": "is licensed under the license defined in \"apps/web/modules/ee/LICENSE\"."
+    },
+    "automatisch": {
+      "note": "名前に「.ee.」を含むファイルは有料版のライセンス。",
+      "file": "LICENSE",
+      "quote": "except for files that contain \".ee.\" in their name which are covered by LICENSE.enterprise."
+    },
+    "openreplay": {
+      "note": "ee/ は別ライセンス。tracker/tracker-reactnative は Elastic License 2.0。",
+      "file": "LICENSE",
+      "quote": "All content that resides under the \"ee/\" directory of this repository, is licensed under the license defined in \"ee/LICENSE\"."
+    },
+    "stalwart": {
+      "note": "AGPL-3.0 と独自の Stalwart Enterprise License の二本立て。どちらかはファイルごとに表示。",
+      "file": "README.md",
+      "quote": "Each file in this project contains a license notice at the top, indicating the applicable license(s)."
+    },
+    "plausible": {
+      "note": "extra/ は利用を許諾していない。それ以外は AGPL-3.0。",
+      "file": "extra/COPYING.txt",
+      "quote": "no rights to use, distribute or otherwise exploit this software are granted to you"
+    },
+    "strapi": {
+      "note": "ee/ の外にも有料版の条件のフォルダーがある（packages/core/content-releases、content-manager の history と preview）。掲載中の注記は ee/ だけに触れている。",
+      "file": "packages/core/content-releases/LICENSE",
+      "quote": "All software that resides within this directory and its subdirectories, is licensed under the license defined below."
+    },
+    "docmost": {
+      "note": "packages/base-formula も有料版のライセンス。掲載中の注記とREADMEの一覧には入っていない。",
+      "file": "packages/base-formula/LICENSE",
+      "quote": "The Docmost Enterprise License"
+    },
+    "netbird": {
+      "note": "proxy/ と tools/idp-migrate/ にも AGPL-3.0 の文書がある。掲載中の注記は、公式LICENSEの記載どおり4つのフォルダーだけを挙げている。",
+      "file": "proxy/LICENSE",
+      "quote": "GNU AFFERO GENERAL PUBLIC LICENSE"
+    }
+  },
+  "supplement": {
+    "ntfy": {
+      "note": "Apache-2.0 と GPL-2.0 の二本立て。",
+      "file": "README.md",
+      "quote": "The project is dual licensed under the"
+    },
+    "grafana": {
+      "note": "基本は AGPL-3.0。一部のフォルダーは Apache-2.0。",
+      "file": "LICENSING.md",
+      "quote": "The following directories and their subdirectories are licensed under Apache-2.0"
+    },
+    "zitadel": {
+      "note": "基本は AGPL-3.0。一部のフォルダーは Apache-2.0 と MIT。",
+      "file": "LICENSING.md",
+      "quote": "Exceptions to AGPL-3.0-only"
+    },
+    "teable": {
+      "note": "アプリ本体は AGPL-3.0、packages/ は MIT。ブランド素材の変更や削除を禁じる追加条項がある。",
+      "file": "LICENSE",
+      "quote": "All packages under the 'packages' directory are licensed under the MIT License."
+    },
+    "docuseal": {
+      "note": "AGPL-3.0 に、画面の「DocuSeal」表記を残す追加条項が付く。",
+      "file": "LICENSE_ADDITIONAL_TERMS",
+      "quote": "a covered work must retain the original DocuSeal attribution in interactive user interfaces"
+    },
+    "leantime": {
+      "note": "AGPL-3.0。app/Plugins には別ライセンスの追加機能が入ることがある。",
+      "file": "README.md",
+      "quote": "which may contain plugins licensed under other licenses including our enterprise license"
+    },
+    "openobserve": {
+      "note": "オープンソース版は AGPL-3.0。有料版（Enterprise Edition）は商用ライセンス。",
+      "file": "README.md",
+      "quote": "licensed under a commercial Enterprise Licen"
+    },
+    "opensign": {
+      "note": "apps/OpenSignServer/cloud/customRoute は別の条件と書かれているが、その条件の文書は見つからなかった。",
+      "file": "LICENSE",
+      "quote": "All content that resides under the \"apps/OpenSignServer/cloud/customRoute\" directory of this repository"
+    },
+    "peppermint": {
+      "note": "AGPL-3.0 と「Commercial License」の両方の記述があり、どこまでが商用か公式の文面からは読み取れない。",
+      "file": "license",
+      "quote": "directory of this repository (Commercial License) is licensed under the license defined in license."
+    },
+    "vendure": {
+      "note": "GPL-3.0 と商用ライセンスのどちらかを選べる。",
+      "file": "LICENSE.md",
+      "quote": "This software is available under two different licenses"
+    },
+    "cryptomator": {
+      "note": "GPL-3.0 と商用ライセンスの二本立て。",
+      "file": "README.md",
+      "quote": "This project is dual-licensed under the GPLv3 for FOSS projects as well as a commercial license"
+    },
+    "synapse": {
+      "note": "AGPL-3.0 と商用ライセンスのどちらかを選べる。",
+      "file": "README.rst",
+      "quote": "This software is dual-licensed by Element Creations Ltd (Element)."
+    },
+    "magento": {
+      "note": "OSL-3.0 か、商用版のライセンスのどちらか。",
+      "file": "COPYING.txt",
+      "quote": "is licensed under OSL 3.0 or the Magento Enterprise Edition (MEE) license"
+    },
+    "audacity": {
+      "note": "全体は GPL-3.0。多くのファイルは GPL-2.0 以降でも使える。",
+      "file": "LICENSE.txt",
+      "quote": "Audacity is released under the GNU General Public License version 3 (GPLv3)."
+    },
+    "revolt": {
+      "note": "基本は AGPL-3.0。個別の LICENSE がある部品はその条件に従う。",
+      "file": "LICENSE",
+      "quote": "With the exception of crates that specify their own LICENSE file"
+    },
+    "la-suite-docs": {
+      "note": "本体は MIT。共同編集サーバー（src/yhub-server）は、AGPL-3.0 の部品と組み合わせて動くため AGPL-3.0 の条件がかかる。",
+      "file": "src/yhub-server/LICENSE",
+      "quote": "the combined work formed by yhub together with the code in this directory is governed by the terms of the AGPL-3.0"
+    },
+    "meshcentral": {
+      "note": "本体は Apache-2.0。rdp/ に GPL-3.0 の文書がある。影響の範囲は未確認。",
+      "file": "rdp/LICENSE",
+      "quote": "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007"
+    },
+    "mattermost": {
+      "note": "server/enterprise は独自の Source Available License。掲載中の注記では触れていない。",
+      "file": "server/enterprise/LICENSE",
+      "quote": "may only be used in production"
+    }
+  },
+  "cleared": {
+    "folder_name_only": [
+      "supabase",
+      "penpot",
+      "appwrite",
+      "tooljet",
+      "appsmith",
+      "trivy",
+      "dokku",
+      "openproject",
+      "caprover",
+      "devpod",
+      "rybbit",
+      "passbolt",
+      "helicone",
+      "jitsu",
+      "pdfsam",
+      "openvidu",
+      "spacebar"
+    ],
+    "third_party_or_standard_text": [
+      "hoppscotch",
+      "nextcloud",
+      "invokeai",
+      "blender",
+      "zap",
+      "mailspring",
+      "apitable",
+      "robotframework",
+      "frappe-hr",
+      "owncloud",
+      "roundcube",
+      "suitecrm",
+      "redmine",
+      "solidtime",
+      "limesurvey",
+      "radicale",
+      "collabora-online",
+      "taiga"
+    ],
+    "existing_note_agrees": [
+      "n8n",
+      "dify",
+      "open-webui",
+      "lobechat",
+      "ffmpeg",
+      "affine",
+      "cal-com",
+      "rocket-chat",
+      "nocodb",
+      "metabase",
+      "meilisearch",
+      "tldraw",
+      "sentry",
+      "posthog",
+      "directus",
+      "outline",
+      "dokploy",
+      "surrealdb",
+      "keepassxc",
+      "cap",
+      "dub",
+      "focalboard",
+      "nocobase",
+      "wazuh",
+      "prestashop",
+      "element",
+      "seafile",
+      "cachet",
+      "typebot",
+      "akaunting",
+      "invoice-ninja",
+      "arize-phoenix",
+      "planka",
+      "netmaker",
+      "graylog",
+      "highlight",
+      "adminer",
+      "anytype",
+      "baserow",
+      "countly",
+      "goatcounter",
+      "pretix",
+      "tolgee",
+      "rudderstack",
+      "chaskiq",
+      "bugsink",
+      "tracim"
+    ]
+  }
+}
