@@ -21,7 +21,11 @@ const OUT = path.join(ROOT, "data-source", "ja-coverage.json");
 const RECHECK_DAYS = 30;
 const TOKEN = process.env.GITHUB_TOKEN || "";
 /** 翻訳ファイルが、自動判定で除くフォルダ（node_modules など）の中にあるツール */
-const SUBDIR = { "node-red": "packages/node_modules/@node-red/editor-client/" };
+const SUBDIR = {
+  "node-red": "packages/node_modules/@node-red/editor-client/",
+  // リポジトリ全体では一覧が途中で切れるため、画面のフォルダだけを見る
+  twenty: "packages/twenty-front/",
+};
 
 const argv = process.argv.slice(2);
 const flag = (n) => (argv.includes(n) ? argv[argv.indexOf(n) + 1] : null);
@@ -43,20 +47,27 @@ async function get(url, headers = {}) {
   return null;
 }
 
+const DEBUG = {};
 async function measureTool(tool) {
   const slug = /^https:\/\/github\.com\/([^/]+\/[^/?#]+)/.exec(tool.github_url)?.[1].replace(/\.git$/, "");
   if (!slug) return { status: "unmeasured", reason: "no-ja-file" };
-  const body = await get(`https://api.github.com/repos/${slug}/git/trees/HEAD?recursive=1`, {
+  const root = SUBDIR[tool.id] ?? "";
+  const ref = encodeURIComponent(root ? `HEAD:${root.slice(0, -1)}` : "HEAD");
+  const body = await get(`https://api.github.com/repos/${slug}/git/trees/${ref}?recursive=1`, {
     Accept: "application/vnd.github+json",
     ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}),
   });
   if (!body) return { status: "unmeasured", reason: "fetch-failed" };
   const tree = JSON.parse(body);
   if (tree.truncated) return { status: "unmeasured", reason: "too-large" };
-  const root = SUBDIR[tool.id] ?? "";
-  const paths = tree.tree.filter((e) => e.type === "blob" && e.path.startsWith(root)).map((e) => e.path.slice(root.length));
+  const blobs = tree.tree.filter((e) => e.type === "blob");
+  const paths = blobs.map((e) => e.path);
+  const sizes = new Map(blobs.map((e) => [e.path, e.size ?? 0]));
   const read = (p) => get(`https://raw.githubusercontent.com/${slug}/HEAD/${(root + p).split("/").map(encodeURIComponent).join("/")}`);
-  const r = await measure({ paths, jaFiles: listJapaneseUiFiles(paths), read });
+  const debug = process.env.JA_DEBUG ? {} : undefined;
+  const listed = new Set(listJapaneseUiFiles(paths));
+  const r = await measure({ paths, jaFiles: listJapaneseUiFiles(paths), read, sizes, debug });
+  if (debug) { debug.ja = listJapaneseUiFiles(paths).length; debug.other = paths.filter((p) => /(^|[\/._-])ja([-_]jp)?([\/._-])/i.test(p) && !listed.has(p)).slice(0, 8); debug.samples = debug.samples?.sort((a, b) => b[2] - b[3] - a[2] + a[3]).slice(0, 4); DEBUG[tool.id] = { ...r, ...debug }; }
   return r.main ? { ...r, main: root + r.main } : r;
 }
 
@@ -85,9 +96,10 @@ async function worker() {
     console.log(`  ${tool.id}: ${r.status === "measured" ? `${((r.translated / r.total) * 100).toFixed(1)}%（${r.translated}/${r.total}） ${r.main}` : `未計測 ${r.reason}`}`);
   }
 }
-await Promise.all(Array.from({ length: 6 }, worker));
+await Promise.all(Array.from({ length: 12 }, worker));
 
 // 1ツール1行で書く（差分を読みやすくするため）。対象から外れたツールは消す
 const keep = new Set(eligible.map((t) => t.id));
 const lines = Object.keys(saved).filter((id) => keep.has(id)).sort().map((id) => `${JSON.stringify(id)}:${JSON.stringify(saved[id])}`);
 fs.writeFileSync(OUT, `{\n${lines.join(",\n")}\n}\n`);
+if (process.env.JA_DEBUG) fs.writeFileSync(process.env.JA_DEBUG, JSON.stringify(DEBUG));

@@ -16,10 +16,11 @@
  * 取得したファイルは文字として読むだけで、実行しない（JavaScript・PHP も自前で字句を読む）。
  */
 import yaml from "js-yaml";
+import { listJapaneseUiFiles } from "./japanese-lib.mjs";
 
 export const COVERAGE_VERSION = 1;
 /** これより原文が少ないものは、画面全体の翻訳とは言えないため率を出さない */
-export const MIN_STRINGS = 50;
+export const MIN_STRINGS = 200;
 /** 1ツールで読む翻訳ファイルの上限 */
 export const MAX_FILES = 600;
 
@@ -27,7 +28,8 @@ export const UNMEASURED_REASONS = {
   "no-ja-file": "日本語の翻訳ファイルが見つからない",
   "no-source": "突き合わせる英語の原文が見つからない",
   "unsupported": "翻訳ファイルの形式に対応していない",
-  "too-few": "翻訳ファイルの文が少なすぎる",
+  "too-few": "翻訳ファイルの文が少なく、画面全体の翻訳か判断できない",
+  "partial": "日本語の翻訳ファイルが、画面の一部の分しか見つからない",
   "too-large": "リポジトリが大きく、ファイルの一覧をすべて取得できない",
   "fetch-failed": "翻訳ファイルを取得できなかった",
 };
@@ -105,6 +107,22 @@ export function planPairs(jaFiles, paths) {
   return pairs;
 }
 
+/**
+ * 日本語版の無い、英語の翻訳ファイル。本体の画面の翻訳が別のファイル名・別の場所にあって
+ * 見つけられていないこと（一部だけの率を、全体の率として出してしまうこと）に気づくために使う
+ */
+export function unpairedSources(paths, pairs) {
+  const set = new Set(paths);
+  const used = new Set(pairs.map((p) => p.en));
+  const swapped = new Map();
+  for (const p of paths) {
+    if (used.has(p)) continue;
+    const ja = p.split("/").map((s) => s.replace(/(^|[._-])(en[-_](us|gb)|en)(?=$|[._-])/i, "$1ja")).join("/");
+    if (ja !== p && !set.has(ja)) swapped.set(ja, p);
+  }
+  return listJapaneseUiFiles([...swapped.keys()]).filter((j) => /\.(json|ya?ml|ts|js|mjs|php|properties|ini|toml|ftl|resx|arb)$/i.test(j)).map((j) => swapped.get(j));
+}
+
 /* ---------------------------------------------------------------- *
  * 形式ごとの読み取り：キー → 文
  * ---------------------------------------------------------------- */
@@ -112,6 +130,11 @@ export function planPairs(jaFiles, paths) {
 const SEP = "\u0001";
 
 function flatten(value, prefix = "", out = new Map()) {
+  // [{ id: "a.b", translation: "…" }] の形（go-i18n）は、並び順でなく id で突き合わせる
+  if (Array.isArray(value) && value.length && value.every((v) => v && typeof v === "object" && typeof v.id === "string" && "translation" in v)) {
+    for (const v of value) flatten(v.translation, prefix ? prefix + SEP + v.id : v.id, out);
+    return out;
+  }
   if (typeof value === "string") out.set(prefix, value);
   else if (value && typeof value === "object") for (const [k, v] of Object.entries(value)) flatten(v, prefix ? prefix + SEP + k : k, out);
   return out;
@@ -365,11 +388,22 @@ export function countUnits(units) {
  * 戻り値: { status: "measured", total, translated, main, files } か { status: "unmeasured", reason }
  *   main は、文の数が最も多かった日本語のファイル（根拠としてリンクする）
  */
-export async function measure({ paths, jaFiles, read }) {
+export async function measure({ paths, jaFiles, read, sizes, debug }) {
   if (!jaFiles.length) return { status: "unmeasured", reason: "no-ja-file" };
   const pairs = planPairs(jaFiles, paths);
   if (!pairs.length) return { status: "unmeasured", reason: "unsupported" };
   if (pairs.length > MAX_FILES) return { status: "unmeasured", reason: "too-large" };
+
+  // 日本語版の無い英語のファイルのほうが大きいときは、測れているのは画面の一部
+  if (sizes) {
+    const bytes = (list) => list.reduce((n, p) => n + (sizes.get(p) ?? 0), 0);
+    const unpaired = unpairedSources(paths, pairs);
+    if (debug) debug.unpaired = unpaired.map((p) => [p, sizes.get(p)]).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    if (bytes(unpaired) > bytes(pairs.map((p) => p.en ?? p.ja))) {
+      if (debug) debug.partial = true;
+      else return { status: "unmeasured", reason: "partial" };
+    }
+  }
 
   let total = 0;
   let translated = 0;
@@ -402,6 +436,7 @@ export async function measure({ paths, jaFiles, read }) {
         continue;
       }
       c = countPair(enMap, jaMap);
+      if (debug) (debug.samples ??= []).push([ja, en, c.total, c.translated, [...enMap].filter(([k, v]) => isTranslatable(v) && !hasJapaneseText(jaMap?.get(k))).slice(0, 400).filter((_, i) => i % 40 === 0).slice(0, 5).map(([k, v]) => [k.slice(0, 60), v.slice(0, 60), jaMap?.get(k)?.slice(0, 60)])]);
     }
     total += c.total;
     translated += c.translated;

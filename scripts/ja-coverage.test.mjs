@@ -67,8 +67,14 @@ test("確認待ちの訳（fuzzy・unfinished・needs-translation）は訳なし
   assert.deepEqual(countUnits(parseBilingual("ja.xlf", xlf)), { total: 3, translated: 1 });
 });
 
-const many = (v) => JSON.stringify(Object.fromEntries(Array.from({ length: 60 }, (_, i) => [`k${i}`, v])));
-const run = (files) => measure({ paths: Object.keys(files), jaFiles: listJapaneseUiFiles(Object.keys(files)), read: async (p) => files[p] });
+const many = (v) => JSON.stringify(Object.fromEntries(Array.from({ length: 260 }, (_, i) => [`k${i}`, v])));
+const run = (files) =>
+  measure({
+    paths: Object.keys(files),
+    jaFiles: listJapaneseUiFiles(Object.keys(files)),
+    read: async (p) => files[p],
+    sizes: new Map(Object.entries(files).map(([p, c]) => [p, c?.length ?? 0])),
+  });
 
 test("測れないときは率を出さず、理由を返す", async () => {
   assert.deepEqual(await run({ "locales/ja.json": many("保存") }), { status: "unmeasured", reason: "no-source" });
@@ -79,5 +85,17 @@ test("測れないときは率を出さず、理由を返す", async () => {
 
 test("測れたときは、数と根拠のファイルを返す。メール文面・プラグインは本体があれば数えない", async () => {
   const r = await run({ "locales/ja.json": many("保存"), "locales/en.json": many("Save"), "emails/locales/ja.json": many("Save"), "emails/locales/en.json": many("Save") });
-  assert.deepEqual(r, { status: "measured", total: 60, translated: 60, main: "locales/ja.json", files: 1 });
+  assert.deepEqual(r, { status: "measured", total: 260, translated: 260, main: "locales/ja.json", files: 1 });
+});
+
+test("go-i18n の配列は、並び順でなく id で突き合わせる", () => {
+  const en = JSON.stringify([{ id: "a", translation: "Save" }, { id: "b", translation: "Open" }]);
+  const ja = JSON.stringify([{ id: "b", translation: "開く" }]);
+  assert.deepEqual(pair("en.json", en, ja), { total: 2, translated: 1 });
+});
+
+test("日本語版の無い英語の翻訳ファイルのほうが大きいときは、一部だけの率を出さない", async () => {
+  const small = { "widget/locales/ja.json": many("保存"), "widget/locales/en.json": many("Save") };
+  assert.deepEqual(await run({ ...small, "app/locales/en.json": many("Save the document now") }), { status: "unmeasured", reason: "partial" });
+  assert.equal((await run({ ...small, "app/locales/en.json": "{}" })).status, "measured");
 });
