@@ -108,5 +108,6 @@ test("画面の日本語対応の根拠（公式の案内）があるツール�
 test("管理画面が日本語にならないツールは、翻訳ファイルがあっても「日本語の画面あり」にしない", () => {
   // coolify：lang/ja.json はログインまわりの文言だけ。ghost：公式が「Ghost Admin は多言語に未対応」と説明（2026-12-22確認）
   const tools = new Map(JSON.parse(fs.readFileSync("public/data/tools.json", "utf8")).map((t) => [t.id, t]));
-  for (const id of ["coolify", "ghost"]) assert.equal(tools.get(id).ja_ui, null, id);
+  // hyperswitch：公式の資料で、管理画面が日本語になることを確認できていない
+  for (const id of ["coolify", "ghost", "hyperswitch"]) assert.equal(tools.get(id).ja_ui, null, id);
 });
