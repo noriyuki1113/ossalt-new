@@ -29,3 +29,23 @@
   .rate{gap:.5rem}
   .rate b{width:2.9rem;font-size:1.0625rem}
 }
+.tests{list-style:none;margin:1.25rem 0 0;padding:0;border:1px solid var(--rule);background:var(--card)}
+.tests li{padding:1.1rem 1.25rem;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1rem 1.5rem}
+.tests li:last-child{border-bottom:0}
+.tests h3{font-size:1rem;margin:0;line-height:1.5}
+.tests h3 a{color:var(--ink);font-weight:700}
+.tests h3 small{display:block;font-size:.8125rem;font-weight:400;color:var(--ink-3)}
+.tests dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.tests dt{font-size:.8125rem;color:var(--ink-3)}
+.tests dd{margin:.15rem 0 0;font-size:.875rem;line-height:1.7}
+.tests dd b{display:block;font-size:.9375rem;color:var(--indigo)}
+.tests dd b[data-result="caution"],.tests dd b[data-result="bad"]{color:var(--ink)}
+.tests dd b[data-result="caution"]::before{content:"△ "}
+.tests dd b[data-result="bad"]::before{content:"× "}
+.tests dd b[data-result="ok"]::before{content:"○ "}
+.tests dd b[data-result="none"]{color:var(--ink-3)}
+@media (max-width:800px){
+  .tests li,.tests dl{grid-template-columns:minmax(0,1fr)}
+  .tests li{padding:1rem .9rem}
+  .tests dl{gap:.75rem}
+}

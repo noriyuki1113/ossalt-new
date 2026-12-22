@@ -1,0 +1,65 @@
+{
+  "checked_at": "2026-12-22",
+  "items": [
+    {
+      "id": "open-webui", "version": "0.14.3",
+      "input": { "result": "ok", "text": "チャット欄で、変換を確定しても送信されない" },
+      "search": { "result": "ok", "text": "過去の会話を「会議」「京都」などの一部の語で探せる" },
+      "files": { "result": "ok", "text": "Shift_JISとUTF-8のCSV、日本語のPDFを正しく読み込む" }
+    },
+    {
+      "id": "excalidraw", "version": "0.18.1",
+      "input": { "result": "ok", "text": "図の中の文字を、変換の途中で切られずに書ける" },
+      "search": { "result": "none", "text": "試していない" },
+      "files": { "result": "ok", "text": "PNGとSVGに書き出しても、日本語が崩れない" }
+    },
+    {
+      "id": "immich", "version": "4.0.1",
+      "input": { "result": "ok", "text": "アルバム名と検索欄で、確定のEnterが誤って働かない" },
+      "search": { "result": "ok", "text": "ファイル名と説明文を一部の語で探せる。写真の内容での検索は未確認" },
+      "files": { "result": "ok", "text": "日本語のファイル名が、アップロード後もそのまま残る" }
+    },
+    {
+      "id": "stirling-pdf", "version": "3.6.2",
+      "input": { "result": "caution", "text": "Safariの順番では、機能の検索欄で変換を確定すると、先頭の候補が開く" },
+      "search": { "result": "ok", "text": "「結合」「透かし」など、日本語で機能を探せる" },
+      "files": { "result": "caution", "text": "結合・透かし・Word変換は崩れない。文字認識（OCR）は、最初の状態に日本語のデータがない" }
+    },
+    {
+      "id": "n8n", "version": "2.50.18",
+      "input": { "result": "bad", "text": "Safariの順番では、編集画面のチャットで変換を確定すると送信される" },
+      "search": { "result": "ok", "text": "ワークフロー名を一部の語で探せる" },
+      "files": { "result": "bad", "text": "Shift_JISのCSVは文字化けし、文字コードにShift_JISを指定するとエラーになる。UTF-8は正しく読める" }
+    },
+    {
+      "id": "nocodb", "version": "0.301.3",
+      "input": { "result": "bad", "text": "1行の欄で変換を確定すると、入力が終わって欄が閉じる。どちらの順番でも起きる" },
+      "search": { "result": "ok", "text": "表の中を一部の語で探せる" },
+      "files": { "result": "caution", "text": "Shift_JISのCSVは、文字コードを選んでも見出しが化ける（中身は正しい）。書き出したCSVはExcel向けの印（BOM）付き" }
+    },
+    {
+      "id": "memos", "version": "26.11.3",
+      "input": { "result": "ok", "text": "メモの欄で、変換を確定しても保存されない（保存はCtrl+Enter）" },
+      "search": { "result": "ok", "text": "メモの本文を一部の語で探せる" },
+      "files": { "result": "none", "text": "試していない" }
+    },
+    {
+      "id": "paperless-ngx", "version": "3.6.3",
+      "input": { "result": "caution", "text": "タグの作成は問題なし。Safariの順番では、検索欄で変換を確定すると検索が始まる" },
+      "search": { "result": "ok", "text": "PDFの本文を一部の語で探せる。「高橋」で「髙橋」は見つからない" },
+      "files": { "result": "ok", "text": "文字の入ったPDFを正しく読み取る。画像だけのPDFの文字認識は未確認" }
+    },
+    {
+      "id": "superset", "version": "6.1.0",
+      "input": { "result": "ok", "text": "一覧の検索欄で、確定のEnterが問題にならない（入力に合わせて絞り込む）" },
+      "search": { "result": "ok", "text": "日本語の表の名前と、データの中身を一部の語で探せる" },
+      "files": { "result": "caution", "text": "書き出したCSVは文字化けなし。ただしBOMがなく、Excelで直接開くと化けるおそれがある（Excelでは未確認）" }
+    },
+    {
+      "id": "langflow", "version": "1.14.1",
+      "input": { "result": "bad", "text": "Safariの順番では、試し用のチャットで変換を確定すると送信される" },
+      "search": { "result": "ok", "text": "フロー名を一部の語で探せる" },
+      "files": { "result": "none", "text": "試していない" }
+    }
+  ]
+}
