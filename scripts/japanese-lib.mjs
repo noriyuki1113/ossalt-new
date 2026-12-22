@@ -72,6 +72,23 @@ function pickBest(list) {
  *   uiFiles は数えた翻訳ファイルの数（目安。表示はしない）
  */
 export function detectJapanese({ paths = [], readme = "" }) {
+  const { docs, ui } = collectJapaneseFiles(paths);
+  let docsPath = pickBest(docs);
+  if (!docsPath && readme && JA_LINK_RE.test(readme)) docsPath = README_LINK;
+  return { docs: docsPath, ui: pickBest(ui), uiFiles: ui.length };
+}
+
+/**
+ * 画面の日本語の翻訳ファイルの一覧（翻訳率の計測 scripts/ja-coverage-lib.mjs で使う）。
+ * メール文面・プラグインなど（根拠に選ぶときに後回しにするもの）は、ほかに本体の翻訳があれば除く
+ */
+export function listJapaneseUiFiles(paths) {
+  const all = collectJapaneseFiles(paths).ui.map((u) => u.path);
+  const primary = all.filter((p) => !JA_SECONDARY_RE.test(p));
+  return primary.length ? primary : all;
+}
+
+function collectJapaneseFiles(paths) {
   const docs = [];
   const ui = [];
   for (const p of paths) {
@@ -108,9 +125,7 @@ export function detectJapanese({ paths = [], readme = "" }) {
     if (!inUiDir && !langNamed) continue;
     ui.push({ path: p, score: rank(p, inUiDir) + (langNamed ? 0 : 200) });
   }
-  let docsPath = pickBest(docs);
-  if (!docsPath && readme && JA_LINK_RE.test(readme)) docsPath = README_LINK;
-  return { docs: docsPath, ui: pickBest(ui), uiFiles: ui.length };
+  return { docs, ui };
 }
 
 /**
