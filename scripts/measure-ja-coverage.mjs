@@ -3,7 +3,7 @@
  * 画面の日本語の翻訳率を測り、data-source/ja-coverage.json に書く（毎日のデータ更新で動く）。
  * 数え方は scripts/ja-coverage-lib.mjs。
  *
- *   node scripts/measure-ja-coverage.mjs [--only id,id] [--limit 60] [--all]
+ *   node scripts/measure-ja-coverage.mjs [--only id,id] [--limit 20] [--all]
  *
  * 対象は、日本語の画面があると確認できていて、アーカイブされていないツール。
  * 翻訳率は急には変わらないため、前回から RECHECK_DAYS 日たったものだけを、1回に --limit 件まで測り直す。
@@ -37,7 +37,7 @@ const argv = process.argv.slice(2);
 const flag = (n) => (argv.includes(n) ? argv[argv.indexOf(n) + 1] : null);
 const only = flag("--only")?.split(",");
 const all = argv.includes("--all");
-const limit = all || only ? Infinity : Number(flag("--limit")) || 60;
+const limit = all || only ? Infinity : Number(flag("--limit")) || 20;
 
 async function get(url, headers = {}) {
   for (let attempt = 0; attempt < 3; attempt += 1) {

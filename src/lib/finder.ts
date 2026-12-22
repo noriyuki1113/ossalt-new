@@ -1,3 +1,4 @@
+import { jaUiTag } from "./ja-coverage.ts";
 import { licenseGroupOf } from "./compare.ts";
 import { formatCompactJa, formatRelativeDays, hasJapanese, isUnmaintained, licenseLabel, type Tool } from "./tools.ts";
 
@@ -42,7 +43,7 @@ export function finderFacts(tool: Tool): string[] {
     // 欄の幅で切れても必ず見えるよう、保守停止は先頭に置く
     ...(isUnmaintained(tool) ? ["保守停止の告知あり"] : []),
     licenseFact(tool.license),
-    ...(hasJapanese(tool) ? [tool.ja_ui === true ? "日本語の画面あり" : "日本語の資料あり"] : []),
+    ...(hasJapanese(tool) ? [tool.ja_ui === true ? jaUiTag(tool) : "日本語の資料あり"] : []),
     ...(tool.freshness_days != null ? [`更新 ${formatRelativeDays(tool.freshness_days)}`] : []),
   ];
 }

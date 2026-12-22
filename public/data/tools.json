@@ -53,6 +53,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "too-large",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose"
@@ -138,6 +142,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 7615,
+   "total": 9289,
+   "main": "apps/desktop/src/i18n/ja.ts",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "locales/ja.yaml",
    "docs": null
@@ -508,6 +518,12 @@
   "languages": [],
   "ja_docs": "official",
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 8561,
+   "total": 8780,
+   "main": "web/i18n/locales/ja-JP/workflow.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "web/i18n/locale-resources/ja-JP.ts",
    "docs": "docs/ja-JP/ADVANCED_SETUP.md"
@@ -600,6 +616,12 @@
   "languages": [],
   "ja_docs": "official",
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 6003,
+   "total": 6105,
+   "main": "src/lib/i18n/locales/ja-JP/translation.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "src/lib/i18n/locales/ja-JP/translation.json",
    "docs": "README.ja.md"
@@ -920,6 +942,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 7275,
+   "total": 8551,
+   "main": "src/backend/base/langflow/locales/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "src/frontend/src/locales/ja.json",
    "docs": null
@@ -1020,6 +1048,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 628,
+   "total": 693,
+   "main": "packages/excalidraw/locales/ja-JP.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "packages/excalidraw/locales/ja-JP.json",
    "docs": null
@@ -1389,6 +1423,12 @@
   "languages": [],
   "ja_docs": "official",
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2371,
+   "total": 2456,
+   "main": "i18n/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "i18n/ja.json",
    "docs": "readme_i18n/README_ja_JP.md"
@@ -1490,6 +1530,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 52162,
+   "total": 59769,
+   "main": "addons/web/i18n/ja.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "addons/account_check_printing/i18n/ja.po",
    "docs": null
@@ -1535,7 +1581,7 @@
   "license_source": "github",
   "last_commit": "2026-12-19T13:07:17Z",
   "created_at": "2023-12-12T06:13:13Z",
-  "freshness_days": 2,
+  "freshness_days": 3,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -1579,6 +1625,12 @@
   "languages": [],
   "ja_docs": "official",
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 3303,
+   "total": 4440,
+   "main": "web/src/locales/ja.ts",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "web/src/locales/ja.ts",
    "docs": "README_ja.md"
@@ -1659,6 +1711,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 26216,
+   "total": 27256,
+   "main": "locales/ja-JP/setting.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "locales/ja-JP/agent.json",
    "docs": null
@@ -1863,6 +1921,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 5323,
+   "total": 6466,
+   "main": "superset/translations/ja/LC_MESSAGES/messages.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose",
@@ -1973,6 +2037,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 10810,
+   "total": 11114,
+   "main": "frontend/public/locales/ja-JP/translation.toml",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose",
@@ -2076,6 +2146,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 12219,
+   "total": 12809,
+   "main": "public/locales/ja-JP/grafana.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "public/locales/ja-JP/grafana.json",
    "docs": null
@@ -2163,6 +2239,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1174,
+   "total": 1682,
+   "main": "src/lang/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "src/lang/ja.json",
    "docs": null
@@ -2266,6 +2348,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1408,
+   "total": 1460,
+   "main": "frontend/data/locale/ja-JP.ini",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "frontend/data/locale/ja-JP.ini",
    "docs": null
@@ -2536,6 +2624,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 452,
+   "total": 565,
+   "main": "gui/default/assets/lang/lang-ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "gui/default/assets/lang/lang-ja.json",
    "docs": null
@@ -2837,6 +2931,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1810,
+   "total": 2594,
+   "main": "packages/core/admin/admin/src/translations/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": null,
   "aliases": [
@@ -2928,6 +3028,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2610,
+   "total": 2644,
+   "main": "packages/frontend/i18n/src/resources/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose"
@@ -3037,6 +3143,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 652,
+   "total": 1349,
+   "main": "airflow-core/src/airflow/ui/public/i18n/locales/ja/common.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "helm"
@@ -3116,6 +3228,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "too-few",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "src/node/i18n/locales/ja.json",
    "docs": null
@@ -3256,7 +3372,7 @@
   "license_source": "github",
   "last_commit": "2026-12-14T13:53:22Z",
   "created_at": "2019-08-21T13:15:24Z",
-  "freshness_days": 7,
+  "freshness_days": 8,
   "scorecard_score": 5.9,
   "scorecard_date": "2026-11-30",
   "scorecard_checks": {
@@ -3317,6 +3433,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 562,
+   "total": 2645,
+   "main": "packages/hoppscotch-common/locales/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "packages/hoppscotch-common/locales/ja.json",
    "docs": null
@@ -3406,6 +3528,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2349,
+   "total": 2760,
+   "main": "frontend/resources/translations/ja-JP.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "frontend/resources/translations/ja-JP.json",
    "docs": null
@@ -3575,6 +3703,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "no-source",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": null,
   "aliases": [],
@@ -3660,6 +3792,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1461,
+   "total": 1469,
+   "main": "frontend/src/locales/ja/common.js",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose",
@@ -3755,6 +3893,12 @@
   "languages": [],
   "ja_docs": "official",
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 6474,
+   "total": 6579,
+   "main": "packages/twenty-front/src/locales/ja-JP.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "packages/twenty-front/src/locales/ja-JP.po",
    "docs": "packages/twenty-docs/ja/developers/introduction.mdx"
@@ -3847,6 +3991,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 4685,
+   "total": 4730,
+   "main": "packages/i18n/locales/ja/common.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "packages/i18n/locales/ja/common.json",
    "docs": null
@@ -3944,6 +4094,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "too-few",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose"
@@ -4038,6 +4192,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "too-few",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "lang/ja.json",
    "docs": null
@@ -4326,6 +4484,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 4143,
+   "total": 4253,
+   "main": "options/locale/locale_ja-JP.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "options/locale/locale_ja-JP.json",
    "docs": null
@@ -4368,7 +4532,7 @@
   "license_source": "github",
   "last_commit": "2026-12-19T14:02:45Z",
   "created_at": "2022-11-19T12:55:01Z",
-  "freshness_days": 2,
+  "freshness_days": 3,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -4416,6 +4580,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 3886,
+   "total": 3926,
+   "main": "packages/i18n/src/locales/ja/common.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "packages/i18n/src/locales/ja/accessibility.json",
    "docs": null
@@ -4522,6 +4692,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 4654,
+   "total": 8035,
+   "main": "packages/i18n/src/locales/ja.i18n.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "packages/livechat/src/i18n/ja.json",
    "docs": null
@@ -4628,6 +4804,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 9691,
+   "total": 10670,
+   "main": "packages/nc-gui/lang/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "packages/nc-gui/lang/ja.json",
    "docs": null
@@ -4833,6 +5015,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "too-few",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": null,
   "aliases": [
@@ -4919,6 +5105,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1358,
+   "total": 1376,
+   "main": "web/src/locales/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "docker-run"
@@ -5013,6 +5205,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2207,
+   "total": 2255,
+   "main": "frontend/translations/jpn_JP.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose"
@@ -5198,6 +5396,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1989,
+   "total": 2064,
+   "main": "packages/tools/locales/ja_JP.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose"
@@ -5410,6 +5614,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "no-source",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose",
@@ -5585,6 +5793,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 9659,
+   "total": 13002,
+   "main": "config/locales/client.ja.yml",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "config/locales/client.ja.yml",
    "docs": null
@@ -5678,6 +5892,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2321,
+   "total": 5793,
+   "main": "client/src/locales/ja/translation.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "client/src/locales/ja/translation.json",
    "docs": null
@@ -6158,6 +6378,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 13120,
+   "total": 13367,
+   "main": "plugins/org.jkiss.dbeaver.ext.oracle/OSGI-INF/l10n/bundle_ja.properties",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "plugins/org.jkiss.dbeaver.cmp.simple.ui/OSGI-INF/l10n/bundle_ja.properties",
    "docs": null
@@ -6270,6 +6496,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 4461,
+   "total": 9351,
+   "main": "app/javascript/dashboard/i18n/locale/ja/integrations.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "config/locales/devise.ja.yml",
    "docs": null
@@ -6367,6 +6599,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "too-few",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose"
@@ -6457,6 +6693,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "no-source",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "js/apps/account-ui/maven-resources-community/theme/keycloak.v4/account/messages/messages_ja.properties",
    "docs": null
@@ -6546,6 +6786,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1174,
+   "total": 1189,
+   "main": "libraries/react-shared-libraries/src/translation/locales/ja/translation.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose"
@@ -6734,6 +6980,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 12518,
+   "total": 13516,
+   "main": "webapp/channels/src/i18n/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "server/i18n/ja.json",
    "docs": null
@@ -6999,6 +7251,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1599,
+   "total": 1756,
+   "main": "conf/locale/locale_ja-JP.ini",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "conf/locale/locale_ja-JP.ini",
    "docs": null
@@ -7081,6 +7339,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 654,
+   "total": 678,
+   "main": "public/intl/messages/ja-JP.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "public/intl/messages/ja-JP.json",
    "docs": null
@@ -7168,6 +7432,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 565,
+   "total": 648,
+   "main": "apps/dotcom/client/public/tla/locales-compiled/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "assets/translations/ja.json",
    "docs": null
@@ -7271,6 +7541,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1722,
+   "total": 8933,
+   "main": "src/sentry/locale/ja/LC_MESSAGES/django.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": null,
   "aliases": [],
@@ -7353,6 +7629,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1496,
+   "total": 2366,
+   "main": "src-ui/src/locale/messages.ja_JP.xlf",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "src-ui/src/locale/messages.ja_JP.xlf",
    "docs": null
@@ -7457,6 +7739,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "partial",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "packages/payload/src/exports/i18n/ja.ts",
    "docs": null
@@ -7712,7 +7998,7 @@
   "license_source": "github",
   "last_commit": "2026-12-18T13:26:50Z",
   "created_at": "2022-09-27T20:51:45Z",
-  "freshness_days": 3,
+  "freshness_days": 4,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -7851,6 +8137,12 @@
   "languages": [],
   "ja_docs": "official",
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 4267,
+   "total": 4283,
+   "main": "app/appearance/langs/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "app/appearance/langs/ja.json",
    "docs": "README.ja.md"
@@ -7934,6 +8226,12 @@
   "languages": [],
   "ja_docs": "official",
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1179,
+   "total": 1847,
+   "main": "web-app/src/locales/ja/common.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "web-app/src/locales/ja/assistants.json",
    "docs": "README.ja.md"
@@ -7974,7 +8272,7 @@
   "license_source": "github",
   "last_commit": "2026-12-20T13:29:04Z",
   "created_at": "2021-03-30T08:51:34Z",
-  "freshness_days": 1,
+  "freshness_days": 2,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -8208,6 +8506,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 891,
+   "total": 931,
+   "main": "locales/ja/translation.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "locales/ja/translation.json",
    "docs": null
@@ -8414,6 +8718,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 5036,
+   "total": 5324,
+   "main": "apps/settings/l10n/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "core/l10n/ja.js",
    "docs": null
@@ -8632,6 +8942,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 5886,
+   "total": 6063,
+   "main": "ShareX.PhotoEditor/Localization/Strings.ja-JP.resx",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "ShareX.Avalonia/Localization/Strings.ja-JP.resx",
    "docs": null
@@ -8732,6 +9048,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2468,
+   "total": 3233,
+   "main": "locale/ja/translations.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "locale/ja/legacy_stream_translations.json",
    "docs": null
@@ -8944,6 +9266,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2026,
+   "total": 3272,
+   "main": "app/src/lang/translations/ja-JP.yaml",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose"
@@ -9049,6 +9377,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2606,
+   "total": 2621,
+   "main": "packages/admin/dashboard/src/i18n/translations/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "packages/admin/dashboard/src/i18n/translations/ja.json",
    "docs": null
@@ -9147,6 +9481,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1559,
+   "total": 1971,
+   "main": "core/src/main/resources/hudson/win32errors_ja.properties",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "core/src/main/resources/hudson/Messages_ja.properties",
    "docs": null
@@ -9242,6 +9582,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2137,
+   "total": 2152,
+   "main": "shared/i18n/locales/ja_JP/translation.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose"
@@ -9420,6 +9766,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1084,
+   "total": 1830,
+   "main": "lang/main-ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "lang/main-ja.json",
    "docs": null
@@ -9872,6 +10224,12 @@
   "languages": [],
   "ja_docs": "official",
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 6289,
+   "total": 6492,
+   "main": "apps/client/src/translations/ja/translation.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "apps/client/src/translations/ja/entry.json",
    "docs": "docs/README-ja.md"
@@ -10009,7 +10367,7 @@
   "license_source": "manual",
   "last_commit": "2026-12-18T13:53:59Z",
   "created_at": "2018-01-27T12:00:15Z",
-  "freshness_days": 3,
+  "freshness_days": 4,
   "scorecard_score": 6.5,
   "scorecard_date": "2026-10-26",
   "scorecard_checks": {
@@ -10060,6 +10418,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1159,
+   "total": 1169,
+   "main": "frontend/src/locales/ja.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose",
@@ -10207,7 +10571,7 @@
   "license_source": "github",
   "last_commit": "2026-12-18T13:01:21Z",
   "created_at": "2016-05-19T20:15:28Z",
-  "freshness_days": 3,
+  "freshness_days": 4,
   "scorecard_score": 4.8,
   "scorecard_date": "2026-11-30",
   "scorecard_checks": {
@@ -11252,6 +11616,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 464,
+   "total": 473,
+   "main": "web/public/static/langs/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose"
@@ -11717,6 +12087,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2540,
+   "total": 2625,
+   "main": "ui/src/translations/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "ui/src/translations/ja.json",
    "docs": null
@@ -11814,6 +12190,12 @@
   "languages": [],
   "ja_docs": "official",
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 5838,
+   "total": 5915,
+   "main": "packages/engine-formula/src/locale/function-list/statistical/ja-JP.ts",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "packages/action-recorder/src/locale/ja-JP.ts",
    "docs": "README"
@@ -12072,6 +12454,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "too-large",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": null,
   "aliases": [],
@@ -12257,6 +12643,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 464,
+   "total": 470,
+   "main": "data/translations/Internationalization_ja.ts",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "data/translations/Internationalization_ja.ts",
    "docs": null
@@ -12530,6 +12922,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "ambiguous",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "invokeai/frontend/webv1/public/locales/ja.json",
    "docs": null
@@ -12827,6 +13223,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 4508,
+   "total": 4956,
+   "main": "packages/web/public/locales/ja/translation.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "packages/web/public/locales/ja/translation.json",
    "docs": null
@@ -12930,6 +13332,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2301,
+   "total": 2492,
+   "main": "share/translations/keepassxc_ja.ts",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "share/translations/keepassxc_ja.ts",
    "docs": null
@@ -13033,6 +13441,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 6232,
+   "total": 6450,
+   "main": "packages/Webkul/Admin/src/Resources/lang/ja/app.php",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "lang/ja/auth.php",
    "docs": null
@@ -13145,6 +13559,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 476,
+   "total": 505,
+   "main": "client/ui/i18n/locales/ja/common.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": null,
   "aliases": [],
@@ -13231,6 +13651,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2097,
+   "total": 3889,
+   "main": "mobile/packages/strings/lib/l10n/arb/strings_ja.arb",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "web/packages/base/locales/ja-JP/translation.json",
    "docs": null
@@ -13402,6 +13828,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 39538,
+   "total": 40166,
+   "main": "locale/po/ja.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "locale/po/ja.po",
    "docs": null
@@ -13482,6 +13914,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2148,
+   "total": 2179,
+   "main": "apps/web/lib/i18n/locales/ja/translation.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "apps/mobile/lib/i18n/locales/ja.json",
    "docs": null
@@ -13534,7 +13972,7 @@
   },
   "last_commit": "2026-12-18T13:52:13Z",
   "created_at": "2018-12-04T22:33:36Z",
-  "freshness_days": 3,
+  "freshness_days": 4,
   "scorecard_score": 6.7,
   "scorecard_date": "2026-11-09",
   "scorecard_checks": {
@@ -13706,6 +14144,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 314,
+   "total": 637,
+   "main": "internal/server/locales/ja-JP/settings.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "internal/server/locales/ja-JP/consent.json",
    "docs": null
@@ -13927,6 +14371,12 @@
    "checked_at": "2026-12-22"
   },
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1172,
+   "total": 1280,
+   "main": "packages/node_modules/@node-red/editor-client/locales/ja/editor.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": null,
   "aliases": [],
@@ -14161,6 +14611,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 4371,
+   "total": 4418,
+   "main": "apps/desktop-gpui/locales/ja.toml",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "apps/desktop-gpui/locales/ja.toml",
    "docs": null
@@ -14258,6 +14714,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2843,
+   "total": 5037,
+   "main": "web/xliff/ja-JP.xlf",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "locale/ja_JP/LC_MESSAGES/django.mo",
    "docs": null
@@ -14533,6 +14995,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 440,
+   "total": 461,
+   "main": "webapp/i18n/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "webapp/i18n/ja.json",
    "docs": null
@@ -14629,6 +15097,12 @@
   "languages": [],
   "ja_docs": "official",
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 8271,
+   "total": 8313,
+   "main": "lang/ja_JP.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "lang/ja_JP.json",
    "docs": "docs/portal/ja_JP/1-introduction.md"
@@ -14837,6 +15311,10 @@
   "languages": [],
   "ja_docs": "official",
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "partial",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "packages/libs/audit/src/locales/ja-JP.ts",
    "docs": "README.ja-JP.md"
@@ -14938,6 +15416,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 710,
+   "total": 730,
+   "main": "i18n/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose"
@@ -15030,6 +15514,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2964,
+   "total": 3129,
+   "main": "src/assets/i18n/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "src/assets/i18n/ja.json",
    "docs": null
@@ -15242,6 +15732,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "partial",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "resources/locales/ja_JP/locales.json",
    "docs": null
@@ -15550,6 +16044,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 552,
+   "total": 612,
+   "main": "resources/i18n/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "resources/i18n/ja.json",
    "docs": null
@@ -15643,6 +16143,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1768,
+   "total": 1892,
+   "main": "win/CS/HandBrakeWPF/Properties/Resources.ja.resx",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "gtk/po/ja.po",
    "docs": null
@@ -15683,7 +16189,7 @@
   "license_source": "github",
   "last_commit": "2026-12-14T14:01:39Z",
   "created_at": "2017-01-18T08:01:47Z",
-  "freshness_days": 7,
+  "freshness_days": 8,
   "scorecard_score": 6.8,
   "scorecard_date": "2026-12-14",
   "scorecard_checks": {
@@ -15852,6 +16358,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "partial",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "lang/ja.json",
    "docs": null
@@ -15960,6 +16470,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 7884,
+   "total": 9107,
+   "main": "packages/dashboard/src/locales/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "packages/dashboard-core/src/locales/ja.json",
    "docs": null
@@ -16082,7 +16598,7 @@
   "license_source": "github",
   "last_commit": "2025-10-20T13:17:06Z",
   "created_at": "2014-01-11T21:05:21Z",
-  "freshness_days": 427,
+  "freshness_days": 428,
   "scorecard_score": 4.1,
   "scorecard_date": "2026-11-16",
   "scorecard_checks": {
@@ -16130,6 +16646,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "too-few",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "mkdocs/themes/mkdocs/locales/ja/LC_MESSAGES/messages.po",
    "docs": null
@@ -16331,6 +16851,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1864,
+   "total": 1931,
+   "main": "packages/Webkul/Admin/src/Resources/lang/ja/app.php",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "packages/Webkul/Admin/src/Resources/lang/ja/app.php",
    "docs": null
@@ -16439,6 +16965,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 6282,
+   "total": 11486,
+   "main": "config/locales/crowdin/ja.yml",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "config/locales/crowdin/ja.yml",
    "docs": null
@@ -16570,7 +17102,7 @@
   "license_source": "github",
   "last_commit": "2026-12-20T13:21:52Z",
   "created_at": "2015-08-13T22:11:00Z",
-  "freshness_days": 1,
+  "freshness_days": 2,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -16777,6 +17309,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1720,
+   "total": 1825,
+   "main": "web/src/locales/languages/security/ja-JP.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "web/src/locales/languages/security/ja-JP.json",
    "docs": null
@@ -16877,6 +17415,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2822,
+   "total": 2836,
+   "main": "apps/client/public/locales/ja-JP/translation.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "apps/client/public/locales/ja-JP/translation.json",
    "docs": null
@@ -16967,6 +17511,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 140,
+   "total": 443,
+   "main": "src/locales/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "src/locales/ja.json",
    "docs": null
@@ -17009,7 +17559,7 @@
   "license_source": "manual",
   "last_commit": "2026-12-18T13:36:40Z",
   "created_at": "2015-03-26T10:46:17Z",
-  "freshness_days": 3,
+  "freshness_days": 4,
   "scorecard_score": 4.8,
   "scorecard_date": "2026-11-30",
   "scorecard_checks": {
@@ -17059,6 +17609,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 8224,
+   "total": 8506,
+   "main": "au3/locale/ja.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "au3/locale/ja.po",
    "docs": null
@@ -17285,7 +17841,7 @@
   "license_source": null,
   "last_commit": "2026-12-19T14:07:15Z",
   "created_at": "2022-11-01T07:02:49Z",
-  "freshness_days": 2,
+  "freshness_days": 3,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -17325,6 +17881,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 5308,
+   "total": 5772,
+   "main": "packages/common-i18n/src/locales/ja/common.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "packages/common-i18n/src/locales/ja/auth.json",
    "docs": null
@@ -17706,6 +18268,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1491,
+   "total": 1534,
+   "main": "lang/ja/entities.php",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "lang/ja/activities.php",
    "docs": null
@@ -17799,6 +18367,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2960,
+   "total": 3503,
+   "main": "packages/lib/translations/ja/web.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose"
@@ -18182,6 +18756,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "no-source",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "zap/src/main/dist/lang/Messages_ja_JP.properties",
    "docs": null
@@ -18255,6 +18833,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "too-few",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "libretranslate/locales/ja/meta.json",
    "docs": null
@@ -18353,6 +18935,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "partial",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "localization/jp.xml",
    "docs": null
@@ -18449,6 +19035,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1863,
+   "total": 2005,
+   "main": "bigbluebutton-html5/public/locales/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": null,
   "aliases": [],
@@ -18517,6 +19109,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2662,
+   "total": 3982,
+   "main": "apps/web/src/i18n/strings/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "apps/desktop/src/i18n/strings/ja.json",
    "docs": null
@@ -18618,6 +19216,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 3370,
+   "total": 3628,
+   "main": "public/language/ja/error.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "public/language/ja/aria.json",
    "docs": null
@@ -19082,6 +19686,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 3422,
+   "total": 4375,
+   "main": "client/src/locale/angular.ja-JP.xlf",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "client/src/locale/angular.ja-JP.xlf",
    "docs": null
@@ -19178,6 +19788,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2146,
+   "total": 2168,
+   "main": "app/lang/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "app/lang/ja.json",
    "docs": null
@@ -19373,6 +19989,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1080,
+   "total": 1155,
+   "main": "app/i18n/ja/conf.php",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "app/i18n/ja/admin.php",
    "docs": null
@@ -19580,6 +20202,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 3372,
+   "total": 3438,
+   "main": "resources/po/ja.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "resources/po/ja.po",
    "docs": null
@@ -19692,7 +20320,7 @@
   "license_source": "manual",
   "last_commit": "2026-12-17T12:57:16Z",
   "created_at": "2011-08-02T07:32:17Z",
-  "freshness_days": 4,
+  "freshness_days": 5,
   "scorecard_score": 3.4,
   "scorecard_date": "2026-11-23",
   "scorecard_checks": {
@@ -19835,6 +20463,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 497,
+   "total": 589,
+   "main": "src/main/resources/i18n/strings_ja.properties",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "src/main/resources/i18n/strings_ja.properties",
    "docs": null
@@ -20029,6 +20663,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 4838,
+   "total": 5216,
+   "main": "web/src/locales/ja/data.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "i18n/locales/ja/data.json",
    "docs": null
@@ -20119,6 +20759,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 4082,
+   "total": 4228,
+   "main": "translations/shotcut_ja.ts",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "translations/shotcut_ja.ts",
    "docs": null
@@ -20424,6 +21070,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 7550,
+   "total": 7627,
+   "main": "apps/web/locales/ja-JP.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "apps/web/locales/ja-JP.json",
    "docs": null
@@ -20474,7 +21126,7 @@
   "license_source": "github",
   "last_commit": "2026-12-18T14:04:34Z",
   "created_at": "2020-03-16T13:51:31Z",
-  "freshness_days": 3,
+  "freshness_days": 4,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -20519,6 +21171,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 3666,
+   "total": 3869,
+   "main": "console/src/assets/i18n/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose"
@@ -20625,6 +21283,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "too-few",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": null,
   "aliases": [],
@@ -20965,6 +21627,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1242,
+   "total": 1799,
+   "main": "data/web/lang/lang.ja-jp.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose"
@@ -21144,6 +21812,12 @@
   "languages": [],
   "ja_docs": "official",
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 16293,
+   "total": 17824,
+   "main": "packages/datasheet/public/file/langs/strings.ja-JP.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "packages/l10n/base/backend.ja-JP.json",
    "docs": "docs/readme/ja-JP/README.md"
@@ -21251,6 +21925,12 @@
   "languages": [],
   "ja_docs": "official",
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2982,
+   "total": 3016,
+   "main": "Localizations/duplicati/localization-ja.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": null,
   "aliases": [],
@@ -21484,7 +22164,7 @@
   "license_source": "github",
   "last_commit": "2026-12-18T13:42:18Z",
   "created_at": "2021-06-19T03:01:50Z",
-  "freshness_days": 3,
+  "freshness_days": 4,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -21532,6 +22212,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 4255,
+   "total": 4351,
+   "main": "packages/phrases/src/locales/ja/translation/admin-console/application-details.ts",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose",
@@ -21582,7 +22268,7 @@
   },
   "last_commit": "2026-12-21T13:00:34Z",
   "created_at": "2018-11-06T02:57:01Z",
-  "freshness_days": 0,
+  "freshness_days": 1,
   "scorecard_score": 1.8,
   "scorecard_date": "2026-12-07",
   "scorecard_checks": {
@@ -22003,6 +22689,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "no-source",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "public/assets/locales/ja.json",
    "docs": null
@@ -22208,6 +22898,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 947,
+   "total": 1738,
+   "main": "resources/lang/ja-JP/general.php",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "resources/lang/ja-JP/accounts.php",
    "docs": null
@@ -22312,6 +23008,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 6225,
+   "total": 6663,
+   "main": "lang/ja/texts.php",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "lang/ja/pagination.php",
    "docs": null
@@ -22674,7 +23376,7 @@
   "license_source": "github",
   "last_commit": "2026-12-18T12:53:37Z",
   "created_at": "2023-01-07T14:32:08Z",
-  "freshness_days": 3,
+  "freshness_days": 4,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -23092,7 +23794,7 @@
   "license_source": "manual",
   "last_commit": "2026-12-17T13:34:34Z",
   "created_at": "2019-08-30T20:35:36Z",
-  "freshness_days": 4,
+  "freshness_days": 5,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -23127,6 +23829,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 757,
+   "total": 765,
+   "main": "client/src/locales/ja-JP/core.js",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose",
@@ -23318,6 +24026,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 635,
+   "total": 709,
+   "main": "translations/messages.ja.yml",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose"
@@ -23609,6 +24323,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 584,
+   "total": 3253,
+   "main": "frontend/app/locales/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "frontend/app/locales/ja.json",
    "docs": null
@@ -23710,6 +24430,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "no-source",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "app/Locale/ja_JP/translations.php",
    "docs": null
@@ -23786,6 +24510,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2775,
+   "total": 2806,
+   "main": "client/messages/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "client/messages/ja.json",
    "docs": null
@@ -23896,6 +24626,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 3504,
+   "total": 4325,
+   "main": "app/Language/ja-JP.ini",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "app/Language/ja-JP.ini",
    "docs": null
@@ -24004,6 +24740,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2147,
+   "total": 2264,
+   "main": "src/Sylius/Bundle/UiBundle/Resources/translations/messages.ja.yml",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose"
@@ -24199,6 +24941,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1333,
+   "total": 1552,
+   "main": "settings/l10n/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "core/l10n/ja.js",
    "docs": null
@@ -24303,6 +25051,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 458,
+   "total": 604,
+   "main": "web/i18n/ja/translation.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": null,
   "aliases": [],
@@ -24382,6 +25136,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 7923,
+   "total": 10004,
+   "main": "po/ja/krita.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "po/ja/krita.po",
    "docs": null
@@ -24652,6 +25412,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 3970,
+   "total": 6459,
+   "main": "weblate/locale/ja/LC_MESSAGES/django.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "weblate/locale/ja/LC_MESSAGES/django.po",
    "docs": null
@@ -24847,6 +25613,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 576,
+   "total": 982,
+   "main": "apps/client/src/locales/messages.ja.xlf",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "apps/client/src/locales/messages.ja.xlf",
    "docs": null
@@ -25027,6 +25799,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 148,
+   "total": 208,
+   "main": "webapp/src/locales/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "webapp/src/locales/ja.json",
    "docs": null
@@ -25225,7 +26003,7 @@
   "license_source": "github",
   "last_commit": "2026-12-08T14:05:26Z",
   "created_at": "2024-10-23T10:04:59Z",
-  "freshness_days": 13,
+  "freshness_days": 14,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -25261,6 +26039,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 833,
+   "total": 840,
+   "main": "app/public/locales/ja/translation.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "app/public/locales/ja/translation.json",
    "docs": null
@@ -25451,6 +26235,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "too-large",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "android/app/res/values-ja/strings.xml",
    "docs": null
@@ -25544,6 +26332,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 608,
+   "total": 628,
+   "main": "internal/locale/translations/ja_JP.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose"
@@ -25624,6 +26418,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2167,
+   "total": 2568,
+   "main": "packages/dashboard/src/i18n/locales/ja.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "packages/core/src/i18n/messages/ja.json",
    "docs": null
@@ -25710,6 +26510,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2670,
+   "total": 4050,
+   "main": "i18n/ja-JP.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "i18n/ja-JP.json",
    "docs": null
@@ -25873,6 +26679,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1353,
+   "total": 1481,
+   "main": "program/localization/ja_JP/labels.inc",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": null,
   "aliases": [],
@@ -25955,6 +26767,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "no-ja-file",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": null,
   "aliases": [],
@@ -25997,7 +26813,7 @@
   "license_source": "github",
   "last_commit": "2026-12-20T13:19:29Z",
   "created_at": "2023-09-13T00:46:19Z",
-  "freshness_days": 1,
+  "freshness_days": 2,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -26234,6 +27050,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 14,
+   "total": 501,
+   "main": "web/src/assets/locales/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose"
@@ -26324,6 +27146,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1428,
+   "total": 1459,
+   "main": "config/locales/ja.yml",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "config/locales/ja.yml",
    "docs": null
@@ -26364,7 +27192,7 @@
   "license_source": "github",
   "last_commit": "2026-12-18T13:20:56Z",
   "created_at": "2019-11-08T21:00:03Z",
-  "freshness_days": 3,
+  "freshness_days": 4,
   "scorecard_score": 8,
   "scorecard_date": "2026-12-14T01:36:34Z",
   "scorecard_checks": {
@@ -26425,6 +27253,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 719,
+   "total": 1788,
+   "main": "frontend/src/i18n/locales/ja/translation.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose",
@@ -26512,6 +27346,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "too-few",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "frontend/elements/src/i18n/ja.ts",
    "docs": null
@@ -26581,6 +27419,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 10667,
+   "total": 10931,
+   "main": "po/ja.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "po/ja.po",
    "docs": null
@@ -26720,7 +27564,7 @@
   "license_source": "github",
   "last_commit": "2026-12-20T13:43:59Z",
   "created_at": "2021-02-09T13:33:34Z",
-  "freshness_days": 1,
+  "freshness_days": 2,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -27063,6 +27907,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1901,
+   "total": 1936,
+   "main": "dojo/locale/ja/LC_MESSAGES/django.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "dojo/locale/ja/LC_MESSAGES/django.po",
    "docs": null
@@ -27219,6 +28069,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 6451,
+   "total": 7719,
+   "main": "languages/i18n/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "languages/i18n/ja.json",
    "docs": null
@@ -27315,6 +28171,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "no-ja-file",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose"
@@ -27390,6 +28250,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1711,
+   "total": 1733,
+   "main": "packages/webapp/src/locales/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": null,
   "aliases": [],
@@ -27572,6 +28438,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "too-few",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "core/admin/mailu/translations/ja/LC_MESSAGES/messages.po",
    "docs": null
@@ -27728,6 +28598,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1827,
+   "total": 1915,
+   "main": "www/common/translations/messages.ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "customize.dist/translations/messages.ja.js",
    "docs": null
@@ -27809,6 +28685,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 634,
+   "total": 654,
+   "main": "includes/i18n/ja.php",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "includes/i18n/ja.php",
    "docs": null
@@ -28053,7 +28935,7 @@
   "license_source": "github",
   "last_commit": "2026-12-18T14:00:17Z",
   "created_at": "2014-02-27T15:36:03Z",
-  "freshness_days": 3,
+  "freshness_days": 4,
   "scorecard_score": 3.2,
   "scorecard_date": "2026-12-07",
   "scorecard_checks": {
@@ -28106,6 +28988,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 5496,
+   "total": 5638,
+   "main": "ui/locale/ja/LC_MESSAGES/frontend.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": null,
   "aliases": [],
@@ -28182,6 +29070,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 5224,
+   "total": 5828,
+   "main": "apps/frontend/src/locales/ja/translation.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "apps/frontend/src/locales/ja/tags.json",
    "docs": null
@@ -28229,7 +29123,7 @@
   "license_source": "manual",
   "last_commit": "2026-12-14T13:10:18Z",
   "created_at": "2023-10-02T15:53:30Z",
-  "freshness_days": 7,
+  "freshness_days": 8,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -28551,6 +29445,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 4959,
+   "total": 5495,
+   "main": "i18n/zammad.ja.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "i18n/zammad.ja.po",
    "docs": null
@@ -28913,6 +29813,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1320,
+   "total": 1781,
+   "main": "frontend/src/i18n/lang/ja-JP.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "pkg/i18n/lang/ja-JP.json",
    "docs": null
@@ -29090,6 +29996,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 703,
+   "total": 746,
+   "main": "pkg/rancher-desktop/assets/translations/ja.yaml",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "pkg/rancher-desktop/assets/translations/ja.yaml",
    "docs": null
@@ -29255,6 +30167,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 4476,
+   "total": 6466,
+   "main": "web-frontend/modules/core/locales/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose",
@@ -29366,6 +30284,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 625,
+   "total": 1338,
+   "main": "frontend/express/public/localization/dashboard/dashboard_ja.properties",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "frontend/express/public/localization/dashboard/dashboard_ja.properties",
    "docs": null
@@ -29554,6 +30478,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2732,
+   "total": 2739,
+   "main": "resources/locales/ja_JP/default.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "resources/locales/ja_JP/cake.po",
    "docs": null
@@ -29877,6 +30807,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 2167,
+   "total": 7045,
+   "main": "po/ja/kdenlive.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": null,
   "aliases": [],
@@ -29914,7 +30850,7 @@
   "license_source": "github",
   "last_commit": "2026-12-18T12:53:07Z",
   "created_at": "2014-11-26T20:51:50Z",
-  "freshness_days": 3,
+  "freshness_days": 4,
   "scorecard_score": 4.1,
   "scorecard_date": "2026-11-30",
   "scorecard_checks": {
@@ -30055,6 +30991,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "no-source",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "packages/desktop/locales/ja_JP.json",
    "docs": null
@@ -30301,6 +31241,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 4927,
+   "total": 5680,
+   "main": "po/ja.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "po/ja.po",
    "docs": null
@@ -30808,6 +31754,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "too-few",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "public/locales/ja/send.ftl",
    "docs": null
@@ -31092,6 +32042,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 284,
+   "total": 304,
+   "main": "translations/messages.ja.xlf",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "translations/flashmessages.ja.xlf",
    "docs": null
@@ -31182,6 +32138,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 3168,
+   "total": 3367,
+   "main": "src/Greenshot/Languages/greenshot.ja-JP.ini",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": null,
   "aliases": [],
@@ -31272,6 +32234,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "too-few",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "locale/ja/ja.mo",
    "docs": null
@@ -31436,6 +32402,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "too-few",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "i18n/ja-JP.toml",
    "docs": null
@@ -31705,6 +32675,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "too-few",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "resources/lang/ja.json",
    "docs": null
@@ -31798,6 +32772,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1010,
+   "total": 2045,
+   "main": "i18n/ja-JP.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose"
@@ -31962,6 +32942,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 3481,
+   "total": 3928,
+   "main": "web/pgadmin/translations/ja/LC_MESSAGES/messages.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "helm"
@@ -32143,6 +33129,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 531,
+   "total": 534,
+   "main": "hledger-lib/locale/ja.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": null,
   "aliases": [],
@@ -32185,7 +33177,7 @@
   "license_source": "github",
   "last_commit": "2026-12-21T13:48:12Z",
   "created_at": "2014-09-25T13:38:46Z",
-  "freshness_days": 0,
+  "freshness_days": 1,
   "scorecard_score": 4.6,
   "scorecard_date": "2026-12-14",
   "scorecard_checks": {
@@ -32250,6 +33242,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 3975,
+   "total": 4454,
+   "main": "application/Espo/Resources/i18n/ja_JP/Global.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "application/Espo/Resources/i18n/ja_JP/ActionHistoryRecord.json",
    "docs": null
@@ -32631,6 +33629,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 458,
+   "total": 468,
+   "main": "pdfsam-i18n/po/ja.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": null,
   "aliases": [],
@@ -32986,6 +33990,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "too-few",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "language/ja_JP/admin.lang.php",
    "docs": null
@@ -33080,6 +34088,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 6728,
+   "total": 6814,
+   "main": "src/pretix/locale/ja/LC_MESSAGES/django.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "src/pretix/locale/ja/LC_MESSAGES/django.po",
    "docs": null
@@ -33170,6 +34184,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 4636,
+   "total": 4733,
+   "main": "webapp/src/i18n/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "compose"
@@ -33457,6 +34477,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 0,
+   "total": 1053,
+   "main": "config/locales/ja.yml",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "config/locales/definitions.ja.yml",
    "docs": null
@@ -33793,6 +34819,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1826,
+   "total": 2610,
+   "main": "l10n/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "l10n/ja.js",
    "docs": null
@@ -34340,6 +35372,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 4736,
+   "total": 5161,
+   "main": "xwiki-platform-core/xwiki-platform-oldcore/src/main/resources/ApplicationResources_ja.properties",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "xwiki-platform-core/xwiki-platform-oldcore/src/main/resources/ApplicationResources_ja.properties",
    "docs": null
@@ -34440,6 +35478,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "too-few",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "openvidu-components-angular/projects/openvidu-components-angular/src/lib/lang/ja.json",
    "docs": null
@@ -34611,6 +35653,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "too-few",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "assets/locales/ja/auth.json",
    "docs": null
@@ -34775,6 +35821,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "ambiguous",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "installer/Migration/V5_0_0/translation/ja_JP.yaml",
    "docs": null
@@ -34866,6 +35916,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1714,
+   "total": 1771,
+   "main": "src/Eccube/Resource/locale/messages.ja.yaml",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "src/Eccube/Resource/locale/messages.ja.yaml",
    "docs": null
@@ -35139,7 +36195,7 @@
   "license_source": "github",
   "last_commit": "2026-12-18T13:53:24Z",
   "created_at": "2021-01-01T22:29:37Z",
-  "freshness_days": 3,
+  "freshness_days": 4,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -35395,6 +36451,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "too-few",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": [
    "docker-run"
@@ -35512,7 +36572,7 @@
   "license_source": "github",
   "last_commit": "2026-12-03T13:48:53Z",
   "created_at": "2020-12-19T18:44:46Z",
-  "freshness_days": 18,
+  "freshness_days": 19,
   "scorecard_score": 3.5,
   "scorecard_date": "2026-11-02",
   "scorecard_checks": {
@@ -35921,6 +36981,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 253,
+   "total": 1787,
+   "main": "l10n/ja.json",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "l10n/ja.js",
    "docs": null
@@ -36228,6 +37294,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 1657,
+   "total": 1690,
+   "main": "trac/locale/ja/LC_MESSAGES/messages.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": null,
   "aliases": [],
@@ -36378,6 +37450,12 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "translated": 122,
+   "total": 335,
+   "main": "tryton/tryton/data/locale/ja_JP/LC_MESSAGES/tryton.po",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": null,
   "quick_start": null,
   "aliases": [],
@@ -36529,6 +37607,10 @@
   "languages": [],
   "ja_docs": null,
   "ja_ui": true,
+  "ja_coverage": {
+   "reason": "too-few",
+   "checked_at": "2026-12-22"
+  },
   "ja_evidence": {
    "ui": "backend/tracim_backend/locale/ja/LC_MESSAGES/tracim_backend.po",
    "docs": null
@@ -36573,7 +37655,7 @@
   },
   "last_commit": "2026-02-10T14:09:19Z",
   "created_at": "2021-02-15T17:36:43Z",
-  "freshness_days": 314,
+  "freshness_days": 315,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
