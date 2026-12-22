@@ -19,7 +19,7 @@ export default function NotFound() {
     <>
       <SiteHeader />
       <main className="wrap page">
-        <p className="hero__eyebrow">404 / Not Found</p>
+        <p className="hero__eyebrow">404</p>
         <h1 className="h2">お探しのページは見つかりませんでした</h1>
         <p className="lede">{"掲載を終了したツールか、URLが変わった可能性があります。ツール一覧またはカテゴリから探し直してください。"}</p>
         <div className="hero__actions">

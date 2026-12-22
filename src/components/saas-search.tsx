@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { normalizeSearchText } from "@/lib/tools";
 
 export type SaasEntry = { slug: string; name: string; aliases: string[]; count: number };
@@ -14,7 +14,14 @@ const MAX_SUGGESTIONS = 6;
  * 入力に合う SaaS を候補に出し、選ぶとその代替ページ（/alternatives/<slug>/）へ移動する。
  * 候補に無い言葉は、ツール一覧の検索（/tools/?q=）へ送る。
  */
-export function SaasSearch({ entries }: { entries: SaasEntry[] }) {
+export function SaasSearch({
+  entries,
+  onPreview,
+}: {
+  entries: SaasEntry[];
+  /** いま選ばれている（無ければ先頭の）候補のSaaS。候補が無ければ null */
+  onPreview?: (slug: string | null) => void;
+}) {
   const router = useRouter();
   const listId = useId();
   const [query, setQuery] = useState("");
@@ -35,6 +42,11 @@ export function SaasSearch({ entries }: { entries: SaasEntry[] }) {
       .sort((a, b) => a.rank - b.rank || b.e.count - a.e.count);
     return scored.slice(0, MAX_SUGGESTIONS).map((x) => x.e);
   }, [entries, q]);
+
+  const previewSlug = matches[active]?.slug ?? matches[0]?.slug ?? null;
+  const previewRef = useRef(onPreview);
+  useEffect(() => { previewRef.current = onPreview; });
+  useEffect(() => { previewRef.current?.(previewSlug); }, [previewSlug]);
 
   const freeIndex = matches.length; // 最後の選択肢：ツール一覧の検索
   const optionCount = q ? matches.length + 1 : 0;
@@ -119,16 +131,29 @@ export function SaasSearch({ entries }: { entries: SaasEntry[] }) {
 }
 
 /** よく見られるSaaSへのすぐ使えるリンク */
-export function PopularSaas({ entries, limit = 10 }: { entries: SaasEntry[]; limit?: number }) {
+export function PopularSaas({
+  entries,
+  limit = 10,
+  onPreview,
+}: {
+  entries: SaasEntry[];
+  limit?: number;
+  onPreview?: (slug: string | null) => void;
+}) {
   return (
     <div className="chips saas-popular" aria-label="人気のSaaS">
       {entries.slice(0, limit).map((e) => (
-        <Link key={e.slug} href={`/alternatives/${e.slug}/`} className="chip" style={{ textDecoration: "none" }}>
+        <Link key={e.slug} href={`/alternatives/${e.slug}/`} className="chip"
+          onMouseEnter={() => onPreview?.(e.slug)}
+          onMouseLeave={() => onPreview?.(null)}
+          onFocus={() => onPreview?.(e.slug)}
+          onBlur={() => onPreview?.(null)}
+        >
           {e.name}
           <span className="chip__n">{e.count}</span>
         </Link>
       ))}
-      <Link href="/alternatives/" className="chip chip--more" style={{ textDecoration: "none" }}>すべてのSaaS →</Link>
+      <Link href="/alternatives/" className="chip chip--more">すべてのSaaS</Link>
     </div>
   );
 }

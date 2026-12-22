@@ -1,115 +1,4 @@
-/*
- * OSSALT UI refresh — Phase 1
- * Design principles: clearer discovery, readable comparisons, preserve
- * existing indigo/vermillion brand and static-site architecture.
- *
- * Kept separate from globals.css so the experiment is easy to review/revert.
- */
 
-.home-page .hero {
-  margin-top: 1.6rem;
-  padding: clamp(1.5rem, 4vw, 3rem);
-  border: 1px solid var(--rule-strong);
-  border-radius: 16px;
-  background:
-    radial-gradient(circle at 95% 0%, rgba(29, 59, 114, 0.12), transparent 40%),
-    linear-gradient(135deg, #fff, #f8f9f5);
-  box-shadow: 0 12px 36px rgba(18, 22, 26, 0.045);
-}
-
-.home-page .hero__eyebrow {
-  margin-bottom: 0.85rem;
-  font-weight: 700;
-}
-
-.home-page .hero__lede {
-  max-width: 60ch;
-}
-
-.home-page .saas-search {
-  max-width: 44rem;
-  margin-top: 1.5rem;
-}
-
-.home-page .saas-search__input {
-  border-radius: 10px;
-  border-color: var(--rule-strong);
-  box-shadow: 0 2px 8px rgba(18, 22, 26, 0.045);
-}
-
-.home-page .saas-search__input:focus {
-  border-color: var(--indigo);
-}
-
-.home-page .saas-search__submit {
-  border-radius: 10px;
-}
-
-.home-page .saas-popular .chip {
-  min-height: 34px;
-  display: inline-flex;
-  align-items: center;
-  background: #fff;
-  border-color: var(--rule);
-}
-
-.home-page .saas-popular .chip:hover {
-  border-color: var(--indigo);
-  background: var(--indigo-soft);
-}
-
-.home-page .home-cards {
-  gap: 1rem;
-  margin-top: 1.25rem;
-}
-
-.home-page .home-cards .panel {
-  border-radius: 14px;
-  overflow: hidden;
-  border-color: var(--rule);
-  box-shadow: 0 5px 20px rgba(18, 22, 26, 0.035);
-}
-
-.home-page .home-cards .panel:first-child {
-  border-top: 3px solid var(--indigo);
-}
-
-.home-page .home-cards .panel:last-child {
-  border-top: 3px solid var(--midori);
-}
-
-.home-page .home-cards .panel__body {
-  padding: clamp(1.15rem, 2.3vw, 1.75rem);
-  gap: 1.1rem;
-}
-
-.home-page .home-cards .btn {
-  border-radius: 9px;
-  min-height: 44px;
-  justify-content: center;
-}
-
-.home-page .stats {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.75rem;
-  border: 0;
-  margin-bottom: 2.5rem;
-}
-
-.home-page .stat {
-  padding: 1.15rem;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-}
-
-.home-page .stat__label {
-  line-height: 1.4;
-}
-
-.home-page .section .grid-2 > .panel {
-  border-radius: 12px;
-  overflow: hidden;
-}
 
 /* Bring discovery controls above explanatory content on /tools/. */
 .tools-page > .panel {
@@ -120,7 +9,7 @@
 
 .tools-page .toolbar {
   padding: clamp(0.9rem, 2.5vw, 1.4rem);
-  background: linear-gradient(180deg, #fff, #fafbf9);
+  background: #fff;
 }
 
 .tools-page .toolbar__row:first-child .field:first-child {
@@ -146,13 +35,7 @@
 }
 
 @media (max-width: 760px) {
-  .home-page .hero {
-    margin-top: 0.75rem;
-    padding: 1.3rem 1rem 1.5rem;
-    border-radius: 12px;
-  }
 
-  .home-page .saas-popular,
   .tools-page .toolbar .chips {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -162,22 +45,8 @@
     scrollbar-width: thin;
   }
 
-  .home-page .saas-popular > *,
   .tools-page .toolbar .chips > * {
     flex: 0 0 auto;
-  }
-
-  .home-page .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem;
-  }
-
-  .home-page .stat {
-    padding: 0.9rem;
-  }
-
-  .home-page .stat__num {
-    font-size: clamp(1.25rem, 5.2vw, 1.65rem);
   }
 
   .tools-page .toolbar__row:first-child {
@@ -203,26 +72,6 @@
   }
 }
 
-@media (max-width: 390px) {
-  .home-page .saas-search__box {
-    gap: 0.4rem;
-  }
-
-  .home-page .saas-search__submit {
-    padding-inline: 0.85rem;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .home-page .home-cards .panel {
-    transition: transform 180ms ease, box-shadow 180ms ease;
-  }
-  .home-page .home-cards .panel:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(18, 22, 26, 0.07);
-  }
-}
-
 /* Phase 2 — result count, switchable list/card layout, removable filters */
 .tools-page .browser-results-header {
   display: flex;
@@ -231,7 +80,7 @@
   flex-wrap: wrap;
   gap: 0.75rem;
   padding: 0.8rem 1.15rem;
-  background: #f7f8f4;
+  background: var(--paper-deep);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -314,7 +163,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   padding: 1.15rem;
-  background: #f8f9f5;
+  background: transparent;
 }
 
 .browse-card {
@@ -420,7 +269,8 @@
 }
 
 .browse-card__metric-value {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
   font-size: 0.9rem;
 }
 
@@ -432,128 +282,8 @@
   .tools-page .browser-active-filters { padding-inline: 0.75rem; }
 }
 
-/* 見出しの強調語「動かせる。」が行末で「る。」だけ残らないようにする */
-.home-page .hero__title .hl {
-  display: inline-block;
-  white-space: nowrap;
-}
-
 @media (min-width: 1100px) {
   .browse-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-/* ホーム：カテゴリのピル */
-.home-page .cat-tiles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.home-page .cat-tile {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  min-height: 44px;
-  padding: 0.5rem 0.95rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  white-space: nowrap;
-  background: #fff;
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.home-page .cat-tile:hover {
-  border-color: var(--indigo);
-  background: var(--indigo-soft);
-}
-
-.home-page .cat-tile__n {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: var(--ink-3);
-}
-
-/* ホームの注目カード：一覧のカードと同じ見た目（枠・背景なし） */
-.home-page .browse-grid {
-  padding: 0;
-  background: transparent;
-}
-
-.home-page .section__head .more {
-  white-space: nowrap;
-}
-
-/* ホームのヒーロー：中央にそろえ、検索を主役にする（広い画面のみ） */
-@media (min-width: 768px) {
-  .home-page .hero {
-    text-align: center;
-  }
-  .home-page .hero__title {
-    margin-inline: auto;
-    max-width: none;
-  }
-  .home-page .saas-search,
-  .home-page .hero__lede {
-    margin-inline: auto;
-  }
-  .home-page .saas-popular,
-  .home-page .hero__actions {
-    justify-content: center;
-  }
-}
-
-/* 広い画面で、ヒーローだけで最初の画面が埋まらないよう縦を詰める（下の「用途から探す」が見えるように） */
-@media (min-width: 768px) {
-  .home-page .hero {
-    margin-top: 1.25rem;
-    padding-block: 2rem 1.75rem;
-  }
-  .home-page .hero__eyebrow {
-    margin-bottom: 0.6rem;
-  }
-  .home-page .hero__title {
-    font-size: clamp(2.25rem, 4.4vw, 3.25rem);
-    margin-bottom: 0.25rem;
-  }
-  .home-page .saas-search {
-    margin-top: 1rem;
-  }
-  .home-page .saas-popular {
-    margin-bottom: 0.75rem;
-  }
-  .home-page .hero__lede {
-    font-size: var(--step-0);
-    line-height: 1.8;
-    margin-bottom: 1rem;
-  }
-}
-
-/* 見出しは「自分のサーバで」「動かせる。」の2かたまりで折り返す（「で」だけが次の行に残らないように） */
-.home-page .hero__title .nb {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-/* 本文は文節の途中で切れにくくする（対応ブラウザのみ） */
-.home-page .hero__lede {
-  word-break: auto-phrase;
-  text-wrap: pretty;
-}
-
-/* スマホでも「そのSaaS、／自分のサーバで動かせる。」の2行に収める。
-   2行目（12文字）が内側の幅に収まるよう、画面幅から文字サイズを決める。 */
-@media (max-width: 767px) {
-  .home-page .hero__title {
-    font-size: clamp(1.15rem, calc((100vw - 4.6rem) / 12.6), 2.1rem);
-  }
 }
 
 /* SaaS代替ページ：ページ内の移動リンク */

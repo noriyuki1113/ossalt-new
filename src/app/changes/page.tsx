@@ -80,7 +80,6 @@ export default function ChangesPage() {
 
         {/* 1. タイトル・説明 */}
         <header className={styles.hero}>
-          <div className={styles.heroMarker}>OSSALT RESEARCH DESK <span> / OWN GITHUB MEASUREMENTS</span></div>
           <h1>OSSの変化レポート</h1>
           <p>
             {["OSSALTが毎日", "GitHubから取得している", "実測値から、", "掲載OSSのStarの増減と、", "更新・保守の状況を", "まとめています。",
@@ -118,7 +117,7 @@ export default function ChangesPage() {
         {/* 4. 注目の変化 */}
         <section className={styles.section} aria-labelledby="notable-heading">
           <div className={styles.heading}>
-            <div><span className={styles.eyebrow}>01 / NOTABLE</span><h2 id="notable-heading">注目の変化</h2></div>
+            <div><h2 id="notable-heading">注目の変化</h2></div>
           </div>
           {fresh && byGain.length > 0 ? (
             <div className={styles.cards}>
@@ -144,7 +143,7 @@ export default function ChangesPage() {
         {/* 5. Star増加の一覧 */}
         <section className={styles.section} aria-labelledby="stars-heading">
           <div className={styles.heading}>
-            <div><span className={styles.eyebrow}>02 / STARS · 7 DAYS</span><h2 id="stars-heading">Starの増減（7日間の実測）</h2></div>
+            <div><h2 id="stars-heading">Starの増減（7日間の実測）</h2></div>
             <span className={styles.count}>増加 {fmt(report.star.up.length)} · 変化なし {fmt(report.star.flat)} · 減少 {fmt(report.star.down.length)}</span>
           </div>
           {report.star.up.length > 0 ? (
@@ -169,7 +168,7 @@ export default function ChangesPage() {
         {/* 6. 更新・保守状況 */}
         <section className={styles.section} aria-labelledby="maint-heading">
           <div className={styles.heading}>
-            <div><span className={styles.eyebrow}>03 / MAINTENANCE</span><h2 id="maint-heading">更新・保守の状況</h2></div>
+            <div><h2 id="maint-heading">更新・保守の状況</h2></div>
           </div>
           <h3 className={styles.sub}>最終pushからの日数（取得した時点）</h3>
           <ul className={styles.bars} aria-label="最終pushからの日数の分布">
@@ -209,7 +208,7 @@ export default function ChangesPage() {
         {watch.rows.length > 0 && (
           <section className={styles.section} aria-labelledby="past-heading">
             <div className={styles.heading}>
-              <div><span className={styles.eyebrow}>04 / ARCHIVE</span><h2 id="past-heading">過去の観測記録</h2></div>
+              <div><h2 id="past-heading">過去の観測記録</h2></div>
               <span className={styles.count}>{watch.rows.length} 件</span>
             </div>
             <p className={styles.fine}>
@@ -232,7 +231,6 @@ export default function ChangesPage() {
 
         {/* 8. データの読み方・方法論 */}
         <section className={styles.method}>
-          <span className={styles.eyebrow}>05 / METHODOLOGY</span>
           <h2>データの読み方</h2>
           <div className={styles.methodGrid}>
             <div><strong>出典はGitHubの公開API</strong><p>Star数・最終push（pushed_at）・アーカイブ状態・リリースの公開日を、OSSALTが毎日、掲載OSSを持ち回りで取得しています。Starは利用者数や品質の保証ではありません。</p></div>

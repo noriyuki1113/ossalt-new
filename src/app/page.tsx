@@ -3,15 +3,19 @@ import Link from "next/link";
 import { SiteFooter, SiteHeader, JsonLd } from "@/components/site-chrome";
 import { HouseAd } from "@/components/house-ad";
 import { HomeRankings, type HomeRow } from "@/components/home-rankings";
+import { OssFinder } from "@/components/oss-finder";
 import { ToolCard } from "@/components/tool-views";
-import { PopularSaas, SaasSearch, type SaasEntry } from "@/components/saas-search";
+import type { SaasEntry } from "@/components/saas-search";
 import { getActiveTools, getCompetitors, getMeta, getTools } from "@/lib/data";
 import { TOOL_DIAGNOSIS } from "@/lib/diagnosis-data";
 import { SAAS_IDS, SAAS_LABELS } from "@/lib/diagnosis-types";
 import { buildGrowth, buildPopularity, buildRecommended } from "@/lib/rankings";
 import { CATEGORIES } from "@/lib/categories";
 import { SITE, X_URL, t } from "@/lib/site";
-import { formatCompactJa, formatDate, slugifyCompetitor } from "@/lib/tools";
+import { formatCompactJa, formatDate, hasJapanese, slugifyCompetitor } from "@/lib/tools";
+import { SAAS_READINGS } from "@/lib/saas-readings";
+import { buildFinder } from "@/lib/finder";
+import { licenseGroupOf } from "@/lib/compare";
 import { activityDateJst } from "@/lib/watch-changes";
 import { buildOwnReport, signed } from "@/lib/own-changes";
 
@@ -35,7 +39,8 @@ export default function HomePage() {
 
   // SaaS名から探す：このSaaS自身を指す名前（英語名・日本語名・指定した別名）だけを候補に使う。
   // 同じグループのツールが、別のSaaSの代替でもある場合に、その名前を拾わないようにする。
-  const saasEntries: SaasEntry[] = getCompetitors().map((c) => {
+  const competitors = getCompetitors();
+  const saasEntries: SaasEntry[] = competitors.map((c) => {
     const names = new Set<string>();
     for (const tl of c.tools) {
       if (slugifyCompetitor(tl.primary_competitor) === c.slug) {
@@ -44,6 +49,7 @@ export default function HomePage() {
       }
       for (const n of tl.also_competitors ?? []) if (slugifyCompetitor(n) === c.slug) names.add(n);
     }
+    for (const n of SAAS_READINGS[c.slug] ?? []) names.add(n);
     names.delete(c.name);
     return { slug: c.slug, name: c.name, aliases: [...names], count: c.tools.length };
   });
@@ -65,54 +71,84 @@ export default function HomePage() {
   }));
   // カードの指標は、選んだ理由そのもの（7日の純増）にする。Scorecard 未評価が並ぶと「評価済み」の数字と食い違って見えるため
   const trendingRows = buildGrowth(tools).rows.slice(0, 6);
-  const categoriesWithCount = CATEGORIES.map((c) => ({
-    ...c,
-    count: tools.filter((tl) => tl.category === c.slug).length,
-  })).filter((c) => c.count > 0);
+  const categoriesWithCount = CATEGORIES.map((c) => {
+    const inCategory = tools.filter((tl) => tl.category === c.slug);
+    return {
+      ...c,
+      count: inCategory.length,
+      examples: inCategory.sort((a, b) => (b.health_score ?? 0) - (a.health_score ?? 0)).slice(0, 3).map((tl) => tl.name),
+    };
+  }).filter((c) => c.count > 0);
+  const finder = buildFinder(tools, categoriesWithCount, competitors);
+
+  // 全件について調べている項目と、確認できた件数（掲載データからその場で数える）
+  const count = (f: (tl: (typeof tools)[number]) => boolean) => tools.filter(f).length;
+  const checks = [
+    { label: "ライセンス", what: "OSI承認のオープンソースか、利用条件つきのソース公開型かを分けています。", n: count((tl) => licenseGroupOf(tl.license) === "osi"), unit: "OSI承認", href: "/licenses/", link: "ライセンスから探す" },
+    { label: "日本語", what: "日本語の画面か資料があるかを、リポジトリのファイルで確かめています。", n: count(hasJapanese), unit: "日本語あり", href: "/japanese/", link: "日本語対応のOSS" },
+    { label: "Docker", what: "Dockerで動かせるかを調べています。自分のサーバーで試すまでの手間が変わります。", n: count((tl) => tl.docker_available === true), unit: "Docker対応", href: "/tools/", link: "ツール一覧で絞り込む" },
+    { label: "更新", what: "最後のコミットがいつかを毎日取り直し、止まっているものが分かるようにしています。", n: count((tl) => tl.freshness_days != null && tl.freshness_days <= 90), unit: "90日以内に更新", href: "/changes/", link: "OSSの変化レポート" },
+    { label: "セキュリティ", what: "第三者の採点（OpenSSF Scorecard）を載せ、無いものは「未評価」と書いています。", n: count((tl) => tl.scorecard_score != null), unit: "評価済み", href: "/editorial/", link: "調べ方と編集方針" },
+  ];
 
   return (
     <>
-      <SiteHeader current="/" />
-      <main className="wrap home-page">
-        <section className="hero">
-          <p className="hero__eyebrow">Open Source Alternatives / for Japanese teams</p>
-          <h1 className="hero__title">
+      <SiteHeader current="/" search={false} />
+      <main className="home-page">
+        <OssFinder
+          entries={saasEntries}
+          tools={finder.tools}
+          groups={finder.groups}
+          categories={categoriesWithCount.map((c) => c.nameJa)}
+          initial="notion"
+          after={
+            <p className="finder__links">
+              <Link href="/tools/">{t("home.cta.browse")}</Link>
+              <Link href="/guide/">{t("home.cta.guide")}</Link>
+            </p>
+          }
+        >
+          <h1 className="hero__title finder__title">
             そのSaaS、
             <br />
-            <span className="nb">
-              <em>自分のサーバ</em>で
-              <span className="hl">動かせる。</span>
-            </span>
+            <span className="nb">自分のサーバで</span>
+            <span className="nb">動かせる。</span>
           </h1>
-          <SaasSearch entries={saasEntries} />
-          <PopularSaas entries={saasEntries} />
-          <p className="hero__lede">
-            {t("home.lede", { n: meta.tool_count })}
-          </p>
-          <div className="hero__actions">
-            <Link className="btn" href="/tools/">
-              {t("home.cta.browse")}
-            </Link>
-            <Link className="btn" href="/guide/">
-              {t("home.cta.guide")}
-            </Link>
-          </div>
-        </section>
+          <p className="finder__lede">{t("home.lede", { n: meta.tool_count })}</p>
+        </OssFinder>
 
+        <div className="wrap">
         <section className="section section--first" aria-labelledby="home-cat-h">
           <div className="section__head">
             <h2 id="home-cat-h">用途から探す</h2>
-            <Link className="more" href="/categories/">
-              カテゴリ一覧 →
-            </Link>
+            <Link className="more" href="/categories/">カテゴリ一覧</Link>
           </div>
           <ul className="cat-tiles">
             {categoriesWithCount.map((c) => (
               <li key={c.slug}>
                 <Link className="cat-tile" href={`/categories/${c.slug}/`}>
-                  <span>{c.nameJa}</span>
+                  <span className="cat-tile__name">{c.nameJa}</span>
                   <span className="cat-tile__n">{c.count}</span>
+                  <span className="cat-tile__eg">{c.examples.join("、")}</span>
                 </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="section" aria-labelledby="home-check-h">
+          <div className="section__head">
+            <h2 id="home-check-h">選ぶ前に知りたいことを、全{tools.length}件で調べています</h2>
+          </div>
+          <ul className="checks">
+            {checks.map((c) => (
+              <li key={c.label} className="checks__row">
+                <h3 className="checks__label">{c.label}</h3>
+                <p className="checks__what">{c.what} <Link href={c.href}>{c.link}</Link></p>
+                <p className="checks__n">
+                  <strong>{c.n}</strong><span>{`／${tools.length}件 ${c.unit}`}</span>
+                  <span className="checks__bar" aria-hidden="true"><span style={{ width: `${(c.n / tools.length) * 100}%` }} /></span>
+                </p>
               </li>
             ))}
           </ul>
@@ -122,7 +158,7 @@ export default function HomePage() {
           <div className="section__head">
             <h2 id="home-trend-h">いま伸びているOSS</h2>
             <Link className="more" href="/rankings/">
-              根拠を見る →
+              根拠を見る
             </Link>
           </div>
           <div className="browse-grid">
@@ -137,94 +173,33 @@ export default function HomePage() {
         </section>
 
         <div className="home-cards">
-          <section className="panel" aria-labelledby="home-diag">
-            <div className="panel__body">
-              <div>
-                <h2 id="home-diag" style={{ margin: "0 0 0.25rem", fontSize: "var(--step-1)" }}>
-                  どのOSSを選べばいいか迷っていますか？
-                </h2>
-                <p className="muted" style={{ margin: 0, fontSize: "0.875rem" }}>
-                  7つの質問（日本語・商用利用・予算も）に答えるだけで、条件に合うOSSと、向かない点を示します。約2分・登録不要。
-                </p>
-              </div>
-              <div>
-                <Link className="btn btn--primary" href="/diagnosis/">
-                  OSS診断をはじめる →
-                </Link>
-              </div>
-            </div>
+          <section className="home-card home-card--main" aria-labelledby="home-diag">
+            <h2 id="home-diag">どのOSSを選べばいいか迷っていますか？</h2>
+            <p>7つの質問（日本語・商用利用・予算も）に答えるだけで、条件に合うOSSと、向かない点を示します。約2分・登録不要。</p>
+            <Link className="btn btn--primary" href="/diagnosis/">OSS診断をはじめる</Link>
           </section>
-          <section className="panel" aria-labelledby="home-cost">
-            <div className="panel__body">
-              <div>
-                <h2 id="home-cost" style={{ margin: "0 0 0.25rem", fontSize: "var(--step-1)" }}>
-                  乗り換えると、いくら変わる？
-                </h2>
-                <p className="muted" style={{ margin: 0, fontSize: "0.875rem" }}>
-                  人数・サーバー代・運用の手間から、SaaSとOSSの総費用を比べます。入力は端末の中だけで計算します。
-                </p>
-              </div>
-              <div>
-                <Link className="btn" href="/cost-lab/">
-                  Cost Labで試算する →
-                </Link>
-              </div>
-            </div>
+          <section className="home-card" aria-labelledby="home-cost">
+            <h2 id="home-cost">乗り換えると、いくら変わる？</h2>
+            <p>人数・サーバー代・運用の手間から、SaaSとOSSの総費用を比べます。入力は端末の中だけで計算します。</p>
+            <Link className="btn" href="/cost-lab/">Cost Labで試算する</Link>
           </section>
-        </div>
-
-        <div className="stats" style={{ marginTop: "2.5rem" }}>
-          <div className="stat">
-            <span className="stat__num">
-              {meta.tool_count}
-              <small>件</small>
-            </span>
-            <span className="stat__label">{t("stats.tools")}</span>
-          </div>
-          <div className="stat">
-            <span className="stat__num">
-              {meta.competitors ?? "—"}
-              <small>SaaS</small>
-            </span>
-            <span className="stat__label">{t("stats.alternatives")}</span>
-          </div>
-          <div className="stat">
-            <span className="stat__num">{meta.categories ?? categoriesWithCount.length}</span>
-            <span className="stat__label">{t("stats.categories")}</span>
-          </div>
-          <div className="stat">
-            <span className="stat__num">
-              {meta.scored_count}
-              <small>
-                /{meta.tool_count}
-              </small>
-            </span>
-            <span className="stat__label">{t("stats.scored")}</span>
-          </div>
         </div>
 
         {changes.status !== "none" && (
-          <section className="panel" aria-labelledby="watch-home-heading"
-            style={{ marginTop: "1.4rem", borderTop: "3px solid var(--indigo)" }}>
-            <div className="panel__body" style={{ display: "flex", gap: "1.2rem",
-              alignItems: "center", flexWrap: "wrap", paddingTop: "1.2rem", paddingBottom: "1.2rem" }}>
-              <div style={{ flex: "1 1 20rem" }}>
-                <span className="mono" style={{ fontSize: ".72rem", color: "var(--shu)" }}>
-                  OSSALT / OBSERVATION DESK
-                </span>
-                <h2 id="watch-home-heading" style={{ fontSize: "1.25rem", margin: ".35rem 0" }}>
-                  {changes.status === "fresh" ? "OSSの変化レポート" : "OSSの変化レポート（データの更新が止まっています）"}
-                </h2>
-                <p className="muted" style={{ fontSize: ".85rem", margin: 0 }}>
-                  {`${activityDateJst(changes.dataAsOf ?? "")}（JST）までにGitHubから取得した実測値です。`}
-                  {changes.status === "fresh"
-                    ? `${changes.star.comparable}件のOSSで7日間のStarの増減を比較できました。`
-                      + (changes.notable.byGain[0] ? `最も増えたのは${changes.notable.byGain[0].tool.name}（${signed(changes.notable.byGain[0].w7.gain)}）です。` : "")
-                    : "それ以降の変化は反映されていません。"}
-                </p>
-              </div>
-              <Link className="btn" href="/changes/">OSSの変化レポートを見る →</Link>
+          <section className="home-report" aria-labelledby="watch-home-heading">
+            <div>
+              <h2 id="watch-home-heading">
+                {changes.status === "fresh" ? "OSSの変化レポート" : "OSSの変化レポート（データの更新が止まっています）"}
+              </h2>
+              <p>
+                {`${activityDateJst(changes.dataAsOf ?? "")}（JST）までにGitHubから取得した実測値です。`}
+                {changes.status === "fresh"
+                  ? `${changes.star.comparable}件のOSSで7日間のStarの増減を比較できました。`
+                    + (changes.notable.byGain[0] ? `最も増えたのは${changes.notable.byGain[0].tool.name}（${signed(changes.notable.byGain[0].w7.gain)}）です。` : "")
+                  : "それ以降の変化は反映されていません。"}
+              </p>
             </div>
+            <Link className="btn" href="/changes/">OSSの変化レポートを見る</Link>
           </section>
         )}
 
@@ -232,7 +207,7 @@ export default function HomePage() {
           <div className="section__head">
             <h2 id="home-rank-h">ランキングで見る</h2>
             <Link className="more" href="/tools/">
-              全{meta.tool_count}件 →
+              全{meta.tool_count}件
             </Link>
           </div>
           <HomeRankings popular={popularRows} growth={growthRows} recommended={recommendedGroups} asOf={asOf} />
@@ -254,6 +229,7 @@ export default function HomePage() {
               <br />{"スターやフォークの数は規模の大きいプロジェクトほど有利になります。人気・急成長・おすすめは「ランキング」で分けて、計算の根拠つきで確認できます。更新が止まっていないか（最終コミット日）もあわせて確認してください。"}</div>
           </div>
         </section>
+        </div>
       </main>
       <SiteFooter meta={meta} />
       <JsonLd

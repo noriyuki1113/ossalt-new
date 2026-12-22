@@ -169,7 +169,7 @@ export default async function ToolDetailPage({
         <div className="detail-layout">
           <div>
             <p className="hero__eyebrow" style={{ marginBottom: "0.5rem" }}>
-              {category?.nameJa ?? "ツール"} / Open Source
+              {category?.nameJa ?? "ツール"}
             </p>
             <div className="detail-head">
               <ToolLogo githubUrl={tool.github_url} ownerType={tool.github_owner_type} name={tool.name} size={64} />

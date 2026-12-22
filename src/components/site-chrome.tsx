@@ -8,17 +8,29 @@ import { FEATURES, FEED_PATH, NAV, SITE, t, X_URL } from "@/lib/site";
  */
 function LogoMark() {
   return (
-    <svg className="brand__logo" viewBox="0 0 512 512" aria-hidden="true">
-      <rect width="512" height="512" rx="112.64" fill="#1d3b72" />
-      <circle cx="190.72" cy="190.72" r="39.68" fill="#edefe9" />
-      <circle cx="321.28" cy="190.72" r="39.68" fill="#edefe9" />
-      <circle cx="190.72" cy="321.28" r="39.68" fill="#edefe9" />
-      <circle cx="321.28" cy="321.28" r="39.68" fill="#d2452c" />
+    <svg className="brand__logo" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="10" cy="10" r="7" fill="#fff" />
+      <circle cx="30" cy="10" r="7" fill="#fff" />
+      <circle cx="10" cy="30" r="7" fill="#fff" />
+      <circle cx="30" cy="30" r="7" fill="#ff5b3a" />
     </svg>
   );
 }
 
-export function SiteHeader({ current }: { current?: string }) {
+/**
+ * どのページからでもツールを探せる検索。JavaScriptなしで /tools/?q= へ移動する。
+ * 専用の検索があるトップとツール一覧では出さない。
+ */
+function HeaderSearch() {
+  return (
+    <form className="head-search" action="/tools/" method="get" role="search" aria-label="サイト内のOSSを検索">
+      <input type="text" name="q" aria-label="OSS・SaaSの名前" placeholder="OSS・SaaSの名前" maxLength={100} autoComplete="off" enterKeyHint="search" required />
+      <button type="submit">検索</button>
+    </form>
+  );
+}
+
+export function SiteHeader({ current, search = true }: { current?: string; search?: boolean }) {
   return (
     <header className="site-head">
       <div className="wrap site-head__inner">
@@ -43,6 +55,7 @@ export function SiteHeader({ current }: { current?: string }) {
             </Link>
           ))}
         </nav>
+        {search && <HeaderSearch />}
       </div>
     </header>
   );

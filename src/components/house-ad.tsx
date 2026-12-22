@@ -64,7 +64,6 @@ export function HouseAd({ placement }: { placement: string }) {
       }}
     >
       <div className="panel__head">
-        <span className="panel__meta">OSSALT PICK</span>
         <span className="tag">サイト内おすすめ</span>
       </div>
       <div
@@ -100,7 +99,7 @@ export function HouseAd({ placement }: { placement: string }) {
             })
           }
         >
-          {ad.ctaLabel} →
+          {ad.ctaLabel}
         </Link>
       </div>
     </aside>

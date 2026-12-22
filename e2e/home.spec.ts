@@ -93,3 +93,32 @@ test.describe("トップページ：目的のOSSへ早くたどり着く", () =>
     expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => /ph_|ossalt_analytics/.test(k)))).toEqual([]);
   });
 });
+
+test.describe("トップページ：その場で答えを出す", () => {
+  test("SaaS名を入れると、答えの一覧と棚の朱色の本がそのSaaSの代替に変わる", async ({ page, problems }) => {
+    await page.goto("/");
+    const answer = page.locator(".answer");
+    await expect(answer.getByRole("heading")).toHaveText("Notionの代わりになるOSS");
+    await expect(page.locator(".book--pick").first()).toBeAttached();
+
+    await page.getByRole("combobox", { name: /SaaSの名前/ }).fill("スラック");
+    await expect(page.getByRole("option").first()).toContainText("Slack");
+    await expect(answer.getByRole("heading")).toHaveText("Slackの代わりになるOSS");
+    // 棚で引き出す本の数は、代替ページの件数と同じ
+    const all = answer.getByRole("link", { name: /Slackの代替\d+件を比べる/ });
+    const n = Number((await all.textContent())!.match(/代替(\d+)件/)![1]);
+    await expect(page.locator(".book--pick")).toHaveCount(n);
+    await expect(all).toHaveAttribute("href", "/alternatives/slack/");
+    expect(problems).toEqual([]);
+  });
+
+  test("ほかのページのヘッダー検索から、ツール一覧の検索結果へ移動する", async ({ page, problems }) => {
+    await page.goto("/guide/");
+    const box = page.getByRole("textbox", { name: "OSS・SaaSの名前" });
+    await box.fill("immich");
+    await box.press("Enter");
+    await expect(page).toHaveURL(/\/tools\/\?q=immich$/);
+    await expect(page.locator("article.browse-card").first()).toContainText("Immich");
+    expect(problems).toEqual([]);
+  });
+});
