@@ -1,6 +1,6 @@
 ---
 description: "Docker Desktopの代わりに使えるオープンソースのコンテナ環境。Rancher Desktop・Podman・Portainerを、役割と移行時の互換性の注意点から比較します。"
-updated: "2026-09-26"
+updated: "2026-12-22"
 intro: "Docker Desktopは、一定規模以上の企業で利用する場合に有償の契約が必要になりました。その費用や契約管理を避けるために、開発者のPCでコンテナを動かす環境を置き換える、という検討がよく行われます。"
 picks:
   - tool: rancher-desktop
@@ -15,7 +15,7 @@ picks:
 
 - **PCの開発環境の置き換え**：Rancher Desktopは、Docker Desktopと同じようにPC上でコンテナとKubernetesを動かすアプリです。もっとも素直な置き換え先です。
 - **仕組みごと変える**：Podmanは常駐プログラム（デーモン）を使わない設計で、管理者権限なしでも動かせます。Dockerと似たコマンドで使えます。
-- **管理画面**：Portainerは、サーバー上のDockerやKubernetesを画面から操作するツールで、PCの開発環境の代わりではありません。
+- **管理画面**：Portainerは、サーバー上のDockerやKubernetesを画面から操作するツールで、PCの開発環境の代わりではありません。無料の版（Community Edition）は、公式が、本番や業務での利用を想定していないと説明しています（2026年12月22日に確認）。
 - **ライセンス**：Rancher DesktopとPodmanはApache-2.0、PortainerはZlibです。
 
 ## 移行するときの注意

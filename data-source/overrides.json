@@ -80,8 +80,8 @@
       }
     },
     "quivr": {
-      "description_ja": "流れ続ける内容を取り込み、数秒で検索でき、話題を追い続けられるようにする、オープンソースのエンジン（Quivr V2）。現在のREADMEは「評価の段階で、本番ではまだ動かさないでください」と書いている。完成したチャットのサービスではない。",
-      "license_note": "README と LICENSE を確認（2026-10-29）。以前の「RAGの部品」という説明は、現在のREADME（V2）とは異なる。"
+      "description_ja": "文書や画像を取り込み、検索と、条件に合う新しい内容の知らせに変える、オープンソースのエンジン（Quivr 2.0）。開発者が自社のサービスに組み込むためのもので、完成したチャットのサービスではない。",
+      "license_note": "README と LICENSE を確認（2026-10-29、READMEは2026-12-22に再確認）。以前の「RAGの部品」という説明は、現在のREADMEとは異なる。"
     },
     "piper": {
       "license_note": "現在の開発場所（OHF-Voice/piper1-gpl）のライセンスはGPL-3.0です（COPYING）。以前の開発場所（rhasspy/piper、アーカイブ済み）はMIT でした。旧版（MIT）と新版（GPL-3.0）では、組み込む・配布するときの条件が異なります。導入前に、使う版のライセンスを確認してください。旧リポジトリのREADMEの案内と新リポジトリのCOPYINGを確認（2026-11-03）。"
@@ -723,6 +723,20 @@
     },
     "ghost": {
       "ja_ui": null
+    },
+    "continue": {
+      "description_ja": "エディタに組み込むAIコーディングアシスタント。モデルを自分で選べる。開発は終了し、公式のリポジトリは読み取り専用。",
+      "maintenance_notice": {
+        "text": "公式のREADMEに「このリポジトリは、もう積極的に保守されておらず、すべての利用者に対して読み取り専用です」とあります。最終版として2.0.0が公開されました。新しく導入する場合は、更新や脆弱性の修正が続かない可能性を考えてください。",
+        "source_url": "https://github.com/continuedev/continue#readme",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "hyperswitch": {
+      "ja_ui": null
+    },
+    "erpnext": {
+      "description_ja": "会計・在庫・製造・販売などを統合したERP。日本の税制や帳票への対応は、導入前に確認が必要。"
     }
   },
   "preview_block": [
