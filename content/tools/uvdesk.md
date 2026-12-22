@@ -43,7 +43,7 @@ READMEでは、次の環境が挙げられています。
 - PHPの拡張のIMAPとMailparse（メールを読み込むため）
 - メモリ4GB以上
 
-導入は、Composerで `composer create-project uvdesk/community-skeleton helpdesk-project` とするか、公式のzipを取得して展開します。そのあと、ターミナルのコマンド（`php bin/console uvdesk:configure-helpdesk`）か、ブラウザで開く**初期設定の画面（Webインストーラー）**で設定します。Dockerで動かす方法も、READMEから案内されています。
+導入は、Composerで `composer create-project uvdesk/community-skeleton helpdesk-project` とするか、公式のzipを取得して展開します。そのあと、ターミナルのコマンド（`php bin/console uvdesk:configure-helpdesk`）か、ブラウザで開く**初期設定の画面**（Webインストーラー）で設定します。Dockerで動かす方法も、READMEから案内されています。
 
 ### 注意点
 

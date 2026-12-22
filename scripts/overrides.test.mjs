@@ -98,7 +98,7 @@ test("画面の日本語対応の根拠（公式の案内）があるツール�
   const { patch } = loadOverrides();
   const tools = new Map(JSON.parse(fs.readFileSync("public/data/tools.json", "utf8")).map((t) => [t.id, t]));
   const ids = Object.keys(patch).filter((id) => patch[id].ja_ui_evidence);
-  assert.ok(ids.includes("node-red"));
+  assert.ok(ids.includes("node-red") && ids.includes("comfyui"));
   for (const id of ids) {
     assert.ok(sanitizeOfficialEvidence(patch[id].ja_ui_evidence), `${id} の根拠が不正`);
     assert.equal(tools.get(id).ja_ui, true, id);

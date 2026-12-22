@@ -771,7 +771,11 @@
   ],
   "languages": [],
   "ja_docs": null,
-  "ja_ui": null,
+  "ja_ui_evidence": {
+   "source_url": "https://github.com/Comfy-Org/ComfyUI_frontend/tree/main/src/locales/ja",
+   "checked_at": "2026-12-22"
+  },
+  "ja_ui": true,
   "ja_evidence": null,
   "quick_start": null,
   "aliases": [],
@@ -4043,7 +4047,7 @@
   "license_source": "github",
   "last_commit": "2026-12-18T15:38:19Z",
   "created_at": "2013-05-04T11:09:13Z",
-  "freshness_days": 3,
+  "freshness_days": 4,
   "scorecard_score": 6.2,
   "scorecard_date": "2026-11-30",
   "scorecard_checks": {
@@ -4234,7 +4238,7 @@
   "license_source": "github",
   "last_commit": "2026-12-21T15:36:07Z",
   "created_at": "2015-09-13T19:04:02Z",
-  "freshness_days": 0,
+  "freshness_days": 1,
   "scorecard_score": 6.4,
   "scorecard_date": "2026-12-07",
   "scorecard_checks": {
@@ -7578,7 +7582,7 @@
   "license_source": "github",
   "last_commit": "2026-12-20T15:32:14Z",
   "created_at": "2022-02-12T21:56:52Z",
-  "freshness_days": 1,
+  "freshness_days": 2,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -10458,7 +10462,7 @@
   "license_source": "github",
   "last_commit": "2026-12-20T15:28:33Z",
   "created_at": "2018-02-09T11:12:01Z",
-  "freshness_days": 1,
+  "freshness_days": 2,
   "scorecard_score": 8.9,
   "scorecard_date": "2026-12-20T15:28:54Z",
   "scorecard_checks": {
@@ -15557,7 +15561,7 @@
   "license_source": "github",
   "last_commit": "2026-12-20T15:25:03Z",
   "created_at": "2018-06-29T21:59:26Z",
-  "freshness_days": 1,
+  "freshness_days": 2,
   "scorecard_score": 7.2,
   "scorecard_date": "2026-11-30",
   "scorecard_checks": {
@@ -19627,7 +19631,7 @@
   "license_source": "github",
   "last_commit": "2026-12-17T15:39:36Z",
   "created_at": "2015-10-29T22:09:42Z",
-  "freshness_days": 4,
+  "freshness_days": 5,
   "scorecard_score": 7.5,
   "scorecard_date": "2026-12-14",
   "scorecard_checks": {
@@ -25917,7 +25921,7 @@
   "license_source": "github",
   "last_commit": "2026-09-24T15:23:21Z",
   "created_at": "2020-09-04T13:57:59Z",
-  "freshness_days": 88,
+  "freshness_days": 89,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
@@ -28111,7 +28115,7 @@
   "license_source": "github",
   "last_commit": "2026-12-15T15:39:31Z",
   "created_at": "2017-08-28T16:21:11Z",
-  "freshness_days": 6,
+  "freshness_days": 7,
   "scorecard_score": 4.7,
   "scorecard_date": "2026-11-30",
   "scorecard_checks": {
@@ -30582,7 +30586,7 @@
   "license_source": "github",
   "last_commit": "2026-12-02T15:36:21Z",
   "created_at": "2013-08-12T19:10:14Z",
-  "freshness_days": 19,
+  "freshness_days": 20,
   "scorecard_score": 3,
   "scorecard_date": "2026-11-30",
   "scorecard_checks": {
@@ -31717,7 +31721,7 @@
   },
   "last_commit": "2026-12-13T15:32:57Z",
   "created_at": "2020-10-01T15:56:00Z",
-  "freshness_days": 8,
+  "freshness_days": 9,
   "scorecard_score": null,
   "scorecard_date": null,
   "scorecard_checks": null,
