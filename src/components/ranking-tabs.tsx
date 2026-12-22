@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { NotRankedNote } from "@/components/not-ranked-note";
 import { growthViews, recommendedViews, type RankView, type RecommendedGroup } from "@/lib/ranking-views";
 import { parseBrowserTools } from "@/lib/tool-browser-data";
 
@@ -193,6 +194,7 @@ export function RankingTabs({ popular, growth: growthProp, recommended: recommen
         {recommended ? recommended.map((g) => (
           <div key={g.saas} hidden={saas !== g.saas}>
             <Rows rows={g.rows} kind="recommended" />
+            <NotRankedNote rows={g.notRanked} />
           </div>
         )) : <Loading error={loadError} retry={retry} />}
       </section>

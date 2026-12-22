@@ -169,7 +169,7 @@ export default async function ToolDetailPage({
         <div className="detail-layout">
           <div>
             <p className="hero__eyebrow" style={{ marginBottom: "0.5rem" }}>
-              {category?.nameJa ?? "ツール"} / Open Source
+              {category?.nameJa ?? "ツール"}
             </p>
             <div className="detail-head">
               <ToolLogo githubUrl={tool.github_url} ownerType={tool.github_owner_type} name={tool.name} size={64} />
@@ -261,7 +261,7 @@ export default async function ToolDetailPage({
 
             {tool.maintenance_notice && (
               <p className="notice notice--warn" style={{ marginBottom: "1.25rem" }}>
-                <strong>保守停止の公式警告</strong>{" "}
+                <strong>{tool.maintenance_notice.kind === "maintenance-mode" ? "公式の告知：メンテナンスモード" : "保守停止の公式警告"}</strong>{" "}
                 {tool.maintenance_notice.text}
                 {"（"}
                 <a href={tool.maintenance_notice.source_url} rel="noopener">公式の表示</a>

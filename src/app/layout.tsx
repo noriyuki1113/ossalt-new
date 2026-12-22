@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import "./fonts.css";
 import "./globals.css";
 import "./ui-refresh.css";
+import "./home.css";
 import { AnalyticsConsent } from "@/components/analytics-consent";
 import { SITE, UMAMI_SCRIPT_URL, UMAMI_SITE_ID } from "@/lib/site";
 
@@ -85,12 +86,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="ja"
       style={{
         "--font-body": '"Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif',
-        "--font-display": '"Zen Kaku Gothic New", "Hiragino Kaku Gothic StdN", "Yu Gothic", system-ui, sans-serif',
+        "--font-display": '"LINE Seed JP", "Hiragino Kaku Gothic StdN", "Yu Gothic", system-ui, sans-serif',
         "--font-mono": '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
       } as CSSProperties}
     >
       <head>
-        <meta name="theme-color" content="#edefe9" />
+        <meta name="theme-color" content="#1a2a9c" />
       </head>
       <body>
         <a className="skip" href="#main">

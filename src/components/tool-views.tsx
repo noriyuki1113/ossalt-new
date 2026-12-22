@@ -469,7 +469,7 @@ export function KeyFacts({
       key: "日本語",
       value: ja,
       // 翻訳ファイルの有無で判定しているため、すべての画面が訳されているとは限らないことを添える
-      sub: tool.ja_ui === true ? "翻訳ファイルで確認（全画面とは限らない）" : undefined,
+      sub: tool.ja_ui === true ? `${tool.ja_ui_evidence ? "公式の案内" : "翻訳ファイル"}で確認（全画面とは限らない）` : undefined,
       good: ja !== "未確認",
     },
     { key: "Docker", value: dockerLabel(tool.docker_available), good: tool.docker_available === true },
@@ -554,7 +554,19 @@ export function SpecTable({ tool, compact = false }: { tool: Tool; compact?: boo
       </>,
     ],
     [t("metric.created"), formatDate(tool.created_at)],
-    [t("metric.docker"), dockerLabel(tool.docker_available)],
+    [
+      t("metric.docker"),
+      tool.docker_evidence ? (
+        <>
+          {dockerLabel(tool.docker_available)}
+          <small>
+            {"根拠："}
+            <a href={tool.docker_evidence.source_url} rel="noopener">公式の案内</a>
+            {`（${tool.docker_evidence.checked_at}確認）`}
+          </small>
+        </>
+      ) : dockerLabel(tool.docker_available),
+    ],
     [t("metric.jaUi"), <JaValue key="ja-ui" label={jaUiLabel(tool.ja_ui)} evidence={ja.ui} />],
     [t("metric.jaDocs"), <JaValue key="ja-docs" label={jaDocsLabel(tool.ja_docs)} evidence={ja.docs} />],
     ...(compact

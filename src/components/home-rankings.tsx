@@ -85,7 +85,7 @@ export function HomeRankings({ popular, growth, recommended, asOf }: HomeRanking
       </div>
 
       <Link className="more home-rank__more" href={`/rankings/#${tab}`}>
-        計算の根拠つきで、{current.label}ランキングをすべて見る →
+        計算の根拠つきで、{current.label}ランキングをすべて見る
       </Link>
     </div>
   );

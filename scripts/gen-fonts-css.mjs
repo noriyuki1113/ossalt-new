@@ -8,7 +8,7 @@
  * 背景：next/font/google はビルドのたびに fonts.googleapis.com / fonts.gstatic.com から取得し、取得に失敗するとビルドが落ちた。
  * @fontsource（OFL-1.1のフォントを npm で配布）から同じ分割（unicode-range のスライス）を読み、外部への取得をなくす。
  * 以前の設定（next/font/google）と同じにしている点：
- *  - 太さ：Noto Sans JP 100〜900（可変。使うのは400/500/700）、Zen Kaku Gothic New 700/900、JetBrains Mono 400/700
+ *  - 太さ：Noto Sans JP 100〜900（可変。使うのは400/500/700）、LINE Seed JP 700/800（見出し・数字。2026-12の刷新で Zen Kaku Gothic New から変更。共有用画像の生成には引き続き Zen Kaku を使う）、JetBrains Mono 400/700
  *  - font-display: optional（読み込みが間に合わなければ代替フォントのまま。表示のずれ＝CLSを出さない）
  * 変えている点：woff（旧形式）の予備は外し、woff2 のみにする（出力サイズが二重になるのを避ける。woff2は全主要ブラウザが対応）。
  */
@@ -17,10 +17,10 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // Noto Sans JP は可変フォント（1ファイルで全太さ。Googleの配信と同じ形で、スライスごとに1ファイル）。
-// 静的ファイルだと太さごとに別ファイルになり、1ページで読むファイルが増える。Zen Kaku Gothic New は元から静的。
+// 静的ファイルだと太さごとに別ファイルになり、1ページで読むファイルが増える。LINE Seed JP は元から静的。
 export const FONTS = [
   { dir: "@fontsource-variable/noto-sans-jp", pkg: "noto-sans-jp", files: ["wght.css"], rename: ["Noto Sans JP Variable", "Noto Sans JP"] },
-  { dir: "@fontsource/zen-kaku-gothic-new", pkg: "zen-kaku-gothic-new", files: ["700.css", "900.css"] },
+  { dir: "@fontsource/line-seed-jp", pkg: "line-seed-jp", files: ["700.css", "800.css"] },
   { dir: "@fontsource/jetbrains-mono", pkg: "jetbrains-mono", files: ["400.css", "700.css"] },
 ];
 export const OUT = "src/app/fonts.css";
@@ -44,7 +44,7 @@ export function convert(css, dir, rename = null) {
 export async function generate(root = ".") {
   const parts = [
     "/* このファイルは scripts/gen-fonts-css.mjs が @fontsource から生成します。直接編集しないでください。",
-    "   フォント：Noto Sans JP・Zen Kaku Gothic New・JetBrains Mono（いずれも SIL Open Font License 1.1）。",
+    "   フォント：Noto Sans JP・LINE Seed JP・JetBrains Mono（いずれも SIL Open Font License 1.1）。",
     "   生成：node scripts/gen-fonts-css.mjs ／ 最新か確認：node scripts/gen-fonts-css.mjs --check */",
   ];
   const stats = [];

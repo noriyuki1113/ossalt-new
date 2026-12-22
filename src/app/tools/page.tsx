@@ -47,7 +47,7 @@ export default function ToolsPage() {
 
   return (
     <>
-      <SiteHeader current="/tools" />
+      <SiteHeader current="/tools" search={false} />
       <main className="wrap page tools-page">
         <Breadcrumbs items={[{ href: "/", label: "トップ" }, { label: "ツール一覧" }]} />
         <h1 className="h2">オープンソースソフトウェア一覧</h1>
