@@ -228,6 +228,7 @@
       }
     },
     "cal-com": {
+      "description_ja": "Calendly代替の日程調整インフラ。予約ページやカレンダー連携を備え、セルフホストで予約データを手元に置ける。",
       "license": "MIT",
       "license_note": "ここでのMITは、自分のサーバーで動かせるコミュニティ版「Cal.diy」（calcom/cal.diy）のライセンスです。商用のCal.com本体は、2026年4月の公式発表で、本番のコードが非公開のリポジトリに移されていて、このMITの対象ではありません。Cal.diyからは、チーム・組織の管理、ワークフロー（リマインダーなどの自動化）、SAML/SSO、分析などの機能が除かれています。Cal.diyの公式READMEは、個人での、本番以外の利用を勧めています。LICENSE・README・公式ブログを確認（2026-12-22）。",
       "license_evidence": {

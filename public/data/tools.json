@@ -3770,7 +3770,7 @@
   "name": "Cal.com",
   "url": "https://cal.diy",
   "github_url": "https://github.com/calcom/cal.diy",
-  "description_ja": "Calendly代替の日程調整インフラ。予約ページ・リマインダー・カレンダー連携を備え、セルフホストで予約データを手元に置ける。",
+  "description_ja": "Calendly代替の日程調整インフラ。予約ページやカレンダー連携を備え、セルフホストで予約データを手元に置ける。",
   "description_en": "Scheduling infrastructure for absolutely everyone.",
   "category": "scheduling",
   "primary_competitor": "Calendly",
