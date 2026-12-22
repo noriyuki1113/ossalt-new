@@ -65,3 +65,19 @@ test("手書きの解説が、別条件の部分に触れずに「MITです」�
   }
   assert.deepEqual(bad, []);
 });
+
+const readContent = (p: string) => fs.readFileSync(path.join(ROOT, "content", p), "utf8");
+
+test("Mattermost のライセンスを、解説で Apache-2.0 だけと書かない", () => {
+  for (const f of ["alternatives/slack.md", "alternatives/chatwork.md", "compare/mattermost-vs-zulip.md"]) {
+    const text = readContent(f);
+    assert.doesNotMatch(text, /MattermostとZulipはApache-2\.0|どちらもApache-2\.0/, f);
+    assert.match(text, /Mattermost[^。\n]*配布[^。\n]*MIT/, f);
+  }
+});
+
+test("Cal.com（Cal.diy）の紹介で、除かれたリマインダーを備えた機能として書かない", () => {
+  assert.doesNotMatch(byId("cal-com").description_ja ?? "", /リマインダー/);
+  assert.doesNotMatch(readContent("alternatives/calendly.md"), /カレンダー連携・リマインダーを使いたい|リマインダーを備え/);
+  assert.doesNotMatch(readContent("tools/cal-com.md"), /\*\*リマインダーと通知\*\*|^- \*\*チームでの利用\*\*/m);
+});
