@@ -1,6 +1,6 @@
 ---
 description: "Confluenceの代わりに自社サーバーで動かせるオープンソースの社内Wiki。Outline・BookStack・Wiki.jsなどを、書き方・整理の仕方・ライセンスの違いから比較します。"
-updated: "2026-09-26"
+updated: "2026-12-22"
 intro: "Confluenceの代替は、社内のマニュアル・手順書・議事録を自社サーバーに置きたい場合の選択肢です。候補は「Markdownで手軽に書くWiki」と「階層で整理するマニュアル型」に大きく分かれます。"
 picks:
   - tool: outline
@@ -17,7 +17,7 @@ picks:
 
 - **書き方**：Outline・Wiki.js・DocmostはMarkdownを基本にしており、エンジニアが多いチームになじみやすい構成です。BookStackは画面上での編集が中心で、エンジニア以外にも扱いやすくなっています。
 - **整理の仕方**：BookStackは「棚・本・章・ページ」という固定の階層を持つため、マニュアル置き場として迷いにくいのが特徴です。
-- **ライセンス**：OutlineはBUSL 1.1で、一般的なオープンソースライセンスではありません（利用条件を確認してください）。BookStackはMIT、Wiki.jsとDocmostはAGPL-3.0、MediaWikiはGPL-2.0です。
+- **ライセンス**：OutlineはBUSL 1.1で、一般的なオープンソースライセンスではありません（利用条件を確認してください）。BookStackはMIT、Wiki.jsはAGPL-3.0、DocmostはAGPL-3.0（企業向けの部分は別ライセンス）、MediaWikiはGPL-2.0です。
 - **大規模向け**：MediaWiki（Wikipediaと同じエンジン）やXWikiは高機能ですが、そのぶん運用の手間も大きくなります。
 
 ## 移行するときの注意

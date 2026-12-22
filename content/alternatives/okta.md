@@ -1,6 +1,6 @@
 ---
 description: "Oktaの代わりに自前で動かせるオープンソースのシングルサインオン。Authentik・Authelia・Casdoorなどを、ID基盤としての範囲と使いどころの違いから比較します。"
-updated: "2026-09-26"
+updated: "2026-12-22"
 intro: "Oktaの代替は、社員が使う各種サービスへのログインを1つにまとめる（シングルサインオン）仕組みを、自社で運用したい場合の選択肢です。利用者数に応じた課金から離れられる一方、ここが止まると社員が仕事に使うサービスへ入れなくなるため、運用には慎重さが求められます。"
 picks:
   - tool: authentik
@@ -16,7 +16,7 @@ picks:
 - **ID基盤として使う**：AuthentikとCasdoorは、利用者の管理とシングルサインオンを担うID基盤です。より機能の多い定番のKeycloakは[Auth0の代替](/alternatives/auth0/)のページで紹介しています。
 - **社内アプリの入口として使う**：Autheliaは、社内のWebアプリの手前に置いてログインを掛ける使い方に向いています。
 - **認可は別の役割**：Cerbosは「誰が何をしてよいか」の判定（認可）を担うツールで、ログイン（認証）の代わりではありません。
-- **ライセンス**：AuthentikはMIT、Authelia・Casdoor・CerbosはApache-2.0です。
+- **ライセンス**：AuthentikはMIT（`authentik/enterprise/` 配下は別ライセンス）、CasdoorはApache-2.0（`ee/` 配下は別ライセンス）、AutheliaとCerbosはApache-2.0です。
 
 ## 移行するときの注意
 

@@ -1,6 +1,6 @@
 ---
 description: "Auth0の代わりに自前で動かせるオープンソースの認証基盤。Keycloak・Zitadel・Logto・Hankoなどを、機能の範囲・組み込み方・ライセンスの違いから比較します。"
-updated: "2026-09-26"
+updated: "2026-12-22"
 intro: "Auth0の代替は、アプリのログインや利用者の管理（ID基盤）を自社で運用したい場合の選択肢です。利用者数に応じた課金から離れられる一方、認証が止まればすべてのサービスにログインできなくなるため、運用の責任は重くなります。"
 picks:
   - tool: keycloak
@@ -17,7 +17,7 @@ picks:
 
 - **機能の広さ**：Keycloakは認証に必要な機能をほぼ網羅する定番ですが、そのぶん構成は重めです。
 - **アプリへの組み込み方**：SuperTokensとOry Kratosは、アプリに組み込んで使う部品に近いツールです。Kratosはログイン画面を自分で作る前提で、自由度が高い反面、開発の手間がかかります。
-- **ライセンス**：Keycloak・SuperTokens・Ory KratosはApache-2.0、ZitadelはAGPL-3.0、LogtoはMPL-2.0、HankoはMITです。
+- **ライセンス**：KeycloakとOry KratosはApache-2.0、SuperTokensはApache-2.0（`ee/` 配下は別ライセンス）、ZitadelはAGPL-3.0、LogtoはMPL-2.0、HankoはMITです。
 
 ## 移行するときの注意
 

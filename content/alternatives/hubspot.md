@@ -1,6 +1,6 @@
 ---
 description: "HubSpotの代わりに自前で動かせるオープンソースのCRMとマーケティング自動化。Twenty・Krayin・Mauticを、担当する範囲の違いと移行時の注意点から比較します。"
-updated: "2026-09-26"
+updated: "2026-12-22"
 intro: "HubSpotは顧客管理（CRM）とマーケティングの自動化を1つにした製品です。オープンソースで置き換える場合は、CRMとマーケティングを別々のツールで担う形が一般的です。どちらを自前にしたいのかを先に整理しましょう。"
 picks:
   - tool: twenty
@@ -15,7 +15,7 @@ picks:
 
 - **CRMとして**：Twentyは新しい設計のCRMで、表のような画面で顧客や商談を扱えます。KrayinはLaravel製で、導入の手順が少ないのが特徴です。より多機能な候補は[Salesforceの代替](/alternatives/salesforce/)も参照してください。
 - **マーケティングの自動化として**：Mauticは、メールの配信、見込み客の行動の記録、条件に応じた自動の働きかけを担います。
-- **ライセンス**：TwentyはAGPL-3.0、KrayinはMIT、MauticはGPL-3.0です。
+- **ライセンス**：TwentyはAGPL-3.0（企業向けのファイルは別ライセンス）、KrayinはMIT、MauticはGPL-3.0です。
 
 ## 移行するときの注意
 

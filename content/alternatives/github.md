@@ -1,7 +1,7 @@
 ---
 title: "GitHubの代わりになるオープンソース{n}選｜自前で動かせるGitホスティング【{year}年】"
 description: "GitHubの代わりに自前で動かせるオープンソースのGitホスティング。Gitea・OneDev・Gogs・Gitnessを、軽さ・CIとの一体化・移行のしやすさから比較します。"
-updated: "2026-10-27"
+updated: "2026-12-22"
 intro: "GitHubの代替は、ソースコードを自社サーバーで管理したい場合の選択肢です。社外に出せないコードがある、社内ネットワークの中で完結させたい、という理由で選ばれます。Issue（課題管理）やプルリクエスト、CIまで含めて移すかどうかで、選ぶ候補が変わります。"
 picks:
   - tool: gitea
@@ -19,7 +19,7 @@ picks:
 - **GitHubに近い使い勝手**：Giteaはもっとも広く使われている候補で、GitHubと似た画面と機能を持ちます。CIの機能（Gitea Actions）はGitHub Actionsに近い書き方ができますが、完全に同じではありません。
 - **CIとの一体化**：OneDevとGitnessは、GitホスティングとCI/CDを1つのツールで持てます。
 - **軽さ**：Gogsは機能を絞った軽量型です。Giteaは、もともとGogsから分かれて開発が進んだツールです。
-- **ライセンス**：Gitea・Gogs・OneDevはMIT、GitnessはApache-2.0です。
+- **ライセンス**：GiteaとGogsはMIT、OneDevはMIT（有料版の部品は別ライセンス）、GitnessはApache-2.0です。
 
 ## Giteaを候補にする場合
 

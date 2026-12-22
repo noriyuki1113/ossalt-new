@@ -2,7 +2,7 @@
 title: "社内Wikiを自前で持つなら：Confluence・Notionの代わりになるオープンソース8件を比較"
 description: "社内の手順書やナレッジを自社のサーバーに置きたいときに候補になる、オープンソースのWiki・ドキュメントツール8件を、ライセンス・Docker対応・日本語の画面の有無で比べ、用途ごとの選び方を整理します。"
 date: "2026-10-20"
-updated: "2026-10-20"
+updated: "2026-12-22"
 category: "guide"
 relatedTools: ["outline", "wikijs", "bookstack", "docmost", "appflowy", "affine", "mediawiki", "xwiki"]
 ---
@@ -33,7 +33,7 @@ relatedTools: ["outline", "wikijs", "bookstack", "docmost", "appflowy", "affine"
 | [AFFiNE](/tools/affine/) | Notion | MIT | 対応 | 未確認 | 約7.3万 |
 | [Outline](/tools/outline/) | Confluence | BUSL 1.1 | 対応 | 未確認 | 約4.1万 |
 | [Wiki.js](/tools/wikijs/) | Confluence | AGPL-3.0 | 対応 | 未確認 | 約2.9万 |
-| [Docmost](/tools/docmost/) | Notion | AGPL-3.0 | 対応 | 翻訳あり | 約2.2万 |
+| [Docmost](/tools/docmost/) | Notion | AGPL-3.0（一部は別ライセンス） | 対応 | 翻訳あり | 約2.2万 |
 | [BookStack](/tools/bookstack/) | Confluence | MIT | 対応 | 翻訳あり | 約1.9万 |
 | [MediaWiki](/tools/mediawiki/) | Confluence | GPL-2.0 | 対応 | 翻訳あり | 約5,200 |
 | [XWiki](/tools/xwiki/) | Confluence | LGPL-2.1 | 未確認 | 翻訳あり | 約1,300 |

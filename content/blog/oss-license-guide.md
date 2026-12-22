@@ -2,7 +2,7 @@
 title: "「オープンソース」でも条件は同じではない：2026年9月時点・掲載ツール379件のライセンスを分類"
 description: "当サイトに掲載しているツールのライセンスを分類すると、約7%は一般的なオープンソースライセンスではありませんでした。使い方ごとに何を確認すればよいかを整理します。"
 date: "2026-09-26"
-updated: "2026-09-26"
+updated: "2026-12-22"
 category: "guide"
 relatedTools: ["n8n", "activepieces", "dify", "open-webui", "outline", "bookstack", "opentofu"]
 ---
@@ -49,7 +49,7 @@ GPLの考え方に加えて、**改変したものをネットワーク越しに
 
 | ライセンス | 主な条件（要約） | 掲載ツールの例 |
 |---|---|---|
-| BUSL 1.1 | 定められた用途を制限。定めた期日（最長4年後）以降はオープンソースに切り替わる | Outline、Terraform、Vault、Budibase |
+| BUSL 1.1 | 定められた用途を制限。定めた期日（最長4年後）以降はオープンソースに切り替わる | Outline、Terraform、Vault |
 | FSL 1.1 | 競合する用途を制限。2年後にApache-2.0またはMITに切り替わる | Sentry、Typebot |
 | Elastic License 2.0 | 第三者にマネージドサービスとして提供することなどを禁止 | Invoice Ninja、RudderStack、Phoenix |
 | SSPL 1.0 | サービスとして提供する場合、サービス全体のソース公開を求める | Graylog |
@@ -73,7 +73,7 @@ GPLの考え方に加えて、**改変したものをネットワーク越しに
 
 ライセンスは、一度確認したら終わりではありません。TerraformとVaultは2023年にBUSLへ変わり、Terraformからは[OpenTofu](/tools/opentofu/)が分かれて開発が続いています（この経緯から、当サイトではTerraform・Vault自体はオープンソース代替として掲載していません）。Elasticsearchも、一度オープンソースのライセンスから外れた後、2024年にAGPLを選択肢に加えています。
 
-長く使う予定のツールは、選ぶときに「開発元がライセンスを変えたらどうするか」も考えておくと安心です。同じ用途で許容型のツールがあれば、それも候補に入れておきましょう。たとえば自動化ツールなら、n8nに対して[Activepieces](/tools/activepieces/)（MIT）、社内Wikiなら、Outlineに対して[BookStack](/tools/bookstack/)（MIT）があります。
+長く使う予定のツールは、選ぶときに「開発元がライセンスを変えたらどうするか」も考えておくと安心です。同じ用途で許容型のツールがあれば、それも候補に入れておきましょう。たとえば自動化ツールなら、n8nに対して[Activepieces](/tools/activepieces/)（MITが中心）、社内Wikiなら、Outlineに対して[BookStack](/tools/bookstack/)（MIT）があります。
 
 ## 当サイトのライセンス表記について
 

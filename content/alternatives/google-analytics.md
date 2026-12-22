@@ -1,6 +1,6 @@
 ---
 description: "Google Analyticsの代わりに自前で動かせるオープンソースのアクセス解析。Umami・Plausible・Matomoなどを、機能の多さとCookieの扱い、ライセンスから比較します。"
-updated: "2026-12-08"
+updated: "2026-12-22"
 intro: "Google Analyticsの代替を自前で動かす主な理由は、訪問者のデータを外部に送らないことと、Cookie同意バナーの負担を減らすことです。当サイト自身も、アクセス解析にUmami（クラウド版）を使っています。"
 picks:
   - tool: umami
@@ -27,7 +27,7 @@ picks:
 | ダッシュボード | 大事な数値を1画面にまとめた画面のこと | Plausibleのように、要点を1ページで素早く見る画面が例です |
 | イベント計測 | ページ表示以外に、ボタンのクリックなど訪問者の操作を数えること | 問い合わせボタンのクリック回数を数える、など |
 | プラグイン | 後から機能を足すための部品のこと | Matomoが提供する、Google Analyticsからデータを取り込むプラグインがこのページの例です |
-| ライセンス | そのプログラムを使うときの約束事 | このページでは、UmamiはMIT、PlausibleはAGPL-3.0、MatomoはGPL-3.0、といった違いを比べています |
+| ライセンス | そのプログラムを使うときの約束事 | このページでは、UmamiはMIT、PlausibleはAGPL-3.0（`extra/` 配下は別条件）、MatomoはGPL-3.0、といった違いを比べています |
 
 具体例で考えると、小さな会社のサイトなら「今週どのページが一番見られたか」「どの流入元から来た人が多いか」が分かれば十分なことが多く、その場合は指標を絞った軽量型から比べると選びやすくなります。逆に、詳しいレポートや目標設定まで必要なら、Google Analyticsに近い機能を持つ候補から比べます。
 
@@ -35,7 +35,7 @@ picks:
 
 - **機能の多さ**：MatomoがもっともGoogle Analyticsに近く、細かい分析ができます。Umami・Plausible・GoatCounterは指標を絞った軽量型です。
 - **Cookieを使うか**：Umami・Plausible・GoatCounterはCookieを使わない設計です。Cookie同意バナーが不要になるかどうかは、計測以外の要素も含めてサイトごとに判断が必要です。
-- **ライセンス**：UmamiとFathomはMIT、PlausibleはAGPL-3.0、MatomoはGPL-3.0です。GoatCounterはEUPL派生の独自条項つきです。
+- **ライセンス**：UmamiとFathomはMIT、PlausibleはAGPL-3.0（`extra/` 配下は別条件）、MatomoはGPL-3.0です。GoatCounterはEUPL派生の独自条項つきです。
 
 より詳しい比較は、ブログ記事「[セルフホストできるアクセス解析ツールの比較](/blog/selfhosted-analytics/)」にまとめています。
 

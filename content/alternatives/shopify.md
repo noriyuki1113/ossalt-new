@@ -1,6 +1,6 @@
 ---
 description: "Shopifyの代わりに自前で動かせるオープンソースのEC基盤。EC-CUBE・WooCommerce・Medusaなどを、国内向けか・既存サイトとの関係・ヘッドレス型かの違いから比較します。"
-updated: "2026-09-26"
+updated: "2026-12-22"
 intro: "Shopifyの代替を自前で動かすと、販売手数料やアプリの月額から離れ、デザインや機能を自由に作り込めるようになります。その代わり、サーバーの運用とセキュリティ対策は自分の責任になります。候補は12件と多いので、まず「どんな店を、誰が作るか」で絞り込むのが近道です。"
 picks:
   - tool: ec-cube
@@ -19,7 +19,7 @@ picks:
 - **既存のサイトとの関係**：WordPressで運営しているならWooCommerceが自然な選択です。
 - **ヘッドレス型か**：Medusa・Saleor・Vendureは、商品や注文の管理（裏側）と、お客さんが見る画面（表側）を分けて作る「ヘッドレス型」です。自由度は高い反面、表側を作る開発が必要になります。
 - **規模**：商品数や店舗数が多い大規模ECでは、Magento・Shopware・Syliusなどが候補になります。
-- **ライセンス**：WooCommerceとEC-CUBEはGPL-2.0、OpenCartとVendureはGPL-3.0、Medusa・Bagisto・Sylius・ShopwareはMIT、SaleorとSpreeはBSD-3-Clause、MagentoとPrestaShop（コア）はOSL-3.0です。
+- **ライセンス**：WooCommerceとEC-CUBEはGPL-2.0、OpenCartとVendureはGPL-3.0、MedusaはMIT（有料版の部分は別ライセンス）、Bagisto・Sylius・ShopwareはMIT、SaleorとSpreeはBSD-3-Clause、MagentoとPrestaShop（コア）はOSL-3.0です。
 
 ## 移行するときの注意
 

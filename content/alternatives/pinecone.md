@@ -1,6 +1,6 @@
 ---
 description: "Pineconeの代わりに自前で動かせるオープンソースのベクトルデータベース。pgvector・Qdrant・Milvus・Chromaなどを、規模と既存環境との関係から比較します。"
-updated: "2026-09-26"
+updated: "2026-12-22"
 intro: "Pineconeの代替は、AIアプリで使う「ベクトル検索」を自前のデータベースで行いたい場合の選択肢です。文書検索（RAG）の仕組みを作るときの土台になります。データ量と、すでに使っているデータベースによって、向く候補が変わります。"
 picks:
   - tool: pgvector
@@ -17,7 +17,7 @@ picks:
 
 - **既存のデータベースを使うか**：PostgreSQLを使っているなら、拡張機能のpgvectorを入れるのがもっとも手軽です。管理するデータベースを増やさずに済みます。
 - **専用のデータベースにするか**：データ量が多い、または検索速度を重視する場合は、QdrantやMilvusのような専用データベースが向いています。Weaviateはベクトル検索と通常の全文検索を組み合わせられます。
-- **ライセンス**：Milvus・Qdrant・ChromaはApache-2.0、WeaviateはBSD-3-Clause、pgvectorはPostgreSQLライセンスです。
+- **ライセンス**：Milvus・Qdrant・ChromaはApache-2.0、WeaviateはBSD-3-Clause（`wl/` 配下は別ライセンス）、pgvectorはPostgreSQLライセンスです。
 
 ## 移行するときの注意
 

@@ -13,7 +13,13 @@ test.describe("整合性・導線", () => {
     expect(problems).toEqual([]);
   });
   test("ライセンスの例外がないツールは、識別子のまま表示する", async ({ page }) => {
+    // n8nのページには、例外がある別のツール（Activepieces）も候補として並ぶため、n8n自身の判定の欄を見る
     await page.goto("/tools/n8n/");
+    await expect(page.locator(".license-verdict")).toHaveCount(1);
+    await expect(page.locator(".license-verdict")).not.toContainText("一部別条件");
+    // 例外があるツールが並ばないページでは、ページ全体に出ない
+    await page.goto("/tools/uptime-kuma/");
+    await expect(page.locator(".license-verdict")).toHaveCount(1);
     await expect(page.locator("main")).not.toContainText("一部別条件");
   });
 });

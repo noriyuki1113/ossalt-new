@@ -1,6 +1,6 @@
 ---
 description: "AutheliaとAuthentikの違いを比べます。どちらも社内ツールのログインをまとめる、Oktaの代わりになるオープンソースですが、Autheliaは軽い認証の入口、Authentikは管理画面を持つ本格的なIDの管理基盤です。"
-updated: "2026-10-03"
+updated: "2026-12-22"
 ---
 
 **結論：自宅や小さなチームで、いくつかの社内ツールの前に2要素認証付きのログインを置きたいならAuthelia、利用者の管理画面や、SAML・OIDC・LDAPでの連携まで含めて、ログインを本格的にまとめたいならAuthentikです。**
@@ -10,6 +10,6 @@ updated: "2026-10-03"
 
 **共通の点**：どちらも、画面の日本語翻訳と、Dockerでの導入方法を確認できています。**ログインの仕組みが止まると、すべてのツールに入れなくなる**ため、どちらを選んでも、管理者用の別のログイン手段と、バックアップを用意してください。
 
-**ライセンス**：AutheliaはApache-2.0、AuthentikはMITです（Authentikは、一部の機能を有料版で提供しています）。
+**ライセンス**：AutheliaはApache-2.0、AuthentikはMIT中心で、`authentik/enterprise/` 配下（有料版の機能）は別のライセンスです。
 
 詳しくは[Authentikとは](/tools/authentik/)、[Oktaの代替](/alternatives/okta/)のページを参照してください。
