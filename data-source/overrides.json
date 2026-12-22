@@ -590,6 +590,10 @@
       "docker_evidence": {
         "source_url": "https://nodered.org/docs/getting-started/docker",
         "checked_at": "2026-12-22"
+      },
+      "ja_ui_evidence": {
+        "source_url": "https://nodered.org/blog/2019/09/30/version-1-0-released",
+        "checked_at": "2026-12-22"
       }
     },
     "piwigo": {

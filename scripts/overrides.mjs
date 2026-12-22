@@ -94,11 +94,11 @@ export function sanitizeSourceMirror(raw, today = new Date().toISOString().slice
 }
 
 /**
- * Docker対応の根拠（patch の docker_evidence）を検証する。{ source_url, checked_at }
- * 本体のリポジトリの自動判定では見つからないが、公式のドキュメントやDocker公式イメージで導入方法を確認できたもの。
+ * 公式の案内を確認した根拠（patch の docker_evidence・ja_ui_evidence）を検証する。{ source_url, checked_at }
+ * 本体のリポジトリの自動判定では見つからないが、公式のドキュメントなどで、Dockerでの導入方法・画面の日本語対応を確認できたもの。
  * 出典（https）と確認日（実在する、未来でない日付）がそろっているものだけを採用し、欠けていれば null。
  */
-export function sanitizeDockerEvidence(raw, today = new Date().toISOString().slice(0, 10)) {
+export function sanitizeOfficialEvidence(raw, today = new Date().toISOString().slice(0, 10)) {
   if (!raw || typeof raw !== "object") return null;
   let source_url = null;
   try { const u = new URL(String(raw.source_url)); if (u.protocol === "https:") source_url = u.href; } catch { /* 不正なURLは採用しない */ }

@@ -41,6 +41,8 @@ export type Tool = {
   maintenance_notice?: { kind?: "unmaintained" | "maintenance-mode"; text: string; source_url: string; checked_at: string } | null;
   /** Docker対応の根拠。自動判定で見つからず、公式の案内を確認して手動で設定したものだけ */
   docker_evidence?: { source_url: string; checked_at: string } | null;
+  /** 画面の日本語対応の根拠。自動判定で見つからず、公式の案内を確認して手動で設定したものだけ */
+  ja_ui_evidence?: { source_url: string; checked_at: string } | null;
   /**
    * 開発場所の移転（開発者の公式の発表）。旧リポジトリがGitHubでアーカイブされていても、開発が続いている場合に使う。
    * OSSALTが取得する Star・コミット・リリースの数値は、旧リポジトリ（from_url）のもので、移転先の数値は取得していない。

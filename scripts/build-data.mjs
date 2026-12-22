@@ -15,7 +15,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { loadOverrides, sanitizeArchiveReason, sanitizeDevelopmentMove, sanitizeDockerEvidence, sanitizeSourceMirror, MIRROR_UNRELIABLE_FIELDS } from "./overrides.mjs";
+import { loadOverrides, sanitizeArchiveReason, sanitizeDevelopmentMove, sanitizeOfficialEvidence, sanitizeSourceMirror, MIRROR_UNRELIABLE_FIELDS } from "./overrides.mjs";
 import { appendHistory, jstDate, pruneHistory, starGain } from "./star-history-lib.mjs";
 import { sanitizeQuickstart } from "./quickstart-lib.mjs";
 import { sanitizeJaEvidence } from "./japanese-lib.mjs";
@@ -179,7 +179,8 @@ const tools = raw.map((t) => {
     t = { ...t };
     for (const f of MIRROR_UNRELIABLE_FIELDS) t[f] = null;
   }
-  const dockerEvidence = sanitizeDockerEvidence(t.docker_evidence);
+  const jaUiEvidence = sanitizeOfficialEvidence(t.ja_ui_evidence);
+  const dockerEvidence = sanitizeOfficialEvidence(t.docker_evidence);
   const licenseEvidence = t.license_source === "manual" ? sanitizeLicenseEvidence(t.license_evidence) : null;
   const lastCommit = pick(t, ["last_commit", "lastCommit"]) ?? null;
   const freshness =
@@ -250,7 +251,8 @@ const tools = raw.map((t) => {
     // "official"（日本語版を実際に確認済み）だけを残す。旧データの "none"（英語のみ）は
     // README だけを見て決めたもので断定が強すぎるため出さない（未確認にする）
     ja_docs: t.ja_checked_at ? t.ja_docs ?? null : t.ja_docs === "official" ? "official" : null,
-    ja_ui: t.ja_checked_at ? t.ja_ui ?? null : null,
+    ...(jaUiEvidence ? { ja_ui_evidence: jaUiEvidence } : {}),
+    ja_ui: jaUiEvidence ? true : t.ja_checked_at ? t.ja_ui ?? null : null,
     // 日本語対応の根拠（どのファイルで判定したか）。新しい判定方法で調べ直したツールだけ
     ja_evidence: sanitizeJaEvidence(t),
     // すぐ試せる（fetch-github-api.mjs の自動判定）。一覧でも使うため、方法の種類だけをここに入れる。

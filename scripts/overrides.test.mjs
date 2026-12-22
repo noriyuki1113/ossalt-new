@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { loadOverrides, sanitizeDevelopmentMove, sanitizeDockerEvidence, sanitizeSourceMirror, MIRROR_UNRELIABLE_FIELDS } from "./overrides.mjs";
+import { loadOverrides, sanitizeDevelopmentMove, sanitizeOfficialEvidence, sanitizeSourceMirror, MIRROR_UNRELIABLE_FIELDS } from "./overrides.mjs";
 
 const ok = {
   from_url: "https://github.com/pocketbase/pocketbase", to_url: "https://ganigeorgiev.com/pocketbase/pocketbase",
@@ -77,9 +77,9 @@ test("ミラーで未確認にするフィールドは、ミラーの設定・�
 
 test("Docker対応の根拠：https の出典と、実在する未来でない確認日がそろったものだけ採用する", () => {
   const ok = { source_url: "https://hub.docker.com/_/nextcloud", checked_at: "2026-12-22" };
-  assert.deepEqual(sanitizeDockerEvidence(ok, "2026-12-22"), ok);
+  assert.deepEqual(sanitizeOfficialEvidence(ok, "2026-12-22"), ok);
   for (const bad of [null, {}, { ...ok, source_url: "http://example.com" }, { ...ok, source_url: "x" }, { ...ok, checked_at: "2026-12-23" }, { ...ok, checked_at: "2026-02-30" }]) {
-    assert.equal(sanitizeDockerEvidence(bad, "2026-12-22"), null);
+    assert.equal(sanitizeOfficialEvidence(bad, "2026-12-22"), null);
   }
 });
 
@@ -89,7 +89,18 @@ test("Docker対応の根拠があるツールは、掲載データで対応に�
   const ids = Object.keys(patch).filter((id) => patch[id].docker_evidence);
   assert.ok(ids.includes("nextcloud") && ids.includes("matomo"));
   for (const id of ids) {
-    assert.ok(sanitizeDockerEvidence(patch[id].docker_evidence), `${id} の根拠が不正`);
+    assert.ok(sanitizeOfficialEvidence(patch[id].docker_evidence), `${id} の根拠が不正`);
     assert.equal(tools.get(id).docker_available, true, id);
+  }
+});
+
+test("画面の日本語対応の根拠（公式の案内）があるツールは、掲載データで対応になる", () => {
+  const { patch } = loadOverrides();
+  const tools = new Map(JSON.parse(fs.readFileSync("public/data/tools.json", "utf8")).map((t) => [t.id, t]));
+  const ids = Object.keys(patch).filter((id) => patch[id].ja_ui_evidence);
+  assert.ok(ids.includes("node-red"));
+  for (const id of ids) {
+    assert.ok(sanitizeOfficialEvidence(patch[id].ja_ui_evidence), `${id} の根拠が不正`);
+    assert.equal(tools.get(id).ja_ui, true, id);
   }
 });

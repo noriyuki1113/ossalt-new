@@ -136,7 +136,7 @@ export function buildToolBrief(tool: Tool, diag: ToolDiagnosisMeta | undefined, 
   /* --- 導入・日本語 --- */
   if (tool.docker_available === true) strengths.push({ text: "Dockerでの導入に対応している", basis: tool.docker_evidence ? `公式の案内（${tool.docker_evidence.checked_at}確認）` : "リポジトリのDocker関連ファイル" });
   else if (tool.docker_available === false) cautions.push({ text: "Dockerでの導入手順は確認できていない", basis: "リポジトリの確認結果" });
-  if (tool.ja_ui === true) strengths.push({ text: "日本語の画面がある", basis: "日本語化の確認" });
+  if (tool.ja_ui === true) strengths.push({ text: "日本語の画面がある", basis: tool.ja_ui_evidence ? `公式の案内（${tool.ja_ui_evidence.checked_at}確認）` : "日本語化の確認" });
   else if (tool.ja_docs === "official") strengths.push({ text: "公式の日本語ドキュメントがある", basis: "日本語ドキュメントの確認" });
   else if (tool.ja_docs === "community") strengths.push({ text: "有志による日本語ドキュメントがある", basis: "日本語ドキュメントの確認" });
   else cautions.push({ text: "日本語の画面・ドキュメントは未確認（「無い」という意味ではない）", basis: "日本語対応の確認結果なし" });

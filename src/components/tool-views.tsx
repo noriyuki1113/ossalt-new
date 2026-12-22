@@ -469,7 +469,7 @@ export function KeyFacts({
       key: "日本語",
       value: ja,
       // 翻訳ファイルの有無で判定しているため、すべての画面が訳されているとは限らないことを添える
-      sub: tool.ja_ui === true ? "翻訳ファイルで確認（全画面とは限らない）" : undefined,
+      sub: tool.ja_ui === true ? `${tool.ja_ui_evidence ? "公式の案内" : "翻訳ファイル"}で確認（全画面とは限らない）` : undefined,
       good: ja !== "未確認",
     },
     { key: "Docker", value: dockerLabel(tool.docker_available), good: tool.docker_available === true },
