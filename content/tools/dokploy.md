@@ -1,6 +1,6 @@
 ---
 description: "Dokployとは、自分のサーバーに、VercelやHerokuのような、アプリを手軽に公開する仕組みを作れるオープンソースです。Dockerを使い、管理画面からデプロイできます。できること、Coolifyとの違い、ライセンスと運用の注意点を解説します。"
-updated: "2026-10-06"
+updated: "2026-12-22"
 ---
 
 Dokploy（ドックプロイ）は、自分で借りたVPSなどのサーバーに、**アプリを手軽に公開（デプロイ）するための管理画面**を用意するソフトです。VercelやHerokuのような、「Gitに置いたコードを、画面の操作で公開する」使い方を、自分のサーバーで実現できます。
@@ -15,7 +15,7 @@ Dokploy（ドックプロイ）は、自分で借りたVPSなどのサーバー�
 
 ### Coolifyとの違い
 
-[Coolify](/tools/coolify/)は、同じ種類の、より歴史のあるツールで、対応するテンプレートの数が多く、画面の日本語翻訳も確認できています。Dokployは、**画面がシンプルで、Docker Composeとの相性がよい**ことが評価されています。違いは「[CoolifyとDokployの違い](/compare/coolify-vs-dokploy/)」にまとめています。
+[Coolify](/tools/coolify/)は、同じ種類の、より歴史のあるツールで、対応するテンプレートの数が多いのが特徴です。日本語の翻訳は、ログインまわりの文言が中心です。Dokployは、**画面がシンプルで、Docker Composeとの相性がよい**ことが評価されています。違いは「[CoolifyとDokployの違い](/compare/coolify-vs-dokploy/)」にまとめています。
 
 ### 注意点
 
