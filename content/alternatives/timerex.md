@@ -1,6 +1,6 @@
 ---
 description: "TimeRexの代わりに自前で動かせるオープンソースの日程調整ツール。カレンダーと連携して予約ページを公開できるCal.comと、予約受付システムのEasy!Appointmentsを比較します。"
-updated: "2026-10-01"
+updated: "2026-12-22"
 intro: "TimeRexは、自分のカレンダーの空き時間をもとに予約ページを作り、相手に都合のよい時間を選んでもらう日程調整サービスです。同じ形の日程調整を自前で動かせるオープンソースとして、Cal.comとEasy!Appointmentsがあります。"
 picks:
   - tool: cal-com
@@ -13,7 +13,7 @@ picks:
 
 - **商談・面談の日程調整なら Cal.com**：GoogleカレンダーなどのSaaSのカレンダーと連携し、空いている時間だけを予約ページに表示できます。画面の日本語翻訳も確認できています。
 - **予約受付なら Easy!Appointments**：サービスや担当者ごとに予約枠を設定し、利用者に予約してもらう仕組みです。サロンや相談窓口などの予約受付に向きます。
-- **ライセンス**：Cal.comはMIT、Easy!AppointmentsはGPL-3.0です。
+- **ライセンス**：Cal.comは、自分で動かせるコミュニティ版（Cal.diy）がMIT（商用のCal.com本体は対象外）、Easy!AppointmentsはGPL-3.0です。
 
 ## TimeRexのままのほうがよい場合
 

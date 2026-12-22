@@ -1,6 +1,6 @@
 ---
 description: "Calendlyの代わりに自前で動かせるオープンソースの日程調整・予約。Cal.com・Easy!Appointments・Ralllyを、予約の形式と用途の違いから比較します。"
-updated: "2026-09-26"
+updated: "2026-12-22"
 intro: "Calendlyの代替は、面談や商談、窓口の予約を自前の仕組みで受け付けたい場合の選択肢です。予約者の氏名や連絡先を自社で管理でき、自社ドメインの予約ページも作れます。予約の形式によって、向く候補が異なります。"
 picks:
   - tool: cal-com
@@ -16,7 +16,7 @@ picks:
 - **Calendlyに近い使い方**：Cal.comは、予約ページ、カレンダーとの連携、リマインダーを備え、もっとも近い使い心地です。
 - **店舗・窓口の予約**：Easy!Appointmentsは、担当者やサービスごとの予約枠を公開して受け付ける使い方に向いています。
 - **日程調整**：Ralllyは、予約ではなく「参加者が都合のよい日を選ぶ」形式の日程調整ツールです。
-- **ライセンス**：Cal.comはMIT（サイトのデータ時点）、Easy!AppointmentsはGPL-3.0、RalllyはAGPL-3.0です。
+- **ライセンス**：Cal.comは、自分で動かせるコミュニティ版（Cal.diy）がMIT（商用のCal.com本体は対象外）、Easy!AppointmentsはGPL-3.0、RalllyはAGPL-3.0です。
 
 ## 移行するときの注意
 

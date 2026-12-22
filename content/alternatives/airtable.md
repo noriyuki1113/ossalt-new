@@ -1,6 +1,6 @@
 ---
 description: "Airtableの代わりに自前で動かせるオープンソースのデータベース。NocoDB・Baserow・Gristなどを、既存DBとの接続・計算式・ライセンスの違いから比較します。"
-updated: "2026-10-09"
+updated: "2026-12-22"
 intro: "Airtableの代替は、表形式のデータベースを自社サーバーで扱いたい場合の選択肢です。レコード数や利用人数による制限・課金から離れられることも利点です。"
 picks:
   - tool: nocodb
@@ -17,7 +17,7 @@ picks:
 
 - **既存のデータベースがあるか**：NocoDBは既存のデータベースに接続し、その上に表の画面をかぶせられます。ゼロから始めるなら、BaserowやTeableも候補になります。
 - **計算の使い方**：Gristは列に計算式を書く使い方が得意で、表計算ソフトから移る場合になじみやすい設計です。
-- **ライセンス**：NocoDBは「Sustainable Use License」、NocoBaseは独自の「NocoBase License」で、どちらも一般的なオープンソースライセンスではありません（サイトのデータ時点）。BaserowはMIT、GristはApache-2.0、TeableはAGPL-3.0です。
+- **ライセンス**：NocoDBは「Sustainable Use License」、NocoBaseは独自の「NocoBase License」で、どちらも一般的なオープンソースライセンスではありません（サイトのデータ時点）。BaserowはMIT中心（Premium・Enterpriseの部分は別ライセンス）、GristはApache-2.0、TeableはAGPL-3.0です。
 
 ## 移行するときの注意
 

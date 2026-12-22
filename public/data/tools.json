@@ -2300,7 +2300,11 @@
   "language": "C",
   "license": "LGPL-2.1",
   "license_source": "manual",
-  "license_note": "FFmpegのLICENSE.mdによると、大半のファイルが LGPL v2.1以降（一部はMIT/BSD系）で、全体として LGPL v2.1以降が適用されます。一部の任意の部品は GPL v2以降で、configure に --enable-gpl を指定して有効にすると、全体が GPL v2以降になります（公式のLICENSE.mdと ffmpeg.org/legal.html、2026-11-03確認）。",
+  "license_note": "FFmpegのLICENSE.mdによると、大半のファイルが LGPL v2.1以降（一部はMIT/BSD系）で、全体として LGPL v2.1以降が適用されます。一部の任意の部品は GPL v2以降で、configure に --enable-gpl を指定して有効にすると、全体が GPL v2以降になります（公式のLICENSE.mdと ffmpeg.org/legal.html、2026-12-22確認）。",
+  "license_evidence": {
+   "source_url": "https://github.com/FFmpeg/FFmpeg/blob/e33b59575e3da3b128f48198b67694e168a951d1/LICENSE.md",
+   "checked_at": "2026-12-22"
+  },
   "source_mirror": {
    "primary_url": "https://code.ffmpeg.org/FFmpeg/FFmpeg",
    "source_url": "https://github.com/FFmpeg/FFmpeg",
@@ -2748,8 +2752,13 @@
   "contributors_num": 1459,
   "watchers_num": 665,
   "language": "TypeScript",
-  "license": "MIT",
+  "license": "MIT（ee/ 配下は別ライセンス）",
   "license_source": "manual",
+  "license_note": "公式のLICENSEによると、ee/ ディレクトリ配下はEnterprise Editionで、MITではなく別のライセンスです。ee/ を使わないCommunity EditionはMITです。Enterprise Editionの部分には、Strapiとの個別の契約か、Strapiの企業向けの利用条件が適用されます。LICENSE と packages/core/admin/ee/LICENSE を確認（2026-12-22）。",
+  "license_evidence": {
+   "source_url": "https://github.com/strapi/strapi/blob/15cf6daf166463b0b59692b249c02fde0bb02326/LICENSE",
+   "checked_at": "2026-12-22"
+  },
   "last_commit": "2026-12-18T18:15:51Z",
   "created_at": "2015-09-30T15:34:48Z",
   "freshness_days": 3,
@@ -3772,7 +3781,12 @@
   "watchers_num": 215,
   "language": "TypeScript",
   "license": "MIT",
-  "license_source": "github",
+  "license_source": "manual",
+  "license_note": "ここでのMITは、自分のサーバーで動かせるコミュニティ版「Cal.diy」（calcom/cal.diy）のライセンスです。商用のCal.com本体は、2026年4月の公式発表で、本番のコードが非公開のリポジトリに移されていて、このMITの対象ではありません。Cal.diyからは、チーム・組織の管理、ワークフロー（リマインダーなどの自動化）、SAML/SSO、分析などの機能が除かれています。Cal.diyの公式READMEは、個人での、本番以外の利用を勧めています。LICENSE・README・公式ブログを確認（2026-12-22）。",
+  "license_evidence": {
+   "source_url": "https://github.com/calcom/cal.diy/blob/ae027bb70e694e2d2c44569f398d6cbcee0389b1/LICENSE",
+   "checked_at": "2026-12-22"
+  },
   "last_commit": "2026-11-13T19:35:07Z",
   "created_at": "2021-03-22T13:47:42Z",
   "freshness_days": 38,
@@ -4426,8 +4440,13 @@
   "contributors_num": 1114,
   "watchers_num": 874,
   "language": "TypeScript",
-  "license": "MIT",
+  "license": "MIT（ee/ 配下は別ライセンス）",
   "license_source": "manual",
+  "license_note": "公式のLICENSEによると、apps/meteor/ee/ と ee/ 配下はEnterprise Editionのライセンス（apps/meteor/ee/LICENSE）で、それ以外はMITです（第三者の部品は元のライセンス）。Enterprise Editionの部分を本番で使うには、Rocket.Chatの規約などへの同意と、有効な契約（サブスクリプション）が必要です。LICENSE と apps/meteor/ee/LICENSE を確認（2026-12-22）。",
+  "license_evidence": {
+   "source_url": "https://github.com/RocketChat/Rocket.Chat/blob/b76e2724904a79212955158c6dbc66b3e6ee2754/LICENSE",
+   "checked_at": "2026-12-22"
+  },
   "last_commit": "2026-12-21T23:52:28Z",
   "created_at": "2015-05-19T07:36:09Z",
   "freshness_days": 0,
@@ -8714,8 +8733,13 @@
   "contributors_num": 613,
   "watchers_num": 160,
   "language": "Python",
-  "license": "MIT",
+  "license": "MIT（ee/ 配下は別ライセンス）",
   "license_source": "manual",
+  "license_note": "公式のLICENSEによると、ee/ 配下はPostHog Enterpriseライセンス（ee/LICENSE）で、それ以外はMITです（第三者の部品は元のライセンス）。ee/ 配下の部分を本番で使うには、PostHogの規約などへの同意と、有効なEnterpriseライセンスが必要です。開発・テストの目的では、契約なしで複製・改変できます。LICENSE と ee/LICENSE を確認（2026-12-22）。",
+  "license_evidence": {
+   "source_url": "https://github.com/PostHog/posthog/blob/91bf421c3992a75773e7b2a5194978f76b57fa22/LICENSE",
+   "checked_at": "2026-12-22"
+  },
   "last_commit": "2026-12-19T00:49:51Z",
   "created_at": "2020-01-23T22:46:58Z",
   "freshness_days": 2,
@@ -12985,8 +13009,13 @@
   "contributors_num": 183,
   "watchers_num": 139,
   "language": "Go",
-  "license": "BSD-3-Clause",
-  "license_source": null,
+  "license": "BSD-3-Clause / AGPL-3.0（構成要素により異なる）",
+  "license_source": "manual",
+  "license_note": "公式のLICENSEによると、management/・signal/・relay/・combined/ の4つのディレクトリはAGPL-3.0で、それ以外はBSD-3-Clauseです。どちらかを選ぶ形ではなく、部分ごとに決まっています。どちらもOSI承認のオープンソースライセンスです。自分で管理サーバーを動かし、改変して使う場合は、AGPL-3.0の条件を確認してください。LICENSE と4つのディレクトリのLICENSEを確認（2026-12-22）。",
+  "license_evidence": {
+   "source_url": "https://github.com/netbirdio/netbird/blob/4b02070256465cc34cdab89110b7d15a34794be9/LICENSE",
+   "checked_at": "2026-12-22"
+  },
   "last_commit": "2026-12-18T21:19:48Z",
   "created_at": "2021-04-14T12:27:20Z",
   "freshness_days": 3,
@@ -28915,8 +28944,13 @@
   "contributors_num": 80,
   "watchers_num": 46,
   "language": "Python",
-  "license": "MIT",
+  "license": "MIT（premium/・enterprise/ 配下は別ライセンス）",
   "license_source": "manual",
+  "license_note": "公式のLICENSEによると、premium/ 配下はPremium Edition、enterprise/ 配下はEnterprise Editionの別ライセンスで、docs/ はCC BY-SA 4.0、それ以外の基本部分（Baserow OSE）と、ブラウザー側のJavaScriptはMITです（第三者の部品は元のライセンス）。premium/ と enterprise/ の部分を本番で使うには、それぞれの有効な契約（サブスクリプション）が必要です。LICENSE・premium/LICENSE・enterprise/LICENSE を確認（2026-12-22）。",
+  "license_evidence": {
+   "source_url": "https://github.com/baserow/baserow/blob/0cae32194171ed649a93f2facc320b05d33081fb/LICENSE",
+   "checked_at": "2026-12-22"
+  },
   "last_commit": "2026-12-18T19:02:06Z",
   "created_at": "2020-07-20T09:32:04Z",
   "freshness_days": 3,

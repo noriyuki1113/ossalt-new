@@ -1,6 +1,6 @@
 ---
 description: "Contentfulの代わりに自前で動かせるオープンソースのヘッドレスCMS。StrapiとDirectusの違いと、移行時の注意点を解説します。"
-updated: "2026-09-26"
+updated: "2026-12-22"
 intro: "Contentfulの代替は、Webサイトやアプリに載せるコンテンツの管理とAPIでの配信を、自前のサーバーで行いたい場合の選択肢です。利用量や利用者数に応じた課金から離れられ、コンテンツを自社のデータベースに置けます。"
 picks:
   - tool: strapi
@@ -13,7 +13,7 @@ picks:
 
 - **ゼロから作るか、既存のデータを使うか**：Strapiは、コンテンツの型を定義すると管理画面とAPIを作ってくれます。Directusは、既存のデータベースに接続し、その上に管理画面とAPIを作れます。
 - **ほかの候補**：TypeScriptで開発するならPayload、軽いものならCockpitも候補です（[WordPressの代替](/alternatives/wordpress/)を参照）。
-- **ライセンス**：StrapiはMITです。Directusには独自の利用条件があるため、ツールのページと公式の情報で確認してください。
+- **ライセンス**：StrapiはMIT中心で、`ee/` 配下（Enterprise Edition）は別のライセンスです。Directusには独自の利用条件があるため、ツールのページと公式の情報で確認してください。
 
 ## 移行するときの注意
 
