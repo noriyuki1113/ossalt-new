@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { POSTHOG } from "@/lib/posthog/config";
 import { analyticsAvailable, capturePageview, startAnalytics, stopAnalytics } from "@/lib/posthog/client";
-import { CONSENT_EVENT, OPEN_SETTINGS_EVENT, readConsent, writeConsent, type ConsentState } from "@/lib/posthog/consent";
+import { CONSENT_EVENT, CONSENT_SLOT_ID, OPEN_SETTINGS_EVENT, readConsent, writeConsent, type ConsentState } from "@/lib/posthog/consent";
 import { linkDomain } from "@/lib/posthog/privacy";
 import { isSlug, type LinkKind } from "@/lib/posthog/events";
 import { resetTrackingForNavigation, track } from "@/lib/posthog/track";
@@ -25,6 +26,7 @@ function AnalyticsConsentInner() {
   const [ready, setReady] = useState(false);
   const [available, setAvailable] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
   const lastSent = useRef<string | null>(null);
 
   // 初回：保存済みの同意を読む。同意済みならSDKを読み込む
@@ -35,6 +37,11 @@ function AnalyticsConsentInner() {
     setState(c);
     setReady(true);
   }, []);
+
+  // 差し込む場所があるページ（トップ）では、そこに出す。無いページでは画面の下に固定する
+  useEffect(() => {
+    setSlot(document.getElementById(CONSENT_SLOT_ID));
+  }, [pathname]);
 
   // フッターの「計測の設定」から開く
   useEffect(() => {
@@ -89,8 +96,10 @@ function AnalyticsConsentInner() {
   const show = state === "unset" || panelOpen;
   if (!show) return null;
 
-  return (
-    <div className="consent" role="dialog" aria-labelledby="consent-title" aria-describedby="consent-body">
+  // 「計測の設定」から開いたときは、今いる場所で見えるように固定で出す
+  const inline = slot?.isConnected && !panelOpen;
+  const banner = (
+    <div className={inline ? "consent consent--inline" : "consent"} role="dialog" aria-labelledby="consent-title" aria-describedby="consent-body">
       <div className="consent__text">
         <strong id="consent-title" className="consent__title">サイトの改善のための計測について</strong>
         <p id="consent-body" className="consent__body">
@@ -105,6 +114,7 @@ function AnalyticsConsentInner() {
       </div>
     </div>
   );
+  return inline ? createPortal(banner, slot) : banner;
 }
 
 /** フッターに置く「計測の設定」リンク。計測が無効なビルド・許可されないホストでは出さない */

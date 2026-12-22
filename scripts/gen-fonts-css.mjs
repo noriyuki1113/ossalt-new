@@ -8,7 +8,7 @@
  * 背景：next/font/google はビルドのたびに fonts.googleapis.com / fonts.gstatic.com から取得し、取得に失敗するとビルドが落ちた。
  * @fontsource（OFL-1.1のフォントを npm で配布）から同じ分割（unicode-range のスライス）を読み、外部への取得をなくす。
  * 以前の設定（next/font/google）と同じにしている点：
- *  - 太さ：Noto Sans JP 100〜900（可変。使うのは400/500/700）、LINE Seed JP 700/800（見出し・数字。2026-12の刷新で Zen Kaku Gothic New から変更。共有用画像の生成には引き続き Zen Kaku を使う）、JetBrains Mono 400/700
+ *  - 太さ：Noto Sans JP 100〜900（可変。使うのは400/500/700）、LINE Seed JP 700/800（見出し・数字。共有用画像でも同じ書体を使う）、JetBrains Mono 400/700
  *  - font-display: optional（読み込みが間に合わなければ代替フォントのまま。表示のずれ＝CLSを出さない）
  * 変えている点：woff（旧形式）の予備は外し、woff2 のみにする（出力サイズが二重になるのを避ける。woff2は全主要ブラウザが対応）。
  */

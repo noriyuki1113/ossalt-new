@@ -76,6 +76,19 @@ test.describe("同意前・拒否", () => {
     expect(await context.cookies()).toEqual([]);
   });
 
+  test("トップでは、同意の案内が棚（棒グラフ）に重ならない。ほかのページでは画面の下に出る", async ({ page }) => {
+    for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+      await page.setViewportSize(size);
+      await page.goto("/");
+      await expect(page.getByRole("dialog")).toBeVisible();
+      const shelf = (await page.locator(".shelf").boundingBox())!;
+      const banner = (await page.getByRole("dialog").boundingBox())!;
+      expect(banner.y).toBeGreaterThanOrEqual(shelf.y + shelf.height - 1);
+    }
+    await page.goto("/tools/immich/");
+    await expect(page.getByRole("dialog")).toBeInViewport();
+  });
+
   test("拒否：バナーが閉じ、以後ページを移動しても通信ゼロ。再読み込みしてもバナーは出ない", async ({ page, posthog }) => {
     await page.goto("/");
     await page.getByRole("button", { name: "同意しない" }).click();

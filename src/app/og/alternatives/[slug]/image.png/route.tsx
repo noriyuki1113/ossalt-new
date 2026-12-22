@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getCompetitor, getCompetitors } from "@/lib/data";
 import { alternativeOgText, ALT_OG_SIZE } from "@/lib/alternative-og";
+import { OG_COLORS, OgFrame, shelfPicksFor } from "@/components/og-frame";
 import { ogFonts } from "@/lib/og-font";
 
 export const dynamic = "force-static";
@@ -21,28 +22,22 @@ export async function GET(_req: Request, { params }: { params: Promise<Params> }
   if (!c) return new Response("Not found", { status: 404 });
   const o = alternativeOgText(c.name, c.tools.map((t) => t.name));
   const { fonts, family } = ogFonts(o.allText, 700);
-  const navy = "#1f3a6e";
-  const red = "#d9472b";
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#eef0ea", borderTop: `8px solid ${navy}`, borderLeft: `8px solid ${red}`, padding: "64px 80px 52px", fontFamily: family, color: "#16191d" }}>
-        <div style={{ display: "flex", fontSize: 30, fontWeight: 700, color: red }}>{o.eyebrow}</div>
-        <div style={{ display: "flex", flexWrap: "wrap", marginTop: 28, fontSize: o.titleSize, fontWeight: 700, lineHeight: 1.15 }}>
-          <span style={{ color: navy }}>{o.saas}</span>
-          <span>の代わりになるOSS</span>
+      <OgFrame family={family} label={o.eyebrow} picks={shelfPicksFor(slug)}>
+        <div style={{ display: "flex", flexDirection: "column", marginTop: 38, lineHeight: 1.15 }}>
+          <span style={{ fontSize: o.titleSize + 16 }}>{o.saas}</span>
+          <span style={{ fontSize: 48, marginTop: 8 }}>の代わりになるOSS</span>
         </div>
-        <div style={{ display: "flex", alignItems: "baseline", marginTop: 26, fontSize: 44, fontWeight: 700 }}>
+        <div style={{ display: "flex", alignItems: "baseline", marginTop: 14, fontSize: 32 }}>
           <span>候補</span>
-          <span style={{ color: red, fontSize: 76, fontWeight: 700, margin: "0 10px" }}>{o.count}</span>
+          <span style={{ fontSize: 56, margin: "0 8px" }}>{o.count}</span>
           <span>件を比較</span>
         </div>
         {o.top && (
-          <div style={{ display: "flex", flexWrap: "wrap", marginTop: 18, fontSize: 30, fontWeight: 700, color: "#4a525c" }}>{o.top}</div>
+          <div style={{ display: "flex", flexWrap: "wrap", marginTop: 6, fontSize: 26, color: OG_COLORS.sub }}>{o.top}</div>
         )}
-        <div style={{ display: "flex", marginTop: "auto", justifyContent: "flex-end", alignItems: "baseline", fontSize: 40, fontWeight: 700, color: navy }}>
-          <span>ossalt</span><span style={{ fontSize: 24, fontWeight: 700, color: "#6b7280" }}>.jp</span>
-        </div>
-      </div>
+      </OgFrame>
     ),
     { ...ALT_OG_SIZE, fonts }
   );

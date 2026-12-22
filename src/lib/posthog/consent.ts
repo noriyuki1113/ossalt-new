@@ -55,3 +55,6 @@ export function clearStoredIdentifiers(storage: Pick<Storage, "length" | "key" |
   }
 }
 
+
+/** トップで同意の案内を差し込む場所（棚のすぐ下）。画面に固定すると、主役の棚に重なるため */
+export const CONSENT_SLOT_ID = "consent-slot";
