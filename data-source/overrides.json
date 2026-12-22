@@ -711,6 +711,12 @@
         "source_url": "https://github.com/kanboard/kanboard#readme",
         "checked_at": "2026-12-22"
       }
+    },
+    "coolify": {
+      "ja_ui": null
+    },
+    "ghost": {
+      "ja_ui": null
     }
   },
   "preview_block": [
