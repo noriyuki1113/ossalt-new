@@ -14,7 +14,7 @@ import { CATEGORIES } from "@/lib/categories";
 import { SITE, X_URL, t } from "@/lib/site";
 import { formatCompactJa, formatDate, hasJapanese, slugifyCompetitor } from "@/lib/tools";
 import { SAAS_READINGS } from "@/lib/saas-readings";
-import { buildFinder } from "@/lib/finder";
+import { buildFinder, maintainedFirst } from "@/lib/finder";
 import { licenseGroupOf } from "@/lib/compare";
 import { activityDateJst } from "@/lib/watch-changes";
 import { buildOwnReport, signed } from "@/lib/own-changes";
@@ -76,7 +76,7 @@ export default function HomePage() {
     return {
       ...c,
       count: inCategory.length,
-      examples: inCategory.sort((a, b) => (b.health_score ?? 0) - (a.health_score ?? 0)).slice(0, 3).map((tl) => tl.name),
+      examples: maintainedFirst(inCategory.sort((a, b) => (b.health_score ?? 0) - (a.health_score ?? 0))).slice(0, 3).map((tl) => tl.name),
     };
   }).filter((c) => c.count > 0);
   const finder = buildFinder(tools, categoriesWithCount, competitors);

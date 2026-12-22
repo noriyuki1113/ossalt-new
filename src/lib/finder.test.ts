@@ -33,3 +33,15 @@ test("未確認の日本語対応は書かない", () => {
   assert.deepEqual(f.tools[0].facts, ["MIT", "更新 3日前"]);
   assert.equal(f.tools[0].gh, "a/a");
 });
+
+test("保守停止を公式が告知しているものは、答えの最後に回して明示する。メンテナンスモードは回さない", () => {
+  const notice = { text: "x", source_url: "https://example.com", checked_at: "2026-10-24" };
+  const stopped = tool({ id: "stopped", stars_num: 9000, maintenance_notice: notice });
+  const mode = tool({ id: "mode", stars_num: 500, maintenance_notice: { ...notice, kind: "maintenance-mode" } });
+  const ok = tool({ id: "ok", stars_num: 100 });
+  const f = buildFinder([stopped, mode, ok], [], [{ slug: "trello", tools: [stopped, mode, ok] }]);
+  const picks = f.groups.trello.map((i) => f.tools[i]);
+  assert.deepEqual(picks.map((t) => t.id), ["mode", "ok", "stopped"]);
+  assert.equal(picks[2].facts[0], "保守停止の告知あり");
+  assert.ok(!picks[0].facts.includes("保守停止の告知あり"));
+});

@@ -1,5 +1,5 @@
 import { licenseGroupOf } from "./compare.ts";
-import { formatCompactJa, formatRelativeDays, hasJapanese, licenseLabel, type Tool } from "./tools.ts";
+import { formatCompactJa, formatRelativeDays, hasJapanese, isUnmaintained, licenseLabel, type Tool } from "./tools.ts";
 
 /** トップの検索と棚に渡す、1ツール分の軽いデータ */
 export type FinderTool = {
@@ -39,10 +39,17 @@ export function licenseFact(license: string | null): string {
 /** 確認できていることだけを並べる。未確認の項目は出さない */
 export function finderFacts(tool: Tool): string[] {
   return [
+    // 欄の幅で切れても必ず見えるよう、保守停止は先頭に置く
+    ...(isUnmaintained(tool) ? ["保守停止の告知あり"] : []),
     licenseFact(tool.license),
     ...(hasJapanese(tool) ? [tool.ja_ui === true ? "日本語の画面あり" : "日本語の資料あり"] : []),
     ...(tool.freshness_days != null ? [`更新 ${formatRelativeDays(tool.freshness_days)}`] : []),
   ];
+}
+
+/** 公式が保守停止を告知しているものを後ろに回す（ほかの順は変えない。件数は代替ページと同じに保つ） */
+export function maintainedFirst(tools: Tool[]): Tool[] {
+  return [...tools.filter((t) => !isUnmaintained(t)), ...tools.filter(isUnmaintained)];
 }
 
 /** カテゴリの並び順で全ツールを並べる。カテゴリの中はスターの多い順 */
@@ -67,7 +74,7 @@ export function buildFinder(
       facts: finderFacts(t),
     })),
     groups: Object.fromEntries(
-      competitors.map((c) => [c.slug, c.tools.map((t) => index.get(t.id)).filter((i): i is number => i !== undefined)]),
+      competitors.map((c) => [c.slug, maintainedFirst(c.tools).map((t) => index.get(t.id)).filter((i): i is number => i !== undefined)]),
     ),
   };
 }

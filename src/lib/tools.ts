@@ -34,8 +34,13 @@ export type Tool = {
   /** 手動で書いた判定理由（data-source/overrides.json の patch）。無ければ分類から自動で作る */
   license_note?: string | null;
   license_evidence?: { source_url: string; checked_at: string } | null;
-  /** 公式が出している保守停止などの警告。OSSALTが原文を確認して手動で設定したものだけ */
-  maintenance_notice?: { text: string; source_url: string; checked_at: string } | null;
+  /**
+   * 公式が出している保守についての告知。OSSALTが原文を確認して手動で設定したものだけ。
+   * kind が無いものは unmaintained（保守停止）。maintenance-mode は、小さな修正だけを続けている状態。
+   */
+  maintenance_notice?: { kind?: "unmaintained" | "maintenance-mode"; text: string; source_url: string; checked_at: string } | null;
+  /** Docker対応の根拠。自動判定で見つからず、公式の案内を確認して手動で設定したものだけ */
+  docker_evidence?: { source_url: string; checked_at: string } | null;
   /**
    * 開発場所の移転（開発者の公式の発表）。旧リポジトリがGitHubでアーカイブされていても、開発が続いている場合に使う。
    * OSSALTが取得する Star・コミット・リリースの数値は、旧リポジトリ（from_url）のもので、移転先の数値は取得していない。
@@ -413,6 +418,11 @@ export function formatRelativeDays(days: number | null | undefined): string {
 /** 利用者向けのライセンス表示。一部だけ別条件のものは「MIT中心／一部別条件」。識別子は licenseIdentifier（compare.ts） */
 export function licenseLabel(license: string | null | undefined): string {
   return licenseDisplay(license);
+}
+
+/** 公式が保守停止を告知しているか（小さな修正が続く maintenance-mode は含まない） */
+export function isUnmaintained(t: Pick<Tool, "maintenance_notice">): boolean {
+  return !!t.maintenance_notice && t.maintenance_notice.kind !== "maintenance-mode";
 }
 
 export function dockerLabel(v: boolean | null | undefined): string {
