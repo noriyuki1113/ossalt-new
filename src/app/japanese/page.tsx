@@ -3,15 +3,19 @@ import Link from "next/link";
 import { Ja } from "@/components/ja";
 import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { ToolRow } from "@/components/tool-views";
-import { getJapaneseTools, getMeta } from "@/lib/data";
+import { getJapaneseTools, getMeta, getTool } from "@/lib/data";
 import type { Tool } from "@/lib/tools";
 import { CATEGORIES } from "@/lib/categories";
 import { pageMeta } from "@/lib/seo";
 import { COVERAGE_BANDS, UNMEASURED_LABELS, coverageBand, rankByCoverage } from "@/lib/ja-coverage";
+import { HANDS_ON_COLUMNS, HANDS_ON_LABELS, countInputTrouble, type HandsOnData } from "@/lib/ja-hands-on";
+import handsOnData from "../../../data-source/ja-hands-on.json";
 import styles from "./japanese.module.css";
 
 /** 最初に見せる、人気のOSSの件数（スターの多い順） */
 const POPULAR_ROWS = 20;
+
+const JA_HANDS_ON = handsOnData as HandsOnData;
 
 type Ranked = ReturnType<typeof rankByCoverage<Tool>>;
 
@@ -77,6 +81,8 @@ export default function JapanesePage() {
     }))
     .filter((r) => r.tools.length > 0);
 
+  const handsOn = JA_HANDS_ON.items;
+
   // 用途別の一覧は、翻訳率の高い順。率の無いものは、その後に元の順で並べる
   const rankOf = new Map(ranked.map((r, i) => [r.tool.id, i]));
   const groups = CATEGORIES.map((c) => ({
@@ -120,12 +126,51 @@ export default function JapanesePage() {
           </details>
         </section>
 
+        <section className="section" id="hands-on">
+          <div className="section__head">
+            <h2><Ja>日本語の実力：実際に動かした結果</Ja></h2>
+          </div>
+          <p>
+            {`人気のOSSから${handsOn.length}件を起動し、日本語の入力・検索・ファイルの文字化けを試しました。${countInputTrouble(handsOn)}件で、変換を確定するEnterが、送信や決定として働く場面がありました。`}
+          </p>
+          <ul className={styles.tests}>
+            {handsOn.map((item) => (
+              <li key={item.id}>
+                <h3>
+                  <Link href={`/tools/${item.id}/`}>{getTool(item.id)?.name ?? item.id}</Link>
+                  <small>{`バージョン ${item.version}`}</small>
+                </h3>
+                <dl>
+                  {HANDS_ON_COLUMNS.map((c) => (
+                    <div key={c.key}>
+                      <dt>{c.label}</dt>
+                      <dd>
+                        <b data-result={item[c.key].result}>{HANDS_ON_LABELS[item[c.key].result]}</b>
+                        {item[c.key].text}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </li>
+            ))}
+          </ul>
+          <details className={styles.more}>
+            <summary>試し方と、分かっていないこと</summary>
+            <ul className={styles.reasons}>
+              <li>{`確認日：${JA_HANDS_ON.checked_at}。Linux上で、公式のDockerイメージか、npm・PyPIの公式パッケージを起動しました。スターの多いOSSのうち、この環境で起動できたものから選んでいて、上位10件そのものではありません。`}</li>
+              <li>入力は、Chromiumに日本語入力の信号を送って再現しました。変換を確定するEnterが届く順番はブラウザで違うため、「Chromeの順番」と「Safariの順番」の両方を試しています。本物のSafariや、WindowsとMacの日本語入力ソフトでは確認していません。</li>
+              <li>試したのは各ツールの代表的な画面だけで、検索とファイルの一部は、画面ではなくAPIで確かめました。ほかの入力欄では、結果が違うことがあります。</li>
+              <li>Excalidrawは、公式のnpmパッケージを組み込んだ画面で試しました。Supersetは、PyPI版に不足していた部品を足して起動しました。</li>
+            </ul>
+          </details>
+        </section>
+
         <div className="notice notice--info">
           <strong>翻訳率の数え方</strong>
           <ul className={styles.reasons}>
             <li>各リポジトリの翻訳ファイルで、日本語の文字が入っている文だけを「訳あり」と数えます。英語のままの文、空の文、翻訳者の確認待ちの文は「訳なし」です。</li>
             <li>製品名のように訳す必要のない語も「訳なし」に入るため、実際の印象より少し低く出ることがあります。</li>
-            <li>訳の自然さや、日本語の入力・検索・文字化けは、まだ試していません。翻訳を別の場所で管理しているツールでは、配布版の画面と違うことがあります。</li>
+            <li>訳の自然さは確かめていません。翻訳を別の場所で管理しているツールでは、配布版の画面と違うことがあります。</li>
             {checkedOn.length > 0 && (
               <li>{checkedOn[0] === checkedOn[checkedOn.length - 1] ? `計測日：${checkedOn[0]}` : `計測日：${checkedOn[0]}〜${checkedOn[checkedOn.length - 1]}`}（1か月ほどの間隔で測り直します）</li>
             )}
