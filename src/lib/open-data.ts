@@ -248,7 +248,7 @@ export function openReadme(
     "| [data/tools.csv](data/tools.csv) | 全ツール（CSV・UTF-8。代替対象と quick_start は「\\|」区切り） |",
     "| [data/categories.json](data/categories.json) | カテゴリ |",
     "",
-    "主な項目：`description_ja`（日本語の説明）、`alternative_to`（代わりになるSaaS）、`license` と `license_osi_approved`（OSI承認なら true、ソース公開型なら false）、`ja_ui`（画面の日本語翻訳）、`ja_docs`（日本語のドキュメント）、`ja_evidence`（日本語対応の根拠にした GitHub のファイル）、`docker`（Dockerでの導入）、`quick_start`（すぐ試せる方法：`compose`・`docker-run`・`helm`。リポジトリと README から自動で判定）、`stars`、`last_commit`、`scorecard`（OpenSSF Scorecard、0〜10）、`maintenance`（メンテナンス状況、0〜100）、`ossalt_url`（ossalt.jp のページ）。",
+    "主な項目：`description_ja`（日本語の説明）、`alternative_to`（代わりになるSaaS）、`license` と `license_osi_approved`（OSI承認なら true、ソース公開型なら false）、`ja_ui`（画面の日本語翻訳）、`ja_docs`（日本語のドキュメント）、`ja_evidence`（日本語対応の根拠にした GitHub のファイルか、公式の案内）、`docker`（Dockerでの導入）、`quick_start`（すぐ試せる方法：`compose`・`docker-run`・`helm`。リポジトリと README から自動で判定）、`stars`、`last_commit`、`scorecard`（OpenSSF Scorecard、0〜10）、`maintenance`（メンテナンス状況、0〜100）、`ossalt_url`（ossalt.jp のページ）。",
     "",
     "`null`（CSVでは空欄）は「確認できていない」という意味で、「非対応」という意味ではありません。メンテナンス状況は、点数が出ないときに `label` で理由（集計中・アーカイブ済みなど）を示します。",
     "",

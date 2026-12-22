@@ -188,4 +188,9 @@ export type ToolDiagnosisMeta = {
   strengths: Strength[];
   /** SAAS_FEATURES[saas] のidをキーにした機能の有無。 */
   features: Record<string, FeatureState>;
+  /**
+   * 「おすすめ」の順位を付けない理由。機能の確認率は高くても、想定する使い手が置き換え元のSaaSと違うもの。
+   * 根拠（OSSALTの解説）があるものだけに書く。診断・比較表には、これまでどおり出す。
+   */
+  notRanked?: { reason: string; source: string };
 };

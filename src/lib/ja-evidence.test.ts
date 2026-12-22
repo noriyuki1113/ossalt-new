@@ -39,3 +39,10 @@ test("長いパスは末尾だけを見せる", () => {
   const long = "packages/app/client/very/deep/folder/structure/src/i18n/locales/ja-JP.json";
   assert.equal(shortPath(long), "…/i18n/locales/ja-JP.json");
 });
+
+test("公式の案内で確認したものは、GitHubのファイルではなく公式のページを根拠に出す", () => {
+  const url = "https://nodered.org/blog/2019/09/30/version-1-0-released";
+  const base = { github_url: "https://github.com/node-red/node-red", ja_docs: null, ja_evidence: null, ja_ui_evidence: { source_url: url, checked_at: "2026-12-22" } };
+  assert.equal(jaEvidenceLinks({ ...base, ja_ui: true }).ui?.href, url);
+  assert.equal(jaEvidenceLinks({ ...base, ja_ui: null }).ui, null);
+});

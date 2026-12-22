@@ -5,6 +5,7 @@ import type { GuidePick } from "@/lib/alternative-guides";
 import { ToolLogo } from "@/components/tool-logo";
 import { LicenseCaveat } from "@/components/license-caveat";
 import { RECOMMEND_WEIGHTS } from "@/lib/rankings";
+import { NotRankedNote } from "@/components/not-ranked-note";
 import { MaintenanceBadge } from "@/components/maintenance-panel";
 
 const STATE_MARK = { true: "○", false: "×", unknown: "？" } as const;
@@ -32,7 +33,7 @@ export function AlternativeDecisionPanel({
   hasStay: boolean;
   asOf: string;
 }) {
-  const { rows, matrix, recommended, fromData, general } = decision;
+  const { rows, matrix, recommended, notRanked, fromData, general } = decision;
   if (rows.length === 0) return null;
   const rowByTool = new Map(rows.map((r) => [r.tool.id, r]));
   // 診断データのないSaaSでは全行が「未評価」になるため、その列は出さない
@@ -88,6 +89,7 @@ export function AlternativeDecisionPanel({
               </li>
             ))}
           </ol>
+          <NotRankedNote rows={notRanked.map((n) => ({ id: n.tool.id, name: n.tool.name, reason: n.reason }))} />
         </>
       )}
 

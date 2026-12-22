@@ -69,8 +69,8 @@ export function buildAlternativeFaq(competitor: string, input: FaqTool[]): FaqIt
   faq.push({
     q: "Dockerで動かせるものはありますか？",
     a: docker.length
-      ? `リポジトリでDockerでの導入方法を確認できたのは、${names(docker, 6)}${n > 1 ? `（${docker.length}件）` : ""}です。${docker.length < n ? "それ以外のツールも、別の方法で導入できる場合があります。" : ""}`
-      : "リポジトリでDockerでの導入方法を確認できたツールはありません。インストール方法は各ツールの公式ドキュメントで確認してください。",
+      ? `リポジトリか公式の案内でDockerでの導入方法を確認できたのは、${names(docker, 6)}${n > 1 ? `（${docker.length}件）` : ""}です。${docker.length < n ? "それ以外のツールも、別の方法で導入できる場合があります。" : ""}`
+      : "リポジトリか公式の案内でDockerでの導入方法を確認できたツールはありません。インストール方法は各ツールの公式ドキュメントで確認してください。",
   });
 
   // 4) ライセンス

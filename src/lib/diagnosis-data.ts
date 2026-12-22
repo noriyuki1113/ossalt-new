@@ -12,6 +12,12 @@
  */
 import type { SaasId, ToolDiagnosisMeta } from "./diagnosis-types.ts";
 
+/** 開発者向けの処理基盤。content/alternatives/zapier.md の「選び方」に、業務担当者がZapierの代わりに使うものではないと書いている */
+const DEVELOPER_PIPELINE = {
+  reason: "開発者がデータ処理などを組むための基盤で、業務担当者がZapierの代わりに使うものではないため",
+  source: "content/alternatives/zapier.md",
+};
+
 export const TOOL_DIAGNOSIS: Record<string, ToolDiagnosisMeta> = {
   // ---------------- Notion ----------------
   appflowy: {
@@ -240,6 +246,7 @@ export const TOOL_DIAGNOSIS: Record<string, ToolDiagnosisMeta> = {
   airflow: {
     toolId: "airflow",
     saas: "zapier",
+    notRanked: DEVELOPER_PIPELINE,
     selfHost: true,
     managedCloud: "unknown", // サードパーティのマネージド提供あり。Apache本体としての提供ではない
     technicalLevel: 3,
@@ -259,6 +266,7 @@ export const TOOL_DIAGNOSIS: Record<string, ToolDiagnosisMeta> = {
   kestra: {
     toolId: "kestra",
     saas: "zapier",
+    notRanked: DEVELOPER_PIPELINE,
     selfHost: true,
     managedCloud: true,
     technicalLevel: 2,
@@ -316,6 +324,7 @@ export const TOOL_DIAGNOSIS: Record<string, ToolDiagnosisMeta> = {
   prefect: {
     toolId: "prefect",
     saas: "zapier",
+    notRanked: DEVELOPER_PIPELINE,
     selfHost: true,
     managedCloud: true,
     technicalLevel: 2,
@@ -335,6 +344,7 @@ export const TOOL_DIAGNOSIS: Record<string, ToolDiagnosisMeta> = {
   temporal: {
     toolId: "temporal",
     saas: "zapier",
+    notRanked: DEVELOPER_PIPELINE,
     selfHost: true,
     managedCloud: true,
     technicalLevel: 3,
@@ -354,6 +364,7 @@ export const TOOL_DIAGNOSIS: Record<string, ToolDiagnosisMeta> = {
   dagster: {
     toolId: "dagster",
     saas: "zapier",
+    notRanked: DEVELOPER_PIPELINE,
     selfHost: true,
     managedCloud: true,
     technicalLevel: 3,

@@ -11,6 +11,8 @@
  * - 実測の記録が足りないものは、0や推計で埋めず「未観測」として順位の外に出す。
  * - おすすめの「用途適合度」は、診断データのある5つのSaaSの主要機能に対する確認率だけで算出できる。
  *   それ以外は算出できないため、順位を付けない（適用外）。
+ * - 想定する使い手が違うもの（診断データの notRanked）と、公式が保守停止を告知しているものは、
+ *   点数で並べず、理由を付けて順位の外に出す。
  * - 既存の health_score（一覧の既定の並び順）とは別の指標で、こちらは変更しない。
  *
  * node:test から直接読み込めるよう、型以外の依存は純粋な関数だけにしている。
@@ -178,6 +180,12 @@ export type RecommendRow = {
   evidencePct: number;
 };
 
+/** 順位を付けない候補と、その理由 */
+export type NotRanked = { tool: Tool; saas: SaasId; reason: string };
+
+/** 公式がメンテナンスモード（小さな修正だけ）と告知しているときの、保守の点の上限 */
+export const MAINTENANCE_MODE_CAP = 40;
+
 /** 直近コミットからの日数 → 点（0〜100） */
 export function freshnessPoints(days: number | null): number | null {
   if (days == null) return null;
@@ -223,13 +231,21 @@ const EASE_LABEL: Record<Difficulty, string> = { easy: "簡単", normal: "普通
 export function buildRecommended(
   tools: Tool[],
   metas: ToolDiagnosisMeta[]
-): { bySaas: Partial<Record<SaasId, RecommendRow[]>>; applicable: number } {
+): { bySaas: Partial<Record<SaasId, RecommendRow[]>>; notRanked: Partial<Record<SaasId, NotRanked[]>>; applicable: number } {
   const byId = new Map(tools.filter((t) => !t.github_archived).map((t) => [t.id, t]));
   const bySaas: Partial<Record<SaasId, RecommendRow[]>> = {};
+  const notRanked: Partial<Record<SaasId, NotRanked[]>> = {};
   let applicable = 0;
   for (const meta of metas) {
     const tool = byId.get(meta.toolId);
     if (!tool) continue;
+    const notice = tool.maintenance_notice;
+    const maintenanceMode = notice?.kind === "maintenance-mode";
+    const reason = notice && !maintenanceMode ? "公式が保守停止を告知しているため" : meta.notRanked?.reason;
+    if (reason) {
+      (notRanked[meta.saas] ??= []).push({ tool, saas: meta.saas, reason });
+      continue;
+    }
     const features = SAAS_FEATURES[meta.saas];
     const yes = features.filter((f) => meta.features[f.id] === true).length;
     const no = features.filter((f) => meta.features[f.id] === false).length;
@@ -239,7 +255,8 @@ export function buildRecommended(
     const fr = freshnessPoints(tool.freshness_days);
     const rl = releasePoints(tool.releases_12mo);
     const maintenanceKnown = fr != null || rl != null;
-    const maintenance = fr != null && rl != null ? fr * 0.7 + rl * 0.3 : fr ?? rl ?? 0;
+    const activity = fr != null && rl != null ? fr * 0.7 + rl * 0.3 : fr ?? rl ?? 0;
+    const maintenance = maintenanceMode ? Math.min(activity, MAINTENANCE_MODE_CAP) : activity;
     const lic = licensePoints(tool.license);
     const docs = docsPoints(tool);
     const difficulty = getDifficulty(meta);
@@ -251,7 +268,7 @@ export function buildRecommended(
       mk("fit", `用途適合度（${SAAS_LABELS[meta.saas]}の主要機能）`, fit,
         `主要機能${features.length}項目のうち、対応を確認できたのは${yes}項目（未対応を確認${no}、未確認${unk}）`, yes + no > 0),
       mk("maintenance", "保守・更新状況", maintenance,
-        `最終コミット${tool.freshness_days ?? "—"}日前（${fr ?? "—"}点）／直近12か月のリリース${tool.releases_12mo ?? "—"}回（${rl ?? "—"}点）。更新70%・リリース30%`, maintenanceKnown),
+        `最終コミット${tool.freshness_days ?? "—"}日前（${fr ?? "—"}点）／直近12か月のリリース${tool.releases_12mo ?? "—"}回（${rl ?? "—"}点）。更新70%・リリース30%${maintenanceMode ? `。公式がメンテナンスモードと告知しているため、上限${MAINTENANCE_MODE_CAP}点` : ""}`, maintenanceKnown),
       mk("license", "ライセンス適合性", lic.points, lic.note, lic.known),
       mk("docs", "ドキュメント（日本語の対応）", docs.points, docs.note, docs.known),
       mk("ease", "導入・運用のしやすさ", EASE_POINTS[difficulty], `診断データの導入難易度「${EASE_LABEL[difficulty]}」`),
@@ -262,5 +279,5 @@ export function buildRecommended(
     applicable += 1;
   }
   for (const rows of Object.values(bySaas)) rows!.sort(byScore);
-  return { bySaas, applicable };
+  return { bySaas, notRanked, applicable };
 }

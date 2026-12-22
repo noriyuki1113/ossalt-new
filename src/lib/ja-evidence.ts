@@ -25,11 +25,16 @@ export function shortPath(p: string): string {
 }
 
 export function jaEvidenceLinks(
-  tool: Pick<Tool, "github_url" | "ja_ui" | "ja_docs" | "ja_evidence">,
+  tool: Pick<Tool, "github_url" | "ja_ui" | "ja_docs" | "ja_evidence" | "ja_ui_evidence">,
 ): { ui: JaEvidenceLink | null; docs: JaEvidenceLink | null } {
+  // 公式の案内を確認して手動で設定した根拠（GitHubのファイルではない）
+  const manual = tool.ja_ui === true ? tool.ja_ui_evidence : null;
+  const official: JaEvidenceLink | null = manual
+    ? { href: manual.source_url, label: `公式の案内（${manual.checked_at}確認）`, full: manual.source_url }
+    : null;
   const ev = tool.ja_evidence;
   const gh = tool.github_url;
-  if (!ev || !gh || !/^https:\/\/github\.com\//.test(gh)) return { ui: null, docs: null };
+  if (!ev || !gh || !/^https:\/\/github\.com\//.test(gh)) return { ui: official, docs: null };
   const link = (p: string | null): JaEvidenceLink | null => {
     if (!p) return null;
     if (p === "README") {
@@ -38,7 +43,7 @@ export function jaEvidenceLinks(
     return { href: repoFileUrl(gh, p), label: shortPath(p), full: p };
   };
   return {
-    ui: tool.ja_ui === true ? link(ev.ui) : null,
+    ui: official ?? (tool.ja_ui === true ? link(ev.ui) : null),
     docs: tool.ja_docs === "official" ? link(ev.docs) : null,
   };
 }

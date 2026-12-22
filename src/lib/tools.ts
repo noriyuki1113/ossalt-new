@@ -120,6 +120,8 @@ export type Tool = {
    * 新しい判定方法で調べ直す前のツールは null
    */
   ja_evidence?: { ui: string | null; docs: string | null } | null;
+  /** 画面の日本語対応の根拠。自動判定で見つからず、公式の案内を確認して手動で設定したものだけ */
+  ja_ui_evidence?: { source_url: string; checked_at: string } | null;
 
   /**
    * 検索用の別名（カタカナ表記・通称など）。例: excalidraw なら
