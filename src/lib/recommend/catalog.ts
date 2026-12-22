@@ -6,7 +6,7 @@
 import { classifyLicense, licenseCaveat, licenseDisplay, licenseGroupOf } from "../compare.ts";
 import { buildGrowth, buildPopularity } from "../rankings.ts";
 import type { ToolDiagnosisMeta } from "../diagnosis-types.ts";
-import { slugifyCompetitor, type Tool } from "../tools.ts";
+import { isUnmaintained, slugifyCompetitor, type Tool } from "../tools.ts";
 import type { RecTool } from "./types.ts";
 
 export function ownerOf(githubUrl: string | null | undefined): string | null {
@@ -44,7 +44,7 @@ export function toRecTools(tools: Tool[], diagnosis: Record<string, ToolDiagnosi
       scorecard: t.scorecard_score,
       securityMd: t.security_md,
       dependabot: t.dependabot_configured,
-      maintenanceNotice: !!t.maintenance_notice,
+      maintenanceNotice: isUnmaintained(t),
       popularity: pop.get(t.id) ?? null,
       growth: gro.get(t.id) ?? null,
       gain30: t.star_gain && t.star_gain.days >= 25 ? t.star_gain.gain : null,

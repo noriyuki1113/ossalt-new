@@ -11,7 +11,7 @@
 import { hasPartialException, licenseCaveat, licenseDisplay, licenseGroupOf, LICENSE_GROUP_LABELS, type LicenseGroup } from "./compare.ts";
 import { DIFFICULTY_LABELS, getDifficulty, type Difficulty } from "./diagnosis.ts";
 import { SAAS_FEATURES, SAAS_IDS, type FeatureState, type SaasId, type ToolDiagnosisMeta } from "./diagnosis-types.ts";
-import { buildRecommended, type RecommendRow } from "./rankings.ts";
+import { buildRecommended, type NotRanked, type RecommendRow } from "./rankings.ts";
 import { buildMaintenance, type MaintenanceResult } from "./maintenance.ts";
 import type { Tool } from "./tools.ts";
 
@@ -43,6 +43,8 @@ export type AlternativeDecision = {
   rows: DecisionRow[];
   matrix: FeatureMatrix | null;
   recommended: RecommendRow[] | null;
+  /** おすすめの順位を付けない候補と理由 */
+  notRanked: NotRanked[];
   /** データから言える「乗り換えを急がない方がよい」理由 */
   fromData: string[];
   /** データではなく編集方針にもとづく、一般的な目安 */
@@ -93,6 +95,7 @@ export function buildAlternativeDecision(
   const saasId = (SAAS_IDS as readonly string[]).includes(slug) ? (slug as SaasId) : null;
   let matrix: FeatureMatrix | null = null;
   let recommended: RecommendRow[] | null = null;
+  let notRanked: NotRanked[] = [];
   if (saasId) {
     const defs = SAAS_FEATURES[saasId];
     const inGroup = active.filter((t) => metaById.get(t.id)?.saas === saasId);
@@ -104,6 +107,7 @@ export function buildAlternativeDecision(
       };
       const rec = buildRecommended(inGroup, inGroup.map((t) => metaById.get(t.id)!));
       recommended = rec.bySaas[saasId] ?? null;
+      notRanked = rec.notRanked[saasId] ?? [];
     }
   }
 
@@ -127,5 +131,5 @@ export function buildAlternativeDecision(
     fromData.push("Dockerでの導入に対応していると確認できた候補がありません。導入に手間がかかる可能性があります。");
   }
 
-  return { rows, matrix, recommended, fromData, general: GENERAL_NO_GO };
+  return { rows, matrix, recommended, notRanked, fromData, general: GENERAL_NO_GO };
 }

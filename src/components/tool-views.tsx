@@ -554,7 +554,19 @@ export function SpecTable({ tool, compact = false }: { tool: Tool; compact?: boo
       </>,
     ],
     [t("metric.created"), formatDate(tool.created_at)],
-    [t("metric.docker"), dockerLabel(tool.docker_available)],
+    [
+      t("metric.docker"),
+      tool.docker_evidence ? (
+        <>
+          {dockerLabel(tool.docker_available)}
+          <small>
+            {"根拠："}
+            <a href={tool.docker_evidence.source_url} rel="noopener">公式の案内</a>
+            {`（${tool.docker_evidence.checked_at}確認）`}
+          </small>
+        </>
+      ) : dockerLabel(tool.docker_available),
+    ],
     [t("metric.jaUi"), <JaValue key="ja-ui" label={jaUiLabel(tool.ja_ui)} evidence={ja.ui} />],
     [t("metric.jaDocs"), <JaValue key="ja-docs" label={jaDocsLabel(tool.ja_docs)} evidence={ja.docs} />],
     ...(compact

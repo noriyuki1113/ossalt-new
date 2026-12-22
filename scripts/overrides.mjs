@@ -93,5 +93,20 @@ export function sanitizeSourceMirror(raw, today = new Date().toISOString().slice
   return { primary_url, source_url, checked_at, ...(raw.hide_contributors === true ? { hide_contributors: true } : {}) };
 }
 
+/**
+ * Docker対応の根拠（patch の docker_evidence）を検証する。{ source_url, checked_at }
+ * 本体のリポジトリの自動判定では見つからないが、公式のドキュメントやDocker公式イメージで導入方法を確認できたもの。
+ * 出典（https）と確認日（実在する、未来でない日付）がそろっているものだけを採用し、欠けていれば null。
+ */
+export function sanitizeDockerEvidence(raw, today = new Date().toISOString().slice(0, 10)) {
+  if (!raw || typeof raw !== "object") return null;
+  let source_url = null;
+  try { const u = new URL(String(raw.source_url)); if (u.protocol === "https:") source_url = u.href; } catch { /* 不正なURLは採用しない */ }
+  const s = String(raw.checked_at ?? "");
+  const d = /^\d{4}-\d{2}-\d{2}$/.test(s) ? new Date(`${s}T00:00:00Z`) : null;
+  const ok = d && Number.isFinite(d.getTime()) && d.toISOString().slice(0, 10) === s && s <= today;
+  return source_url && ok ? { source_url, checked_at: s } : null;
+}
+
 /** ミラーの数値として「未確認（null）」にするフィールド */
 export const MIRROR_UNRELIABLE_FIELDS = ["scorecard_score", "scorecard_date", "scorecard_checks", "security_md", "dependabot_configured", "latest_release_at", "releases_12mo", "advisories_count", "activity"];

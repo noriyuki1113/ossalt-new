@@ -23,7 +23,7 @@ export type RankView = {
   evidencePct?: number;
 };
 
-export type RecommendedGroup = { saas: string; label: string; rows: RankView[] };
+export type RecommendedGroup = { saas: string; label: string; rows: RankView[]; notRanked: Array<{ id: string; name: string; reason: string }> };
 
 export const RANK_TOP_N = 30;
 
@@ -69,6 +69,7 @@ export function recommendedViews(tools: Tool[], asOf: string): RecommendedGroup[
   return SAAS_IDS.filter((s) => rec.bySaas[s]?.length).map((s) => ({
     saas: s,
     label: SAAS_LABELS[s],
+    notRanked: (rec.notRanked[s] ?? []).map((n) => ({ id: n.tool.id, name: n.tool.name, reason: n.reason })),
     rows: rec.bySaas[s]!.map((r): RankView => ({
       id: r.tool.id,
       name: r.tool.name,

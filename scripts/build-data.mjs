@@ -15,7 +15,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { loadOverrides, sanitizeArchiveReason, sanitizeDevelopmentMove, sanitizeSourceMirror, MIRROR_UNRELIABLE_FIELDS } from "./overrides.mjs";
+import { loadOverrides, sanitizeArchiveReason, sanitizeDevelopmentMove, sanitizeDockerEvidence, sanitizeSourceMirror, MIRROR_UNRELIABLE_FIELDS } from "./overrides.mjs";
 import { appendHistory, jstDate, pruneHistory, starGain } from "./star-history-lib.mjs";
 import { sanitizeQuickstart } from "./quickstart-lib.mjs";
 import { sanitizeJaEvidence } from "./japanese-lib.mjs";
@@ -179,6 +179,7 @@ const tools = raw.map((t) => {
     t = { ...t };
     for (const f of MIRROR_UNRELIABLE_FIELDS) t[f] = null;
   }
+  const dockerEvidence = sanitizeDockerEvidence(t.docker_evidence);
   const licenseEvidence = t.license_source === "manual" ? sanitizeLicenseEvidence(t.license_evidence) : null;
   const lastCommit = pick(t, ["last_commit", "lastCommit"]) ?? null;
   const freshness =
@@ -237,7 +238,9 @@ const tools = raw.map((t) => {
     activity: sanitizeActivity(t.activity),
     // 自動判定（fetch-github-api.mjs）済みならその値。未判定のものは旧データの手入力値のうち
     // true だけを残す（旧データの false には、公式にDocker配布しているツールが含まれていたため出さない）
-    docker_available: t.docker_checked_at ? t.docker_available ?? null : t.docker_available === true ? true : null,
+    // 自動判定で見つからなくても、公式の案内を確認した根拠（overrides.json の docker_evidence）があれば true にする
+    ...(dockerEvidence ? { docker_evidence: dockerEvidence } : {}),
+    docker_available: dockerEvidence ? true : t.docker_checked_at ? t.docker_available ?? null : t.docker_available === true ? true : null,
     github_archived: Boolean(t.github_archived),
     github_owner_type: t.github_owner_type === "User" || t.github_owner_type === "Organization" ? t.github_owner_type : null,
     health_score: pick(t, ["health_score"]) ?? null,

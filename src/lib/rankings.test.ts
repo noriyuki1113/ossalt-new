@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  GROWTH_WEIGHTS, POPULARITY_WEIGHTS, RATE_SHRINK, RECOMMEND_WEIGHTS,
+  GROWTH_WEIGHTS, MAINTENANCE_MODE_CAP, POPULARITY_WEIGHTS, RATE_SHRINK, RECOMMEND_WEIGHTS,
   buildGrowth, buildPopularity, buildRecommended, docsPoints, freshnessPoints,
   licensePoints, percentileRanks, releasePoints,
 } from "./rankings.ts";
@@ -93,10 +93,14 @@ test("おすすめの部品：更新・リリース・ライセンス・日本�
   assert.match(unknown.note, /「無い」という意味ではない/);
 });
 
-test("おすすめ：実データ。診断データのある5つのSaaSの30ツールだけ。合計は重みつきの和で、0〜100", () => {
+test("おすすめ：実データ。診断データのある5つのSaaSの30ツールのうち、順位を付けない6件を除く24件。合計は重みつきの和で、0〜100", () => {
   const all = tools as unknown as Tool[];
-  const { bySaas, applicable } = buildRecommended(all, Object.values(TOOL_DIAGNOSIS));
-  assert.equal(applicable, 30);
+  const { bySaas, notRanked, applicable } = buildRecommended(all, Object.values(TOOL_DIAGNOSIS));
+  assert.equal(applicable, 24);
+  // 解説で「Zapierの代わりに使うものではない」としているものと、公式が保守停止を告知しているものは、順位の外に理由つきで出す
+  assert.deepEqual(notRanked.zapier!.map((n) => n.tool.id).sort(), ["airflow", "dagster", "kestra", "prefect", "temporal"]);
+  assert.deepEqual(notRanked.trello!.map((n) => n.tool.id), ["focalboard"]);
+  for (const n of Object.values(notRanked).flat()) assert.ok(n!.reason);
   assert.deepEqual(Object.keys(bySaas).sort(), ["google-analytics", "notion", "slack", "trello", "zapier"]);
   for (const rows of Object.values(bySaas)) {
     for (let i = 1; i < rows!.length; i++) assert.ok(rows![i - 1].score >= rows![i].score);
@@ -119,4 +123,17 @@ test("実データ：人気は全ツール、急成長は記録のそろった�
   // 守るのは「少なくとも一部は順位が出る」「出せないものには理由が付く（0点にしない）」こと。
   assert.ok(g.rows.length > 0);
   for (const u of g.unobserved) assert.ok(u.reason && u.reason.length > 0, `${u.tool.id} に理由がない`);
+});
+
+test("おすすめ：保守停止の告知は順位の外、メンテナンスモードは保守の点に上限", () => {
+  const meta = (id: string) => ({ ...TOOL_DIAGNOSIS.kanboard, toolId: id });
+  const notice = { text: "x", source_url: "https://example.com", checked_at: "2026-12-22" };
+  const { bySaas, notRanked } = buildRecommended(
+    [tool("normal"), tool("mode", { maintenance_notice: { ...notice, kind: "maintenance-mode" } }), tool("stopped", { maintenance_notice: notice })],
+    ["normal", "mode", "stopped"].map(meta),
+  );
+  const points = (id: string) => bySaas.trello!.find((r) => r.tool.id === id)!.parts.find((p) => p.key === "maintenance")!.points;
+  assert.equal(points("normal"), 100);
+  assert.equal(points("mode"), MAINTENANCE_MODE_CAP);
+  assert.deepEqual(notRanked.trello!.map((n) => n.tool.id), ["stopped"]);
 });

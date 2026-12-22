@@ -22,6 +22,7 @@ type FaqTool = Pick<
   | "ja_ui"
   | "ja_docs"
   | "docker_available"
+  | "docker_evidence"
   | "freshness_days"
   | "health_score"
   | "github_archived"
@@ -70,7 +71,9 @@ export function buildToolFaq(
     q: `${name}はDockerで動かせますか？`,
     a:
       tool.docker_available === true
-        ? "リポジトリで、Docker用のファイルや公式のコンテナイメージの案内を確認できています。手順は公式のドキュメントに従ってください。"
+        ? tool.docker_evidence
+          ? "公式の案内で、Dockerでの導入方法を確認できています。手順は公式のドキュメントに従ってください。"
+          : "リポジトリで、Docker用のファイルや公式のコンテナイメージの案内を確認できています。手順は公式のドキュメントに従ってください。"
         : "当サイトでは、Dockerでの導入方法を確認できていません。別の方法で導入するツールや、Dockerの案内を別の場所に置いているツールもあるため、公式のドキュメントで確認してください。",
   });
 

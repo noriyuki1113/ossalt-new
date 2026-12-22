@@ -82,7 +82,8 @@ export function buildToolBrief(tool: Tool, diag: ToolDiagnosisMeta | undefined, 
   if (tool.github_archived) {
     cautions.push({ text: "開発が終了している（アーカイブ済み）", basis: "GitHubのアーカイブ状態" });
   } else if (tool.freshness_days != null) {
-    if (tool.freshness_days <= T.activeDays) strengths.push({ text: "直近30日以内に更新がある（開発が活発）", basis: lastCommit });
+    const maintenanceMode = tool.maintenance_notice?.kind === "maintenance-mode";
+    if (tool.freshness_days <= T.activeDays) strengths.push({ text: maintenanceMode ? "直近30日以内に更新がある（小さな修正が中心）" : "直近30日以内に更新がある（開発が活発）", basis: lastCommit });
     else if (tool.freshness_days >= T.staleDays) cautions.push({ text: `最終コミットが${tool.freshness_days}日前で、更新が止まっている可能性がある`, basis: lastCommit });
     else if (tool.freshness_days >= T.slowDays) cautions.push({ text: `最終コミットが${tool.freshness_days}日前で、更新は少なめ`, basis: lastCommit });
   }
@@ -90,7 +91,7 @@ export function buildToolBrief(tool: Tool, diag: ToolDiagnosisMeta | undefined, 
     strengths.push({ text: `直近12か月に${tool.releases_12mo}回リリースしている`, basis: "GitHubのリリース" });
   }
   if (tool.maintenance_notice) {
-    cautions.push({ text: `公式の保守に関する警告がある：${tool.maintenance_notice.text}`, basis: `公式の表示（${tool.maintenance_notice.checked_at}確認）` });
+    cautions.push({ text: `${tool.maintenance_notice.kind === "maintenance-mode" ? "公式がメンテナンスモードと告知している" : "公式の保守に関する警告がある"}：${tool.maintenance_notice.text}`, basis: `公式の表示（${tool.maintenance_notice.checked_at}確認）` });
   }
 
   /* --- ライセンス --- */
@@ -133,7 +134,7 @@ export function buildToolBrief(tool: Tool, diag: ToolDiagnosisMeta | undefined, 
   }
 
   /* --- 導入・日本語 --- */
-  if (tool.docker_available === true) strengths.push({ text: "Dockerでの導入に対応している", basis: "リポジトリのDocker関連ファイル" });
+  if (tool.docker_available === true) strengths.push({ text: "Dockerでの導入に対応している", basis: tool.docker_evidence ? `公式の案内（${tool.docker_evidence.checked_at}確認）` : "リポジトリのDocker関連ファイル" });
   else if (tool.docker_available === false) cautions.push({ text: "Dockerでの導入手順は確認できていない", basis: "リポジトリの確認結果" });
   if (tool.ja_ui === true) strengths.push({ text: "日本語の画面がある", basis: "日本語化の確認" });
   else if (tool.ja_docs === "official") strengths.push({ text: "公式の日本語ドキュメントがある", basis: "日本語ドキュメントの確認" });

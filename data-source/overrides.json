@@ -73,7 +73,11 @@
     },
     "wazuh": {
       "license": "GPL-2.0（エンジンはAGPL-3.0）",
-      "license_note": "LICENSEによると、エンジン（src/engine/）はAGPL-3.0以降、共有ライブラリはGPL-2.0とAGPL-3.0以降のどちらか、それ以外はGPL-2.0。以前の「MIT」はLICENSEの記載と異なる。README と LICENSE を確認（2026-10-29）。"
+      "license_note": "LICENSEによると、エンジン（src/engine/）はAGPL-3.0以降、共有ライブラリはGPL-2.0とAGPL-3.0以降のどちらか、それ以外はGPL-2.0。以前の「MIT」はLICENSEの記載と異なる。README と LICENSE を確認（2026-10-29）。",
+      "docker_evidence": {
+        "source_url": "https://documentation.wazuh.com/current/deployment-options/docker/index.html",
+        "checked_at": "2026-12-22"
+      }
     },
     "quivr": {
       "description_ja": "流れ続ける内容を取り込み、数秒で検索でき、話題を追い続けられるようにする、オープンソースのエンジン（Quivr V2）。現在のREADMEは「評価の段階で、本番ではまだ動かさないでください」と書いている。完成したチャットのサービスではない。",
@@ -223,7 +227,11 @@
     },
     "seafile": {
       "license": "GPL-2.0 / AGPL-3.0 / Apache-2.0 / GPL-3.0（構成要素により異なる）",
-      "license_note": "公式のREADME（License欄）によると、ライセンスは構成要素ごとに違います。デスクトップの同期クライアント（このリポジトリ）はGPL-2.0（OpenSSLとのリンクの許可つき）、サーバーの中心部分（seafile-server）はAGPL-3.0、Webの画面（Seahub）とiOSのアプリはApache-2.0、AndroidのアプリはGPL-3.0です。GitHubの表示上のGPL-2.0は、同期クライアントの部分だけです。README と LICENSE.txt を確認（2026-11-14）。"
+      "license_note": "公式のREADME（License欄）によると、ライセンスは構成要素ごとに違います。デスクトップの同期クライアント（このリポジトリ）はGPL-2.0（OpenSSLとのリンクの許可つき）、サーバーの中心部分（seafile-server）はAGPL-3.0、Webの画面（Seahub）とiOSのアプリはApache-2.0、AndroidのアプリはGPL-3.0です。GitHubの表示上のGPL-2.0は、同期クライアントの部分だけです。README と LICENSE.txt を確認（2026-11-14）。",
+      "docker_evidence": {
+        "source_url": "https://manual.seafile.com/docker/deploy_seafile_with_docker/",
+        "checked_at": "2026-12-22"
+      }
     },
     "element": {
       "license": "AGPL-3.0 / GPL-3.0（商用ライセンスも選べる）",
@@ -234,6 +242,10 @@
       "license_note": "公式のLICENSEによると、management/・signal/・relay/・combined/ の4つのディレクトリはAGPL-3.0で、それ以外はBSD-3-Clauseです。ただし、proxy/ と tools/idp-migrate/ にもAGPL-3.0の文書が置かれています。どちらかを選ぶ形ではなく、部分ごとに決まっています。どちらもOSI承認のオープンソースライセンスです。自分で管理サーバーを動かし、改変して使う場合は、AGPL-3.0の条件を確認してください。LICENSE と6つのディレクトリのLICENSE を確認（2026-12-22）。",
       "license_evidence": {
         "source_url": "https://github.com/netbirdio/netbird/blob/4b02070256465cc34cdab89110b7d15a34794be9/LICENSE",
+        "checked_at": "2026-12-22"
+      },
+      "docker_evidence": {
+        "source_url": "https://docs.netbird.io/selfhosted/selfhosted-quickstart",
         "checked_at": "2026-12-22"
       }
     },
@@ -420,6 +432,10 @@
       "license_evidence": {
         "source_url": "https://github.com/jgraph/drawio/blob/1c1cfd357f2c81d99dd441adeea50528736f7525/README.md",
         "checked_at": "2026-12-22"
+      },
+      "docker_evidence": {
+        "source_url": "https://www.drawio.com/blog/diagrams-docker-app",
+        "checked_at": "2026-12-22"
       }
     },
     "weaviate": {
@@ -507,6 +523,188 @@
       "license_note": "リポジトリのLICENSEはAGPL-3.0ですが、extra/ 配下には「情報提供のために公開していて、利用や配布の権利は与えない」という別の表示（extra/COPYING.txt）があります。自分で動かす場合は、AGPL-3.0の範囲のコミュニティ版（Community Edition）を使ってください。LICENSE.md と extra/COPYING.txt を確認（2026-12-22）。",
       "license_evidence": {
         "source_url": "https://github.com/plausible/analytics/blob/5fbe5520760acdf55271966f6a91176897879fdc/extra/COPYING.txt",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "odoo": {
+      "docker_evidence": {
+        "source_url": "https://hub.docker.com/_/odoo",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "nextcloud": {
+      "docker_evidence": {
+        "source_url": "https://hub.docker.com/_/nextcloud",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "matomo": {
+      "docker_evidence": {
+        "source_url": "https://hub.docker.com/_/matomo",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "phpmyadmin": {
+      "docker_evidence": {
+        "source_url": "https://hub.docker.com/_/phpmyadmin",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "redmine": {
+      "docker_evidence": {
+        "source_url": "https://hub.docker.com/_/redmine",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "couchdb": {
+      "docker_evidence": {
+        "source_url": "https://hub.docker.com/_/couchdb",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "xwiki": {
+      "docker_evidence": {
+        "source_url": "https://hub.docker.com/_/xwiki",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "adminer": {
+      "docker_evidence": {
+        "source_url": "https://hub.docker.com/_/adminer",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "espocrm": {
+      "docker_evidence": {
+        "source_url": "https://hub.docker.com/_/espocrm",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "jitsi": {
+      "docker_evidence": {
+        "source_url": "https://jitsi.github.io/handbook/docs/devops-guide/devops-guide-docker",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "node-red": {
+      "docker_evidence": {
+        "source_url": "https://nodered.org/docs/getting-started/docker",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "piwigo": {
+      "docker_evidence": {
+        "source_url": "https://doc.piwigo.org/self-hosting-piwigo/install-guides/docker-install/",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "discourse": {
+      "docker_evidence": {
+        "source_url": "https://meta.discourse.org/t/setting-up-a-self-hosted-install/308286",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "kill-bill": {
+      "docker_evidence": {
+        "source_url": "https://docs.killbill.io/latest/getting_started",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "krayin": {
+      "docker_evidence": {
+        "source_url": "https://devdocs.krayincrm.com/2.0/introduction/docker.html",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "kratos": {
+      "docker_evidence": {
+        "source_url": "https://www.ory.com/docs/oss/kratos/install",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "dagster": {
+      "docker_evidence": {
+        "source_url": "https://dagster.io/docs/deployment/oss/deployment-options/docker",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "nocobase": {
+      "docker_evidence": {
+        "source_url": "https://nocode.docs.nocobase.com/get-started/installation/docker",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "ente": {
+      "docker_evidence": {
+        "source_url": "https://ente.com/help/self-hosting/installation/compose",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "mailu": {
+      "docker_evidence": {
+        "source_url": "https://mailu.io/master/compose/setup.html",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "standard-notes": {
+      "docker_evidence": {
+        "source_url": "https://standardnotes.com/help/self-hosting/docker",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "passbolt": {
+      "docker_evidence": {
+        "source_url": "https://www.passbolt.com/docs/hosting/install/ce/docker/",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "wikijs": {
+      "docker_evidence": {
+        "source_url": "https://hub.docker.com/r/requarks/wiki",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "zabbix": {
+      "docker_evidence": {
+        "source_url": "https://hub.docker.com/r/zabbix/zabbix-server-mysql",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "firefly-iii": {
+      "docker_evidence": {
+        "source_url": "https://hub.docker.com/r/fireflyiii/core",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "grav": {
+      "docker_evidence": {
+        "source_url": "https://hub.docker.com/r/getgrav/grav",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "graylog": {
+      "docker_evidence": {
+        "source_url": "https://hub.docker.com/r/graylog/graylog",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "mautic": {
+      "docker_evidence": {
+        "source_url": "https://hub.docker.com/r/mautic/mautic",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "tryton": {
+      "docker_evidence": {
+        "source_url": "https://hub.docker.com/r/tryton/tryton",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "kanboard": {
+      "maintenance_notice": {
+        "kind": "maintenance-mode",
+        "text": "公式のREADMEに「このアプリはメンテナンスモード」とあります。作者は大きな新機能を積極的には開発せず、小さな修正が中心です。新しい版は、コミュニティの貢献に応じて公開されています。",
+        "source_url": "https://github.com/kanboard/kanboard#readme",
         "checked_at": "2026-12-22"
       }
     }

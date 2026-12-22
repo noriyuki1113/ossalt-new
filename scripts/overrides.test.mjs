@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { sanitizeDevelopmentMove, sanitizeSourceMirror, MIRROR_UNRELIABLE_FIELDS } from "./overrides.mjs";
+import fs from "node:fs";
+import { loadOverrides, sanitizeDevelopmentMove, sanitizeDockerEvidence, sanitizeSourceMirror, MIRROR_UNRELIABLE_FIELDS } from "./overrides.mjs";
 
 const ok = {
   from_url: "https://github.com/pocketbase/pocketbase", to_url: "https://ganigeorgiev.com/pocketbase/pocketbase",
@@ -72,4 +73,23 @@ test("ミラー：欠けている・https でない・未来や存在しない�
 test("ミラーで未確認にするフィールドは、ミラーの設定・履歴から取れる値だけ。Star・Fork・最終コミットは含めない", () => {
   assert.ok(MIRROR_UNRELIABLE_FIELDS.includes("scorecard_score") && MIRROR_UNRELIABLE_FIELDS.includes("releases_12mo"));
   for (const keep of ["stars_num", "forks_num", "last_commit", "freshness_days", "health_score", "contributors_num"]) assert.ok(!MIRROR_UNRELIABLE_FIELDS.includes(keep));
+});
+
+test("Docker対応の根拠：https の出典と、実在する未来でない確認日がそろったものだけ採用する", () => {
+  const ok = { source_url: "https://hub.docker.com/_/nextcloud", checked_at: "2026-12-22" };
+  assert.deepEqual(sanitizeDockerEvidence(ok, "2026-12-22"), ok);
+  for (const bad of [null, {}, { ...ok, source_url: "http://example.com" }, { ...ok, source_url: "x" }, { ...ok, checked_at: "2026-12-23" }, { ...ok, checked_at: "2026-02-30" }]) {
+    assert.equal(sanitizeDockerEvidence(bad, "2026-12-22"), null);
+  }
+});
+
+test("Docker対応の根拠があるツールは、掲載データで対応になる（日次の自動判定で見つからなくても残る）", () => {
+  const { patch } = loadOverrides();
+  const tools = new Map(JSON.parse(fs.readFileSync("public/data/tools.json", "utf8")).map((t) => [t.id, t]));
+  const ids = Object.keys(patch).filter((id) => patch[id].docker_evidence);
+  assert.ok(ids.includes("nextcloud") && ids.includes("matomo"));
+  for (const id of ids) {
+    assert.ok(sanitizeDockerEvidence(patch[id].docker_evidence), `${id} の根拠が不正`);
+    assert.equal(tools.get(id).docker_available, true, id);
+  }
 });
