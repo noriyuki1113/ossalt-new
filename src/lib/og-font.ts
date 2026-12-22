@@ -1,14 +1,14 @@
 /**
  * 共有用画像（OG）を作るときの日本語フォントの用意（ビルド時だけ使う。サーバー専用）。
  *
- * 依存に入っている @fontsource/zen-kaku-gothic-new（OFL-1.1）は、文字の範囲ごとに
+ * 依存に入っている @fontsource/line-seed-jp（OFL-1.1）は、文字の範囲ごとに
  * 細かく分けたファイル（woff）で配布されている。画像に使う文字を含むファイルだけを読み込む。
  * （next/og の描画は woff2 を読めないため、woff を使う）
  */
 import fs from "node:fs";
 import path from "node:path";
 
-const PKG_DIR = path.join(process.cwd(), "node_modules", "@fontsource", "zen-kaku-gothic-new");
+const PKG_DIR = path.join(process.cwd(), "node_modules", "@fontsource", "line-seed-jp");
 
 export type FontSubset = { file: string; ranges: Array<[number, number]> };
 
@@ -65,14 +65,14 @@ function subsetsOf(weight: number): FontSubset[] {
  * 描画は、同じ名前の複数のフォントの間では文字を探し直さないため、分割したファイルごとに
  * 別の名前を付け、family（CSSの font-family に渡す並び）で全部を指定する。
  */
-export function ogFonts(text: string, weight: 400 | 700 | 900 = 700) {
+export function ogFonts(text: string, weight: 400 | 700 | 800 = 700) {
   const fonts = subsetsFor(text, subsetsOf(weight)).map((s, i) => {
     let data = cache.get(s.file);
     if (!data) {
       data = fs.readFileSync(path.join(PKG_DIR, "files", s.file));
       cache.set(s.file, data);
     }
-    return { name: `ZenKaku${weight}-${i}`, data, weight, style: "normal" as const };
+    return { name: `LineSeed${weight}-${i}`, data, weight, style: "normal" as const };
   });
   return { fonts, family: fonts.map((f) => f.name).join(", ") };
 }

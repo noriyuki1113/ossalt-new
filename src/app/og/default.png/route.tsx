@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { ogFonts } from "@/lib/og-font";
 import { TOOL_OG_SIZE } from "@/lib/tool-og";
+import { OG_COLORS, OgFrame, shelfPicksFor } from "@/components/og-frame";
 
 export const dynamic = "force-static";
 
@@ -13,34 +14,21 @@ const LEDE2 = "ライセンス・セキュリティ・導入のしやすさで�
 
 /**
  * サイト共通の共有用画像（/og/default.png、1200×630）。ビルド時に1回だけ作る静的なPNG。
- * 以前は手で作った画像を置いていたが、「そのSaaS、」だけ別の書体になっていたため、
- * ツールページの画像と同じ書体（Zen Kaku Gothic New）とデザインで作り直す。URLは変えない。
+ * トップページと同じ書体・配色。棚では、トップの最初の答え（Notionの代わり）を朱色にする。
  */
 export async function GET() {
   const bold = ogFonts(EYEBROW + LINE1 + LINE2A + LINE2B + "ossalt.jp", 700);
   const regular = ogFonts(LEDE1 + LEDE2, 400);
-  const navy = "#1f3a6e";
-  const red = "#d9472b";
-  const ink = "#16191d";
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#eef0ea", borderTop: `8px solid ${navy}`, borderLeft: `8px solid ${red}`, padding: "60px 80px 44px", fontFamily: bold.family, color: ink }}>
-        <div style={{ display: "flex", fontSize: 26, fontWeight: 700, color: red }}>{EYEBROW}</div>
-        <div style={{ display: "flex", marginTop: 26, fontSize: 84, fontWeight: 700, lineHeight: 1.15 }}>{LINE1}</div>
-        <div style={{ display: "flex", marginTop: 14, fontSize: 84, fontWeight: 700, lineHeight: 1.15 }}>
-          <span style={{ color: navy }}>{LINE2A}</span>
-          <span style={{ background: "linear-gradient(transparent 62%, #fbe3dc 62%)" }}>{LINE2B}</span>
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", marginTop: 30, fontFamily: regular.family, fontSize: 26, fontWeight: 400, lineHeight: 1.6, color: "#4a525c" }}>
+      <OgFrame family={bold.family} label={EYEBROW} picks={shelfPicksFor("notion")}>
+        <div style={{ display: "flex", marginTop: 40, fontSize: 82, lineHeight: 1.22 }}>{LINE1}</div>
+        <div style={{ display: "flex", fontSize: 82, lineHeight: 1.22 }}>{LINE2A + LINE2B}</div>
+        <div style={{ display: "flex", flexDirection: "column", marginTop: 20, fontFamily: regular.family, fontSize: 26, fontWeight: 400, lineHeight: 1.55, color: OG_COLORS.sub }}>
           <span>{LEDE1}</span>
           <span>{LEDE2}</span>
         </div>
-        <div style={{ display: "flex", marginTop: "auto", justifyContent: "flex-end", alignItems: "baseline" }}>
-          <div style={{ display: "flex", alignItems: "baseline", fontSize: 40, fontWeight: 700, color: navy }}>
-            <span>ossalt</span><span style={{ fontSize: 24, fontWeight: 700, color: "#6b7280" }}>.jp</span>
-          </div>
-        </div>
-      </div>
+      </OgFrame>
     ),
     { ...TOOL_OG_SIZE, fonts: [...bold.fonts, ...regular.fonts] }
   );

@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import { getTool, getTools } from "@/lib/data";
 import { getCategory } from "@/lib/categories";
 import { toolOgText, TOOL_OG_SIZE } from "@/lib/tool-og";
+import { OG_COLORS, OgFrame, shelfPickOf } from "@/components/og-frame";
 import { ogFonts } from "@/lib/og-font";
 
 export const dynamic = "force-static";
@@ -30,30 +31,22 @@ export async function GET(_req: Request, { params }: { params: Promise<Params> }
     archived: !!tool.github_archived,
   });
   const { fonts, family } = ogFonts(o.allText, 700);
-  const navy = "#1f3a6e";
-  const red = "#d9472b";
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#eef0ea", borderTop: `8px solid ${navy}`, borderLeft: `8px solid ${red}`, padding: "64px 80px 52px", fontFamily: family, color: "#16191d" }}>
-        <div style={{ display: "flex", fontSize: 30, fontWeight: 700, color: red }}>{o.eyebrow}</div>
-        <div style={{ display: "flex", flexWrap: "wrap", marginTop: 24, fontSize: o.titleSize, fontWeight: 700, lineHeight: 1.1, color: navy }}>{o.name}</div>
+      <OgFrame family={family} label={o.eyebrow} picks={shelfPickOf(tool.id)}>
+        <div style={{ display: "flex", flexWrap: "wrap", marginTop: 38, fontSize: o.titleSize, lineHeight: 1.12 }}>{o.name}</div>
         {o.subtitle && (
-          <div style={{ display: "flex", flexWrap: "wrap", marginTop: 18, fontSize: 44, fontWeight: 700 }}>{o.subtitle}</div>
+          <div style={{ display: "flex", flexWrap: "wrap", marginTop: 12, fontSize: 40, lineHeight: 1.3 }}>{o.subtitle}</div>
         )}
-        {o.facts.length > 0 && (
-          <div style={{ display: "flex", flexWrap: "wrap", marginTop: 30 }}>
-            {o.facts.map((f) => (
-              <div key={f} style={{ display: "flex", fontSize: 28, fontWeight: 700, color: "#4a525c", background: "#ffffff", border: "2px solid #d5d9d0", borderRadius: 10, padding: "8px 18px", marginRight: 16, marginBottom: 12 }}>{f}</div>
-            ))}
-          </div>
-        )}
-        <div style={{ display: "flex", marginTop: "auto", justifyContent: o.warning ? "space-between" : "flex-end", alignItems: "baseline" }}>
-          {o.warning && <div style={{ display: "flex", fontSize: 30, fontWeight: 700, color: red }}>{o.warning}</div>}
-          <div style={{ display: "flex", alignItems: "baseline", fontSize: 40, fontWeight: 700, color: navy }}>
-            <span>ossalt</span><span style={{ fontSize: 24, fontWeight: 700, color: "#6b7280" }}>.jp</span>
-          </div>
+        <div style={{ display: "flex", flexWrap: "wrap", marginTop: 24 }}>
+          {o.warning && (
+            <div style={{ display: "flex", fontSize: 26, color: OG_COLORS.ink, background: "#ffd7cc", borderRadius: 10, padding: "8px 18px", marginRight: 14, marginBottom: 10 }}>{o.warning}</div>
+          )}
+          {o.facts.map((f) => (
+            <div key={f} style={{ display: "flex", fontSize: 26, color: OG_COLORS.ai, background: OG_COLORS.white, borderRadius: 10, padding: "8px 18px", marginRight: 14, marginBottom: 10 }}>{f}</div>
+          ))}
         </div>
-      </div>
+      </OgFrame>
     ),
     { ...TOOL_OG_SIZE, fonts }
   );

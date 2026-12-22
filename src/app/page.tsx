@@ -4,6 +4,7 @@ import { SiteFooter, SiteHeader, JsonLd } from "@/components/site-chrome";
 import { HouseAd } from "@/components/house-ad";
 import { HomeRankings, type HomeRow } from "@/components/home-rankings";
 import { OssFinder } from "@/components/oss-finder";
+import { CONSENT_SLOT_ID } from "@/lib/posthog/consent";
 import { ToolCard } from "@/components/tool-views";
 import type { SaasEntry } from "@/components/saas-search";
 import { getActiveTools, getCompetitors, getMeta, getTools } from "@/lib/data";
@@ -116,6 +117,7 @@ export default function HomePage() {
           </h1>
           <p className="finder__lede">{t("home.lede", { n: meta.tool_count })}</p>
         </OssFinder>
+        <div id={CONSENT_SLOT_ID} />
 
         <div className="wrap">
         <section className="section section--first" aria-labelledby="home-cat-h">

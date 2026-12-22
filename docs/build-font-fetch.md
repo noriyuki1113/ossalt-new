@@ -33,3 +33,6 @@
   - JetBrains Mono の latin の `preload` が無くなった（`next/font` が自動で付けていた）。`display: optional` のため、初回の表示では等幅が代替フォントのままになる可能性がある（Noto・Zen は以前から `preload: false`）。
   - `next/font` が付けていた、代替フォントのサイズ調整（`* Fallback`）は無くなった。サイトは `--font-body` などに直接フォント名を指定している。
 - 戻す方法：この変更をrevertする。
+
+## 追記（2026-12-22）
+見出しの書体を LINE Seed JP に変えたあと、共有用画像（`src/lib/og-font.ts`）も同じ書体に揃えた。`@fontsource/zen-kaku-gothic-new` は使う箇所が無くなったため、依存から外した。
