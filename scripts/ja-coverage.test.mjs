@@ -124,4 +124,5 @@ test("英語のフォルダの残りのファイルは、日本語のファイ�
 test("en-GB など英語の別の版は、日本語版の無いファイルに数えない", () => {
   const paths = ["l/en-US.json", "l/en-GB.json", "l/ja.json", "app/i18n/en.json"];
   assert.deepEqual(unpairedSources(paths, [{ ja: "l/ja.json", en: "l/en-US.json" }]), ["app/i18n/en.json"]);
+  assert.deepEqual(unpairedSources(["l10n/ja.json", "l10n/ja.js", "l10n/en_GB.json", "l10n/en_GB.js"], [{ ja: "l10n/ja.json", en: "l10n/en_GB.json" }]), []);
 });

@@ -53,7 +53,6 @@ async function get(url, headers = {}) {
   return null;
 }
 
-const DEBUG = {};
 async function measureTool(tool) {
   const slug = /^https:\/\/github\.com\/([^/]+\/[^/?#]+)/.exec(tool.github_url)?.[1].replace(/\.git$/, "");
   if (AMBIGUOUS.has(tool.id)) return { status: "unmeasured", reason: "ambiguous" };
@@ -71,10 +70,7 @@ async function measureTool(tool) {
   const paths = blobs.map((e) => e.path);
   const sizes = new Map(blobs.map((e) => [e.path, e.size ?? 0]));
   const read = (p) => get(`https://raw.githubusercontent.com/${slug}/HEAD/${(root + p).split("/").map(encodeURIComponent).join("/")}`);
-  const debug = process.env.JA_DEBUG ? {} : undefined;
-  const listed = new Set(listJapaneseUiFiles(paths));
-  const r = await measure({ paths, jaFiles: listJapaneseUiFiles(paths), read, sizes, debug, sources: SOURCE[tool.id] });
-  if (debug) { debug.ja = listJapaneseUiFiles(paths).length; debug.other = paths.filter((p) => /(^|[\/._-])ja([-_]jp)?([\/._-])/i.test(p) && !listed.has(p)).slice(0, 8); debug.samples = debug.samples?.sort((a, b) => b[2] - b[3] - a[2] + a[3]).slice(0, 4); DEBUG[tool.id] = { ...r, ...debug }; }
+  const r = await measure({ paths, jaFiles: listJapaneseUiFiles(paths), read, sizes, sources: SOURCE[tool.id] });
   return r.main ? { ...r, main: root + r.main } : r;
 }
 
@@ -109,4 +105,3 @@ await Promise.all(Array.from({ length: 12 }, worker));
 const keep = new Set(eligible.map((t) => t.id));
 const lines = Object.keys(saved).filter((id) => keep.has(id)).sort().map((id) => `${JSON.stringify(id)}:${JSON.stringify(saved[id])}`);
 fs.writeFileSync(OUT, `{\n${lines.join(",\n")}\n}\n`);
-if (process.env.JA_DEBUG) fs.writeFileSync(process.env.JA_DEBUG, JSON.stringify(DEBUG));

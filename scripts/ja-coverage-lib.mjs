@@ -30,7 +30,7 @@ export const UNMEASURED_REASONS = {
   "ambiguous": "どの翻訳ファイルが今の画面のものか、判断できない",
   "unsupported": "翻訳ファイルの形式に対応していない",
   "too-few": "翻訳ファイルの文が少なく、画面全体の翻訳か判断できない",
-  "partial": "日本語の翻訳ファイルが、画面の一部の分しか見つからない",
+  "partial": "画面の翻訳の一部しか、突き合わせられない",
   "too-large": "リポジトリが大きく、ファイルの一覧をすべて取得できない",
   "fetch-failed": "翻訳ファイルを取得できなかった",
 };
@@ -119,13 +119,13 @@ export function planPairs(jaFiles, paths) {
  * 見つけられていないこと（一部だけの率を、全体の率として出してしまうこと）に気づくために使う
  */
 export function unpairedSources(paths, pairs) {
-  // 言語の部分をそろえて比べる（en-US と突き合わせた文の en-GB 版などは、日本語版が無いものに数えない）
-  const norm = (p) => p.split("/").map((x) => x.replace(EN_TOKEN, "$1ja")).join("/");
+  // 言語の部分と .js・.json をそろえて比べる（en-US と突き合わせた文の en-GB 版などは、日本語版が無いものに数えない）
+  const norm = (p) => p.split("/").map((x) => x.replace(EN_TOKEN, "$1ja")).join("/").replace(/\.js$/i, ".json");
   const paired = new Set(pairs.flatMap((p) => (p.en ? [norm(p.en)] : [])));
   const swapped = new Map();
   for (const p of paths) {
     const ja = norm(p);
-    if (ja !== p && !paired.has(ja) && !/emoji/i.test(p)) swapped.set(ja, p);
+    if (ja !== p.replace(/\.js$/i, ".json") && !paired.has(ja) && !/emoji/i.test(p)) swapped.set(ja, p);
   }
   return listJapaneseUiFiles([...swapped.keys()])
     .map((j) => swapped.get(j))
@@ -408,7 +408,7 @@ export function countUnits(units) {
  * 戻り値: { status: "measured", total, translated, main, files } か { status: "unmeasured", reason }
  *   main は、文の数が最も多かった日本語のファイル（根拠としてリンクする）
  */
-export async function measure({ paths, jaFiles, read, sizes, debug, sources = {} }) {
+export async function measure({ paths, jaFiles, read, sizes, sources = {} }) {
   if (!jaFiles.length) return { status: "unmeasured", reason: "no-ja-file" };
   const pairs = planPairs(jaFiles, paths).map((p) => (p.en ? p : { ...p, en: sources[p.ja] ?? null }));
   if (!pairs.length) return { status: "unmeasured", reason: "unsupported" };
@@ -418,10 +418,8 @@ export async function measure({ paths, jaFiles, read, sizes, debug, sources = {}
   if (sizes) {
     const bytes = (list) => list.reduce((n, p) => n + (sizes.get(p) ?? 0), 0);
     const unpaired = unpairedSources(paths, pairs);
-    if (debug) debug.unpaired = unpaired.map((p) => [p, sizes.get(p)]).sort((a, b) => b[1] - a[1]).slice(0, 6);
     if (bytes(unpaired) > bytes(pairs.map((p) => p.en ?? p.ja))) {
-      if (debug) debug.partial = true;
-      else return { status: "unmeasured", reason: "partial" };
+      return { status: "unmeasured", reason: "partial" };
     }
   }
 
@@ -456,7 +454,6 @@ export async function measure({ paths, jaFiles, read, sizes, debug, sources = {}
         continue;
       }
       c = countPair(enMap, jaMap);
-      if (debug) (debug.samples ??= []).push([ja, en, c.total, c.translated, [...enMap].filter(([k, v]) => isTranslatable(v) && !hasJapaneseText(jaMap?.get(k))).slice(0, 400).filter((_, i) => i % 40 === 0).slice(0, 5).map(([k, v]) => [k.slice(0, 60), v.slice(0, 60), jaMap?.get(k)?.slice(0, 60)])]);
     }
     total += c.total;
     translated += c.translated;
