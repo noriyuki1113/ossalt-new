@@ -26,6 +26,7 @@ import {
   type Tool,
 } from "@/lib/tools";
 import { t } from "@/lib/site";
+import { coverageBand, coveragePercent, jaUiTag, measuredCoverage } from "@/lib/ja-coverage";
 import { jaEvidenceLinks, type JaEvidenceLink } from "@/lib/ja-evidence";
 import { archivedSecurityText } from "@/lib/archive-reason";
 import { classifyLicense, LICENSE_CLASS_LABELS, licenseGroupOf } from "@/lib/compare";
@@ -305,7 +306,7 @@ export function ToolRow({ tool }: { tool: Tool }) {
           </div>
           {hasJapanese(tool) && (
             <span className="tag" style={{ alignSelf: "flex-start", flexShrink: 0 }}>
-              {tool.ja_ui === true ? "日本語の画面あり" : "日本語の資料あり"}
+              {tool.ja_ui === true ? jaUiTag(tool) : "日本語の資料あり"}
             </span>
           )}
         </div>
@@ -376,7 +377,7 @@ export function ToolCard({
         {tool.docker_available === true && <span className="browse-card__tag">Docker対応</span>}
         {hasJapanese(tool) && (
           <span className="browse-card__tag">
-            {tool.ja_ui === true ? "日本語の画面あり" : "日本語資料あり"}
+            {tool.ja_ui === true ? jaUiTag(tool) : "日本語資料あり"}
           </span>
         )}
       </div>
@@ -434,9 +435,13 @@ export function KeyFacts({
   const cls = classifyLicense(tool.license);
   const clsLabel = LICENSE_CLASS_LABELS[cls].replace(/（.*）/, "");
   const licenseWarn = licenseGroupOf(tool.license) !== "osi";
+  const coverage = measuredCoverage(tool);
+  const band = coverage ? coverageBand(coveragePercent(coverage)) : null;
   const ja =
     tool.ja_ui === true
-      ? "画面あり"
+      ? band?.id === "low"
+        ? "画面の一部"
+        : "画面あり"
       : tool.ja_docs === "official" || tool.ja_docs === "community"
         ? "ドキュメントあり"
         : "未確認";
@@ -469,8 +474,15 @@ export function KeyFacts({
       key: "日本語",
       value: ja,
       // 翻訳ファイルの有無で判定しているため、すべての画面が訳されているとは限らないことを添える
-      sub: tool.ja_ui === true ? `${tool.ja_ui_evidence ? "公式の案内" : "翻訳ファイル"}で確認（全画面とは限らない）` : undefined,
-      good: ja !== "未確認",
+      sub: coverage ? (
+        <>
+          <Link href="/japanese/">{`翻訳率 ${coveragePercent(coverage)}%`}</Link>
+          {`（${band?.label}）`}
+        </>
+      ) : tool.ja_ui === true ? (
+        `${tool.ja_ui_evidence ? "公式の案内" : "翻訳ファイル"}で確認（全画面とは限らない）`
+      ) : undefined,
+      good: ja !== "未確認" && band?.id !== "low",
     },
     { key: "Docker", value: dockerLabel(tool.docker_available), good: tool.docker_available === true },
     {
@@ -534,6 +546,7 @@ function JaValue({ label, evidence }: { label: string; evidence: JaEvidenceLink 
 
 export function SpecTable({ tool, compact = false }: { tool: Tool; compact?: boolean }) {
   const ja = jaEvidenceLinks(tool);
+  const coverage = measuredCoverage(tool);
   const rows: Array<[string, ReactNode]> = [
     // compact：健全度スコアの欄に同じ数字があるページでは、スター等の4項目と健全度を省く
     ...(compact
@@ -568,6 +581,17 @@ export function SpecTable({ tool, compact = false }: { tool: Tool; compact?: boo
       ) : dockerLabel(tool.docker_available),
     ],
     [t("metric.jaUi"), <JaValue key="ja-ui" label={jaUiLabel(tool.ja_ui)} evidence={ja.ui} />],
+    ...(coverage
+      ? ([
+          [
+            "画面の翻訳率",
+            <>
+              {`${coveragePercent(coverage)}%`}
+              <small>{`英語の原文${coverage.total.toLocaleString("ja-JP")}文のうち${coverage.translated.toLocaleString("ja-JP")}文に日本語の訳（${coverage.checked_at}計測）`}</small>
+            </>,
+          ],
+        ] as Array<[string, ReactNode]>)
+      : []),
     [t("metric.jaDocs"), <JaValue key="ja-docs" label={jaDocsLabel(tool.ja_docs)} evidence={ja.docs} />],
     ...(compact
       ? []

@@ -9,6 +9,7 @@ test("画面の翻訳ファイルを見つけ、根拠のパスを返す", () =>
   assert.equal(detectJapanese({ paths: ["locale/ja/LC_MESSAGES/django.po"] }).ui, "locale/ja/LC_MESSAGES/django.po");
   assert.equal(detectJapanese({ paths: ["public/language/ja/aria.json"] }).ui, "public/language/ja/aria.json");
   assert.equal(detectJapanese({ paths: ["program/localization/ja_JP/labels.inc"] }).ui, "program/localization/ja_JP/labels.inc");
+  assert.equal(detectJapanese({ paths: ["packages/i18n/src/locales/ja.i18n.json"] }).ui, "packages/i18n/src/locales/ja.i18n.json");
   assert.equal(detectJapanese({ paths: ["frontend/translations/jpn_JP.po"] }).ui, "frontend/translations/jpn_JP.po");
 });
 

@@ -169,6 +169,15 @@ function sanitizeActivity(a) {
   };
 }
 
+/** 画面の日本語の翻訳率（scripts/measure-ja-coverage.mjs）。測れなかったものは理由だけを出す */
+const jaCoverage = readJson(path.join(ROOT, "data-source", "ja-coverage.json"), {});
+function sanitizeJaCoverage(c) {
+  if (!c || !/^\d{4}-\d{2}-\d{2}$/.test(c.checked_at ?? "")) return null;
+  if (c.status === "measured" && Number.isInteger(c.translated) && Number.isInteger(c.total) && c.translated >= 0 && c.translated <= c.total && c.total > 0)
+    return { translated: c.translated, total: c.total, main: String(c.main ?? ""), checked_at: c.checked_at };
+  return typeof c.reason === "string" ? { reason: c.reason, checked_at: c.checked_at } : null;
+}
+
 const now = Date.now();
 const tools = raw.map((t) => {
   const id = String(t.id ?? t.slug);
@@ -253,6 +262,7 @@ const tools = raw.map((t) => {
     ja_docs: t.ja_checked_at ? t.ja_docs ?? null : t.ja_docs === "official" ? "official" : null,
     ...(jaUiEvidence ? { ja_ui_evidence: jaUiEvidence } : {}),
     ja_ui: jaUiEvidence ? true : t.ja_checked_at ? t.ja_ui ?? null : null,
+    ...((jaUiEvidence || (t.ja_checked_at && t.ja_ui === true)) && sanitizeJaCoverage(jaCoverage[id]) ? { ja_coverage: sanitizeJaCoverage(jaCoverage[id]) } : {}),
     // 日本語対応の根拠（どのファイルで判定したか）。新しい判定方法で調べ直したツールだけ
     ja_evidence: sanitizeJaEvidence(t),
     // すぐ試せる（fetch-github-api.mjs の自動判定）。一覧でも使うため、方法の種類だけをここに入れる。
