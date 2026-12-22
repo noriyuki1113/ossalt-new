@@ -1,6 +1,6 @@
 ---
 description: "AuthentikとCasdoorの違いを比べます。どちらもOktaの代わりに、シングルサインオンとIDの管理を自分で持てるオープンソースで、Webの管理画面で設定できます。ログインの流れの細かい設定と、対応する連携先の幅に違いがあります。"
-updated: "2026-10-06"
+updated: "2026-12-22"
 ---
 
 **結論：ログインの流れ（どの順番で何を確認するか）を細かく作り込み、社内のツールをまとめて守りたいならAuthentik、多くのソーシャルログインや外部のサービスとの連携を、管理画面から手早く設定したいならCasdoorです。**
@@ -10,6 +10,6 @@ updated: "2026-10-06"
 
 **共通の点**：どちらも、画面の日本語翻訳とDockerでの導入方法を確認できています。ログインの仕組みが止まると、すべてのツールに入れなくなるため、管理者用の別のログイン手段とバックアップを用意してください。
 
-**ライセンス**：AuthentikはMIT（一部の機能は有料版）、CasdoorはApache-2.0です。
+**ライセンス**：AuthentikはMIT（`authentik/enterprise/` 配下は別ライセンス）、CasdoorはApache-2.0（`ee/` 配下は別ライセンス）です。
 
 もっと軽い入口でよければ、[Authelia](/tools/authelia/)も候補です（「[AutheliaとAuthentikの違い](/compare/authelia-vs-authentik/)」）。[Oktaの代替](/alternatives/okta/)のページも参照してください。

@@ -1,6 +1,6 @@
 ---
 description: "BorgBackupとDuplicatiの違いを比べます。どちらもBackblazeなどの代わりに、暗号化したバックアップを自分で取れるオープンソースですが、BorgはSSHでつないだ別のサーバーに保存するコマンドの道具、Duplicatiはブラウザの画面で設定できる道具です。"
-updated: "2026-10-06"
+updated: "2026-12-22"
 ---
 
 **結論：LinuxのサーバーのバックアップをSSHでつないだ別のサーバーに、コマンドとスクリプトで確実に取りたいならBorg、WindowsのパソコンやNASのバックアップを、クラウドのストレージへ、画面の操作で設定したいならDuplicatiです。**
@@ -14,6 +14,6 @@ updated: "2026-10-06"
 
 **ほかの候補**：クラウドのストレージにコマンドで保存したいなら、[restic](/tools/restic/)も候補です（「[Duplicatiとresticの違い](/compare/duplicati-vs-restic/)」）。
 
-**ライセンス**：BorgはBSD-3-Clause、DuplicatiはMITです。
+**ライセンス**：BorgはBSD-3-Clause、DuplicatiはMIT（`proprietary/` 配下は別ライセンス）です。
 
 詳しくは[Backblazeの代替](/alternatives/backblaze/)のページを参照してください。

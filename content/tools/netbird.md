@@ -33,6 +33,6 @@ Tailscaleは、同じ仕組みのネットワークを、サービスとして�
 
 - 自分で動かす場合、管理のサービス、シグナル、中継、管理画面、認証の基盤（IdP）などの部品で構成されます。公式のクイックスタートは、スクリプトでこれらをまとめて用意する手順です。公開ドメインを持つLinuxのサーバーと、Docker Composeが必要です。
 - 社内のネットワークへの入り口になるため、管理画面のログインの保護と、アクセスのルールの見直しを、定期的に行ってください。
-- ライセンスは、部分ごとに違います。management・signal・relay・combinedのディレクトリ（管理サービス、シグナル、中継など）はAGPL-3.0、それ以外はBSD-3-Clauseです。
+- ライセンスは、部分ごとに違います。management・signal・relay・combinedのディレクトリ（管理サービス、シグナル、中継など）はAGPL-3.0、それ以外はBSD-3-Clauseです。`proxy/` と `tools/idp-migrate/` にもAGPL-3.0の文書があります。
 
 [Tailscaleの代替](/alternatives/tailscale/)のページで、ほかの候補も比べられます。

@@ -1,6 +1,6 @@
 ---
 description: "Intercomの代わりに自前で動かせるオープンソースの顧客対応ツール。Chatwoot・Libredesk・Chaskiqを、対応できる窓口・軽さ・ライセンスの違いから比較します。"
-updated: "2026-09-26"
+updated: "2026-12-22"
 intro: "Intercomの代替は、Webサイトのチャットやメールでの顧客対応を、自社サーバーで管理したい場合の選択肢です。担当者の人数に応じた課金から離れられることと、会話の履歴を自社に残せることが利点です。"
 picks:
   - tool: chatwoot
@@ -15,7 +15,7 @@ picks:
 
 - **窓口の多さ**：Chatwootは対応できる窓口が多く、候補の中でもっとも機能がそろっています。まず検討する価値のある定番です。
 - **軽さ**：Libredeskは機能を絞った軽量型で、小さなチームに向きます。
-- **ライセンス**：ChatwootとPapercupsはMIT、LibredeskはAGPL-3.0です。ChaskiqはAGPL-3.0に「Commons Clause」という条項が付いており、一般的なオープンソースライセンスではありません。
+- **ライセンス**：ChatwootはMIT（`enterprise/` 配下は別ライセンス）、PapercupsはMIT、LibredeskはAGPL-3.0です。ChaskiqはAGPL-3.0に「Commons Clause」という条項が付いており、一般的なオープンソースライセンスではありません。
 - **更新状況**：PapercupsとHelpyは、ほかの候補より更新の間隔が大きく空いています。採用前に、各ツールのページで最終コミット日を確認しましょう。
 
 ## 移行するときの注意

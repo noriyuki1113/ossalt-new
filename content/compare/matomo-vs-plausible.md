@@ -1,6 +1,6 @@
 ---
 description: "MatomoとPlausibleの違いを比べます。どちらもGoogleアナリティクスの代わりになるアクセス解析のオープンソースですが、MatomoはGoogleアナリティクスに近い多機能さ、Plausibleは必要な数字だけを1画面で見せる軽さが特徴です。"
-updated: "2026-10-06"
+updated: "2026-12-22"
 ---
 
 **結論：Googleアナリティクスと同じくらい細かい分析（目標の設定、利用者の流れ、広告の効果など）をしたいならMatomo、訪問数・人気のページ・流入元などの基本の数字を、軽く、分かりやすく見たいならPlausibleです。**
@@ -10,6 +10,6 @@ updated: "2026-10-06"
 
 **Cookieと同意の画面について**：Cookieを使わない計測にすると、同意の画面（Cookieバナー）を出さずに済む場合があります。ただし、必要かどうかは、対象の国や地域の法律と、計測の設定によって変わります。
 
-**ライセンス**：MatomoはGPL-3.0、PlausibleはAGPL-3.0です。どちらもクラウド版を提供しています。
+**ライセンス**：MatomoはGPL-3.0、PlausibleはAGPL-3.0（`extra/` 配下は別条件）です。どちらもクラウド版を提供しています。
 
 もう1つの軽い候補との比較は、[MatomoとUmamiの違い](/compare/matomo-vs-umami/)、[PlausibleとUmamiの違い](/compare/plausible-vs-umami/)にまとめています。[Googleアナリティクスの代替](/alternatives/google-analytics/)のページも参照してください。

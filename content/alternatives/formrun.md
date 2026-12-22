@@ -1,6 +1,6 @@
 ---
 description: "formrunの代わりに自前で動かせるオープンソースのフォーム作成ツール。Formbricks・HeyForm・LimeSurveyを、問い合わせフォームとアンケートの用途から比較します。"
-updated: "2026-10-01"
+updated: "2026-12-22"
 intro: "formrunは、問い合わせフォームを作り、届いた回答を顧客情報として管理できるサービスです。フォームの作成と回答の管理を自前で行えるオープンソースとして、Formbricks・HeyForm・LimeSurveyがあります。どれも画面の日本語翻訳を確認できています。"
 picks:
   - tool: heyform
@@ -16,7 +16,7 @@ picks:
 - **問い合わせ・申し込みフォームなら HeyForm**：質問を1つずつ見せる会話形式のフォームを、画面の操作で作れます。
 - **サービスの中のアンケートなら Formbricks**：Webサイトやアプリの中に、利用者向けの短いアンケートを出す使い方が得意です。
 - **本格的なアンケートなら LimeSurvey**：回答によって次の質問を変える分岐や、集計の機能が充実しています。
-- **ライセンス**：FormbricksとHeyFormはAGPL-3.0、LimeSurveyはGPL-2.0です。
+- **ライセンス**：FormbricksはAGPL-3.0（企業向けの部分は別ライセンス）、HeyFormはAGPL-3.0、LimeSurveyはGPL-2.0です。
 
 ## formrunのままのほうがよい場合
 

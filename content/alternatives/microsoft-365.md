@@ -1,6 +1,6 @@
 ---
 description: "Microsoft 365の代わりに使えるオープンソースのオフィスソフト。LibreOffice・ONLYOFFICE・Collabora Onlineを、使い方の違いとOffice文書の互換性から比較します。"
-updated: "2026-09-26"
+updated: "2026-12-22"
 intro: "このページは、Microsoft 365のうちWord・Excel・PowerPointにあたる、オフィスソフトの代替の比較です。メール、チャット、ファイル共有の代替は、それぞれGmail・Microsoft Teams・Google Driveの代替のページで紹介しています。"
 picks:
   - tool: libreoffice
@@ -15,7 +15,7 @@ picks:
 
 - **PCで使うか、ブラウザで使うか**：LibreOfficeは各自のPCにインストールして使います。ONLYOFFICEとCollabora Onlineはサーバーで動かし、ブラウザから共同編集します。ファイル共有の[Nextcloud](/tools/nextcloud/)と組み合わせる構成がよく使われます。
 - **Office文書との互換性**：Word・Excel・PowerPointのファイルは開けますが、複雑なレイアウトや、Excelのマクロ（VBA）は正しく動かないことがあります。社内でよく使うファイルで事前に試しましょう。
-- **ライセンス**：LibreOfficeはGPL-3.0（サイトのデータ時点）、ONLYOFFICEはAGPL-3.0、Collabora OnlineはMPL-2.0です。
+- **ライセンス**：LibreOfficeはMPL-2.0、ONLYOFFICEはAGPL-3.0、Collabora OnlineはMPL-2.0です。
 
 ## 移行するときの注意
 

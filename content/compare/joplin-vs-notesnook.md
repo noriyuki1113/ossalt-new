@@ -1,6 +1,6 @@
 ---
 description: "JoplinとNotesnookの違いを比べます。どちらもEvernoteの代わりになるノートアプリのオープンソースですが、JoplinはMarkdownで書き、同期先を自由に選べる作り、Notesnookは暗号化を標準にしたプライバシー重視の作りです。"
-updated: "2026-10-06"
+updated: "2026-12-22"
 ---
 
 **結論：Markdownでノートを書き、同期先（Nextcloud、Dropbox、自分のサーバーなど）を自由に選びたいならJoplin、何も設定しなくても、ノートが常に暗号化されて同期される安心感を重視するならNotesnookです。**
@@ -10,6 +10,6 @@ updated: "2026-10-06"
 
 **移行の注意**：Evernoteからの取り込みは、どちらも対応していますが、表や添付ファイルの見え方が変わることがあります。よく使うノートで、先に試してください。
 
-**ライセンス**：JoplinはAGPL-3.0、NotesnookはGPL-3.0です。
+**ライセンス**：JoplinはAGPL-3.0（同期用のJoplin Serverは、個人の非商用向けの別ライセンス）、NotesnookはGPL-3.0です。
 
 詳しくは[Evernoteの代替](/alternatives/evernote/)のページを参照してください。

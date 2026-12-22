@@ -1,6 +1,6 @@
 ---
 description: "Duplicatiとresticの違いを比べます。どちらもBackblazeなどのクラウドのストレージに、暗号化したバックアップを取れるオープンソースですが、Duplicatiはブラウザの画面で設定できる作り、resticはコマンドで動く作りです。"
-updated: "2026-10-06"
+updated: "2026-12-22"
 ---
 
 **結論：WindowsのパソコンやNASのバックアップを、画面の操作で設定したいならDuplicati、サーバーのバックアップを、コマンドやスクリプトで自動化して確実に回したいならresticです。**
@@ -12,6 +12,6 @@ updated: "2026-10-06"
 - **暗号化のパスワードをなくすと、バックアップは二度と戻せません。** 別の安全な場所に保管してください。
 - **戻せることを、定期的に確かめてください。** バックアップは、取っただけでは意味がありません。
 
-**ライセンス**：DuplicatiはMIT、resticはBSD-2-Clauseです。
+**ライセンス**：DuplicatiはMIT（`proprietary/` 配下は別ライセンス）、resticはBSD-2-Clauseです。
 
 詳しくは[resticとは](/tools/restic/)、[Backblazeの代替](/alternatives/backblaze/)のページを参照してください。

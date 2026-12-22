@@ -1,13 +1,13 @@
 ---
 description: "Lookerの代わりに使えるオープンソースのBI、Lightdashの特徴と、dbtと組み合わせる使い方、移行時の注意点を解説します。"
-updated: "2026-09-26"
+updated: "2026-12-22"
 intro: "Lightdashは、データ変換の定番ツールdbtで定義した指標を、そのままBIの指標として使えるツールです。Lookerのように「指標の定義を1か所で管理する」考え方を、オープンソースで実現できます。"
 ---
 
 ## 導入前に確認したいこと
 
 - **dbtを使っているか**：Lightdashはdbtと組み合わせる前提のツールです。dbtを使っていない場合は、[Tableauの代替](/alternatives/tableau/)で紹介しているMetabaseなどのほうが導入しやすいでしょう。
-- **ライセンス**：LightdashはMITです。
+- **ライセンス**：LightdashはMIT中心で、`packages/backend/src/ee` 配下は別のライセンスです。
 
 ## 移行するときの注意
 

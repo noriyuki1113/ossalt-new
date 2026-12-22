@@ -2,7 +2,7 @@
 title: "セルフホストできるアクセス解析ツールの比較"
 description: "Google Analyticsの代わりに自前で動かせるオープンソースのアクセス解析ツールを、ライセンス・Docker対応・セキュリティ評価で比較する。"
 date: "2026-09-25"
-updated: "2026-09-25"
+updated: "2026-12-22"
 category: "analytics"
 relatedTools: ["umami", "plausible", "matomo", "goatcounter", "ackee", "fathom", "posthog", "countly", "openreplay", "jitsu", "rudderstack"]
 ---
@@ -33,7 +33,7 @@ Google Analyticsの代わりに、アクセス解析を自前のサーバで動�
 | ツール | ライセンス | Docker対応 | スター数 | セキュリティ評価 |
 |---|---|---|---|---|
 | Umami | MIT | 対応 | 3.9万 | 未評価 |
-| Plausible | AGPL-3.0 | 対応 | 2.9万 | 6.4 / 10 |
+| Plausible | AGPL-3.0（一部は別条件） | 対応 | 2.9万 | 6.4 / 10 |
 | Matomo | GPL-3.0 | 対応 | 2.2万 | 8.0 / 10 |
 | Fathom | MIT | 対応 | 8,020 | 2.5 / 10 |
 | GoatCounter | EUPL派生（独自条項） | 対応 | 6,002 | 未評価 |

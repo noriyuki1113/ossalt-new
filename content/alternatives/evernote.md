@@ -1,6 +1,6 @@
 ---
 description: "Evernoteの代わりに使えるオープンソースのメモアプリ。Joplin・Notesnook・Standard Notesを、同期サーバーの自前運用・暗号化・移行のしやすさから比較します。"
-updated: "2026-09-26"
+updated: "2026-12-22"
 intro: "Evernoteの代替は、長年ためたメモを自分の管理下に置きたい場合の選択肢です。料金体系の変更をきっかけに検討されることも多い分野です。どれも端末のアプリで使い、同期用のサーバーを自前で立てられるのが共通点です。"
 picks:
   - tool: joplin
@@ -15,7 +15,7 @@ picks:
 
 - **Evernoteからの移りやすさ**：Joplinは、Evernoteの書き出しファイル（ENEX形式）を取り込めることで知られています。ノートブックやタグを使った整理の考え方も近く、移行先として選ばれやすい候補です。
 - **暗号化**：NotesnookとStandard Notesは、暗号化を前提とした設計です。
-- **ライセンス**：JoplinとStandard NotesはAGPL-3.0、NotesnookはGPL-3.0です。
+- **ライセンス**：JoplinはAGPL-3.0（サーバー版は個人の非商用向けの別ライセンス）、Standard NotesはAGPL-3.0、NotesnookはGPL-3.0です。
 
 ## 移行するときの注意
 

@@ -1,6 +1,6 @@
 ---
 description: "LangSmithの代わりに自前で動かせるオープンソースのLLM監視・評価ツール。Langfuse・Helicone・Phoenixを、導入の方法と得意分野の違いから比較します。"
-updated: "2026-09-26"
+updated: "2026-12-22"
 intro: "LangSmithの代替は、AIアプリの呼び出しの記録、回答の評価、費用の把握を、自前の仕組みで行いたい場合の選択肢です。記録にはプロンプトや利用者の入力がそのまま含まれるため、保存先を自社で管理できることが利点になります。"
 picks:
   - tool: langfuse
@@ -15,7 +15,7 @@ picks:
 
 - **導入の方法**：Heliconeは、アプリがLLMを呼び出す先をHelicone経由に変えるだけで記録を始められます。Langfuseは、アプリにライブラリを組み込んで細かく記録します。
 - **得意分野**：Langfuseは記録・改善・費用の把握を幅広くこなします。Phoenixは回答の評価や分析に強みがあります。
-- **ライセンス**：LangfuseはMIT、HeliconeはApache-2.0です。PhoenixはElastic License 2.0で、一般的なオープンソースライセンスではありません。
+- **ライセンス**：LangfuseはMIT（`ee/` 配下は別ライセンス）、HeliconeはApache-2.0です。PhoenixはElastic License 2.0で、一般的なオープンソースライセンスではありません。
 
 ## 移行するときの注意
 

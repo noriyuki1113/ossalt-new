@@ -1,6 +1,6 @@
 ---
 description: "Backblazeのようなバックアップを自前で組めるオープンソース。Restic・BorgBackup・Kopia・Duplicatiを、暗号化・世代管理・操作方法の違いから比較します。"
-updated: "2026-09-26"
+updated: "2026-12-22"
 intro: "このページの候補は、バックアップを取る仕組み（ソフトウェア）です。保存先は別に必要で、社内のサーバーやNAS、各種クラウドストレージを選べます。バックアップの内容を暗号化してから送るため、保存先の事業者にデータを読まれずに済む点が利点です。"
 picks:
   - tool: restic
@@ -17,7 +17,7 @@ picks:
 
 - **操作方法**：ResticとBorgBackupはコマンドで操作する、サーバー管理者向けの定番です。KopiaとDuplicatiは画面から操作でき、PCのバックアップにも使いやすくなっています。
 - **保存先**：Resticはクラウドストレージへ直接書き込めます。BorgBackupはSSHでつながる保存先を前提とした作りです。
-- **ライセンス**：ResticはBSD-2-Clause、BorgBackupはBSD-3-Clause、KopiaはApache-2.0、DuplicatiはMITです。
+- **ライセンス**：ResticはBSD-2-Clause、BorgBackupはBSD-3-Clause、KopiaはApache-2.0、DuplicatiはMIT（`proprietary/` 配下は別ライセンス）です。
 
 ## 移行するときの注意
 

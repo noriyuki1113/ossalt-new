@@ -25,6 +25,6 @@ Strapi（ストラピ）は、記事や商品などのデータを管理する�
 
 - 開発者が、フロントエンド側を別に作る必要があります。ブログをすぐに始めたいだけなら、[Ghost](/tools/ghost/)のほうが手軽です。
 - 一部の機能（例：細かい権限の管理や監査の記録など）は、有料のプランで提供されています。必要な機能が無料の版にあるかを確認してください。
-- ライセンスは、Community EditionがMITです。`ee/` 配下（Enterprise Edition）は別のライセンスです（[公式のLICENSE](https://github.com/strapi/strapi/blob/develop/LICENSE)、2026年12月22日確認）。
+- ライセンスは、Community EditionがMITです。`ee/` 配下と、`packages/core/content-releases`・`packages/core/review-workflows` などのEnterprise Editionの部分は別のライセンスです（[公式のLICENSE](https://github.com/strapi/strapi/blob/develop/LICENSE)、2026年12月22日確認）。
 
 [Contentfulの代替](/alternatives/contentful/)のページで、ほかの候補も比べられます。

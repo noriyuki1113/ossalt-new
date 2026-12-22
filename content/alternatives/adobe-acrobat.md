@@ -1,6 +1,6 @@
 ---
 description: "Adobe Acrobatの代わりに使えるオープンソースのPDFツール。Stirling PDF・Paperless-ngx・OCRmyPDFなどを、結合・変換・文字認識・書類管理といった用途別に解説します。"
-updated: "2026-09-26"
+updated: "2026-12-22"
 intro: "PDFの結合・分割・変換といった日常の作業は、オープンソースで十分にまかなえます。社外のPDF変換サービスに機密書類をアップロードしていた場合は、自前に切り替える効果が特に大きい分野です。一方、PDF内の文章を直接書き換える編集は、Acrobatほど得意ではありません。"
 picks:
   - tool: stirling-pdf
@@ -19,7 +19,7 @@ picks:
 - **書類の保管と検索**：Paperless-ngxとDocspellは、書類を取り込んで分類・保管する仕組みです。紙の書類を電子化して探しやすくしたい場合に向きます。
 - **文字認識（OCR）**：OCRmyPDFなどで日本語を認識するには、日本語の言語データが必要です。認識精度は元の書類の品質に左右されるので、自社の書類で試してから導入しましょう。
 - **電子署名**：契約書への署名は別の分野です。[CloudSignの代替](/alternatives/cloudsign/)のページを参照してください。
-- **ライセンス**：Stirling PDFはMIT、Paperless-ngxはGPL-3.0、OCRmyPDFはMPL-2.0、PDFsamとDocspellはAGPL-3.0です。
+- **ライセンス**：Stirling PDFはMIT（一部は別ライセンス）、Paperless-ngxはGPL-3.0、OCRmyPDFはMPL-2.0、PDFsamとDocspellはAGPL-3.0です。
 
 ## 移行するときの注意
 

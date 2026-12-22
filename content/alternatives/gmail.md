@@ -1,6 +1,6 @@
 ---
 description: "Gmailの代わりに自前で動かせるオープンソースのメールサーバーとメールソフト。mailcow・Stalwart・Roundcubeなどの違いと、自前運用の難しさを解説します。"
-updated: "2026-09-26"
+updated: "2026-12-22"
 intro: "Gmailの代替には「メールサーバー」と「メールを読み書きする画面（クライアント）」の2種類があります。メールサーバーの自前運用は、ここで紹介する分野の中でも特に難しいものの1つです。自前で送ったメールが迷惑メール扱いされないようにするには、継続的な手間がかかります。"
 picks:
   - tool: mailcow
@@ -17,7 +17,7 @@ picks:
 
 - **サーバーか、画面か**：mailcow・Stalwart・Mailu・Docker Mailserverはメールサーバーです。RoundcubeとMailspringはメールを読み書きする画面で、サーバーは別に必要です。
 - **自前運用の難しさ**：新しいサーバーから送ったメールは、受け取る側で迷惑メールと判定されやすいのが実情です。送信元の認証（SPF・DKIM・DMARC）、逆引きの設定、ブロックリストへの対応を続ける必要があります。受信は自前、送信は外部の配信サービスを使う、という分け方もよく選ばれます。
-- **ライセンス**：Docker MailserverとMailuはMIT、mailcow・Roundcube・MailspringはGPL-3.0、StalwartはAGPL-3.0です。
+- **ライセンス**：Docker MailserverとMailuはMIT、mailcow・Roundcube・MailspringはGPL-3.0、StalwartはAGPL-3.0（有料版の機能は別ライセンス）です。
 
 ## 移行するときの注意
 

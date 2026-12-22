@@ -99,6 +99,12 @@
         "source_url": "https://github.com/FlowiseAI/Flowise/discussions/6727",
         "checked_at": "2026-11-03",
         "text": "開発チームの発表（2026-08-13）によると、2026-07-29にコードを凍結して新しいプルリクエストの受け付けを止め、2026-08-13にリポジトリをアーカイブ（npmパッケージとDockerイメージは非推奨）、2026-08-31にEOL（公式のコアチームがDiscordとGitHubから退く）とされています。Apache-2.0のコードは公開されたままで、開発チームはフォークでの継続を勧めています。"
+      },
+      "license": "Apache-2.0（packages/server/src/enterprise などは別ライセンス）",
+      "license_note": "公式のLICENSE.mdによると、packages/server/src/enterprise 配下と、著作権の表示がある一部のファイル（IdentityManager.ts など）は商用ライセンスで、それ以外はApache-2.0です（第三者の部品は元のライセンス）。商用の部分を本番で使うには、FlowiseAI社の規約などへの同意と、有効な契約（サブスクリプション）が必要です。LICENSE.md と packages/server/src/enterprise/LICENSE.md を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/FlowiseAI/Flowise/blob/9291856d1ea4a4ceea9f8fef8ce14f4f6c81e8eb/LICENSE.md",
+        "checked_at": "2026-12-22"
       }
     },
     "maybe-finance": {
@@ -208,8 +214,12 @@
       "license_note": "リポジトリのLICENSEによると、packages/backend と packages/common/native 配下は packages/backend/server/LICENSE（AFFiNE Enterprise Edition ライセンス）の条件で、それ以外の大部分はMITです。EEライセンスの本文には、コミュニティ版（CE）として配布される部分はMPL-2.0とあり、それ以外の部分の本番利用は有料の購読が条件とされています。使う版と部分の条件を、公式の本文で確認してください。LICENSE と packages/backend/server/LICENSE を確認（2026-11-05）。"
     },
     "docmost": {
-      "license": "AGPL-3.0（ee 配下は別ライセンス）",
-      "license_note": "READMEのLicense節によると、コアはAGPL-3.0で、エンタープライズ機能（apps/server/src/ee・apps/client/src/ee・packages/ee）は別のエンタープライズライセンス（packages/ee/License）です。README を確認（2026-11-05）。"
+      "license": "AGPL-3.0（ee 配下などは別ライセンス）",
+      "license_note": "READMEのLicense節によると、コアはAGPL-3.0で、エンタープライズ機能（apps/server/src/ee・apps/client/src/ee・packages/ee）は別のエンタープライズライセンス（packages/ee/LICENSE）です。READMEの一覧にはありませんが、packages/base-formula にも同じエンタープライズライセンスの文書が置かれています。README・packages/ee/LICENSE・packages/base-formula/LICENSE を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/docmost/docmost/blob/b0185ffecb9af59892fe617c32def3530f1a9d8b/README.md",
+        "checked_at": "2026-12-22"
+      }
     },
     "seafile": {
       "license": "GPL-2.0 / AGPL-3.0 / Apache-2.0 / GPL-3.0（構成要素により異なる）",
@@ -221,7 +231,7 @@
     },
     "netbird": {
       "license": "BSD-3-Clause / AGPL-3.0（構成要素により異なる）",
-      "license_note": "公式のLICENSEによると、management/・signal/・relay/・combined/ の4つのディレクトリはAGPL-3.0で、それ以外はBSD-3-Clauseです。どちらかを選ぶ形ではなく、部分ごとに決まっています。どちらもOSI承認のオープンソースライセンスです。自分で管理サーバーを動かし、改変して使う場合は、AGPL-3.0の条件を確認してください。LICENSE と4つのディレクトリのLICENSEを確認（2026-12-22）。",
+      "license_note": "公式のLICENSEによると、management/・signal/・relay/・combined/ の4つのディレクトリはAGPL-3.0で、それ以外はBSD-3-Clauseです。ただし、proxy/ と tools/idp-migrate/ にもAGPL-3.0の文書が置かれています。どちらかを選ぶ形ではなく、部分ごとに決まっています。どちらもOSI承認のオープンソースライセンスです。自分で管理サーバーを動かし、改変して使う場合は、AGPL-3.0の条件を確認してください。LICENSE と6つのディレクトリのLICENSE を確認（2026-12-22）。",
       "license_evidence": {
         "source_url": "https://github.com/netbirdio/netbird/blob/4b02070256465cc34cdab89110b7d15a34794be9/LICENSE",
         "checked_at": "2026-12-22"
@@ -261,10 +271,242 @@
       }
     },
     "strapi": {
-      "license": "MIT（ee/ 配下は別ライセンス）",
-      "license_note": "公式のLICENSEによると、ee/ ディレクトリ配下はEnterprise Editionで、MITではなく別のライセンスです。ee/ を使わないCommunity EditionはMITです。Enterprise Editionの部分には、Strapiとの個別の契約か、Strapiの企業向けの利用条件が適用されます。LICENSE と packages/core/admin/ee/LICENSE を確認（2026-12-22）。",
+      "license": "MIT（ee/ 配下などは別ライセンス）",
+      "license_note": "公式のLICENSEによると、ee/ ディレクトリ配下はEnterprise Editionで、MITではなく別のライセンスです。ee/ の外でも、packages/core/content-releases、packages/core/review-workflows と、content-manager の history・preview には、同じEnterpriseライセンスの文書が置かれています。これらを使わず、Strapiのクラウドのアカウントも持っていない場合のCommunity Editionは、MITです。Enterprise Editionの部分には、Strapiとの個別の契約か、Strapiの企業向けの利用条件が適用されます。LICENSE・packages/core/admin/ee/LICENSE・packages/core/content-releases/LICENSE・packages/core/review-workflows/LICENSE を確認（2026-12-22）。",
       "license_evidence": {
         "source_url": "https://github.com/strapi/strapi/blob/15cf6daf166463b0b59692b249c02fde0bb02326/LICENSE",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "libreoffice": {
+      "license": "MPL-2.0",
+      "license_note": "公式サイトは、LibreOfficeをMPL 2.0（Mozilla Public License v2.0）で提供すると説明しています。Apache License 2.0のApache OpenOfficeのコードをもとにしていて、版ごとに異なる、ほかのオープンソースライセンスのソフトウェアも含みます。リポジトリにはGPL-3.0とLGPL-3.0の全文も置かれているため、GitHubの表示ではGPL-3.0とされることがあります。改変・再配布する場合は、使う版に付属するLICENSEを確認してください。公式サイトのライセンスのページ を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://www.libreoffice.org/licenses/",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "ethercalc": {
+      "license": "CPAL-1.0 / Artistic-2.0 / CC0-1.0 ほか（構成要素により異なる）",
+      "license_note": "公式のLICENSE.txtとREADMEによると、ファイルごとにライセンスが違います。表計算の中心の部品（SocialCalc由来）はファイルによりCPAL 1.0かArtistic License 2.0、EtherCalc自体のコードの多くはCC0（パブリックドメイン相当）で、MIT・Apache-2.0・MPL-2.0などの部品も含みます。ライセンスの記載がないファイルは、Artistic License 2.0とされています。CPALには表示などの条件があるため、改変・再配布の前に本文を確認してください。LICENSE.txt と README を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/audreyt/ethercalc/blob/4186222cb52cac6ca48cf7eb3ffb1d99cd2ff9db/README.md",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "budibase": {
+      "license": "GPL-3.0（packages/pro は別ライセンス）",
+      "license_note": "公式のLICENSEとREADMEによると、全体としてはGPLv3で、有料の機能（packages/pro）はBusiness Source License（BUSL）です。クライアントと部品のライブラリはMPL 2.0で、パッケージごとにライセンスのファイルがあります。BUSLの部分は一般的なオープンソースライセンスではなく、本番での利用に条件があります。同梱のStructured Query Serverは、自社内の業務での利用に限られ、改変や再配布はできない別の条件（SQS_LICENSE）です。LICENSE・README・packages/pro/license.md を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/Budibase/budibase/blob/f5fa8845b1c9796eafa3e65e2a7ecb552a8bf0a5/LICENSE",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "plasmic": {
+      "license": "MIT / AGPL-3.0（構成要素により異なる）",
+      "license_note": "公式のREADMEによると、platform/ 配下はAGPL-3.0で、それ以外はMITです。どちらかを選ぶ形ではなく、部分ごとに決まっています。どちらもOSI承認のオープンソースライセンスです。README・LICENSE.md・LICENSE.platform.md を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/plasmicapp/plasmic/blob/595917ff483c0c8523863b6e656d1dbdc7f7cf56/README.md",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "stirling-pdf": {
+      "license": "MIT（app/proprietary/ などは別ライセンス）",
+      "license_note": "公式のLICENSEによると、app/proprietary/、app/saas/、engine/ と、frontend/src/ の一部（editor/proprietary・desktop・saas・cloud、processor）は別のライセンス（Stirling PDF User License）で、それ以外はMITです。User Licenseの部分を本番で使うには、規約などへの同意と、利用者数に応じた有効な契約（サブスクリプション）が必要です。契約なしで使えるのは、社内での試用・評価・最小限の利用だけで、顧客向けや商用の場面では使えません。LICENSE と app/proprietary/LICENSE を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/Stirling-Tools/Stirling-PDF/blob/cb1274f4d695757bcf6731028892b96ac2b9271b/LICENSE",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "chatwoot": {
+      "license": "MIT（enterprise/ 配下は別ライセンス）",
+      "license_note": "公式のLICENSEによると、enterprise/ 配下はChatwoot Enterpriseライセンスで、それ以外はMITです（第三者の部品は元のライセンス）。enterprise/ の部分を本番で使うには、Chatwootの規約などへの同意と、利用者数に応じた有効なEnterpriseライセンスが必要です。LICENSE と enterprise/LICENSE を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/chatwoot/chatwoot/blob/d372548ec7fdbe71ca9a31fa50513a2578a28e39/LICENSE",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "medusa": {
+      "license": "MIT（Enterprise Edition の部分は別ライセンス）",
+      "license_note": "公式のLICENSEとENTERPRISE-LICENSE.mdによると、Enterprise Editionのパッケージ（@medusajs/rbac・@medusajs/auth-oidc・@medusajs/audit）は独自の商用ライセンスで、それ以外はMITです。商用の部分は、MedusaJS社との契約がなければ利用できません。LICENSE と ENTERPRISE-LICENSE.md を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/medusajs/medusa/blob/4b13a9a84234a5995aa40be01ff5a32838d98f43/LICENSE",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "langfuse": {
+      "license": "MIT（ee/ 配下は別ライセンス）",
+      "license_note": "公式のLICENSEによると、ee/、web/src/ee/、worker/src/ee/、packages/shared/src/server/ee/ の配下はLangfuse Enterpriseライセンスで、それ以外のコアはMITです（第三者の部品は元のライセンス）。Enterpriseライセンスの部分を使うには、開発元との契約への同意と、有効なEnterpriseライセンスが必要です（開発・テスト目的の複製と改変は、契約なしで認められています）。コアだけなら、この条件にかからずに使えると公式が説明しています。LICENSE と ee/LICENSE を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/langfuse/langfuse/blob/fec0ce92d0755e1f82bed898e7ad9d2c354b48b0/LICENSE",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "infisical": {
+      "license": "MIT（ee/ 配下は別ライセンス）",
+      "license_note": "公式のLICENSEによると、ee/ という名前のディレクトリの配下（backend/src/ee など）はInfisical Enterpriseライセンスで、それ以外はMITです（第三者の部品は元のライセンス）。ee/ の部分を本番で使うには、Infisicalの規約などへの同意と、利用者数に応じた有効なEnterpriseライセンスが必要です。LICENSE と backend/src/ee/LICENSE.md を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/Infisical/infisical/blob/076869083be693d6bfa24e249424a16f025c557e/LICENSE",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "signoz": {
+      "license": "MIT（ee/ と cmd/enterprise/ 配下は別ライセンス）",
+      "license_note": "公式のLICENSEによると、ee/ と cmd/enterprise/ の配下はSigNoz Enterpriseライセンスで、それ以外はMITです（第三者の部品は元のライセンス）。その部分を本番で使うには、SigNozの規約などへの同意と、利用者数に応じた有効なEnterpriseライセンスが必要です。LICENSE と ee/LICENSE を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/SigNoz/signoz/blob/adf07e04330990fafc92d5607d95a7384bcb983b/LICENSE",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "activepieces": {
+      "license": "MIT（packages/ee/ などは別ライセンス）",
+      "license_note": "公式のLICENSEによると、packages/ee/ と packages/server/api/src/app/ee の配下はActivepieces Enterpriseライセンスで、それ以外はMITです（第三者の部品は元のライセンス）。その部分を本番で使うには、Activepiecesの規約などへの同意と、利用者数に応じた有効なEnterpriseライセンスが必要です。LICENSE と packages/ee/LICENSE を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/activepieces/activepieces/blob/c2a3d38e941483bbf8c26681023165d977f9ca06/LICENSE",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "authentik": {
+      "license": "MIT（authentik/enterprise/ 配下は別ライセンス）",
+      "license_note": "公式のLICENSEによると、authentik/enterprise/ 配下はEnterprise Editionのライセンス、website/ 配下（公式サイトと文書。static/img/ の画像を除く）はCC BY-SA 4.0で、それ以外はMITです（第三者の部品は元のライセンス）。authentik/enterprise/ の部分を本番で使うには、authentikの規約などへの同意と、有効な契約（サブスクリプション）が必要です。LICENSE と authentik/enterprise/LICENSE を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/goauthentik/authentik/blob/23810d7548c5a3ee7b11d6064a929c2dd8b961ca/LICENSE",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "duplicati": {
+      "license": "MIT（proprietary/ 配下は別ライセンス）",
+      "license_note": "公式のLICENSEによると、proprietary/ 配下はDuplicati社の独自のライセンスで、それ以外はMITです（第三者の部品は元のライセンス）。proprietary/ の部分を本番で使うには、Duplicati社の規約などへの同意と、有効な契約（サブスクリプション）が必要です。LICENSE と proprietary/LICENSE を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/duplicati/duplicati/blob/c57c6320e712d3bf9d3fd2b830387e24a91aca4f/LICENSE",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "lightdash": {
+      "license": "MIT（packages/backend/src/ee 配下は別ライセンス）",
+      "license_note": "公式のLICENSEによると、packages/backend/src/ee 配下はLightdash Source Available Licenseで、それ以外はMITです（第三者の部品は元のライセンス）。その部分を本番で使うには、Lightdashの規約などへの同意と、有効な契約（サブスクリプション）が必要です。LICENSE と packages/backend/src/ee/LICENSE を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/lightdash/lightdash/blob/9aa6abcb2972cc00f21cc0bd9209a80723a0b5a1/LICENSE",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "onedev": {
+      "license": "MIT（有料版（EE）の部品は別ライセンス）",
+      "license_note": "公式のライセンス文書（server-product/system/license.txt）によると、配布物に含まれる有料版の部品（EE module）は商用ライセンスで、それ以外は、個別の記載があるものを除いてMITです。EE moduleの機能を使うには、有効なサブスクリプション（試用または正式）が必要で、改変や、ほかへの流用は認められていません。license.txt を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/theonedev/onedev/blob/63a129e6d42d9a8b704b0ef91b955848622bfbc0/server-product/system/license.txt",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "casdoor": {
+      "license": "Apache-2.0（ee/ 配下は別ライセンス）",
+      "license_note": "公式のREADMEによると、ee という名前のディレクトリ（ee/ と web/src/ee/）はCasdoor Enterprise Licenseで、それ以外はApache-2.0です。配布物にはこの部分も含まれますが、ライセンスキーがなければ機能は無効のままで、オープンソース版として本番でも使えると説明されています。README と ee/LICENSE を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/casdoor/casdoor/blob/ae1ebd0fc913d8781e8c246ed70dd6710798266e/README.md",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "supertokens": {
+      "license": "Apache-2.0（ee/ 配下は別ライセンス）",
+      "license_note": "公式のLICENSE.mdによると、ee/ 配下はSuperTokens Enterpriseライセンスで、それ以外はApache-2.0です（第三者の部品は元のライセンス）。ee/ の部分を本番で使うには、SuperTokensの規約などへの同意と、利用者数に応じた有効なEnterpriseライセンスが必要です。LICENSE.md と ee/LICENSE.md を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/supertokens/supertokens-core/blob/2a9528e899f18057aaa3fe45502542a17645509b/LICENSE.md",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "drawio": {
+      "license": "Apache-2.0（アイコン・図形の素材は別ライセンス）",
+      "license_note": "公式のREADMEによると、ソースコードはApache-2.0ですが、アイコンと図形の素材には別の条件があり、書面の許可なく、Atlassianの製品や、そのマーケットプレイスで配布する製品に組み込めません。図のテンプレートのフォルダには、CC BY 4.0の文書が置かれています。draw.ioで作って書き出した図には、この制限はかかりません。README・LICENSE・src/main/webapp/templates/LICENSE を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/jgraph/drawio/blob/1c1cfd357f2c81d99dd441adeea50528736f7525/README.md",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "weaviate": {
+      "license": "BSD-3-Clause（wl/ 配下は別ライセンス）",
+      "license_note": "公式のLICENSEによると、wl/ 配下は企業向けの別のライセンス（Weaviate License、all rights reserved）で、それ以外はBSD-3-Clauseです。企業向けの機能はライセンスキーで有効になり、BSDのライセンスではその機能を使えません。LICENSE と wl/LICENSE-WEAVIATE を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/weaviate/weaviate/blob/9ad68ee6cb8a7f37a6ab2237bcbb8d6b76feee39/LICENSE",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "twenty": {
+      "license": "AGPL-3.0（Enterprise と書かれたファイルは別ライセンス）",
+      "license_note": "公式のLICENSEによると、大部分はAGPL-3.0で、先頭に「@license Enterprise」と書かれたファイルは商用ライセンス、SDKや画面部品などの一部のパッケージはMITです。AGPL-3.0の部分には、決められた窓口（APIなど）だけで連携するアプリについての追加の許可が付いています。商用の部分を本番で使うには、Twenty.com社の規約などへの同意と、有効な契約（サブスクリプション）が必要です。LICENSE を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/twentyhq/twenty/blob/bdd91980d7be148fc10faf2cb890acc44b510180/LICENSE",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "joplin": {
+      "license": "AGPL-3.0（サーバー版などは別ライセンス）",
+      "license_note": "公式のLICENSEによると、個別のLICENSEがあるディレクトリはその条件に従い、それ以外（デスクトップ・モバイルなどのアプリの多く）はAGPL-3.0（3以降）です。同期用のJoplin Server（packages/server）は「個人利用ライセンス」で、書面の許可がなければ、個人の非商用の目的に限られます。会社などで自前のサーバーを使う場合は、開発元に確認してください。LICENSE と packages/server/LICENSE.md を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/laurent22/joplin/blob/a6bffeb7ef7a95ea4cf8d8d9da3ae50127c7fd0e/LICENSE",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "documenso": {
+      "license": "AGPL-3.0（packages/ee 配下は別ライセンス）",
+      "license_note": "リポジトリのルートのLICENSEはAGPL-3.0ですが、packages/ee 配下にはDocumenso Commercial Licenseが置かれています。その部分を本番で使うには、Documensoの規約などへの同意と、有効な契約（サブスクリプション）が必要です。LICENSE と packages/ee/LICENSE を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/documenso/documenso/blob/9ffe6f6dddc080e511b3dfac22e9de7f7d1f28b5/packages/ee/LICENSE",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "windmill": {
+      "license": "AGPL-3.0（有料版の機能などは別ライセンス）",
+      "license_note": "公式のLICENSEによると、有料版（enterprise）の機能は独自の商用ライセンス、APIクライアントとOpenAPIの仕様はApache-2.0、それ以外はAGPL-3.0です。公式が配布するコミュニティ版（Dockerイメージなど）は、オープンソースではない部分も含みます。社内でそのまま使うのは、ソフトに設定された上限の範囲で無料です。販売、管理サービスとしての提供、改変、自社製品の機能として利用者に見せることには、それぞれ商用ライセンスが必要です。リポジトリからenterpriseの機能を付けずにビルドしたものは、AGPL-3.0の条件で使えます。LICENSE と README を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/windmill-labs/windmill/blob/dd4337e84394f3b81f2ad564f77cc2d00df3ca52/LICENSE",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "coder-oss": {
+      "license": "AGPL-3.0（enterprise/ 配下は別ライセンス）",
+      "license_note": "リポジトリのLICENSEはAGPL-3.0ですが、enterprise/ 配下にはLICENSE.enterpriseの条件が適用されます。その部分を本番で使うには、Coderの規約などへの同意が必要で、ライセンスキーの仕組みを変えたり避けたりすることは認められていません。LICENSE と LICENSE.enterprise を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/coder/coder/blob/2b8a27d31251cee741d3ae19016f623b072f6906/LICENSE.enterprise",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "formbricks": {
+      "license": "AGPL-3.0（apps/web/modules/ee 配下は別ライセンス）",
+      "license_note": "公式のLICENSEによると、apps/web/modules/ee 配下はEnterprise Editionのライセンス、packages/surveys・packages/survey-ui など、LICENSEに挙げられたパッケージはMIT、それ以外はAGPL-3.0です（第三者の部品は元のライセンス）。Enterprise Editionの部分を本番で使うには、Formbricksの規約などへの同意と、利用者数に応じた有効なEnterpriseライセンスが必要です。LICENSE と apps/web/modules/ee/LICENSE を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/formbricks/formbricks/blob/dc08b93aa1309060457694d4632e39aa0c61fbd3/LICENSE",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "automatisch": {
+      "license": "AGPL-3.0（名前に .ee. を含むファイルは別ライセンス）",
+      "license_note": "公式のLICENSEによると、名前に「.ee.」を含むファイルはAutomatisch Enterpriseライセンスで、それ以外はAGPL-3.0です。「.ee.」のファイルを本番で使うには、有効なEnterpriseライセンスが必要です。LICENSE と LICENSE.enterprise を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/automatisch/automatisch/blob/41f3c56a163103cae761bb44f03638cb84e859ee/LICENSE",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "openreplay": {
+      "license": "AGPL-3.0（ee/ 配下は別ライセンス）",
+      "license_note": "公式のLICENSEによると、ee/ 配下はOpenReplay Enterpriseライセンス、一部のディレクトリはMIT、それ以外はAGPL-3.0です（第三者の部品は元のライセンス）。tracker/tracker-reactnative には、Elastic License 2.0の文書が置かれています。ee/ の部分を使うには、OpenReplay Enterprise License Agreementへの同意が必要です。LICENSE・ee/LICENSE.md・tracker/tracker-reactnative/LICENSE を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/openreplay/openreplay/blob/7149e3b604dde55b27a28f0df4b797aa724c33fe/LICENSE",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "stalwart": {
+      "license": "AGPL-3.0（有料版の機能のファイルは別ライセンス）",
+      "license_note": "公式のREADMEによると、AGPL-3.0と、独自のStalwart Enterprise License（SEL）の2つがあり、どちらが適用されるかはファイルごとに書かれています。両方から選べるファイルがある一方、crates/common/src/enterprise などの有料版の機能のファイルはSELだけで、「オープンソースではない」と明記されています。README と、crates/common/src/enterprise の4つのファイル を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/stalwartlabs/stalwart/blob/afc56f6ed00d7cf58a03fff6d44afeff26f24ce4/README.md",
+        "checked_at": "2026-12-22"
+      }
+    },
+    "plausible": {
+      "license": "AGPL-3.0（extra/ 配下は別ライセンス）",
+      "license_note": "リポジトリのLICENSEはAGPL-3.0ですが、extra/ 配下には「情報提供のために公開していて、利用や配布の権利は与えない」という別の表示（extra/COPYING.txt）があります。自分で動かす場合は、AGPL-3.0の範囲のコミュニティ版（Community Edition）を使ってください。LICENSE.md と extra/COPYING.txt を確認（2026-12-22）。",
+      "license_evidence": {
+        "source_url": "https://github.com/plausible/analytics/blob/5fbe5520760acdf55271966f6a91176897879fdc/extra/COPYING.txt",
         "checked_at": "2026-12-22"
       }
     }

@@ -1,6 +1,6 @@
 ---
 description: "Typeformの代わりに自前で動かせるオープンソースのフォーム・アンケート。Formbricks・HeyForm・LimeSurvey・SurveyJSなどを、形式と用途、ライセンスの違いから比較します。"
-updated: "2026-09-26"
+updated: "2026-12-22"
 intro: "Typeformの代替は、フォームやアンケートの回答を自社サーバーに集めたい場合の選択肢です。回答に個人情報が含まれることが多いため、保存先を自分で決められることが大きな利点になります。"
 picks:
   - tool: formbricks
@@ -18,7 +18,7 @@ picks:
 - **形式**：Typeformのような「1問ずつ表示する」形式ならHeyFormやTypebotが近い使い心地です。Typebotはチャットのような見た目のフォームも作れます。
 - **調査の本格さ**：設問の分岐や、回答の詳しい集計が必要ならLimeSurveyが向いています。
 - **組み込み用の部品**：SurveyJSは開発者が自社のアプリに組み込む部品で、フォームを作る画面そのものではありません。
-- **ライセンス**：FormbricksとHeyFormはAGPL-3.0、LimeSurveyはGPL-2.0、SurveyJSはMITです。TypebotはFSL 1.1で、一般的なオープンソースライセンスではありません。
+- **ライセンス**：FormbricksはAGPL-3.0（企業向けの部分は別ライセンス）、HeyFormはAGPL-3.0、LimeSurveyはGPL-2.0、SurveyJSはMITです。TypebotはFSL 1.1で、一般的なオープンソースライセンスではありません。
 
 ## 移行するときの注意
 

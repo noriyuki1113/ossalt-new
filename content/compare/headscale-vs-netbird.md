@@ -10,6 +10,6 @@ updated: "2026-12-22"
 
 **注意点**：Headscaleは、Tailscaleの公式のプロジェクトではありません。Tailscaleのアプリの更新によって、使える機能に差が出る場合があります。NetBirdは部品が多い分、構築の手順が長くなります。
 
-**ライセンス**：HeadscaleはBSD-3-Clauseです。NetBirdは部分ごとに違い、管理サービス・シグナル・中継など（management・signal・relay・combinedのディレクトリ）がAGPL-3.0、それ以外がBSD-3-Clauseです。
+**ライセンス**：HeadscaleはBSD-3-Clauseです。NetBirdは部分ごとに違い、管理サービス・シグナル・中継など（management・signal・relay・combinedのディレクトリ）がAGPL-3.0、それ以外がBSD-3-Clauseです。`proxy/` と `tools/idp-migrate/` にもAGPL-3.0の文書があります。
 
 詳しくは[Headscaleとは](/tools/headscale/)、[Tailscaleの代替](/alternatives/tailscale/)のページを参照してください。
