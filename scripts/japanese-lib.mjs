@@ -31,7 +31,7 @@ export const JA_DETECTOR_VERSION = 2;
 const JA_SEG = "(ja|jp|ja[-_]jp)";
 const JA_README_RE = new RegExp(`^readme[._-]${JA_SEG}\\.(md|markdown|rst|txt|adoc)$`, "i");
 const JA_DIR_RE = new RegExp(`^(values-)?${JA_SEG}$`, "i");
-const JA_EXT = "(json|ya?ml|po|mo|properties|xlf|xliff|arb|ts|js|mjs|resx|toml|ftl|ini|php|strings|xml|lang)";
+const JA_EXT = "((?:i18n\\.)?json|ya?ml|po|mo|properties|xlf|xliff|arb|ts|js|mjs|resx|toml|ftl|ini|php|strings|xml|lang)";
 const JA_FILE_RE = new RegExp(`(^|[._-])${JA_SEG}\\.${JA_EXT}$`, "i");
 // 「ja」を含むファイル名（「jp」だけのものは国を指すことがあるため区別する）
 const JA_LANG_FILE_RE = new RegExp(`(^|[._-])ja([-_]jp)?\\.${JA_EXT}$`, "i");

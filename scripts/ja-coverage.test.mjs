@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { countPair, countUnits, findSource, isTranslatable, measure, parseBilingual, parseLiterals, parseMessages, planPairs } from "./ja-coverage-lib.mjs";
+import { countPair, countUnits, findSource, isTranslatable, measure, parseBilingual, parseLiterals, parseMessages, planPairs, unpairedSources } from "./ja-coverage-lib.mjs";
 import { listJapaneseUiFiles } from "./japanese-lib.mjs";
 
 const pair = (path, en, ja) => countPair(parseMessages(path, en), parseMessages(path, ja));
@@ -98,4 +98,30 @@ test("日本語版の無い英語の翻訳ファイルのほうが大きいと�
   const small = { "widget/locales/ja.json": many("保存"), "widget/locales/en.json": many("Save") };
   assert.deepEqual(await run({ ...small, "app/locales/en.json": many("Save the document now") }), { status: "unmeasured", reason: "partial" });
   assert.equal((await run({ ...small, "app/locales/en.json": "{}" })).status, "measured");
+});
+
+test("文と翻訳者への説明の組は、文だけを数える", () => {
+  const en = JSON.stringify({ a: { defaultMessage: "Save", description: "Button label" }, b: { message: "Open", description: "Menu" } });
+  assert.deepEqual(pair("en.json", en, JSON.stringify({ a: "保存", b: { message: "開く" } })), { total: 2, translated: 2 });
+});
+
+test("型の注釈や import の数が違っても、同じキーになる", () => {
+  const en = `import { x } from "x";\nconst enUS = { a: { b: "Save" } };\nexport default enUS;`;
+  const ja = `import type enUS from "./en-US";\nimport { x, y } from "x";\nconst jaJP: typeof enUS = { a: { b: "保存" } };\nexport default jaJP;`;
+  assert.deepEqual(pair("x.ts", en, ja), { total: 1, translated: 1 });
+});
+
+test("英語のフォルダの残りのファイルは、日本語のファイルが実際にあれば組にする。二重には数えない", () => {
+  const paths = ["l/en_US/a.php", "l/en_US/plugin.php", "l/en_US/c.php", "l/en_GB/a.php", "l/ja_JP/a.php", "l/ja_JP/plugin.php"];
+  assert.deepEqual(planPairs(["l/ja_JP/a.php"], paths), [
+    { ja: "l/ja_JP/a.php", en: "l/en_US/a.php" },
+    { ja: "l/ja_JP/plugin.php", en: "l/en_US/plugin.php" },
+    { ja: null, en: "l/en_US/c.php" },
+  ]);
+  assert.deepEqual(planPairs(["l10n/ja.js", "l10n/ja.json"], ["l10n/ja.js", "l10n/ja.json", "l10n/en_GB.json", "l10n/en_GB.js"]), [{ ja: "l10n/ja.json", en: "l10n/en_GB.json" }]);
+});
+
+test("en-GB など英語の別の版は、日本語版の無いファイルに数えない", () => {
+  const paths = ["l/en-US.json", "l/en-GB.json", "l/ja.json", "app/i18n/en.json"];
+  assert.deepEqual(unpairedSources(paths, [{ ja: "l/ja.json", en: "l/en-US.json" }]), ["app/i18n/en.json"]);
 });

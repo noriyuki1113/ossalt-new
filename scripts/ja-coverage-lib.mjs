@@ -27,6 +27,7 @@ export const MAX_FILES = 600;
 export const UNMEASURED_REASONS = {
   "no-ja-file": "日本語の翻訳ファイルが見つからない",
   "no-source": "突き合わせる英語の原文が見つからない",
+  "ambiguous": "どの翻訳ファイルが今の画面のものか、判断できない",
   "unsupported": "翻訳ファイルの形式に対応していない",
   "too-few": "翻訳ファイルの文が少なく、画面全体の翻訳か判断できない",
   "partial": "日本語の翻訳ファイルが、画面の一部の分しか見つからない",
@@ -52,7 +53,8 @@ export function isTranslatable(s) {
  * ---------------------------------------------------------------- */
 
 const JA_TOKEN = /(^|[._-])(ja[-_]jp|ja|jp|jpn[-_]jp)(?=$|[._-])/i;
-const EN_TOKENS = ["en", "en-US", "en_US", "en-us", "en_us", "en-GB", "en_GB", "eng"];
+const EN_TOKENS = ["en", "en-US", "en_US", "en-us", "en_us", "en-GB", "en_GB", "en-gb", "en_gb", "en_EN", "eng"];
+const EN_TOKEN = /(^|[._-])(en[-_](us|gb|en)|en)(?=$|[._-])/i;
 /** 自分の中に原文と訳の両方を持つ形式 */
 const SELF_CONTAINED = /\.(po|xlf|xliff)$/i;
 
@@ -70,38 +72,43 @@ export function findSource(jaPath, pathSet) {
   // 言語名の付かないファイルが原文のもの（messages.properties・values/strings.xml・main.json など）
   candidates.push(swap((p, isFile) => (isFile ? p.replace(/[._-](ja[-_]jp|ja)(?=\.)/i, "") : p.replace(/^values-.+$/i, "values"))));
   for (const base of ["main", "source", "default", "template"]) candidates.push(swap((p) => p.replace(JA_TOKEN, (_, pre) => pre + base)));
+  // 翻訳だけを crowdin/ に分けているもの（config/locales/crowdin/ja.yml ↔ config/locales/en.yml）
+  if (parts.includes("crowdin")) candidates.push(...candidates.map((c) => c.replace(/(^|\/)crowdin\//, "$1")));
   return candidates.find((c) => c !== jaPath && pathSet.has(c)) ?? null;
 }
 
 /**
- * 読むファイルの組を作る。日本語のフォルダにまだ無い英語のファイルも、訳なしとして数えるために加える（ja: null）。
+ * 読むファイルの組を作る。フォルダごとに言語を分けているとき（locales/ja/common.json ↔ locales/en/common.json）は、
+ * 英語のフォルダの残りのファイルも加える。日本語のファイルがまだ無ければ ja: null（すべて訳なし）とする。
  */
 export function planPairs(jaFiles, paths) {
   const set = new Set(paths);
+  // 同じ翻訳を .js と .json の両方で置いているもの（Nextcloud のアプリなど）は、.json だけを数える
+  const files = jaFiles.filter((p) => !/\.mo$/i.test(p) && !(/\.js$/i.test(p) && jaFiles.includes(p.replace(/\.js$/i, ".json"))));
   const pairs = [];
   const enDirs = new Map();
-  const used = new Set();
-  for (const ja of jaFiles) {
-    if (/\.mo$/i.test(ja)) continue;
-    const en = SELF_CONTAINED.test(ja) ? null : findSource(ja, set);
+  const add = (ja, en) => {
+    if (pairs.some((p) => (ja && p.ja === ja) || (en && p.en === en))) return;
     pairs.push({ ja, en });
+  };
+  for (const ja of files) {
+    const en = SELF_CONTAINED.test(ja) ? null : findSource(ja, set);
+    add(ja, en);
     if (!en) continue;
-    used.add(en);
-    // フォルダごとに言語を分けているとき（locales/ja/common.json ↔ locales/en/common.json）
     const a = ja.split("/");
     const b = en.split("/");
     const i = a.findIndex((p, k) => p !== b[k]);
-    if (i >= 0 && i < a.length - 1) enDirs.set(b.slice(0, i + 1).join("/") + "/", ja.slice(ja.lastIndexOf(".")).toLowerCase());
+    if (a.length === b.length && i < a.length - 1) {
+      enDirs.set(b.slice(0, i + 1).join("/") + "/", { jaDir: a.slice(0, i + 1).join("/") + "/", ext: ja.slice(ja.lastIndexOf(".")).toLowerCase() });
+    }
   }
-  if (enDirs.size) {
-    for (const p of paths) {
-      if (used.has(p)) continue;
-      for (const [dir, ext] of enDirs) {
-        if (p.startsWith(dir) && p.toLowerCase().endsWith(ext)) {
-          pairs.push({ ja: null, en: p });
-          break;
-        }
-      }
+  for (const p of enDirs.size ? paths : []) {
+    for (const [dir, { jaDir, ext }] of enDirs) {
+      if (!p.startsWith(dir) || !p.toLowerCase().endsWith(ext)) continue;
+      const ja = jaDir + p.slice(dir.length).replace(EN_TOKEN, "$1ja");
+      const same = jaDir + p.slice(dir.length);
+      add(set.has(same) ? same : set.has(ja) ? ja : null, p);
+      break;
     }
   }
   return pairs;
@@ -112,15 +119,17 @@ export function planPairs(jaFiles, paths) {
  * 見つけられていないこと（一部だけの率を、全体の率として出してしまうこと）に気づくために使う
  */
 export function unpairedSources(paths, pairs) {
-  const set = new Set(paths);
-  const used = new Set(pairs.map((p) => p.en));
+  // 言語の部分をそろえて比べる（en-US と突き合わせた文の en-GB 版などは、日本語版が無いものに数えない）
+  const norm = (p) => p.split("/").map((x) => x.replace(EN_TOKEN, "$1ja")).join("/");
+  const paired = new Set(pairs.flatMap((p) => (p.en ? [norm(p.en)] : [])));
   const swapped = new Map();
   for (const p of paths) {
-    if (used.has(p)) continue;
-    const ja = p.split("/").map((s) => s.replace(/(^|[._-])(en[-_](us|gb)|en)(?=$|[._-])/i, "$1ja")).join("/");
-    if (ja !== p && !set.has(ja)) swapped.set(ja, p);
+    const ja = norm(p);
+    if (ja !== p && !paired.has(ja) && !/emoji/i.test(p)) swapped.set(ja, p);
   }
-  return listJapaneseUiFiles([...swapped.keys()]).filter((j) => /\.(json|ya?ml|ts|js|mjs|php|properties|ini|toml|ftl|resx|arb)$/i.test(j)).map((j) => swapped.get(j));
+  return listJapaneseUiFiles([...swapped.keys()])
+    .map((j) => swapped.get(j))
+    .filter((p) => /\.(json|ya?ml|ts|js|mjs|php|properties|ini|toml|ftl|resx|arb)$/i.test(p));
 }
 
 /* ---------------------------------------------------------------- *
@@ -135,8 +144,13 @@ function flatten(value, prefix = "", out = new Map()) {
     for (const v of value) flatten(v.translation, prefix ? prefix + SEP + v.id : v.id, out);
     return out;
   }
+  // { defaultMessage: "…", description: "…" }・{ message: "…", description: "…" } は、文と翻訳者への説明の組
+  if (value && typeof value === "object") {
+    if (typeof value.defaultMessage === "string") value = value.defaultMessage;
+    else if (typeof value.message === "string" && Object.keys(value).every((k) => ["message", "description", "placeholders"].includes(k))) value = value.message;
+  }
   if (typeof value === "string") out.set(prefix, value);
-  else if (value && typeof value === "object") for (const [k, v] of Object.entries(value)) flatten(v, prefix ? prefix + SEP + k : k, out);
+  else if (value && typeof value === "object") for (const [k, v] of Object.entries(value)) if (k !== "@metadata") flatten(v, prefix ? prefix + SEP + k : k, out);
   return out;
 }
 
@@ -173,7 +187,8 @@ export function parseLiterals(src) {
     const t = tokens[i];
     const next = tokens[i + 1]?.p;
     if (t.p === "{" || t.p === "[" || t.p === "(") {
-      stack.push({ key: key ?? assigned ?? String(index), index });
+      // 一番外側は、前に import が何行あっても同じキーになるよう 0 にする
+      stack.push({ key: key ?? assigned ?? (stack.length ? String(index) : "0"), index });
       key = null;
       assigned = null;
       index = 0;
@@ -184,6 +199,9 @@ export function parseLiterals(src) {
       key = null;
       last = null;
       if (t.p === "]" && next === "=" && tokens[i - 1]?.s !== undefined) assigned = tokens[i - 1].s;
+    } else if (t.p === "=") {
+      // const ja: typeof en = {…} の型の部分は、キーではない
+      key = null;
     } else if (t.p === "," || t.p === ";") {
       index += 1;
       key = null;
@@ -195,7 +213,7 @@ export function parseLiterals(src) {
       last = null;
     } else if (t.s !== undefined) {
       if (last !== null && (tokens[i - 1]?.p === "+" || tokens[i - 1]?.p === ".")) out.set(last, out.get(last) + t.s);
-      else if (next !== "]" || tokens[i + 2]?.p !== "=") {
+      else if ((stack.length || assigned !== null) && (next !== "]" || tokens[i + 2]?.p !== "=")) {
         last = pathOf(key ?? assigned ?? String(index));
         out.set(last, t.s);
       }
@@ -287,7 +305,7 @@ export function parseMessages(path, content) {
     case "inc":
       return parseLiterals(src);
     case "properties":
-      return parseKeyValue(src, { comment: /^[#!]/, sep: /(?<!\\)[=:]|(?<=\S)\s+(?=\S)/, unquote: false });
+      return parseKeyValue(src, { comment: /^[#!]/, sep: /(?<!\\)\s*[=:]\s*|(?<=\S)\s+(?=\S)/, unquote: false });
     case "ini":
     case "lang":
       return parseKeyValue(src, { comment: /^[;#]/, sep: /=/, unquote: true });
@@ -356,6 +374,8 @@ export function parseBilingual(path, content) {
 function isPluralVariant(key, en) {
   const m = /^(.*?)([_.\u0001])(zero|one|two|few|many)$/i.exec(key);
   if (m) return en.has(`${m[1]}${m[2]}other`);
+  // Nextcloud の複数形（"_%n file_::_%n files_": ["…", "…"]）。日本語は1つだけ
+  if (/::_.*_\u00011$/.test(key)) return true;
   return /_plural$/.test(key) && en.has(key.replace(/_plural$/, ""));
 }
 
@@ -388,9 +408,9 @@ export function countUnits(units) {
  * 戻り値: { status: "measured", total, translated, main, files } か { status: "unmeasured", reason }
  *   main は、文の数が最も多かった日本語のファイル（根拠としてリンクする）
  */
-export async function measure({ paths, jaFiles, read, sizes, debug }) {
+export async function measure({ paths, jaFiles, read, sizes, debug, sources = {} }) {
   if (!jaFiles.length) return { status: "unmeasured", reason: "no-ja-file" };
-  const pairs = planPairs(jaFiles, paths);
+  const pairs = planPairs(jaFiles, paths).map((p) => (p.en ? p : { ...p, en: sources[p.ja] ?? null }));
   if (!pairs.length) return { status: "unmeasured", reason: "unsupported" };
   if (pairs.length > MAX_FILES) return { status: "unmeasured", reason: "too-large" };
 

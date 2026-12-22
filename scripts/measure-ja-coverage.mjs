@@ -26,6 +26,12 @@ const SUBDIR = {
   // リポジトリ全体では一覧が途中で切れるため、画面のフォルダだけを見る
   twenty: "packages/twenty-front/",
 };
+/** 画面の翻訳ではないファイル（ファイルの中身を確認したもの） */
+const IGNORE = { "stirling-pdf": /\/heuristic\// };
+/** 英語の原文が、離れたフォルダにあるもの */
+const SOURCE = { navidrome: { "resources/i18n/ja.json": "ui/src/i18n/en.json" } };
+/** 新旧の画面の翻訳が並んでいる・導入プログラムの移行用のデータしか無いなど、率を出すと誤解になるもの */
+const AMBIGUOUS = new Set(["invokeai", "orangehrm"]);
 
 const argv = process.argv.slice(2);
 const flag = (n) => (argv.includes(n) ? argv[argv.indexOf(n) + 1] : null);
@@ -50,6 +56,7 @@ async function get(url, headers = {}) {
 const DEBUG = {};
 async function measureTool(tool) {
   const slug = /^https:\/\/github\.com\/([^/]+\/[^/?#]+)/.exec(tool.github_url)?.[1].replace(/\.git$/, "");
+  if (AMBIGUOUS.has(tool.id)) return { status: "unmeasured", reason: "ambiguous" };
   if (!slug) return { status: "unmeasured", reason: "no-ja-file" };
   const root = SUBDIR[tool.id] ?? "";
   const ref = encodeURIComponent(root ? `HEAD:${root.slice(0, -1)}` : "HEAD");
@@ -60,13 +67,13 @@ async function measureTool(tool) {
   if (!body) return { status: "unmeasured", reason: "fetch-failed" };
   const tree = JSON.parse(body);
   if (tree.truncated) return { status: "unmeasured", reason: "too-large" };
-  const blobs = tree.tree.filter((e) => e.type === "blob");
+  const blobs = tree.tree.filter((e) => e.type === "blob" && !IGNORE[tool.id]?.test(e.path));
   const paths = blobs.map((e) => e.path);
   const sizes = new Map(blobs.map((e) => [e.path, e.size ?? 0]));
   const read = (p) => get(`https://raw.githubusercontent.com/${slug}/HEAD/${(root + p).split("/").map(encodeURIComponent).join("/")}`);
   const debug = process.env.JA_DEBUG ? {} : undefined;
   const listed = new Set(listJapaneseUiFiles(paths));
-  const r = await measure({ paths, jaFiles: listJapaneseUiFiles(paths), read, sizes, debug });
+  const r = await measure({ paths, jaFiles: listJapaneseUiFiles(paths), read, sizes, debug, sources: SOURCE[tool.id] });
   if (debug) { debug.ja = listJapaneseUiFiles(paths).length; debug.other = paths.filter((p) => /(^|[\/._-])ja([-_]jp)?([\/._-])/i.test(p) && !listed.has(p)).slice(0, 8); debug.samples = debug.samples?.sort((a, b) => b[2] - b[3] - a[2] + a[3]).slice(0, 4); DEBUG[tool.id] = { ...r, ...debug }; }
   return r.main ? { ...r, main: root + r.main } : r;
 }
