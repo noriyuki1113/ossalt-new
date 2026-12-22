@@ -1278,6 +1278,23 @@ hr {
   border-radius: 2px;
 }
 
+/* コマンドなどの長い行は、枠の中だけを横スクロールさせ、ページ全体をはみ出させない */
+.prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  background: var(--paper-deep);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.prose pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
 /* ブログ記事のMarkdown内の表（比較表など）。既存の .guide-table と
    同じ配色・トークンに揃える。狭い画面でも横スクロールせず収まるように、
    列の折り返しに任せる（列数が少ない表を想定しているため）。 */
