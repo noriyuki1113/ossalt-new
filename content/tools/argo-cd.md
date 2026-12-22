@@ -31,7 +31,7 @@ Argo CD（アルゴシーディー）は、Kubernetes向けの、宣言的なGit
 
 ### CircleCIなどとの違い
 
-CircleCIは、テストやビルドを走らせるCI／CDのサービスです。Argo CDは、READMEの説明では**Kubernetesへのデプロイ（継続的デリバリ）**を担うツールです。CircleCIの代わりに、ビルドやテストまで置き換えるものではない点に注意してください。Gitに置いた状態をKubernetesに反映する部分を、自前で持ちたい場合の選択肢です。
+CircleCIは、テストやビルドを走らせるCI／CDのサービスです。Argo CDは、READMEの説明では**Kubernetesへのデプロイ**（継続的デリバリ）を担うツールです。CircleCIの代わりに、ビルドやテストまで置き換えるものではない点に注意してください。Gitに置いた状態をKubernetesに反映する部分を、自前で持ちたい場合の選択肢です。
 
 ### 向いている人
 

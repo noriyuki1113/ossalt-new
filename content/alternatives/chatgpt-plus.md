@@ -1,6 +1,6 @@
 ---
 description: "ChatGPT Plusの「文書を読ませて質問する」「独自のアシスタントを作る」といった機能を自前で持つためのオープンソース。Dify・RAGFlow・PrivateGPTなどの違いを解説します。"
-updated: "2026-09-26"
+updated: "2026-12-22"
 intro: "このページの候補は、ChatGPT Plusのうち「社内文書を読ませて質問する」「用途に合わせたアシスタントを作る」といった使い方を自前で実現するためのツールです。AIモデル自体は別に用意する必要があり、その選び方はChatGPTの代替のページにまとめています。"
 picks:
   - tool: dify
@@ -8,7 +8,7 @@ picks:
   - tool: ragflow
     fit: "PDFなどの文書を正確に読み取らせ、その内容に答えさせたい"
   - tool: private-gpt
-    fit: "外部に一切送信せず、手元の文書にだけ答えさせたい"
+    fit: "手元のAIモデルにつなぎ、文書に答える社内向けのアプリを開発したい"
   - tool: langflow
     fit: "処理の流れを画面で組みつつ、Pythonで細かく拡張したい"
 ---
