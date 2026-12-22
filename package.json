@@ -49,6 +49,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "gray-matter": "^4.0.3",
+    "js-yaml": "^3.15.3",
     "marked": "^18.0.14",
     "typescript": "^7.0.2"
   },

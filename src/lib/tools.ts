@@ -8,6 +8,7 @@
 import { archivedSecurityText, type ArchiveReason } from "./archive-reason.ts";
 import { licenseDisplay } from "./compare.ts";
 import type { QuickStartMethod } from "./quick-start.ts";
+import type { JaCoverage } from "./ja-coverage.ts";
 
 export type LanguageShare = { name: string; pct: number; color: string };
 
@@ -122,6 +123,8 @@ export type Tool = {
   ja_evidence?: { ui: string | null; docs: string | null } | null;
   /** 画面の日本語対応の根拠。自動判定で見つからず、公式の案内を確認して手動で設定したものだけ */
   ja_ui_evidence?: { source_url: string; checked_at: string } | null;
+  /** 画面の日本語の翻訳率（scripts/measure-ja-coverage.mjs）。測れなかったものは理由だけを持つ */
+  ja_coverage?: JaCoverage | null;
 
   /**
    * 検索用の別名（カタカナ表記・通称など）。例: excalidraw なら
