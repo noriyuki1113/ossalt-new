@@ -1,29 +1,75 @@
 ---
 description: "Rocket.Chatとは、社内のチャットに加えて、Webサイトでの顧客とのチャット対応までまとめられる、Slackの代わりになるオープンソースのチャット基盤です。できること、Mattermostとの違い、導入の構成と注意点を解説します。"
 updated: "2026-12-22"
+at_a_glance:
+  what: "社内のチャットと、Webサイトでの顧客対応をまとめる基盤です。無料の2つのプランで、制限が違います。"
+  good_for:
+    - "社内のチャットと、顧客の問い合わせをまとめたい組織"
+    - "会話のデータを、自分のサーバーに置きたい会社"
+    - "50人までで、社内のアカウントと連携したいチーム"
+  not_for:
+    - "サーバーとデータベースを、管理する人がいない組織"
+    - "個別の見積もりなしに、大人数の有料機能を使いたい会社"
+  check:
+    - "StarterとCommunityの、どちらが合うか"
+    - "50人を超えたときの予定を、決めたか"
+    - "MongoDBのバックアップを、戻せるか"
+verification:
+  status: official
+  checked_at: "2026-12-22"
+  sources:
+    - https://github.com/RocketChat/Rocket.Chat
+    - https://docs.rocket.chat/docs/our-plans
+    - https://docs.rocket.chat/docs/system-requirements
+    - https://docs.rocket.chat/docs/deploy-with-docker-docker-compose
+    - https://github.com/RocketChat/Rocket.Chat/blob/develop/LICENSE
+  note: "公式のREADME、プラン、必要な環境、Dockerの手順、LICENSEを照合した。有料プランの金額は公開の資料で確認できていない。実機では動かしていない"
 ---
 
-Rocket.Chat（ロケットチャット）は、組織のチャット（Slackのようなもの）を、自社のサーバーで運用できる基盤です。社内のやりとりのほか、Webサイトに置くチャットでの顧客対応（オムニチャネル）まで、1つの仕組みで扱えるのが特徴です。画面の日本語翻訳もあります。
+Rocket.Chat（ロケットチャット）は、**組織のチャットを、自分のサーバーで運用する**ための基盤です。社内のやりとりに加えて、Webサイトに置いたチャットの窓から、顧客の問い合わせも受けられます。画面の日本語翻訳もあります。
 
 ### できること
 
-- **チャンネルとダイレクトメッセージ**：社内のチャットの基本機能が、そろっています。
-- **顧客対応のチャット**：Webサイトにチャットの窓を置き、問い合わせに社内の担当者が対応できます。
-- **社外の人との連携**：ゲストを招いて、チャットに参加してもらえます。
-- **連携とアプリ**：ほかのツールとつなぐ仕組みや、アプリを足す仕組みがあります。
+- **チャンネルと個別のメッセージ**：Slackのように、話題や相手ごとに話せます。
+- **顧客対応**：Webサイトからの質問に、社内の担当者が答えます。
+- **社外の人の招待**：ゲストとして、必要な会話に加わってもらえます。
+- **連携とアプリ**：ほかのツールの通知を受けたり、機能を足したりできます。
 
-### Mattermostとの違い
+### 無料の2つのプラン
 
-[Mattermost](/tools/mattermost/)は、社内のチャット（特に開発チーム）を、Slackに近い操作感で移すのに向いています。Rocket.Chatは、社内のチャットに加えて、**社外の顧客とのチャット対応**までまとめたいときに向いています。比較は「[MattermostとRocket.Chatの違い](/compare/mattermost-vs-rocket-chat/)」を参照してください。話題ごとに会話を整理したい場合は、[Zulip](/tools/zulip/)も候補です（[Rocket.ChatとZulipの違い](/compare/rocket-chat-vs-zulip/)）。
+ここが、導入の前にいちばん確かめたい点です。
 
-### 導入の構成
+| | Starter | Community |
+| --- | --- | --- |
+| 人数 | 登録は50人まで | 同時の接続は100人まで |
+| スマートフォンへの通知 | 制限なし | 月1万件まで |
+| LDAP・SAMLなどの連携 | あり | なし |
+| 公式の個別サポート | なし | なし |
 
-自前で動かす場合は、公式の手順（Dockerなど）で、アプリのサーバーとデータベース（MongoDB）を組み合わせた構成になります。
+新しく入れると、Starterとして始まります。50人に達すると、新しい人を足せませんが、今の利用者とデータは使えます。**有料の契約が切れてCommunityになった場合は、すぐに読み取り専用になります。** 試用の終わりには注意してください。
 
-### 注意点
+大きな組織向けの有料プランは、個別の見積もりです。
 
-- **無料の版と有料の版があります。** シングルサインオンや監査などの、一部の機能は、有料の版で提供されています。必要な機能がどちらにあるかを確認しましょう。
-- チャットは、止まると業務全体に響きます。バックアップと、障害時の対応を、先に決めておきましょう。
-- ライセンスは、基本の部分がMITです。`ee/` と `apps/meteor/ee/` 配下（Enterprise Edition）は別のライセンスで、本番で使うには、有効な契約が必要です（[公式のLICENSE](https://github.com/RocketChat/Rocket.Chat/blob/develop/LICENSE)、2026年12月22日確認）。
+### 必要な環境と始める手順
 
-[Slackの代替](/alternatives/slack/)のページで、Slackのままのほうがよい場合も整理しています。
+Starterの規模で、公式の目安は、本体が2コア・4GB・20GB、MongoDBが2コア・4GB・10GBです。Rocket.Chat 9では、MongoDB 8.0以上が必要です。
+
+1. Docker Composeの公式のファイルを取得し、`.env` を作ります。
+2. `ROOT_URL` に公開する住所を入れ、HTTPSを設定します。
+3. `RELEASE` に、版の番号を指定します。`latest` は避けます。
+4. 起動して管理者を作り、少人数で通知と検索を試します。
+
+### バックアップと更新
+
+`mongodump` でデータベースを保存し、`.env` も控えます。添付ファイルを別の保存先に置いたら、そこも忘れずに含めます。
+
+サポートの期間は、通常の版が6か月、長期の版が12か月です。放置せず、更新の予定を入れてください。
+
+### ほかの候補との違い
+
+- **[Mattermost](/tools/mattermost/)**：開発チームなど、社内の会話が中心の場合に向きます。
+- **[Zulip](/tools/zulip/)**：話題ごとに、会話を整理したい場合に向きます。
+
+比較は「[MattermostとRocket.Chatの違い](/compare/mattermost-vs-rocket-chat/)」「[Rocket.ChatとZulipの違い](/compare/rocket-chat-vs-zulip/)」にあります。Slackのままがよい場合は、[Slackの代替](/alternatives/slack/)のページで整理しています。
+
+ライセンスは、基本の部分がMITです。`ee/` と `apps/meteor/ee/` 配下は別のライセンスで、本番で使うには契約が必要です（[公式のLICENSE](https://github.com/RocketChat/Rocket.Chat/blob/develop/LICENSE)）。
