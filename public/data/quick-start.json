@@ -34,7 +34,7 @@
   "compose_path": ".docker/selfhost/compose.yml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:25:51.336Z"
+  "checked_at": "2026-12-22T22:37:45.049Z"
  },
  "airflow": {
   "methods": [
@@ -43,7 +43,7 @@
   "compose_path": null,
   "helm_path": "chart",
   "steps": null,
-  "checked_at": "2026-12-18T21:26:39.714Z"
+  "checked_at": "2026-12-22T22:38:27.744Z"
  },
  "alerta": {
   "methods": [
@@ -62,7 +62,7 @@
   "compose_path": "docker/docker-compose.yml",
   "helm_path": "cloud-deployments/helm/charts/anythingllm",
   "steps": null,
-  "checked_at": "2026-12-18T21:26:41.219Z"
+  "checked_at": "2026-12-22T22:38:28.274Z"
  },
  "apitable": {
   "methods": [
@@ -102,7 +102,7 @@
    "heading": "Unix",
    "readme_path": "README.md"
   },
-  "checked_at": "2026-12-18T21:26:32.060Z"
+  "checked_at": "2026-12-22T22:38:21.168Z"
  },
  "argo-cd": {
   "methods": [
@@ -153,7 +153,7 @@
    "heading": "Installation",
    "readme_path": "README.md"
   },
-  "checked_at": "2026-12-18T21:27:10.249Z"
+  "checked_at": "2026-12-22T22:38:53.068Z"
  },
  "bagisto": {
   "methods": [
@@ -184,7 +184,7 @@
    "heading": "Baserow: the open-source no-code platform for your data, AI agents, and apps",
    "readme_path": "README.md"
   },
-  "checked_at": "2026-12-18T21:25:57.161Z"
+  "checked_at": "2026-12-22T22:37:50.562Z"
  },
  "blinko": {
   "methods": [
@@ -203,7 +203,7 @@
   "compose_path": "compose.yml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:27:09.817Z"
+  "checked_at": "2026-12-22T22:38:52.031Z"
  },
  "bookstack": {
   "methods": [
@@ -226,7 +226,7 @@
    "heading": "Run with Docker",
    "readme_path": "readme.md"
   },
-  "checked_at": "2026-12-18T21:26:33.413Z"
+  "checked_at": "2026-12-22T22:38:21.752Z"
  },
  "budibase": {
   "methods": [
@@ -371,7 +371,7 @@
   "compose_path": null,
   "helm_path": "kubernetes/helm/collabora-online",
   "steps": null,
-  "checked_at": "2026-12-18T21:26:01.732Z"
+  "checked_at": "2026-12-22T22:37:55.125Z"
  },
  "coolify": {
   "methods": [
@@ -440,7 +440,7 @@
   "compose_path": "docker-compose.yml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:25:54.916Z"
+  "checked_at": "2026-12-22T22:37:49.240Z"
  },
  "docker-mailserver": {
   "methods": [
@@ -481,7 +481,7 @@
   "compose_path": "docker/development/compose.yml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:26:57.430Z"
+  "checked_at": "2026-12-22T22:38:41.583Z"
  },
  "docuseal": {
   "methods": [
@@ -505,7 +505,7 @@
   "compose_path": "docker-compose.yml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:27:03.654Z"
+  "checked_at": "2026-12-22T22:38:45.836Z"
  },
  "ec-cube": {
   "methods": [
@@ -570,7 +570,7 @@
   "compose_path": "docker-compose.yml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:26:08.835Z"
+  "checked_at": "2026-12-22T22:38:00.127Z"
  },
  "filebrowser": {
   "methods": [
@@ -579,7 +579,7 @@
   "compose_path": "compose.yaml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:26:22.536Z"
+  "checked_at": "2026-12-22T22:38:13.131Z"
  },
  "filestash": {
   "methods": [
@@ -603,7 +603,7 @@
    "heading": "Docker Image",
    "readme_path": "README.md"
   },
-  "checked_at": "2026-12-18T21:26:43.031Z"
+  "checked_at": "2026-12-22T22:38:30.004Z"
  },
  "focalboard": {
   "methods": [
@@ -678,7 +678,7 @@
   "compose_path": "docker/dev-url-testing/compose.yaml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:25:53.554Z"
+  "checked_at": "2026-12-22T22:37:47.578Z"
  },
  "ghostfolio": {
   "methods": [
@@ -741,7 +741,7 @@
   "compose_path": "docker-extension/docker-compose.yml",
   "helm_path": "charts/headlamp",
   "steps": null,
-  "checked_at": "2026-12-18T21:26:35.310Z"
+  "checked_at": "2026-12-22T22:38:24.062Z"
  },
  "hedgedoc": {
   "methods": [
@@ -800,7 +800,7 @@
    "heading": "Try it with Docker Compose",
    "readme_path": "README.md"
   },
-  "checked_at": "2026-12-18T21:26:56.954Z"
+  "checked_at": "2026-12-22T22:38:41.337Z"
  },
  "huginn": {
   "methods": [
@@ -839,7 +839,7 @@
   "compose_path": "docker-compose.yml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:26:55.801Z"
+  "checked_at": "2026-12-22T22:38:40.529Z"
  },
  "immich": {
   "methods": [
@@ -891,7 +891,7 @@
    "heading": "Quick Start",
    "readme_path": "README.md"
   },
-  "checked_at": "2026-12-18T21:26:13.685Z"
+  "checked_at": "2026-12-22T22:38:05.186Z"
  },
  "jitsu": {
   "methods": [
@@ -910,7 +910,7 @@
   "compose_path": "docker-compose.server.yml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:25:58.450Z"
+  "checked_at": "2026-12-22T22:37:52.032Z"
  },
  "k3s": {
   "methods": [
@@ -1025,7 +1025,7 @@
    "heading": "Self-Host Langfuse",
    "readme_path": "README.md"
   },
-  "checked_at": "2026-12-18T21:26:47.918Z"
+  "checked_at": "2026-12-22T22:38:34.404Z"
  },
  "leantime": {
   "methods": [
@@ -1065,7 +1065,7 @@
    "heading": "Docker",
    "readme_path": "README.md"
   },
-  "checked_at": "2026-12-18T21:26:53.968Z"
+  "checked_at": "2026-12-22T22:38:39.297Z"
  },
  "librephotos": {
   "methods": [
@@ -1115,7 +1115,7 @@
    "heading": "Docker",
    "readme_path": "README.md"
   },
-  "checked_at": "2026-12-18T21:25:56.788Z"
+  "checked_at": "2026-12-22T22:37:50.224Z"
  },
  "lobechat": {
   "methods": [
@@ -1143,7 +1143,7 @@
    "heading": "Quick start",
    "readme_path": "README.md"
   },
-  "checked_at": "2026-12-18T21:26:42.404Z"
+  "checked_at": "2026-12-22T22:38:29.355Z"
  },
  "logto": {
   "methods": [
@@ -1158,7 +1158,7 @@
    "heading": "Get started",
    "readme_path": "README.md"
   },
-  "checked_at": "2026-12-18T21:26:15.307Z"
+  "checked_at": "2026-12-22T22:38:05.890Z"
  },
  "mailcow": {
   "methods": [
@@ -1167,7 +1167,7 @@
   "compose_path": "docker-compose.yml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:26:04.606Z"
+  "checked_at": "2026-12-22T22:37:56.107Z"
  },
  "mailtrain": {
   "methods": [
@@ -1190,7 +1190,7 @@
   "compose_path": "compose.example.yml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:27:11.734Z"
+  "checked_at": "2026-12-22T22:38:54.121Z"
  },
  "mediacms": {
   "methods": [
@@ -1236,7 +1236,7 @@
    "heading": "Quick start",
    "readme_path": "README.md"
   },
-  "checked_at": "2026-12-18T21:25:59.546Z"
+  "checked_at": "2026-12-22T22:37:51.771Z"
  },
  "meshcentral": {
   "methods": [
@@ -1245,7 +1245,7 @@
   "compose_path": "docker/compose.yaml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:26:51.491Z"
+  "checked_at": "2026-12-22T22:38:36.604Z"
  },
  "milvus": {
   "methods": [
@@ -1268,7 +1268,7 @@
    "heading": "Try It",
    "readme_path": "README.md"
   },
-  "checked_at": "2026-12-18T21:27:11.330Z"
+  "checked_at": "2026-12-22T22:38:53.605Z"
  },
  "monica": {
   "methods": [
@@ -1291,7 +1291,7 @@
    "heading": "Quick Start",
    "readme_path": "README.md"
   },
-  "checked_at": "2026-12-18T21:25:52.053Z"
+  "checked_at": "2026-12-22T22:37:46.876Z"
  },
  "navidrome": {
   "methods": [
@@ -1348,7 +1348,7 @@
   "compose_path": "docker-compose.yml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:27:08.792Z"
+  "checked_at": "2026-12-22T22:38:52.273Z"
  },
  "nuclei": {
   "methods": [
@@ -1414,7 +1414,7 @@
   "compose_path": "docker-compose.yml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:27:02.014Z"
+  "checked_at": "2026-12-22T22:38:45.000Z"
  },
  "openclaw": {
   "methods": [
@@ -1423,7 +1423,7 @@
   "compose_path": "docker-compose.yml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:27:20.958Z"
+  "checked_at": "2026-12-22T22:39:03.022Z"
  },
  "openobserve": {
   "methods": [
@@ -1482,7 +1482,7 @@
   "compose_path": "compose.yaml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:27:15.450Z"
+  "checked_at": "2026-12-22T22:38:57.619Z"
  },
  "opensign": {
   "methods": [
@@ -1514,7 +1514,7 @@
   "compose_path": "docker-compose.yml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:25:54.192Z"
+  "checked_at": "2026-12-22T22:37:47.907Z"
  },
  "paperless-ngx": {
   "methods": [
@@ -1561,7 +1561,7 @@
   "compose_path": "docker/images/docker-compose.yaml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:25:52.790Z"
+  "checked_at": "2026-12-22T22:37:46.328Z"
  },
  "peppermint": {
   "methods": [
@@ -1579,7 +1579,7 @@
   "compose_path": null,
   "helm_path": "pkg/helm",
   "steps": null,
-  "checked_at": "2026-12-18T21:26:37.047Z"
+  "checked_at": "2026-12-22T22:38:24.414Z"
  },
  "pgvector": {
   "methods": [
@@ -1603,7 +1603,7 @@
   "compose_path": "compose.yaml",
   "helm_path": "setup/charts/plus",
   "steps": null,
-  "checked_at": "2026-12-18T21:26:22.908Z"
+  "checked_at": "2026-12-22T22:38:13.259Z"
  },
  "plane": {
   "methods": [
@@ -1622,7 +1622,7 @@
   "compose_path": "docker-compose.yml",
   "helm_path": "charts/planka",
   "steps": null,
-  "checked_at": "2026-12-18T21:26:05.987Z"
+  "checked_at": "2026-12-22T22:37:57.914Z"
  },
  "plasmic": {
   "methods": [
@@ -1640,7 +1640,7 @@
   "compose_path": "build/docker-extension/docker-compose.yml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:26:35.379Z"
+  "checked_at": "2026-12-22T22:38:23.124Z"
  },
  "postal": {
   "methods": [
@@ -1649,7 +1649,7 @@
   "compose_path": "docker-compose.yml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:26:05.898Z"
+  "checked_at": "2026-12-22T22:37:56.994Z"
  },
  "posthog": {
   "methods": [
@@ -1667,7 +1667,7 @@
   "compose_path": "docker-compose.yaml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:27:08.476Z"
+  "checked_at": "2026-12-22T22:38:50.574Z"
  },
  "prestashop": {
   "methods": [
@@ -1709,7 +1709,7 @@
    "heading": "Docker",
    "readme_path": "README.md"
   },
-  "checked_at": "2026-12-18T21:26:24.505Z"
+  "checked_at": "2026-12-22T22:38:14.187Z"
  },
  "pydio": {
   "methods": [
@@ -1742,7 +1742,7 @@
   "compose_path": "deploy/compose/compose.yaml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:26:44.333Z"
+  "checked_at": "2026-12-22T22:38:31.213Z"
  },
  "radicale": {
   "methods": [
@@ -1801,7 +1801,7 @@
   "compose_path": "compose.yml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:26:03.177Z"
+  "checked_at": "2026-12-22T22:37:55.860Z"
  },
  "rudderstack": {
   "methods": [
@@ -1810,7 +1810,7 @@
   "compose_path": "docker-compose.yml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:26:10.477Z"
+  "checked_at": "2026-12-22T22:38:00.824Z"
  },
  "rybbit": {
   "methods": [
@@ -1917,7 +1917,7 @@
    "heading": "Option 2: Docker",
    "readme_path": "README.md"
   },
-  "checked_at": "2026-12-18T21:26:54.235Z"
+  "checked_at": "2026-12-22T22:38:38.812Z"
  },
  "solidtime": {
   "methods": [
@@ -1941,7 +1941,7 @@
    "heading": "Quick Start",
    "readme_path": "README.md"
   },
-  "checked_at": "2026-12-18T21:25:49.511Z"
+  "checked_at": "2026-12-22T22:37:43.279Z"
  },
  "supabase": {
   "methods": [
@@ -1970,7 +1970,7 @@
   "compose_path": "docker-compose.yml",
   "helm_path": "helm/superset",
   "steps": null,
-  "checked_at": "2026-12-18T21:26:07.347Z"
+  "checked_at": "2026-12-22T22:37:59.323Z"
  },
  "surrealdb": {
   "methods": [
@@ -1984,7 +1984,7 @@
    "heading": "&nbsp;&nbsp;Run using Docker",
    "readme_path": "README.md"
   },
-  "checked_at": "2026-12-18T21:27:07.237Z"
+  "checked_at": "2026-12-22T22:38:50.825Z"
  },
  "sylius": {
   "methods": [
@@ -1993,7 +1993,7 @@
   "compose_path": "docker-compose.yml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:27:00.664Z"
+  "checked_at": "2026-12-22T22:38:44.446Z"
  },
  "synapse": {
   "methods": [
@@ -2048,7 +2048,7 @@
   "compose_path": "docker/docker-compose.yml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:27:14.098Z"
+  "checked_at": "2026-12-22T22:38:56.764Z"
  },
  "tooljet": {
   "methods": [
@@ -2199,7 +2199,7 @@
    "heading": "Unleash Open Source",
    "readme_path": "README.md"
   },
-  "checked_at": "2026-12-18T21:27:16.799Z"
+  "checked_at": "2026-12-22T22:38:58.567Z"
  },
  "uptime-kuma": {
   "methods": [
@@ -2245,7 +2245,7 @@
   "compose_path": "compose.yaml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:27:15.966Z"
+  "checked_at": "2026-12-22T22:38:57.924Z"
  },
  "wallos": {
   "methods": [
@@ -2275,7 +2275,7 @@
    "heading": "Docker",
    "readme_path": "README.md"
   },
-  "checked_at": "2026-12-18T21:26:26.289Z"
+  "checked_at": "2026-12-22T22:38:15.432Z"
  },
  "weaviate": {
   "methods": [
@@ -2289,7 +2289,7 @@
    "heading": "Getting started",
    "readme_path": "README.md"
   },
-  "checked_at": "2026-12-18T21:26:47.233Z"
+  "checked_at": "2026-12-22T22:38:33.654Z"
  },
  "weblate": {
   "methods": [
@@ -2345,7 +2345,7 @@
   "compose_path": "docker-compose.example.yaml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:26:31.734Z"
+  "checked_at": "2026-12-22T22:38:20.029Z"
  },
  "writefreely": {
   "methods": [
@@ -2363,6 +2363,6 @@
   "compose_path": "deploy/compose/docker-compose.yml",
   "helm_path": null,
   "steps": null,
-  "checked_at": "2026-12-18T21:26:14.320Z"
+  "checked_at": "2026-12-22T22:38:04.466Z"
  }
 }
