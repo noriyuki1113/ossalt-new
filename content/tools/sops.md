@@ -1,52 +1,87 @@
 ---
 description: "SOPSとは、YAML・JSON・ENVなどのファイルを暗号化したまま編集できる、秘密情報の管理ツールです。できること、HashiCorp Vaultとの違い、向く人と注意点を、公式READMEをもとに整理します。"
-updated: "2026-10-29"
+updated: "2026-12-23"
 at_a_glance:
-  what: "YAML・JSON・ENV・INI・バイナリのファイルを、暗号化したまま編集できるツールです。鍵には、各クラウドのKMSやage、PGPを使えます。"
+  what: "設定ファイルの中の、パスワードなどの値だけを暗号化し、Gitで管理できるようにするツールです。"
   good_for:
-    - "設定ファイルの秘密情報を、暗号化したままGitで管理したい人"
-    - "AWS・GCP・Azureなどの鍵管理サービスや、age・PGPの鍵を使える人"
+    - "秘密の値を、設定ファイルと一緒にGitで管理したい人"
+    - "サーバーを増やさずに、秘密を守りたいチーム"
+    - "クラウドの鍵管理や、ageを使える人"
   not_for:
-    - "アプリに秘密情報を配る・発行するサーバーが必要な人（SOPSは暗号化したファイルの編集ツールで、HashiCorp Vaultのようなサーバーではありません）"
-    - "鍵の管理（KMSやage・PGP）を用意できない人"
+    - "秘密を配るサーバーや、期限つきの発行が必要な組織"
+    - "鍵の管理を、決められないチーム"
   check:
-    - "使う鍵（KMS・age・PGP）の管理方法と、鍵をなくしたときの扱い"
-    - "ライセンスはMPL-2.0です"
+    - "復号する鍵を、2か所以上に控えたか"
+    - "抜けた人の鍵を、外す手順があるか"
+    - "暗号化前のファイルが、Gitに残っていないか"
 verification:
   status: official
-  checked_at: "2026-10-29"
+  checked_at: "2026-12-23"
   sources:
-    - https://github.com/getsops/sops/blob/HEAD/README.rst
+    - https://getsops.io/docs/
+    - https://getsops.io/docs/usage/identities/age/
+    - https://getsops.io/docs/usage/common-operations/
+    - https://getsops.io/docs/usage/key-management/
     - https://github.com/getsops/sops/blob/HEAD/LICENSE
-  note: "READMEとLICENSEの内容と、この解説を照合した（実機では動かしていない）"
+  note: "公式の概要、ageの使い方、基本の操作、鍵の管理の説明とLICENSEを照合した。各クラウドの鍵での動作は確認していない。実機では動かしていない"
 ---
 
-SOPS（Secrets OPerationS）は、READMEによると「暗号化されたファイルの編集ツール」です。YAML・JSON・ENV・INI・バイナリの形式に対応し、AWS KMS、GCP KMS、Azure Key Vault、HuaweiCloud KMS、age、PGPで暗号化します。
+SOPS（ソップス）は、**設定ファイルの中の、秘密の値を暗号化する**ツールです。YAMLやJSONでは、項目の名前は読めるまま、値だけを隠せます。何が変わったかをGitで追いながら、パスワードを守れます。
+
+### できること
+
+- **いろいろな形式**：YAML、JSON、ENV、INI、普通のファイルを扱えます。
+- **そのまま編集**：開くと元に戻り、保存すると暗号化されます。
+- **複数の鍵**：チームの人ごとに、別の鍵で開けるようにできます。
+- **クラウドの鍵**：AWS、Google Cloud、Azureなどの鍵管理を使えます。
+
+### 鍵の選び方
+
+| 鍵 | 向いている場合 |
+| --- | --- |
+| age | 個人や小さなチーム。準備が簡単 |
+| クラウドのKMS | 権限と利用の記録を、クラウドで管理したい |
+| PGP | すでにチームで使っている |
+
+### 始める手順（ageの場合）
+
+1. SOPSとageを入れます。
+2. `age-keygen` で鍵を作ります。`age1` で始まるほうが、人に渡せる公開鍵です。
+3. 秘密の鍵を、決められた場所の `keys.txt` に置きます。Linuxでは `~/.config/sops/age/keys.txt` です。
+4. 次のように暗号化します。
+
+```
+sops encrypt --age <公開鍵> secret.yaml > secret.enc.yaml
+```
+
+5. `sops edit secret.enc.yaml` で開き、直せるかを確かめます。
+
+毎回鍵を書かずに済むよう、`.sops.yaml` に決まりを書いておくと便利です。
+
+### 人が抜けたとき
+
+`.sops.yaml` から鍵を外し、`sops updatekeys` でファイルに反映します。**ただし、それだけでは足りません。**
+
+- `sops rotate` で、中身を守る鍵も作り直します。
+- 抜けた人が見られたパスワードは、元のサービスで変えます。
+- 古い版はGitの履歴に残るので、以前の鍵で読まれることを前提にします。
+
+### よくある失敗
+
+- **暗号化前のファイルを、Gitに入れる**：`.gitignore` と、送る前の自動の確認で防ぎます。
+- **鍵を1台だけに置く**：なくすと、だれも開けなくなります。別の鍵も登録し、安全な場所に控えます。
+- **戻したファイルを置き忘れる**：作業のあとに消します。
+- **項目の名前に秘密を書く**：名前は隠れません。
 
 ### HashiCorp Vaultとの違い
 
-HashiCorp Vaultは、秘密情報を保管し、アプリに配るサーバーです。SOPSは、READMEの説明では**ファイルを暗号化したまま編集する道具**です。Vaultの代わりにサーバーを立てるものではなく、設定ファイルの中の秘密情報を、暗号化した状態でリポジトリに置きたい場合の選択肢です（この比較は、READMEの説明からの整理です）。
+Vaultは、秘密を保管し、アプリに配るサーバーです。期限つきのパスワードを作ることもできます。SOPSは、ファイルを守る道具で、サーバーはいりません。
 
-### 経緯（READMEの記載）
+- **画面で管理し、アプリへ配りたい**：[Infisical](/tools/infisical/)があります（「[InfisicalとSOPSの違い](/compare/infisical-vs-sops/)」）。
+- **個人やチームのパスワード**：[Vaultwarden](/tools/vaultwarden/)のほうが合います。
 
-2015年にMozillaのプロジェクトとして始まり、2023年にCNCFのサンドボックスのプロジェクトとして寄贈されました。現在は、新しいメンテナーのグループが管理しています。
+### 開発とライセンス
 
-### 向いている人
+2015年にMozillaで始まり、2023年にCNCFへ移りました。今は、別のメンテナーのグループが開発しています。ライセンスはMPL-2.0で、無料です。
 
-- 設定ファイルの秘密情報を、暗号化してGitで管理したいチーム。
-
-### 向いていない人
-
-- 秘密情報を発行・配布するサーバーが必要な人。
-- 鍵の管理を用意できない人。
-
-### 注意点
-
-- ライセンスはMPL-2.0です。
-- セキュリティの問題は、GitHubの非公開の報告フォームで知らせるよう、READMEにあります。
-- 使い方の詳細は、公式のドキュメント（getsops.io）にあります。
-
-### 出典と確認の範囲
-
-- 確認した資料：公式リポジトリのREADME・LICENSE（2026-10-29）。
-- 確認していないこと：実際の操作、各KMSとの連携の手順、Vaultとの機能の細かい比較。
+[HashiCorp Vaultの代替](/alternatives/hashicorp-vault/)のページで、ほかの候補も比べられます。

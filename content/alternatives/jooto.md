@@ -1,6 +1,6 @@
 ---
 description: "Jootoの代わりに自前で動かせるオープンソースのカンバン式タスク管理。WeKan・Kanboard・PLANKA・Focalboardを、操作感と動かしやすさから比較します。"
-updated: "2026-10-01"
+updated: "2026-12-23"
 intro: "Jootoは、付箋を並べるようにタスクを管理できるカンバン方式のタスク管理サービスです。同じカンバン方式のオープンソースはいくつもあり、どれも画面の日本語翻訳を確認できています。"
 picks:
   - tool: planka
@@ -17,7 +17,7 @@ picks:
 
 - **操作感**：PLANKAは、複数人の操作がすぐに画面に反映され、カードを動かす感覚がJootoに近いツールです。WeKanは、チェックリストや期限など機能が多めです。
 - **動かしやすさ**：KanboardはPHPだけで動くため、小さなサーバーでも扱えます。
-- **ライセンス**：WeKanとKanboardはMIT、FocalboardはApache-2.0です。PLANKAは独自の「PLANKA Community License」で、一般的なオープンソースライセンスではないので、条件を確認してください。
+- **ライセンス**：WeKanとKanboardはMIT、Focalboardは部分によって違い、公式が配る版はMIT、ソースから作る場合はAGPL-3.0または商用ライセンスです。PLANKAは独自の「PLANKA Community License」で、一般的なオープンソースライセンスではないので、条件を確認してください。
 
 ## Jootoのままのほうがよい場合
 
