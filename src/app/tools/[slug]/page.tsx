@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { ForYouLink } from "@/components/for-you-link";
 import Link from "next/link";
 import { ToolGlance } from "@/components/tool-glance";
@@ -174,7 +175,13 @@ export default async function ToolDetailPage({
             <div className="detail-head">
               <ToolLogo githubUrl={tool.github_url} ownerType={tool.github_owner_type} name={tool.name} size={64} />
               <h1 className="h2" style={{ fontSize: "clamp(2rem, 5vw, 2.75rem)", margin: 0 }}>
-                {tool.name}
+                {/* 長い名前は「!」の後で折り返せるようにする（Easy!Appointments） */}
+                {tool.name.split(/(?<=!)(?=.)/).map((part, i) => (
+                  <Fragment key={i}>
+                    {i > 0 && <wbr />}
+                    {part}
+                  </Fragment>
+                ))}
               </h1>
             </div>
             <p className="lede" style={{ marginBottom: "1.25rem" }}>
@@ -463,7 +470,7 @@ export default async function ToolDetailPage({
             {tool.description_en && (
               <section>
                 <h2 className="h3">公式の説明（英語）</h2>
-                <p className="muted" style={{ fontSize: "0.9375rem" }}>
+                <p className="muted official-description" style={{ fontSize: "0.9375rem" }}>
                   {tool.description_en}
                 </p>
               </section>
