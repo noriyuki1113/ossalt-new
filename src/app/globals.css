@@ -1100,6 +1100,16 @@ hr {
   margin: 0 0 1.25rem;
 }
 
+/* 長い製品名でも、スマホでページ全体をはみ出させない */
+.detail-head h1 {
+  min-width: 0;
+}
+
+/* 説明文に長いURLが入ることがある */
+.official-description {
+  overflow-wrap: break-word;
+}
+
 /* ---------- 注記・タグ ---------- */
 
 .notice {
@@ -1276,6 +1286,7 @@ hr {
   border: 1px solid var(--rule);
   padding: 0.05rem 0.3rem;
   border-radius: 2px;
+  overflow-wrap: break-word;
 }
 
 /* コマンドなどの長い行は、枠の中だけを横スクロールさせ、ページ全体をはみ出させない */
