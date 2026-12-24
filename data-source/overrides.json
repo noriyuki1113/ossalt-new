@@ -735,6 +735,15 @@
     "hyperswitch": {
       "ja_ui": null
     },
+    "chaskiq": {
+      "ja_ui": null
+    },
+    "woodpecker": {
+      "ja_ui": null
+    },
+    "tracim": {
+      "ja_ui": null
+    },
     "erpnext": {
       "description_ja": "会計・在庫・製造・販売などを統合したERP。日本の税制や帳票への対応は、導入前に確認が必要。"
     },
