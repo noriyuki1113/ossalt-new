@@ -24,3 +24,15 @@ test.describe("ライセンス変更・開発終了の年表（/timeline/）", (
     await expect(page.locator("#history")).toHaveCount(0);
   });
 });
+
+test("トップの「最近の変化」に3件が出て、年表のその出来事へ移れる", async ({ page }) => {
+  await page.goto("/");
+  const items = page.getByRole("region", { name: "最近の変化" }).getByRole("listitem");
+  await expect(items).toHaveCount(3);
+  const name = await items.first().locator("strong").innerText();
+  await items.first().getByRole("link").click();
+  await expect(page).toHaveURL(/\/timeline\/#/);
+  const target = page.locator(`[id="${new URL(page.url()).hash.slice(1)}"]`);
+  await expect(target).toBeInViewport();
+  await expect(target.getByRole("heading")).toContainText(name);
+});

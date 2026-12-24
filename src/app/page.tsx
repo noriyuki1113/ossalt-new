@@ -8,7 +8,7 @@ import { OssFinder } from "@/components/oss-finder";
 import { CONSENT_SLOT_ID } from "@/lib/posthog/consent";
 import { ToolCard } from "@/components/tool-views";
 import type { SaasEntry } from "@/components/saas-search";
-import { getActiveTools, getCompetitors, getMeta, getTools } from "@/lib/data";
+import { getActiveTools, getCompetitors, getMeta, getTool, getTools } from "@/lib/data";
 import { TOOL_DIAGNOSIS } from "@/lib/diagnosis-data";
 import { SAAS_IDS, SAAS_LABELS } from "@/lib/diagnosis-types";
 import { buildGrowth, buildPopularity, buildRecommended } from "@/lib/rankings";
@@ -20,6 +20,8 @@ import { buildFinder, maintainedFirst } from "@/lib/finder";
 import { licenseGroupOf } from "@/lib/compare";
 import { activityDateJst } from "@/lib/watch-changes";
 import { buildOwnReport, signed } from "@/lib/own-changes";
+import { KIND_LABELS, eventAnchor, fullDateLabel, latestEvents, type TimelineData } from "@/lib/oss-timeline";
+import timelineData from "../../data-source/oss-timeline.json";
 
 // title・description・OGP はレイアウトの既定値（トップ用）のまま。canonical だけをここで出す
 // （alternates は丸ごと置き換わるため、RSS の案内もここで持つ）。
@@ -83,6 +85,10 @@ export default function HomePage() {
   }).filter((c) => c.count > 0);
   const finder = buildFinder(tools, categoriesWithCount, competitors);
 
+  // 最近の変化：年表（/timeline/）の新しい3件
+  const timeline = timelineData as TimelineData;
+  const recentEvents = latestEvents(timeline.events, 3);
+
   // 全件について調べている項目と、確認できた件数（掲載データからその場で数える）
   const count = (f: (tl: (typeof tools)[number]) => boolean) => tools.filter(f).length;
   const checks = [
@@ -121,7 +127,26 @@ export default function HomePage() {
         <div id={CONSENT_SLOT_ID} />
 
         <div className="wrap">
-        <section className="section section--first" aria-labelledby="home-cat-h">
+        <section className="recent" aria-labelledby="home-recent-h">
+          <div className="recent__head">
+            <h2 id="home-recent-h">最近の変化</h2>
+            <p>ライセンス変更や開発終了を、公式の発表で確かめて記録しています。</p>
+            <Link className="more" href="/timeline/">{`年表で全${timeline.events.length}件を見る`}</Link>
+          </div>
+          <ul className="recent__list">
+            {recentEvents.map((e) => (
+              <li key={eventAnchor(e)}>
+                <Link href={`/timeline/#${eventAnchor(e)}`}>
+                  <span className="recent__meta"><time dateTime={e.date}>{fullDateLabel(e)}</time><span>{KIND_LABELS[e.kind]}</span></span>
+                  <strong>{e.name ?? getTool(e.tool)?.name ?? e.tool}</strong>
+                  <span className="recent__what">{e.kind === "license" ? `${e.from ? `${e.from} → ` : ""}${e.to}` : e.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="section" aria-labelledby="home-cat-h">
           <div className="section__head">
             <h2 id="home-cat-h">用途から探す</h2>
             <Link className="more" href="/categories/">カテゴリ一覧</Link>
