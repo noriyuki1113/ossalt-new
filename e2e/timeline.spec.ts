@@ -18,7 +18,7 @@ test.describe("ライセンス変更・開発終了の年表（/timeline/）", (
 
   test("製品ページから年表へ移れる。出来事のない製品には出さない", async ({ page }) => {
     await page.goto("/tools/nocodb/");
-    await page.locator("#history").getByRole("link", { name: "ライセンス変更・開発終了の年表" }).click();
+    await page.locator("#history").getByRole("link", { name: "ライセンスと開発状況の年表" }).click();
     await expect(page).toHaveURL(/\/timeline\/#y2026$/);
     await page.goto("/tools/nextcloud/");
     await expect(page.locator("#history")).toHaveCount(0);

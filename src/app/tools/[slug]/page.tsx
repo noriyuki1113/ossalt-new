@@ -455,7 +455,7 @@ export default async function ToolDetailPage({
                 </ul>
                 <p className="muted">
                   {"詳しい内容と出典は、"}
-                  <Link href={`/timeline/#y${history[0].date.slice(0, 4)}`}>ライセンス変更・開発終了の年表</Link>
+                  <Link href={`/timeline/#y${history[0].date.slice(0, 4)}`}>ライセンスと開発状況の年表</Link>
                   {"に載せています。"}
                 </p>
               </section>
