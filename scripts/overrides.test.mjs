@@ -109,5 +109,7 @@ test("管理画面が日本語にならないツールは、翻訳ファイル�
   // coolify：lang/ja.json はログインまわりの文言だけ。ghost：公式が「Ghost Admin は多言語に未対応」と説明（2026-12-22確認）
   const tools = new Map(JSON.parse(fs.readFileSync("public/data/tools.json", "utf8")).map((t) => [t.id, t]));
   // hyperswitch：公式の資料で、管理画面が日本語になることを確認できていない
-  for (const id of ["coolify", "ghost", "hyperswitch"]) assert.equal(tools.get(id).ja_ui, null, id);
+  // chaskiq・woodpecker：日本語の翻訳ファイルはあるが、訳されているのは0/1053文と14/501文（data-source/ja-coverage.json、2026-12-22計測）
+  // tracim：公式のREADMEの対応言語に日本語がない（2026-12-24確認）
+  for (const id of ["coolify", "ghost", "hyperswitch", "chaskiq", "woodpecker", "tracim"]) assert.equal(tools.get(id).ja_ui, null, id);
 });
