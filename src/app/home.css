@@ -171,20 +171,29 @@
 }
 
 /* ---------- トップ：用途から探す ---------- */
-.cat-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap: 0 2rem; margin: 0; padding: 0; list-style: none; }
+.cat-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0 2rem; margin: 0; padding: 0; list-style: none; }
 .cat-tile {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 0.75rem; align-items: baseline;
+  display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; grid-template-rows: auto 1fr; gap: 0 0.85rem; align-items: baseline;
   height: 100%; padding: 0.85rem 0; border-top: 1px solid var(--rule-strong); color: var(--ink); text-decoration: none;
+}
+.cat-tile__icon {
+  grid-row: 1 / -1; align-self: start; width: 2.5rem; height: 2.5rem; margin-top: 0.15rem; padding: 0.55rem; border-radius: 10px;
+  background: var(--indigo-soft); fill: none; stroke: var(--indigo); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
 }
 .cat-tile__name { font-family: var(--font-display); font-weight: 700; font-size: 1rem; line-height: 1.5; word-break: auto-phrase; }
 .cat-tile__n { font-family: var(--font-display); font-weight: 700; color: var(--indigo); font-variant-numeric: tabular-nums; }
-.cat-tile__eg { grid-column: 1 / -1; font-size: 0.8125rem; line-height: 1.6; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cat-tile__n small { margin-left: 0.1em; font-size: 0.75rem; }
+.cat-tile__eg { grid-column: 2 / -1; font-size: 0.8125rem; line-height: 1.6; color: var(--ink-2); }
+.cat-tile__eg > span { display: inline-block; }
 .cat-tile:hover { border-top-color: var(--indigo); color: var(--indigo); }
 .cat-tile:hover .cat-tile__name { text-decoration: underline; text-underline-offset: 0.2em; }
+.cat-more { display: none; }
 @media (max-width: 600px) {
-  .cat-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.1rem; }
-  .cat-tile__name { font-size: 0.9375rem; }
+  .cat-tiles { grid-template-columns: minmax(0, 1fr); }
+  .cat-tiles:not(.is-open) > li:nth-child(n + 9) { display: none; }
+  .cat-more { display: flex; width: 100%; margin-top: 0.75rem; }
 }
+@media (max-width: 380px) { .cat-tile__name { font-size: 0.9375rem; } }
 
 /* ---------- トップ：調べている項目 ---------- */
 .checks { margin: 0; padding: 0; list-style: none; }

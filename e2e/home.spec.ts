@@ -82,6 +82,29 @@ test.describe("トップページ：目的のOSSへ早くたどり着く", () =>
     await expect(page).toHaveURL(/\/tools\/[^/]+\/$/);
   });
 
+  test("用途のカテゴリは、スマホでは件数の多い8分類だけを先に出し、「すべて見る」で全部開く", async ({ page, problems }) => {
+    await page.goto("/");
+    const tiles = page.locator(".cat-tile");
+    const total = await tiles.count();
+    const visible = page.locator(".cat-tile:visible");
+    const counts = (await page.locator(".cat-tile__n").allTextContents()).map((s) => parseInt(s, 10));
+    expect(counts).toEqual([...counts].sort((a, b) => b - a));
+    const more = page.getByRole("button", { name: `すべて見る（全${total}分類）` });
+    if (page.viewportSize()!.width > 600) {
+      await expect(visible).toHaveCount(total);
+      await expect(more).toBeHidden();
+      return;
+    }
+    await expect(visible).toHaveCount(8);
+    await more.click();
+    await expect(visible).toHaveCount(total);
+    await expect(tiles.nth(8)).toBeFocused();
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
+    await page.getByRole("button", { name: "たたむ" }).click();
+    await expect(visible).toHaveCount(8);
+    expect(problems).toEqual([]);
+  });
+
   test("計測（PostHog）が未設定のビルドでは、同意バナーも「計測の設定」も出ず、PostHogへの通信もない", async ({ page }) => {
     const sent: string[] = [];
     page.on("request", (r) => { if (/posthog/i.test(r.url())) sent.push(r.url()); });
