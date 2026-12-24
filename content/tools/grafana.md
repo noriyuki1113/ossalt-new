@@ -1,6 +1,12 @@
 ---
 description: "Grafana（グラファナ）とは、サーバーの負荷やアプリの応答時間などのデータを、グラフにしてダッシュボードにまとめて見るためのツールです。Datadogとの違い、できること、Dockerでの導入、OSS版とEnterprise版とクラウド版の違い、ライセンス（AGPL-3.0）の注意を解説します。"
 updated: "2026-10-25"
+verification:
+  status: official
+  checked_at: "2026-10-25"
+  sources:
+    - https://github.com/grafana/grafana
+    - https://grafana.com/docs/grafana/latest/
 ---
 
 Grafana（グラファナ）は、サーバーの負荷、アプリの応答時間、売上の推移など、さまざまなデータをグラフにして、ダッシュボードにまとめて見るためのツールです。監視の分野では定番のツールで、画面の日本語翻訳もあります。公式は、指標（メトリクス）、ログ、トレースを、保存されている場所のまま検索・可視化・アラート・調査できるものと説明しています。

@@ -1,6 +1,13 @@
 ---
 description: "Baserowとは、表のような画面でデータを整理できるノーコードのデータベースです。Airtableの代替としての使い方、MITと有料機能の違い、自前運用の負担を解説します。"
 updated: "2026-10-09"
+verification:
+  status: official
+  checked_at: "2026-10-09"
+  sources:
+    - https://github.com/baserow/baserow/blob/develop/README.md
+    - https://github.com/baserow/baserow/blob/develop/LICENSE
+    - https://github.com/baserow/baserow/blob/develop/docs/installation/install-with-docker.md
 ---
 
 Baserow（ベースロウ）は、表のような画面でデータを整理し、業務用のアプリや自動化を組み立てられるツールです。[Airtableの代替](/alternatives/airtable/)を探していて、データの管理先を自社で選びたい場合の候補になります。公式READMEでは、クラウドと自前運用の両方が案内されています。

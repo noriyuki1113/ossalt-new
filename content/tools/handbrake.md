@@ -1,6 +1,12 @@
 ---
 description: "HandBrake（ハンドブレーキ）とは、手元の動画を、スマホ・テレビ・ブラウザなどで見やすい形式に変換できる、無料のオープンソースの動画変換ソフトです。Adobe Media Encoderとの違い、できること、必要なパソコンの条件、ライセンス（GPL-2.0）の注意を解説します。"
 updated: "2026-10-25"
+verification:
+  status: official
+  checked_at: "2026-10-25"
+  sources:
+    - https://github.com/HandBrake/HandBrake
+    - https://handbrake.fr/docs
 ---
 
 HandBrake（ハンドブレーキ）は、すでに持っている動画を、別の形式の動画ファイルに作り直す（変換する）ソフトです。公式は、スマートフォン、タブレット、テレビのメディアプレーヤー、ゲーム機、パソコン、ブラウザなどで再生できる動画に変換できると説明しています。Linux・Mac・Windowsで使えます。画面の日本語翻訳を確認できています。
