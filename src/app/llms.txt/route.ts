@@ -32,6 +32,7 @@ export function GET() {
     `- [日本のSaaSの代わり](${BASE}/alternatives/japan/): kintone・freee・SmartHR・Chatworkなど`,
     `- [日本語で使えるOSS](${BASE}/japanese/)`,
     `- [急上昇中のOSS](${BASE}/trending/): GitHubのスターが伸びているOSS`,
+    `- [ライセンス変更・開発終了の年表](${BASE}/timeline/): 掲載OSSの条件の変更と、開発・保守の終わり`,
     `- [ライセンスから探す](${BASE}/licenses/)`,
     `- [選び方](${BASE}/guide/): 健全度スコアとセキュリティ評価の読み方`,
     "",

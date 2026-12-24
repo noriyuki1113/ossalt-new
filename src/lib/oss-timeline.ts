@@ -65,6 +65,25 @@ export function groupByYear(events: TimelineEvent[]): { year: string; events: Ti
   return [...years].map(([year, list]) => ({ year, events: list }));
 }
 
+/** 製品ページに出す、その製品に関係する出来事（新しい順） */
+export function eventsForTool(events: TimelineEvent[], toolId: string): TimelineEvent[] {
+  return groupByYear(events.filter((e) => e.tool === toolId)).flatMap((g) => g.events);
+}
+
+/** 製品ページ用の、年つきの日付 */
+export function fullDateLabel(e: Pick<TimelineEvent, "date" | "precision">): string {
+  const year = `${e.date.slice(0, 4)}年`;
+  return e.precision === "year" ? year : `${year}${dateLabel(e)}`;
+}
+
+/** 出来事の1行の要約。例：「ライセンス変更：AGPL-3.0 → Sustainable Use License」 */
+export function eventSummary(e: TimelineEvent): string {
+  const what = e.kind === "license"
+    ? `ライセンス変更：${e.from ? `${e.from} → ` : ""}${e.to}`
+    : e.title;
+  return e.name ? `${e.name}：${what}` : what;
+}
+
 export function countKind(events: TimelineEvent[], kind: TimelineKind): number {
   return events.filter((e) => e.kind === kind).length;
 }

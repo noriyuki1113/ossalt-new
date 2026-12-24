@@ -106,6 +106,9 @@ export function SiteFooter({ meta }: { meta?: { built_at: string; tool_count: nu
                 <Link href="/changes/">OSSの変化レポート</Link>
               </li>
               <li>
+                <Link href="/timeline/">ライセンス変更・終了の年表</Link>
+              </li>
+              <li>
                 <Link href="/api/">データAPI</Link>
               </li>
               <li>

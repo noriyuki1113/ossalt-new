@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { dateLabel, groupByYear, isValidDate, type TimelineData, type TimelineEvent } from "./oss-timeline.ts";
+import { dateLabel, eventSummary, eventsForTool, fullDateLabel, groupByYear, isValidDate, type TimelineData, type TimelineEvent } from "./oss-timeline.ts";
 
 const read = (p: string) => JSON.parse(readFileSync(new URL(`../../${p}`, import.meta.url), "utf8"));
 const data = read("data-source/oss-timeline.json") as TimelineData;
@@ -38,4 +38,14 @@ test("groupByYear：新しい順で、月日の分からないものは年の最
     ["2025", ["2025-01-02"]],
     ["2024", ["2024-09", "2024-03-01", "2024"]],
   ]);
+});
+
+test("製品ページ：関係する出来事だけを新しい順に出し、別の製品の出来事には名前を付ける", () => {
+  const cal = eventsForTool(data.events, "cal-com");
+  assert.deepEqual(cal.map((e) => e.date), ["2026-04-14", "2021-09-09"]);
+  assert.equal(fullDateLabel(cal[1]), "2021年9月9日");
+  assert.equal(fullDateLabel({ date: "2024", precision: "year" }), "2024年");
+  assert.equal(eventSummary(cal[1]), "ライセンス変更：MIT → AGPL-3.0");
+  assert.match(eventSummary(eventsForTool(data.events, "opentofu")[0]), /^Terraform：ライセンス変更：MPL-2.0 → BUSL 1.1$/);
+  assert.deepEqual(eventsForTool(data.events, "no-such-tool"), []);
 });

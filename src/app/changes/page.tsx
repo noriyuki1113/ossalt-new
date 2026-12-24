@@ -199,7 +199,7 @@ export default function ChangesPage() {
               <ul className={styles.plainList}>
                 {m.archived.map((t) => <li key={t.id}><Link href={"/tools/" + t.id + "/"}>{t.name}</Link></li>)}
               </ul>
-              <p className={styles.fine}>取得した時点の状態です。いつアーカイブされたか（出来事の日付）は記録していません。</p>
+              <p className={styles.fine}>取得した時点の状態です。いつアーカイブされたか（出来事の日付）は、このレポートでは記録していません。公式の発表で日付を確認できたものは、<Link href="/timeline/">ライセンス変更・開発終了の年表</Link>に載せています。</p>
             </>
           )}
         </section>

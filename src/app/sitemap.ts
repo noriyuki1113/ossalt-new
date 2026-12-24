@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 解説の無いページ（固定ページ・ライセンスなど）には付けない。未来の日付はデータの取得日までに切り詰める。
   const builtAt = getMeta().built_at;
 
-  const staticPages = ["/", "/tools/", "/categories/", "/alternatives/", "/alternatives/japan/", "/compare/", "/licenses/", "/japanese/", "/trending/", "/rankings/", "/changes/", "/api/", "/guide/", "/diagnosis/", ...(FEATURES.forYou ? ["/for-you/"] : []), "/cost-lab/", "/blog/", "/about/", "/editorial/", "/contact/", "/submit/", "/badge/", "/advertise/", "/privacy/", "/terms/", "/disclaimer/"];
+  const staticPages = ["/", "/tools/", "/categories/", "/alternatives/", "/alternatives/japan/", "/compare/", "/licenses/", "/japanese/", "/trending/", "/rankings/", "/changes/", "/timeline/", "/api/", "/guide/", "/diagnosis/", ...(FEATURES.forYou ? ["/for-you/"] : []), "/cost-lab/", "/blog/", "/about/", "/editorial/", "/contact/", "/submit/", "/badge/", "/advertise/", "/privacy/", "/terms/", "/disclaimer/"];
 
   return [
     ...staticPages.map((p) => ({
