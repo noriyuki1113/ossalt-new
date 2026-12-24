@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter, SiteHeader, JsonLd } from "@/components/site-chrome";
+import { CategoryTiles } from "@/components/category-tiles";
 import { HouseAd } from "@/components/house-ad";
 import { HomeRankings, type HomeRow } from "@/components/home-rankings";
 import { OssFinder } from "@/components/oss-finder";
@@ -125,17 +126,11 @@ export default function HomePage() {
             <h2 id="home-cat-h">用途から探す</h2>
             <Link className="more" href="/categories/">カテゴリ一覧</Link>
           </div>
-          <ul className="cat-tiles">
-            {categoriesWithCount.map((c) => (
-              <li key={c.slug}>
-                <Link className="cat-tile" href={`/categories/${c.slug}/`}>
-                  <span className="cat-tile__name">{c.nameJa}</span>
-                  <span className="cat-tile__n">{c.count}</span>
-                  <span className="cat-tile__eg">{c.examples.join("、")}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <CategoryTiles
+            items={[...categoriesWithCount]
+              .sort((a, b) => b.count - a.count)
+              .map(({ slug, nameJa, count, examples }) => ({ slug, nameJa, count, examples }))}
+          />
         </section>
 
         <section className="section" aria-labelledby="home-check-h">
