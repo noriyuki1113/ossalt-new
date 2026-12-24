@@ -1,0 +1,720 @@
+{
+ "checked_at": "2026-12-24",
+ "events": [
+  {
+   "kind": "move",
+   "tool": "pocketbase",
+   "date": "2026-10-26",
+   "precision": "day",
+   "title": "開発の場所を開発者自身のサイトへ移転",
+   "text": "開発は続いています。GitHubのリポジトリは読み取り専用になりました。",
+   "sources": [
+    "https://github.com/pocketbase/pocketbase/discussions/7873"
+   ],
+   "checked_at": "2026-10-31"
+  },
+  {
+   "kind": "end",
+   "tool": "undb",
+   "date": "2026-09-22",
+   "precision": "day",
+   "title": "開発が終了し、リポジトリは読み取り専用に",
+   "text": "公式の説明は、Teableへ移ったと案内しています。",
+   "sources": [
+    "https://github.com/undb-io/undb"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "end",
+   "tool": "appflowy",
+   "date": "2026-09-11",
+   "precision": "day",
+   "title": "オープンソースのサーバーの保守が終了",
+   "text": "自分のサーバーで動かす版は、商用版のリポジトリに切り替わりました。アプリ本体の開発は続いています。",
+   "sources": [
+    "https://github.com/AppFlowy-IO/AppFlowy-Cloud"
+   ],
+   "checked_at": "2026-12-24",
+   "name": "AppFlowy-Cloud"
+  },
+  {
+   "kind": "end",
+   "tool": "flowise",
+   "date": "2026-08-31",
+   "precision": "day",
+   "title": "公式の対応が終了",
+   "text": "7月29日に終了を発表し、8月13日にリポジトリを読み取り専用にしました。",
+   "sources": [
+    "https://github.com/FlowiseAI/Flowise/discussions/6727"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "end",
+   "tool": "filebrowser",
+   "date": "2026-08-31",
+   "precision": "day",
+   "title": "開発が終了し、リポジトリは読み取り専用に",
+   "text": "公式の説明に、今後は安全の修正も出ないと書かれています。",
+   "sources": [
+    "https://github.com/filebrowser/filebrowser"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "end",
+   "tool": "continue",
+   "date": "2026-06-19",
+   "precision": "day",
+   "title": "最終版の2.0.0を公開し、開発が終了",
+   "text": "Cursorに買収されました。公式のリポジトリは読み取り専用です。",
+   "sources": [
+    "https://github.com/continuedev/continue",
+    "https://continue.dev/"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "directus",
+   "date": "2026-06-10",
+   "precision": "day",
+   "effect": "source",
+   "from": "BUSL 1.1",
+   "to": "MSCL 1.0",
+   "text": "12.0.0からの変更です。無料の対象は、年間売上500万ドル未満で従業員50人未満の組織などです。",
+   "sources": [
+    "https://directus.com/resources/directus-v12-license-change",
+    "https://www.npmjs.com/package/directus"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "unleash",
+   "date": "2026-06-09",
+   "precision": "day",
+   "effect": "stay",
+   "from": "Apache-2.0",
+   "to": "AGPL-3.0",
+   "text": "8.0.0からの変更です。7系はApache-2.0のままです。",
+   "sources": [
+    "https://www.getunleash.io/blog/unleash-moving-to-agplv3",
+    "https://www.npmjs.com/package/unleash-server"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "move",
+   "tool": "bookstack",
+   "date": "2026-04-28",
+   "precision": "day",
+   "title": "開発の場所をCodebergへ移転",
+   "text": "開発は続いています。GitHubには写しが残りますが、不具合の報告はCodebergで受け付けます。",
+   "sources": [
+    "https://www.bookstackapp.com/blog/project-migrated-to-codeberg/"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "end",
+   "tool": "khoj",
+   "date": "2026-04-15",
+   "precision": "day",
+   "title": "公式のクラウド版が終了",
+   "text": "自分のサーバーで動かす版は、オープンソースのまま使えます。",
+   "sources": [
+    "https://app.khoj.dev/"
+   ],
+   "checked_at": "2026-12-24",
+   "name": "Khoj（クラウド版）"
+  },
+  {
+   "kind": "license",
+   "tool": "cal-com",
+   "date": "2026-04-14",
+   "precision": "day",
+   "effect": "left",
+   "from": "AGPL-3.0",
+   "to": "本体は非公開、Cal.diyはMIT",
+   "text": "本体のソースが非公開になりました。代わりに公開されたCal.diyは個人向けで、チーム機能やリマインダーなどが外れています。",
+   "sources": [
+    "https://cal.com/blog/cal-com-goes-closed-source-why",
+    "https://cal.com/blog/cal-diy-open-source-to-closed-source"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "end",
+   "tool": "helicone",
+   "date": "2026-03-03",
+   "precision": "day",
+   "title": "新しい開発を止め、保守だけに",
+   "text": "Mintlifyへの合流とあわせた発表です。サービスは当面続き、安全の修正や新しいモデルへの対応は行うとしています。",
+   "sources": [
+    "https://www.helicone.ai/blog/joining-mintlify"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "nocobase",
+   "date": "2026-02-15",
+   "precision": "day",
+   "effect": "partial",
+   "from": "AGPL-3.0",
+   "to": "Apache-2.0（公式の発表）",
+   "text": "2.0の公開とあわせた発表です。別に独自の利用規約もあるため、このサイトでは「NocoBase License」と表記しています。",
+   "sources": [
+    "https://www.nocobase.com/en/blog/pricing-adjustment-202602",
+    "https://raw.githubusercontent.com/nocobase/nocobase/main/LICENSE.txt"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "nocodb",
+   "date": "2026-01-09",
+   "precision": "day",
+   "effect": "left",
+   "from": "AGPL-3.0",
+   "to": "Sustainable Use License",
+   "text": "社内での利用は、会社の規模にかかわらず認められています。NocoDB自体を有料サービスとして提供することはできません。",
+   "sources": [
+    "https://nocodb.com/docs/self-hosting/license"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "end",
+   "tool": "jaeger",
+   "date": "2025-12-31",
+   "precision": "day",
+   "title": "v1の保守が終了",
+   "text": "v2の開発は続いています。v1を使っている場合は、v2への移行が必要です。",
+   "sources": [
+    "https://jaegertracing.io/download/"
+   ],
+   "checked_at": "2026-12-24",
+   "name": "Jaeger v1"
+  },
+  {
+   "kind": "end",
+   "tool": "luckysheet",
+   "date": "2025-10-30",
+   "precision": "day",
+   "title": "開発が終了し、リポジトリは読み取り専用に",
+   "text": "本番で使うなら、後継のUniverをすすめています。",
+   "sources": [
+    "https://github.com/dream-num/Luckysheet"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "tldraw",
+   "date": "2025-09-18",
+   "precision": "day",
+   "effect": "source",
+   "from": null,
+   "to": "本番の利用にキーが必要",
+   "text": "4.0からの変更です。開発中は無料で、本番では試用・商用・趣味用のどれかのキーが必要です。",
+   "sources": [
+    "https://tldraw.dev/blog/tldraw-sdk-4-0"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "meilisearch",
+   "date": "2025-08-27",
+   "precision": "day",
+   "effect": "partial",
+   "from": "MIT",
+   "to": "MIT + 企業向けはBUSL",
+   "text": "分散などの企業向け機能を、別のライセンスにしました。通常版はMITのままです。",
+   "sources": [
+    "https://www.meilisearch.com/blog/enterprise-license"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "netbird",
+   "date": "2025-08-05",
+   "precision": "day",
+   "effect": "stay",
+   "from": "BSD-3-Clause",
+   "to": "AGPL-3.0",
+   "text": "0.53.0から、管理・中継などのサーバー側だけが変わりました。端末に入れるアプリはBSD-3-Clauseのままです。",
+   "sources": [
+    "https://netbird.io/knowledge-hub/netbird-agpl-announcement"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "hanko",
+   "date": "2025-08",
+   "precision": "month",
+   "effect": "back",
+   "from": "AGPL-3.0 + 一部が商用",
+   "to": "AGPL-3.0",
+   "text": "サーバー部分の2.1.1で、商用ライセンスだったフォルダーをなくしました。",
+   "sources": [
+    "https://github.com/teamhanko/hanko/releases/tag/backend/v2.1.1"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "end",
+   "tool": "maybe-finance",
+   "date": "2025-07-27",
+   "precision": "day",
+   "title": "開発が終了し、リポジトリは読み取り専用に",
+   "text": "公式の説明に、もう保守していないと書かれています。",
+   "sources": [
+    "https://github.com/maybe-finance/maybe"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "piper",
+   "date": "2025-07-10",
+   "precision": "day",
+   "effect": "stay",
+   "from": "MIT",
+   "to": "GPL-3.0",
+   "text": "開発の場所が移り、新しい場所で出た1.3.0からGPL-3.0です。1.2.0まではMITです。",
+   "sources": [
+    "https://pypi.org/project/piper-tts/1.3.0/",
+    "https://github.com/OHF-Voice/piper1-gpl"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "langfuse",
+   "date": "2025-06-04",
+   "precision": "day",
+   "effect": "back",
+   "from": "一部の機能が商用",
+   "to": "MIT",
+   "text": "3.65.0から、AIによる評価やプレイグラウンドなど、有料だった製品の機能がMITになりました。",
+   "sources": [
+    "https://langfuse.com/changelog/2025-06-04-open-sourcing-langfuse"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "open-webui",
+   "date": "2025-04-19",
+   "precision": "day",
+   "effect": "left",
+   "from": "BSD-3-Clause",
+   "to": "Open WebUI License",
+   "text": "0.6.6からの変更です。30日間の利用者が50人を超えると、名前やロゴを原則変えられません。",
+   "sources": [
+    "https://docs.openwebui.com/license/"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "zitadel",
+   "date": "2025-03-31",
+   "precision": "day",
+   "effect": "stay",
+   "from": "Apache-2.0",
+   "to": "AGPL-3.0",
+   "text": "3.0からの変更として予告された日です。APIの定義やSDKはApache-2.0のままです。",
+   "sources": [
+    "https://zitadel.com/blog/apache-to-agpl"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "end",
+   "tool": "ohmyform",
+   "date": "2024-10-31",
+   "precision": "day",
+   "title": "開発が終了し、リポジトリは読み取り専用に",
+   "text": "作者は、Formbricksへ移ることをすすめています。",
+   "sources": [
+    "https://github.com/ohmyform/ohmyform"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "typebot",
+   "date": "2024-09-30",
+   "precision": "day",
+   "effect": "left",
+   "from": "AGPL-3.0",
+   "to": "FSL",
+   "text": "競合するサービスの提供が制限されました。各版は2年後にApache-2.0になります。",
+   "sources": [
+    "https://typebot.com/blog/typebot-is-now-fair-source"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "element",
+   "date": "2024-09-05",
+   "precision": "day",
+   "effect": "stay",
+   "from": "Apache-2.0",
+   "to": "AGPL-3.0 または GPL-3.0",
+   "text": "Web版とデスクトップ版の条件です。スマホ版はAGPL-3.0です。商用ライセンスも用意されています。",
+   "sources": [
+    "https://element.io/blog/sustainable-licensing-at-element-with-agpl",
+    "https://www.npmjs.com/package/matrix-react-sdk"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "opensearch",
+   "date": "2024-08-29",
+   "precision": "day",
+   "effect": "back",
+   "from": "SSPL または Elastic License",
+   "to": "AGPL-3.0も選べる",
+   "text": "発表の後、数週間のうちに選択肢を加えるとしていました。オープンソースのライセンスを再び選べるようになりました。",
+   "sources": [
+    "https://www.elastic.co/blog/elasticsearch-is-open-source-again"
+   ],
+   "checked_at": "2026-12-24",
+   "name": "Elasticsearch"
+  },
+  {
+   "kind": "license",
+   "tool": "vendure",
+   "date": "2024-07-17",
+   "precision": "day",
+   "effect": "stay",
+   "from": "MIT",
+   "to": "GPL-3.0",
+   "text": "3.0.0からの変更で、商用ライセンスも選べます。2.3系はMITのままです。",
+   "sources": [
+    "https://vendure.io/blog/license-change-announcement",
+    "https://www.npmjs.com/package/@vendure/core"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "lobechat",
+   "date": "2024-06-17",
+   "precision": "day",
+   "effect": "left",
+   "from": "MIT",
+   "to": "Apache-2.0 + 追加条件",
+   "text": "1.0からの変更です。追加条件により、改変したものを配るには商用ライセンスが必要です。今は「LobeHub Community License」という名前です。",
+   "sources": [
+    "https://lobehub.com/blog/lobe-chat-v1-license-update",
+    "https://www.npmjs.com/package/@lobehub/chat"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "duplicati",
+   "date": "2024-03-01",
+   "precision": "day",
+   "effect": "stay",
+   "from": null,
+   "to": "MIT",
+   "text": "運営会社の設立とあわせて発表しました。変更前の種類は、この発表に書かれていません。",
+   "sources": [
+    "https://forum.duplicati.com/t/introducing-duplicati-inc/17491"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "immich",
+   "date": "2024",
+   "precision": "year",
+   "effect": "stay",
+   "from": "MIT",
+   "to": "AGPL-3.0",
+   "text": "公式ブログの2024年の振り返りに書かれています。変更した日は書かれていません。",
+   "sources": [
+    "https://immich.app/blog/2024-year-in-review"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "tldraw",
+   "date": "2023-12-20",
+   "precision": "day",
+   "effect": "left",
+   "from": "Apache-2.0",
+   "to": "tldraw License",
+   "text": "2.0のベータ版からの変更です。商用で使うには、ライセンスの購入が必要になりました。",
+   "sources": [
+    "https://tldraw.dev/blog/license-update-for-the-tldraw-sdk"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "synapse",
+   "date": "2023-12-13",
+   "precision": "day",
+   "effect": "stay",
+   "from": "Apache-2.0",
+   "to": "AGPL-3.0",
+   "text": "11月6日に予告し、開発の場所もMatrix.orgからElementへ移りました。",
+   "sources": [
+    "https://element.io/blog/element-to-adopt-agplv3/"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "sentry",
+   "date": "2023-11-17",
+   "precision": "day",
+   "effect": "source",
+   "from": "BUSL 1.1",
+   "to": "FSL",
+   "text": "Sentryが作った新しいライセンスです。オープンソースになるまでの期間が、36か月から2年に縮まりました。",
+   "sources": [
+    "https://blog.sentry.io/introducing-the-functional-source-license-freedom-without-free-riding"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "openobserve",
+   "date": "2023-11",
+   "precision": "month",
+   "effect": "stay",
+   "from": "Apache-2.0",
+   "to": "AGPL-3.0",
+   "text": "公式ブログが、2023年11月に変更したと説明しています。",
+   "sources": [
+    "https://openobserve.ai/blog/what-are-apache-gpl-and-agpl-licenses-and-why-openobserve-moved-from-apache-to-agpl/"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "akaunting",
+   "date": "2023-10-03",
+   "precision": "day",
+   "effect": "left",
+   "from": null,
+   "to": "BUSL 1.1",
+   "text": "3.1の発表で変更しました。無料で本番に使えるのは、2人・1社・請求書1,000枚までです。",
+   "sources": [
+    "https://akaunting.com/blog/akaunting-3-1-speed-licensing-and-plans",
+    "https://akaunting.com/license"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "end",
+   "tool": "focalboard",
+   "date": "2023-09-15",
+   "precision": "day",
+   "title": "開発元による保守が終了",
+   "text": "Mattermost社が、機能の追加と不具合の修正をやめ、有志に任せると発表しました。",
+   "sources": [
+    "https://forum.mattermost.com/t/upcoming-product-changes-to-boards-and-various-plugins/16669"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "rudderstack",
+   "date": "2023-09",
+   "precision": "month",
+   "effect": "left",
+   "from": "AGPL-3.0",
+   "to": "Elastic License 2.0",
+   "text": "中心となるサーバー（rudder-server）の変更です。",
+   "sources": [
+    "https://www.rudderstack.com/docs/get-started/rudderstack-open-source/license/"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "opentofu",
+   "date": "2023-08-10",
+   "precision": "day",
+   "effect": "left",
+   "from": "MPL-2.0",
+   "to": "BUSL 1.1",
+   "text": "Vaultなど、HashiCorpのほかの製品も対象です。これを受けて同年9月20日に、Terraformから分かれたOpenTofuがLinux Foundationの下で発表されました。",
+   "sources": [
+    "https://www.hashicorp.com/blog/hashicorp-adopts-business-source-license",
+    "https://www.linuxfoundation.org/press/announcing-opentofu"
+   ],
+   "checked_at": "2026-12-24",
+   "name": "Terraform"
+  },
+  {
+   "kind": "license",
+   "tool": "directus",
+   "date": "2023-04-26",
+   "precision": "day",
+   "effect": "left",
+   "from": "GPL-3.0",
+   "to": "BUSL 1.1",
+   "text": "10.0からの変更です。年間の資金規模が500万ドルを超える組織は、本番で使うのに有料の契約が必要になりました。",
+   "sources": [
+    "https://directus.com/resources/why-we-are-relicensing-directus",
+    "https://www.npmjs.com/package/directus"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "vaultwarden",
+   "date": "2023-03-26",
+   "precision": "day",
+   "effect": "stay",
+   "from": "GPL-3.0",
+   "to": "AGPL-3.0",
+   "text": "過去の開発者の同意を集めたうえで、1.28.0から切り替えました。",
+   "sources": [
+    "https://github.com/dani-garcia/vaultwarden/discussions/2450",
+    "https://github.com/dani-garcia/vaultwarden/releases/tag/1.28.0"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "n8n",
+   "date": "2022-03-17",
+   "precision": "day",
+   "effect": "source",
+   "from": "Apache-2.0 + Commons Clause",
+   "to": "Sustainable Use License",
+   "text": "以前から販売に制限のあるライセンスで、独自のライセンスに置き換えた形です。",
+   "sources": [
+    "https://blog.n8n.io/announcing-new-sustainable-use-license"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "cal-com",
+   "date": "2021-09-09",
+   "precision": "day",
+   "effect": "stay",
+   "from": "MIT",
+   "to": "AGPL-3.0",
+   "text": "あわせて、企業向けの有料版を設けました。",
+   "sources": [
+    "https://cal.com/blog/changing-to-agplv3-and-introducing-enterprise-edition"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "grafana",
+   "date": "2021-04-20",
+   "precision": "day",
+   "effect": "stay",
+   "from": "Apache-2.0",
+   "to": "AGPL-3.0",
+   "text": "LokiとTempoも同時に変わりました。プラグインやエージェントなどはApache-2.0のままです。",
+   "sources": [
+    "https://grafana.com/blog/2021/04/20/grafana-loki-tempo-relicensing-to-agplv3"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "opensearch",
+   "date": "2021-01-14",
+   "precision": "day",
+   "effect": "left",
+   "from": "Apache-2.0",
+   "to": "SSPL または Elastic License",
+   "text": "7.11からの変更として発表されました。これを受けてAWSなどが同年4月12日に、7.10.2をもとにしたOpenSearch（Apache-2.0）を発表しました。",
+   "sources": [
+    "https://www.elastic.co/blog/licensing-change",
+    "https://aws.amazon.com/blogs/opensource/introducing-opensearch"
+   ],
+   "checked_at": "2026-12-24",
+   "name": "Elasticsearch"
+  },
+  {
+   "kind": "license",
+   "tool": "graylog",
+   "date": "2020-11",
+   "precision": "month",
+   "effect": "left",
+   "from": "GPL-3.0",
+   "to": "SSPL 1.0",
+   "text": "4.0からの変更です。4.0より前の版はGPL-3.0のままです。",
+   "sources": [
+    "https://www.graylog.org/post/graylog-v4-0-licensing-sspl",
+    "https://www.prweb.com/releases/graylog-announces-4-0-release-of-its-log-management-platform-832358268.html"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "plausible",
+   "date": "2020-10-12",
+   "precision": "day",
+   "effect": "stay",
+   "from": "MIT",
+   "to": "AGPL-3.0",
+   "text": "改変してサービスとして提供するときに、ソースの公開が必要になりました。",
+   "sources": [
+    "https://plausible.io/blog/open-source-licenses"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "kind": "license",
+   "tool": "sentry",
+   "date": "2019-11-06",
+   "precision": "day",
+   "effect": "left",
+   "from": "BSD-3-Clause",
+   "to": "BUSL 1.1",
+   "text": "競合するサービスとしての提供を制限しました。各版は36か月後にApache-2.0になる仕組みです。",
+   "sources": [
+    "https://blog.sentry.io/relicensing-sentry/"
+   ],
+   "checked_at": "2026-12-24"
+  }
+ ],
+ "undated": [
+  {
+   "tool": "traggo",
+   "text": "読み取り専用になったことは当サイトの記録（2026年12月16日の取得）で分かりますが、公式の説明を確認できていません。"
+  },
+  {
+   "tool": "peppermint",
+   "text": "読み取り専用になったことは当サイトの記録で分かりますが、その日付を確認できていません。"
+  },
+  {
+   "tool": "kanboard",
+   "text": "公式の説明に「保守のみ」とありますが、いつからかは書かれていません。"
+  },
+  {
+   "tool": "mkdocs",
+   "text": "1.x系は保守されていないと、テーマの開発元（Material for MkDocs）が説明しています。MkDocs自身の発表は確認できていません。"
+  },
+  {
+   "tool": "planka",
+   "text": "2.0の開発中にライセンスを変えていますが、日付を確認できていません。"
+  }
+ ]
+}

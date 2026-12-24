@@ -30,6 +30,8 @@ import { SITE, t } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { isSourceAvailable, toolDescription, toolTitle } from "@/lib/seo-copy";
 import { getToolGuide } from "@/lib/tool-guides";
+import { eventSummary, eventsForTool, fullDateLabel, type TimelineData } from "@/lib/oss-timeline";
+import timelineData from "../../../../data-source/oss-timeline.json";
 import { isToolNoindex } from "@/lib/search-index";
 import { starContext } from "@/lib/star-context";
 import { buildToolFaq } from "@/lib/tool-faq";
@@ -92,6 +94,7 @@ export default async function ToolDetailPage({
   const category = getCategory(tool.category);
   const competitorSlug = slugifyCompetitor(tool.primary_competitor);
   const guide = getToolGuide(tool.id);
+  const history = eventsForTool((timelineData as TimelineData).events, tool.id);
   const competitor = tool.primary_competitor_ja || tool.primary_competitor;
   // VPSの紹介枠は、自分のサーバーで動かすツールにだけ出す（src/lib/affiliate-context.ts）
   // このツールを扱った公開済みのブログ記事（記事の relatedTools から。予約投稿は含まない）
@@ -438,6 +441,25 @@ export default async function ToolDetailPage({
                 </p>
               </div>
             </section>
+
+            {history.length > 0 && (
+              <section id="history">
+                <h2 className="h3"><Ja>これまでの変化</Ja></h2>
+                <ul>
+                  {history.map((e) => (
+                    <li key={`${e.kind}-${e.date}`}>
+                      <strong>{fullDateLabel(e)}</strong>
+                      {`　${eventSummary(e)}`}
+                    </li>
+                  ))}
+                </ul>
+                <p className="muted">
+                  {"詳しい内容と出典は、"}
+                  <Link href={`/timeline/#y${history[0].date.slice(0, 4)}`}>ライセンスと開発状況の年表</Link>
+                  {"に載せています。"}
+                </p>
+              </section>
+            )}
 
             <section id="faq">
               <h2 className="h3"><Ja>{`${tool.name}についてよくある質問`}</Ja></h2>
