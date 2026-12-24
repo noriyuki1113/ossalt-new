@@ -4,7 +4,7 @@ import { Ja } from "@/components/ja";
 import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { getMeta, getTool, getTools } from "@/lib/data";
 import {
-  EFFECT_LABELS, KIND_LABELS, countEffect, countKind, dateLabel, groupByYear,
+  EFFECT_LABELS, KIND_LABELS, countEffect, countKind, dateLabel, eventAnchor, groupByYear,
   type TimelineData, type TimelineEvent, type TimelineKind,
 } from "@/lib/oss-timeline";
 import { pageMeta } from "@/lib/seo";
@@ -28,7 +28,7 @@ function sourceLabel(url: string): string {
 function EventItem({ event: e }: { event: TimelineEvent }) {
   const toolName = getTool(e.tool)?.name ?? e.tool;
   return (
-    <li className={styles.item} data-kind={e.kind}>
+    <li className={styles.item} data-kind={e.kind} id={eventAnchor(e)}>
       <div className={styles.when}>
         <time dateTime={e.date}>{dateLabel(e)}</time>
         <span className={styles.kind} data-kind={e.kind}>{KIND_LABELS[e.kind]}</span>
@@ -89,7 +89,7 @@ export default function TimelinePage() {
           {years.map((y) => (
             <section key={y.year} className={styles.year} id={`y${y.year}`} data-kinds={[...new Set(y.events.map((e) => e.kind))].join(" ")}>
               <h2>{y.year}<small>年</small></h2>
-              <ol>{y.events.map((e) => <EventItem key={`${e.kind}-${e.tool}-${e.date}`} event={e} />)}</ol>
+              <ol>{y.events.map((e) => <EventItem key={eventAnchor(e)} event={e} />)}</ol>
             </section>
           ))}
         </div>

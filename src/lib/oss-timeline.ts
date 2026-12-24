@@ -65,6 +65,16 @@ export function groupByYear(events: TimelineEvent[]): { year: string; events: Ti
   return [...years].map(([year, list]) => ({ year, events: list }));
 }
 
+/** 年表の中の、その出来事の位置（/timeline/#…） */
+export function eventAnchor(e: Pick<TimelineEvent, "kind" | "tool" | "date">): string {
+  return `${e.kind}-${e.tool}-${e.date}`;
+}
+
+/** トップページに出す、新しい出来事。日まで分かっているものだけを使う */
+export function latestEvents(events: TimelineEvent[], n: number): TimelineEvent[] {
+  return groupByYear(events.filter((e) => e.precision === "day")).flatMap((g) => g.events).slice(0, n);
+}
+
 /** 製品ページに出す、その製品に関係する出来事（新しい順） */
 export function eventsForTool(events: TimelineEvent[], toolId: string): TimelineEvent[] {
   return groupByYear(events.filter((e) => e.tool === toolId)).flatMap((g) => g.events);

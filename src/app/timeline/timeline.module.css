@@ -48,3 +48,7 @@
   .when{display:flex;align-items:center;gap:.6rem}
   .kind{margin-top:0}
 }
+
+/* トップページから来たときに、どの出来事かが分かるようにする */
+.item{scroll-margin-top:1rem}
+.item:target{box-shadow:inset 4px 0 0 var(--indigo);background:var(--indigo-soft)}

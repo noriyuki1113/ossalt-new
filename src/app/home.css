@@ -232,3 +232,22 @@
   position: static; max-width: none; padding: 0.9rem max(var(--gut), calc((100vw - var(--wrap)) / 2 + var(--gut)));
   border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; box-shadow: none;
 }
+
+/* 最近の変化（年表の新しい3件） */
+.recent { margin-top: clamp(1.75rem, 3.5vw, 2.5rem); }
+.recent__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1.25rem; margin-bottom: 0.75rem; }
+.recent__head h2 { margin: 0; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.5; }
+.recent__head p { margin: 0; flex: 1 1 18rem; font-size: 0.875rem; color: var(--ink-2); }
+.recent__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 0; list-style: none; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--rule); }
+.recent__list a { display: grid; align-content: start; gap: 0.15rem; height: 100%; padding: 0.95rem 1.15rem; background: var(--card); color: var(--ink); text-decoration: none; }
+.recent__list a:focus-visible { outline-offset: -3px; }
+.recent__list strong { font-family: var(--font-display); font-size: 1.0625rem; line-height: 1.5; }
+.recent__list a:hover strong { color: var(--indigo); text-decoration: underline; text-underline-offset: 0.2em; }
+.recent__meta { display: flex; flex-wrap: wrap; gap: 0 0.75rem; font-size: 0.8125rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.recent__meta > span { font-weight: 700; color: var(--indigo); }
+.recent__what { font-size: 0.875rem; line-height: 1.6; color: var(--ink-2); word-break: auto-phrase; }
+@media (max-width: 760px) {
+  .recent__list { grid-template-columns: minmax(0, 1fr); }
+  .recent__list a { padding: 0.75rem 0.95rem; }
+  .recent__head .more { margin-left: 0; }
+}

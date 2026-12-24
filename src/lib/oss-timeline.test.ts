@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { dateLabel, eventSummary, eventsForTool, fullDateLabel, groupByYear, isValidDate, type TimelineData, type TimelineEvent } from "./oss-timeline.ts";
+import { dateLabel, eventSummary, eventsForTool, fullDateLabel, groupByYear, isValidDate, latestEvents, type TimelineData, type TimelineEvent } from "./oss-timeline.ts";
 
 const read = (p: string) => JSON.parse(readFileSync(new URL(`../../${p}`, import.meta.url), "utf8"));
 const data = read("data-source/oss-timeline.json") as TimelineData;
@@ -48,4 +48,10 @@ test("製品ページ：関係する出来事だけを新しい順に出し、�
   assert.equal(eventSummary(cal[1]), "ライセンス変更：MIT → AGPL-3.0");
   assert.match(eventSummary(eventsForTool(data.events, "opentofu")[0]), /^Terraform：ライセンス変更：MPL-2.0 → BUSL 1.1$/);
   assert.deepEqual(eventsForTool(data.events, "no-such-tool"), []);
+});
+
+test("latestEvents：新しい順で、日まで分かっているものだけを返す", () => {
+  const ev = (date: string, precision: string) => ({ date, precision }) as TimelineEvent;
+  const got = latestEvents([ev("2024-01-02", "day"), ev("2026-08", "month"), ev("2025-03-04", "day"), ev("2023-01-01", "day")], 2);
+  assert.deepEqual(got.map((e) => e.date), ["2025-03-04", "2024-01-02"]);
 });
