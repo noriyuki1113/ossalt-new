@@ -1,6 +1,12 @@
 ---
 description: "Navidrome（ナビドローム）とは、自分の音楽ファイルを自分のサーバーに置き、ブラウザやスマホのアプリで聴けるようにする音楽サーバーです。Spotifyとの違い、できること、導入に必要なもの、つまずきやすい点、ライセンス（GPL-3.0）の注意を解説します。"
 updated: "2026-10-25"
+verification:
+  status: official
+  checked_at: "2026-10-25"
+  sources:
+    - https://github.com/navidrome/navidrome
+    - https://www.navidrome.org/docs/
 ---
 
 Navidrome（ナビドローム）は、手元にある音楽ファイルを、ブラウザやスマートフォンから聴けるようにするオープンソースの音楽サーバーです。公式は「自分だけのSpotifyのようなもの」と説明しています。CDから取り込んだ曲や、購入した音源などを自分のサーバーに置き、家の外からも聴く、という使い方を想定しています。画面の日本語翻訳と、Dockerでの導入方法を確認できています。

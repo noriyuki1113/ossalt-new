@@ -1,6 +1,12 @@
 ---
 description: "Open WebUIとは、ChatGPTのような使い慣れた画面で、自前のAIモデルやOpenAI互換のAPIと会話できる、自分で動かすWebアプリです。できること、Ollamaとの組み合わせ方、Dockerでの導入と更新、運用の注意、ライセンス（ブランド表示の条件）を解説します。"
 updated: "2026-10-25"
+verification:
+  status: official
+  checked_at: "2026-10-25"
+  sources:
+    - https://github.com/open-webui/open-webui
+    - https://docs.openwebui.com
 ---
 
 Open WebUIは、ChatGPTのような使い慣れた画面で、AIと会話するためのWebアプリです。AIモデルそのものは持たず、[Ollama](/tools/ollama/)で動かしているモデルや、OpenAI互換のAPIを提供するサービスにつないで使います。公式は「AIの拠点」と説明し、完全にオフラインでも動かせるとしています。画面の日本語翻訳もあります。

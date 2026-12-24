@@ -1,6 +1,12 @@
 ---
 description: "Supabaseとは、アプリの裏側に必要な機能（データベース・ログイン・ファイル保存・リアルタイム通信など）をまとめて提供する開発基盤です。Firebaseとの違い、自前で動かす手順と必要な環境、クラウド版との差、運用で自分が担う作業、ライセンス（Apache-2.0）を解説します。"
 updated: "2026-10-25"
+verification:
+  status: official
+  checked_at: "2026-10-25"
+  sources:
+    - https://github.com/supabase/supabase
+    - https://supabase.com/docs/guides/self-hosting
 ---
 
 Supabaseは、Webアプリやスマートフォンアプリの裏側（バックエンド）に必要な機能を、まとめて提供する開発基盤です。Firebaseの代わりとしてよく比べられます。中心にあるのは、広く使われているデータベースのPostgreSQLです。公式は「Postgresの開発プラットフォーム」と説明しています。クラウド版のほかに、自前のサーバーで動かすこともできます。
