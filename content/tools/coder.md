@@ -1,6 +1,6 @@
 ---
 description: "code-serverとは、VS Codeをブラウザで使えるようにして、サーバー上の資源で開発できる、オープンソースのツールです。できること、GitHub Codespacesとの違い、必ず設定すべき認証とHTTPS、拡張機能の入手先に関する注意を解説します。"
-updated: "2026-12-22"
+updated: "2026-12-24"
 at_a_glance:
   what: "VS Codeをサーバーで動かし、ブラウザから使うツールです。手元の機械が非力でも、サーバーの性能で開発できます。"
   good_for:
@@ -23,7 +23,8 @@ verification:
     - https://coder.com/docs/code-server/guide
     - https://coder.com/docs/code-server/install
     - https://open-vsx.org/extension/MS-CEINTL/vscode-language-pack-ja
-  note: "公式のREADME、FAQ、導入と公開の手順を照合した。必要なメモリの目安と、日本語の言語パックがcode-serverで動くことは、公式の資料で確認できていない。実機では動かしていない"
+    - https://github.com/coder/code-server/issues/7518
+  note: "公式のREADME、FAQ、導入と公開の手順を照合した。必要なメモリの目安は、公式の資料で確認できていない。日本語の言語パックで一部が英語のまま残ることは、公式リポジトリの不具合の報告で確認した（2026-12-24）。実機では動かしていない"
 ---
 
 code-server（コード・サーバー）は、**VS Codeをサーバーで動かし、ブラウザから使えるようにする**ツールです。重い処理はサーバーが受け持つので、手元のパソコンが非力でも開発できます。どの端末から開いても、同じ環境の続きから作業できます。
@@ -53,7 +54,7 @@ code-serverは、画面の中でコマンドを実行できます。公式は、
 
 拡張機能は、Microsoftの公式の場所ではなく、**Open VSX**から入れます。ここにない拡張機能もあるので、普段使うものを先に検索してください。配布元がVSIXのファイルを公開していれば、それを入れる方法もあります。
 
-Open VSXには、VS Code用の日本語の言語パックがあります。ただし、code-serverで動くことは、公式の資料では確認できませんでした。
+Open VSXには、VS Code用の日本語の言語パックがあります。code-serverの開発元も、言語パックが動くように手を加えていると説明しています。ただし、日本語を入れても「Commit」のボタンなど**一部の文字が英語のまま残る**という報告があり、開発元も不具合と認めています（[公式リポジトリの報告](https://github.com/coder/code-server/issues/7518)）。言語パックを入れなくても、ログインの画面には日本語の訳があります。
 
 ### バックアップと更新
 

@@ -111,5 +111,6 @@ test("管理画面が日本語にならないツールは、翻訳ファイル�
   // hyperswitch：公式の資料で、管理画面が日本語になることを確認できていない
   // chaskiq・woodpecker：日本語の翻訳ファイルはあるが、訳されているのは0/1053文と14/501文（data-source/ja-coverage.json、2026-12-22計測）
   // tracim：公式のREADMEの対応言語に日本語がない（2026-12-24確認）
-  for (const id of ["coolify", "ghost", "hyperswitch", "chaskiq", "woodpecker", "tracim"]) assert.equal(tools.get(id).ja_ui, null, id);
+  // spacebar：日本語用のファイルの中身が英語のまま。grav：2.0で標準になった管理画面（Admin2）の日本語訳を確認できていない（2026-12-24確認）
+  for (const id of ["coolify", "ghost", "hyperswitch", "chaskiq", "woodpecker", "tracim", "spacebar", "grav"]) assert.equal(tools.get(id).ja_ui, null, id);
 });
