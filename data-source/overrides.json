@@ -690,7 +690,8 @@
       "docker_evidence": {
         "source_url": "https://hub.docker.com/r/getgrav/grav",
         "checked_at": "2026-12-22"
-      }
+      },
+      "ja_ui": null
     },
     "graylog": {
       "docker_evidence": {
@@ -745,9 +746,6 @@
       "ja_ui": null
     },
     "spacebar": {
-      "ja_ui": null
-    },
-    "grav": {
       "ja_ui": null
     },
     "erpnext": {
