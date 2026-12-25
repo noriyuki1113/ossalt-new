@@ -4540,7 +4540,7 @@
  {
   "id": "plane",
   "name": "Plane",
-  "url": "http://plane.so",
+  "url": "https://plane.so",
   "github_url": "https://github.com/makeplane/plane",
   "description_ja": "Jira・Linearの代替となるモダンなプロジェクト管理ツール。課題管理・サイクル・ロードマップを備え、シンプルなUIで素早く導入できる。",
   "description_en": "🔥🔥🔥 Open-source Jira, Linear, Monday, and ClickUp alternative. Plane is a modern project management platform to manage tasks, sprints, docs, and triage.",

@@ -5,9 +5,9 @@
  * 相談に応じるのは運営者で、実績・件数・料金は書かない（データにないため）。
  */
 import Link from "next/link";
-import { FORMS, consultHref } from "@/lib/forms";
+import { FORMS, consultHref, consultOpen } from "@/lib/forms";
 
-export const CONSULT_ENABLED = Boolean(FORMS.consultEndpoint && FORMS.turnstileSiteKey);
+export const CONSULT_ENABLED = consultOpen(FORMS);
 
 export function ConsultCta({
   from,
