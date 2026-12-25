@@ -73,8 +73,8 @@
 | cost_lab_start | `cost_lab_start` | saas, oss | 最初に入力したとき1回 |
 | cost_lab_complete | `cost_lab_result`（既存） | saas, oss, years, verdict, example | 金額は送らない |
 | deployment_guide_click | **未実装** | — | 導入ガイドがまだない（R8、Phase 2） |
-| advertise_inquiry | `advertise_inquiry` | via（mail） | メールのリンクを押した数。**送信の完了ではない** |
-| （入口の計測） | `advertise_entry` | from（footer / editorial / contact） | `/advertise/` への入口リンク3か所（`site-chrome.tsx` のフッター、`editorial/page.tsx`、`contact/page.tsx`）を押した数。媒体資料への流入元の計測。「入口 → ページPV → `advertise_inquiry`」の3段で読む |
+| advertise_inquiry | `advertise_inquiry` | via（mail / mail_top / mail_bottom / contact） | メールのボタンやリンクを押した数。**送信の完了ではない** |
+| （入口の計測） | `advertise_entry` | from（footer / editorial / contact / alternative）、slug（alternative のとき） | `/advertise/` への入口リンク（`site-chrome.tsx` のフッター、`editorial/page.tsx`、`contact/page.tsx`、代替ページの募集の案内 `sponsor-slot.tsx`）を押した数。媒体資料への流入元の計測。「入口 → ページPV → `advertise_inquiry`」の3段で読む |
 | （既存・正本に登録） | `blog_helpful` | slug | `post-actions.tsx` の「役に立った」押下。記事の有用性の手がかり |
 | （既存・正本に登録） | `blog_share` | slug, network | `post-actions.tsx` の共有押下。コピーは network `copy` |
 | （既存・正本に登録） | `diagnosis_start` | なし | `diagnosis-wizard.tsx`。OSS診断の開始。診断ファネルの入口 |

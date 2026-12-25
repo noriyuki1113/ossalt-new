@@ -3,6 +3,9 @@ import Link from "next/link";
 import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { CATEGORIES } from "@/lib/categories";
 import { getMeta } from "@/lib/data";
+import { SponsorCardContent } from "@/components/sponsor-card";
+import { AI_CITATIONS, INQUIRY_FIELDS, INQUIRY_SUBJECT, inquiryMailto } from "@/lib/advertise";
+import { formatDate } from "@/lib/tools";
 import { SITE } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 
@@ -13,15 +16,28 @@ export const metadata: Metadata = pageMeta({
   path: "/advertise/",
 });
 
+/** 件名と記入欄が入ったメールを開くボタン（via は押された場所：top / bottom） */
+function InquiryButton({ mail, via }: { mail: string; via: "top" | "bottom" }) {
+  return (
+    <a
+      className="btn btn--primary"
+      href={inquiryMailto(mail)}
+      data-umami-event="advertise_inquiry"
+      data-umami-event-via={`mail_${via}`}
+    >
+      掲載について問い合わせる
+    </a>
+  );
+}
+
 /**
  * 媒体資料の初版（docs/revenue/REVENUE_STRATEGY.md）。
- * 数値は、ビルド時のデータから出せる掲載数だけを載せる。アクセス数・読者の属性は計測できていないので
- * 「計測中」と書き、推測の数値を載せない。料金は実績がないため公開せず、個別に相談する。
+ * 数値は、ビルド時のデータから出せる掲載数と、出典と期間を示せる引用数（src/lib/advertise.ts）だけを載せる。
+ * アクセス数・読者の属性は計測できていないので「計測中」と書き、推測の数値を載せない。料金は実績がないため公開せず、個別に相談する。
  */
 export default function AdvertisePage() {
   const meta = getMeta();
   const mail = SITE.contactEmail;
-  const subject = encodeURIComponent("スポンサー掲載について");
 
   return (
     <>
@@ -32,6 +48,12 @@ export default function AdvertisePage() {
         <p className="lede">
           {`${SITE.name}は、SaaSの代わりにオープンソースを自分のサーバーで動かすことを検討している、日本のチーム向けの比較サイトです。サーバー・ホスティング、バックアップ、運用支援、開発者向けのサービスなど、読者の導入の検討に役立つサービスのスポンサー掲載を受け付けています。`}
         </p>
+        {mail && (
+          <div className="ad-inquiry">
+            <InquiryButton mail={mail} via="top" />
+            <p className="muted">件名と記入欄が入ったメールが開きます。</p>
+          </div>
+        )}
 
         <div className="prose">
           <h2>媒体の概要</h2>
@@ -51,6 +73,13 @@ export default function AdvertisePage() {
                   <td>{`${CATEGORIES.length}分類`}</td>
                 </tr>
                 <tr>
+                  <th scope="row">AIの回答での引用</th>
+                  <td>
+                    <strong>{`${AI_CITATIONS.count.toLocaleString("ja-JP")}回`}</strong>
+                    {`（${formatDate(AI_CITATIONS.from)}〜${formatDate(AI_CITATIONS.to)}の28日間、サイト全体の合計）`}
+                  </td>
+                </tr>
+                <tr>
                   <th scope="row">月間の訪問数・表示回数</th>
                   <td>計測中（実績の数値がそろったら、ここに掲載します）</td>
                 </tr>
@@ -65,6 +94,9 @@ export default function AdvertisePage() {
               </tbody>
             </table>
           </div>
+          <p className="muted">
+            {"「AIの回答での引用」は、Microsoft CopilotやBingのAIによる要約などで、当サイトのページが出典として表示された回数です（Bing Webmaster Toolsの集計）。訪問数やクリック数、スポンサー枠の表示回数ではありません。引用の多くは、スポンサー枠のないツールの紹介ページに対するものです。"}
+          </p>
 
           <h2>想定している読者</h2>
           <ul>
@@ -94,6 +126,21 @@ export default function AdvertisePage() {
             </li>
           </ul>
 
+          <h2>掲載イメージ</h2>
+          <figure className="ad-sample">
+            <figcaption>{"SaaSの代替ページに載せた場合の見本です。文言は仮のもので、実際の広告ではありません。"}</figcaption>
+            <p className="ad-sample__context">（この上に、代替になるオープンソースの比較表が並びます）</p>
+            <div className="sponsor-slot">
+              <SponsorCardContent
+                advertiser="広告主さまの名前"
+                title="ここに見出しが入ります（40字以内）"
+                description="ここにサービスの説明が入ります。読者の導入の検討に役立つ内容を、120字以内の文章でお書きいただけます。いただいた原稿は、内容を確認したうえで掲載します。"
+                action={<span className="btn">広告主さまのサイトを見る ↗</span>}
+              />
+            </div>
+            <p className="ad-sample__context">（この下に、解説やよくある質問が続きます）</p>
+          </figure>
+
           <h2>試験掲載（1社限定）</h2>
           <p>
             {"現在は、1社限定・1か月の試験掲載をご相談しています。料金は、掲載する場所と期間に合わせて個別にお見積もりします（アクセスの実績がそろうまで、定価は公開しません）。"}
@@ -115,23 +162,35 @@ export default function AdvertisePage() {
           </p>
 
           <h2>お問い合わせ</h2>
-          <p>
-            {"件名に「スポンサー掲載について」と書いて、"}
-            {mail ? (
-              <a
-                href={`mailto:${mail}?subject=${subject}`}
-                data-umami-event="advertise_inquiry"
-                data-umami-event-via="mail"
-              >
-                {mail}
-              </a>
-            ) : (
+          {mail ? (
+            <>
+              <div className="ad-inquiry">
+                <InquiryButton mail={mail} via="bottom" />
+                <p className="muted">件名と記入欄が入ったメールが開きます。分かるところだけの記入でかまいません。</p>
+              </div>
+              <p>
+                {"メールが開かない場合は、件名を「"}
+                {INQUIRY_SUBJECT}
+                {"」として、"}
+                <a href={`mailto:${mail}`} data-umami-event="advertise_inquiry" data-umami-event-via="mail">
+                  {mail}
+                </a>
+                {" まで次の内容をお送りください。"}
+              </p>
+              <ul>
+                {INQUIRY_FIELDS.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p>
               <Link href="/contact/" data-umami-event="advertise_inquiry" data-umami-event-via="contact">
                 お問い合わせ
               </Link>
-            )}
-            {"までご連絡ください。会社名、掲載したいサービス、希望の時期と場所を添えていただけるとスムーズです。"}
-          </p>
+              {"からご連絡ください。"}
+            </p>
+          )}
         </div>
       </main>
       <SiteFooter meta={meta} />
