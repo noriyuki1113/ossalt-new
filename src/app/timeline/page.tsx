@@ -19,6 +19,7 @@ export const metadata: Metadata = pageMeta({
   description:
     "掲載しているオープンソースについて、いつライセンスが変わったか、いつ開発や保守が終わったかを、公式の発表へのリンクつきで年ごとにまとめています。",
   path: "/timeline/",
+  markdown: "/md/timeline.md",
 });
 
 function sourceLabel(url: string): string {

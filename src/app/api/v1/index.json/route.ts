@@ -17,6 +17,8 @@ export function GET() {
       alternative: `${API_BASE}/alternatives/{slug}.json`,
       categories: `${API_BASE}/categories.json`,
       tool_markdown: `${BASE}/md/tools/{id}.md`,
+      japanese_markdown: `${BASE}/md/japanese.md`,
+      timeline_markdown: `${BASE}/md/timeline.md`,
       alternative_markdown: `${BASE}/md/alternatives/{slug}.md`,
     },
     open_data: {

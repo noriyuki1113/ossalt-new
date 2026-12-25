@@ -11,6 +11,8 @@
  *   /md/tools/<id>.md               … ツールのMarkdown版
  *   /md/alternatives/<slug>.md      … 代替ページのMarkdown版
  *   /md/compare/<a>-vs-<b>.md       … 比較のまとめのMarkdown版（手書きのまとめがある組のみ）
+ *   /md/japanese.md                 … 日本語の実力（翻訳率・動かした結果）のMarkdown版
+ *   /md/timeline.md                 … ライセンス変更・開発終了の年表のMarkdown版
  *   /api/v1/open-data/*             … オープンデータ（CC BY 4.0。src/lib/open-data.ts）
  *
  * 整形は src/lib/agent-format.ts（テスト付き）。
@@ -24,7 +26,16 @@ import { buildToolFaq } from "./tool-faq";
 import { SITE } from "./site";
 import { API_VERSION, alternativeMarkdown, toolMarkdown, toolRecord, toolSummary, type ToolRecord } from "./agent-format";
 import { openCsv, openEnvelope, openReadme, openToolRecord, sortOpenTools } from "./open-data";
+import type { HandsOnData } from "./ja-hands-on";
+import type { TimelineData } from "./oss-timeline";
+import { japaneseMarkdown, timelineMarkdown, toolFindings } from "./unique-data-md";
 import type { Tool } from "./tools";
+import handsOnData from "../../data-source/ja-hands-on.json";
+import timelineData from "../../data-source/oss-timeline.json";
+
+const HANDS_ON = handsOnData as HandsOnData;
+const TIMELINE = timelineData as TimelineData;
+const nameOf = (id: string) => getTool(id)?.name ?? id;
 
 export const BASE = SITE.url.replace(/\/$/, "");
 export const API_BASE = `${BASE}/api/${API_VERSION}`;
@@ -72,7 +83,15 @@ export function toolMd(id: string): string | null {
   const r = record(t);
   const others = getActiveTools().filter((x) => x.primary_competitor === t.primary_competitor);
   const faq = buildToolFaq(t, { competitor: r.alternative_to[0] ?? null, others: [t, ...others.filter((x) => x.id !== t.id)] });
-  return toolMarkdown(r, { guideMarkdown: getToolGuide(id)?.markdown, faq, builtAt: builtAt() });
+  return toolMarkdown(r, { guideMarkdown: getToolGuide(id)?.markdown, faq, findings: toolFindings(t, { handsOn: HANDS_ON, timeline: TIMELINE, base: BASE }), builtAt: builtAt() });
+}
+
+export function japaneseMd(): string {
+  return japaneseMarkdown({ tools: getActiveTools(), handsOn: HANDS_ON, nameOf, base: BASE });
+}
+
+export function timelineMd(): string {
+  return timelineMarkdown({ data: TIMELINE, nameOf, base: BASE });
 }
 
 export function alternativesList() {
