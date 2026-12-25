@@ -22,6 +22,8 @@ const ENDPOINTS: Array<[string, string]> = [
   [`${API_BASE}/categories.json`, "カテゴリの一覧"],
   [`${BASE}/md/tools/n8n.md`, "ツールのMarkdown版（例：n8n）"],
   [`${BASE}/md/alternatives/notion.md`, "代替ページのMarkdown版（例：Notion）"],
+  [`${BASE}/md/japanese.md`, "日本語の実力（画面の翻訳率と、実際に動かした結果）のMarkdown版"],
+  [`${BASE}/md/timeline.md`, "ライセンス変更・開発終了の年表のMarkdown版"],
   [`${BASE}/llms.txt`, "AI向けのサイトの案内（llms.txt）"],
   [`${API_BASE}/open-data/tools.json`, "オープンデータ：全ツール（JSON、CC BY 4.0）"],
   [`${API_BASE}/open-data/tools.csv`, "オープンデータ：全ツール（CSV、CC BY 4.0）"],

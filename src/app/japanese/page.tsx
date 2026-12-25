@@ -60,6 +60,7 @@ export const metadata: Metadata = pageMeta({
   description:
     "画面の日本語翻訳や、日本語のドキュメントがあるオープンソースのツールを、用途別に一覧できます。リポジトリのファイルを自動で調べた結果です。",
   path: "/japanese/",
+  markdown: "/md/japanese.md",
 });
 
 export default function JapanesePage() {

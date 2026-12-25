@@ -129,7 +129,7 @@ const yn = (v: unknown, yes: string) => (v ? yes : "未確認");
 /** ツールのMarkdown版 */
 export function toolMarkdown(
   r: ToolRecord,
-  opts: { guideMarkdown?: string; faq?: Array<{ q: string; a: string }>; builtAt: string },
+  opts: { guideMarkdown?: string; faq?: Array<{ q: string; a: string }>; findings?: string[]; builtAt: string },
 ): string {
   const lines = [
     `# ${r.name}`,
@@ -152,6 +152,7 @@ export function toolMarkdown(
     `- OpenSSF Scorecard: ${r.scorecard ? `${r.scorecard.score} / 10` : "未評価"}`,
     r.archived ? `- 注意: このリポジトリはGitHubでアーカイブされています。${r.archive_reason ? `${r.archive_reason.text}（出典: ${r.archive_reason.source_url}、${r.archive_reason.checked_at}確認）` : "理由・後継は、公式の記載を確認できていません。"}` : null,
   ].filter((l): l is string => l !== null);
+  if (opts.findings?.length) lines.push("", "## ossalt.jp で調べた結果", "", ...opts.findings);
   if (opts.guideMarkdown) lines.push("", `## ${r.name}とは`, "", opts.guideMarkdown);
   if (opts.faq?.length) {
     lines.push("", "## よくある質問");
