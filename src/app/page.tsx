@@ -23,9 +23,11 @@ import { buildOwnReport, signed } from "@/lib/own-changes";
 import { KIND_LABELS, eventAnchor, fullDateLabel, latestEvents, type TimelineData } from "@/lib/oss-timeline";
 import timelineData from "../../data-source/oss-timeline.json";
 
-// title・description・OGP はレイアウトの既定値（トップ用）のまま。canonical だけをここで出す
+// description・OGP はレイアウトの既定値（トップ用）のまま。title は、検索する人の言葉（オープンソース・OSS・比較）を
+// 入れるためここで出す（既定値の tagline は、OGP・フィードと共通なので変えない）。canonical もここで出す
 // （alternates は丸ごと置き換わるため、RSS の案内もここで持つ）。
 export const metadata: Metadata = {
+  title: { absolute: `SaaSの代わりになるオープンソース（OSS）を日本語で比較 | ${SITE.name}` },
   alternates: {
     canonical: "/",
     types: { "application/rss+xml": "/feed.xml" },

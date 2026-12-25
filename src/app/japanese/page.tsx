@@ -56,9 +56,9 @@ function RateTable({ rows, caption }: { rows: Ranked; caption: string }) {
 }
 
 export const metadata: Metadata = pageMeta({
-  title: "日本語に対応したオープンソース",
+  title: "日本語対応のオープンソース（OSS）一覧｜翻訳率と動かした結果",
   description:
-    "画面の日本語翻訳や、日本語のドキュメントがあるオープンソースのツールを、用途別に一覧できます。リポジトリのファイルを自動で調べた結果です。",
+    "オープンソースの画面がどこまで日本語に訳されているかを、翻訳ファイルから測って比べました。人気の10件は実際に動かし、日本語入力の変換確定・検索・文字化けも確かめています。用途別にも探せます。",
   path: "/japanese/",
   markdown: "/md/japanese.md",
 });
