@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "免責事項",
-  description: "掲載情報の正確性、外部サイトへのリンク、スポンサー掲載の扱いについてOSSアルタナティブの免責事項を説明します。",
+  description: "掲載情報の正確性、外部サイトへのリンク、スポンサー掲載の扱いについて、ossalt.jpの免責事項を説明します。",
   path: "/disclaimer/",
 });
 

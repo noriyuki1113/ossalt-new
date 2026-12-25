@@ -63,6 +63,17 @@ export function needsTurnstile(provider: NewsletterProvider): boolean {
   return provider === "json";
 }
 
+/** ニュースレターの登録を受け付けているか（newsletter-form.tsx がフォームを出す条件と同じ） */
+export function newsletterOpen(c: {
+  newsletterEndpoint: string | null;
+  newsletterProvider: string | null;
+  turnstileSiteKey: string | null;
+}): boolean {
+  const provider = resolveProvider(c.newsletterProvider);
+  if (!provider || !c.newsletterEndpoint) return false;
+  return !needsTurnstile(provider) || Boolean(c.turnstileSiteKey);
+}
+
 export async function subscribe(
   provider: NewsletterProvider,
   endpoint: string,

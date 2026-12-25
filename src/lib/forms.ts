@@ -38,6 +38,11 @@ export const FORMS = {
   newsletterProvider: envText(process.env.NEXT_PUBLIC_NEWSLETTER_PROVIDER),
 } as const;
 
+/** 相談フォームを受け付けているか（送信先とスパム対策の両方がある）。画面とプライバシーポリシーの両方が、これで決まる */
+export function consultOpen(c: Pick<typeof FORMS, "consultEndpoint" | "turnstileSiteKey">): boolean {
+  return Boolean(c.consultEndpoint && c.turnstileSiteKey);
+}
+
 /** 相談フォームの項目 */
 export type ConsultInput = {
   name: string;

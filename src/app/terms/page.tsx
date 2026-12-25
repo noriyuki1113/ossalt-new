@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "利用規約",
-  description: "OSSアルタナティブの利用条件、掲載ツールの選定基準、禁止事項について定めた利用規約です。",
+  description: "ossalt.jpの利用条件、掲載ツールの選定基準、禁止事項について定めた利用規約です。",
   path: "/terms/",
 });
 
@@ -20,7 +20,7 @@ export default function TermsPage() {
         <div className="prose">
           <h2>第1条（適用）</h2>
           <p>
-            本利用規約（以下「本規約」）は、OSSアルタナティブ（以下「当サイト」）の
+            本利用規約（以下「本規約」）は、ossalt.jp（以下「当サイト」）の
             利用に関する条件を定めるものです。当サイトを利用することにより、
             本規約に同意したものとみなします。
           </p>

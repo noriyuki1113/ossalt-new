@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Ja } from "@/components/ja";
 import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { getMeta, getTool, getTools } from "@/lib/data";
+import { getActiveTools, getMeta, getTool } from "@/lib/data";
 import {
   EFFECT_LABELS, KIND_LABELS, countEffect, countKind, dateLabel, eventAnchor, groupByYear,
   type TimelineData, type TimelineEvent, type TimelineKind,
@@ -118,7 +118,7 @@ export default function TimelinePage() {
           <ul className={styles.notes}>
             <li>日付は、開発元の発表、公式のリポジトリ、公式の配布元（npm・PyPIなど）の記録で確かめたものです。日まで分からないものは、月や年だけを書いています。</li>
             <li>「オープンソース」かどうかは、OSI（Open Source Initiative）が承認したライセンスかどうかで分けています。</li>
-            <li>{`掲載中の${getTools().length}製品の、すべての変更を調べ終えたものではありません。載っていない製品に「変更がなかった」とは限りません。`}</li>
+            <li>{`掲載中の${getActiveTools().length}製品の、すべての変更を調べ終えたものではありません。載っていない製品に「変更がなかった」とは限りません。`}</li>
             <li>{`最後に確認した日：${DATA.checked_at}`}</li>
           </ul>
         </div>
