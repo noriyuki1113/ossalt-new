@@ -25,7 +25,7 @@ export const EVENTS = [
   "sponsor_click",
   // 広告の問い合わせ
   "advertise_inquiry", // /advertise/ の問い合わせ先を押した（送信の完了ではない）
-  "advertise_entry", // /advertise/ への入口リンクを押した（from: footer / editorial / contact）
+  "advertise_entry", // /advertise/ への入口リンクを押した（from: footer / editorial / contact / alternative）
   // Cost Lab
   "cost_lab_entry",
   "cost_lab_start", // 最初に入力した

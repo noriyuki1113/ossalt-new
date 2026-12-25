@@ -2522,6 +2522,67 @@ details.more > summary {
   align-items: center;
 }
 
+/* 募集の案内（代替ページ）。読者の邪魔をしないよう、枠より控えめな1行にする */
+.sponsor-invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.75rem;
+  margin: 2rem 0 0;
+  padding: 0.5rem 1rem;
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+.sponsor-invite a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+/* /advertise/：問い合わせのボタンと、掲載イメージ */
+.ad-inquiry {
+  margin: 1.5rem 0;
+}
+.ad-inquiry p {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+}
+.prose .ad-inquiry .btn--primary,
+.ad-inquiry .btn--primary {
+  color: #fff;
+  min-height: 44px;
+  text-decoration: none;
+}
+.ad-sample {
+  margin: 1rem 0 0;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.ad-sample .sponsor-slot {
+  margin: 0.75rem 0;
+}
+.ad-sample .btn {
+  cursor: default;
+  pointer-events: none;
+}
+.ad-sample__context {
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius);
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+.ad-sample figcaption {
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+}
+
 /* ===== VPSの紹介枠：スマホでは2社＋「ほか2社も見る」 ===== */
 .vps-reco__toggle {
   display: none;

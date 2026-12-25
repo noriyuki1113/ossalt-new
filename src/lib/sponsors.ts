@@ -8,7 +8,8 @@
  *   - スポンサーは掲載の順番・健全度スコア・比較の内容に影響しない（この設定はどの並べ替えにも使わない）
  *   - 実際に契約していない企業を載せない：status が "active" の掲載は、運営者が契約を確認した日
  *     （contract_confirmed_on）が必須。検査に通らない掲載は表示しない
- *   - 契約が0件のときは何も表示しない（「広告募集中」などの空き枠も出さない）
+ *   - 掲載中の契約がないときは、SaaSの代替ページにだけ、募集の案内を1行出す（isRecruiting）。
+ *     カテゴリ・ブログには何も出さない。案内は広告ではないので「スポンサー」のラベルは付けない
  */
 
 export const SPONSOR_PLACEMENTS = ["alternative", "category", "blog"] as const;
@@ -71,6 +72,14 @@ export function todayJst(now: Date = new Date()): string {
 /** その日に掲載中か（status が active・検査に合格・期間内） */
 export function isRunning(s: Sponsor, today: string): boolean {
   return s.status === "active" && validateSponsor(s).length === 0 && s.start_date <= today && today <= s.end_date;
+}
+
+/**
+ * 募集の案内を出してよいか。試験掲載は1社限定なので、どこかに掲載中の契約があれば、
+ * 枠が空いているページにも案内を出さない。
+ */
+export function isRecruiting(list: Sponsor[], placement: SponsorPlacement, today: string): boolean {
+  return placement === "alternative" && !list.some((s) => isRunning(s, today));
 }
 
 /**

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { isRunning, sponsorFor, todayJst, validateSponsor, type Sponsor } from "./sponsors.ts";
+import { isRecruiting, isRunning, sponsorFor, todayJst, validateSponsor, type Sponsor } from "./sponsors.ts";
 
 const base: Sponsor = {
   id: "example-trial",
@@ -40,6 +40,15 @@ test("期間・状態・掲載先で絞り込み、ページを指定した掲�
   const targeted = { ...base, id: "chat-only", targets: ["slack"], start_date: "2026-11-05" };
   assert.equal(sponsorFor([base, targeted], "alternative", "slack", "2026-11-10")?.id, "chat-only");
   assert.equal(sponsorFor([base, targeted], "alternative", "notion", "2026-11-10")?.id, "example-trial");
+});
+
+test("募集の案内は代替ページだけに出し、掲載中の契約が1件でもあれば出さない", () => {
+  assert.equal(isRecruiting([], "alternative", "2026-11-10"), true);
+  assert.equal(isRecruiting([], "category", "2026-11-10"), false);
+  assert.equal(isRecruiting([], "blog", "2026-11-10"), false);
+  const elsewhere = { ...base, placement: "blog" as const, targets: ["x"] };
+  assert.equal(isRecruiting([elsewhere], "alternative", "2026-11-10"), false);
+  assert.equal(isRecruiting([elsewhere], "alternative", "2026-12-01"), true); // 掲載の終了後
 });
 
 test("日本時間の日付で判定する", () => {
