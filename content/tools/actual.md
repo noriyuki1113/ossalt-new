@@ -1,20 +1,21 @@
 ---
 description: "Actual Budgetとは、収入を項目ごとに先に割り振る「予算」の考え方で家計を管理できる、オープンソースの家計簿のアプリです。データを手元に置けます。できること、マネーフォワードとの違い、使うときの注意点を解説します。"
-updated: "2026-11-01"
+updated: "2026-12-26"
 at_a_glance:
-  what: "収入を用途別の予算に割り振る、ローカルファーストの家計管理アプリです。"
+  what: "Actual Budgetは、収入を用途別の予算に割り振る、オープンソースの家計簿アプリです。データは手元に置けます。"
   good_for:
     - "使った金額の記録に加え、使う前の予算配分を管理したい人"
     - "明細ファイルの取り込みやバックアップを自分で確認できる人"
   not_for:
     - "日本の銀行やカードとの自動連携を、確認せずに前提にしたい人"
+    - "日本語の画面が必須の人（日本語で表示できるかは未確認です）"
   check:
     - "自分の金融機関に対応する銀行連携があるか"
     - "明細の列・日付・入出金・重複の扱い"
     - "予算のエクスポートと復元、暗号化の対象範囲"
 verification:
   status: official
-  checked_at: "2026-11-01"
+  checked_at: "2026-12-26"
   sources:
     - https://github.com/actualbudget/actual/blob/f2cc89778255755faaa8c7b239e20a47640543b5/README.md
     - https://github.com/actualbudget/actual/blob/f2cc89778255755faaa8c7b239e20a47640543b5/LICENSE.txt
@@ -23,10 +24,14 @@ verification:
     - https://github.com/actualbudget/actual/blob/f2cc89778255755faaa8c7b239e20a47640543b5/packages/docs/docs/backup-restore/backup.md
     - https://github.com/actualbudget/actual/blob/f2cc89778255755faaa8c7b239e20a47640543b5/packages/docs/docs/backup-restore/restore.md
     - https://github.com/actualbudget/actual/blob/f2cc89778255755faaa8c7b239e20a47640543b5/packages/docs/docs/getting-started/sync.md
-  note: "公式資料とライセンスを照合。実機の導入・同期・復元や性能は未検証。"
+    - https://actualbudget.org/docs/install/
+    - https://actualbudget.org/docs/settings/
+    - https://actualbudget.org/docs/contributing/i18n/
+    - https://actualbudget.org/docs/releases/
+  note: "導入の方法、設定、翻訳の方針、更新の記録は2026-12-26に照合。銀行連携・取り込み・バックアップ・同期・ライセンスは2026-11-01に照合した内容。日本語の表示と、実機の導入・同期・復元や性能は未検証。"
 ---
 
-Actual Budget（アクチュアル・バジェット）は、**収入を、食費や家賃などの項目に先に割り振って、使いすぎを防ぐ**考え方（封筒式の予算）で作られた家計簿のアプリです。データを手元に置く作り（ローカルファースト）です。速度は当サイトで実測していません。
+Actual Budget（アクチュアル・バジェット）は、**オープンソースの家計簿アプリの名前**です。収入を、食費や家賃などの項目に先に割り振って、使いすぎを防ぐ考え方（封筒式の予算）で作られています。データを手元に置く作り（ローカルファースト）です。速度は当サイトで実測していません。
 
 ### できること
 
@@ -35,6 +40,25 @@ Actual Budget（アクチュアル・バジェット）は、**収入を、食�
 - **明細の取り込み**：CSVなどの明細のファイルを取り込めます。取り込むときのルール（自動の分類）も作れます。
 - **レポート**：支出の内訳や、純資産の推移をグラフで確認できます。
 - **複数の端末で使う**：同期用のサーバーを自分で動かすと、パソコンやスマホのブラウザから同じデータを使えます。
+
+### 始め方は2通り
+
+| 使い方 | 用意するもの | できないこと |
+| --- | --- | --- |
+| パソコン1台で使う | Windows・Mac・Linuxのアプリ | 端末どうしの同期、銀行連携、スマホでの利用 |
+| 複数の端末やスマホで使う | 同期用のサーバー（Dockerなど） | なし（サーバーの管理が必要） |
+
+まず1台で試すなら、次の順が簡単です。
+
+1. 公式の案内から、パソコン用のアプリを入れます。
+2. 口座を1つ作り、今の残高を入れます。
+3. 食費、家賃などの項目を作り、今ある残高を割り振ります。
+4. 1か月ほど記録し、続けられそうなら同期用のサーバーを考えます。
+
+### 日本円と日本語で使うとき
+
+- **日本円**：2026年12月の版（26.12.0）で、円のように小数のない通貨の金額が、違う桁で表示・保存される不具合が直りました。**通貨を円にして前の版から使っている人は、予算、ルール、予定に入れた金額の入れ直しが必要**と案内されています。始めるなら26.12.0以降にしてください。
+- **日本語の画面**：表示する言語は設定で選べます。ただし、アプリに入るのは半分以上が訳された言語だけです。日本語が選べるかは確認できていません。
 
 ### マネーフォワードとの違い
 
@@ -56,7 +80,6 @@ Actual Budget（アクチュアル・バジェット）は、**収入を、食�
 
 ### 注意点
 
-- 当サイトでは、画面の日本語翻訳は確認できていません。
 - 自動の連携の手軽さを重視するなら、マネーフォワードのままのほうが楽です。
 - 同期用のサーバーを使う場合は、データのバックアップを取ってください。
 - ライセンスはMITです。
@@ -65,4 +88,4 @@ Actual Budget（アクチュアル・バジェット）は、**収入を、食�
 
 ### 出典と確認の範囲
 
-2026年11月1日に、[公式README](https://github.com/actualbudget/actual/blob/f2cc89778255755faaa8c7b239e20a47640543b5/README.md)、[ライセンス](https://github.com/actualbudget/actual/blob/f2cc89778255755faaa8c7b239e20a47640543b5/LICENSE.txt)、[銀行連携の説明](https://github.com/actualbudget/actual/blob/f2cc89778255755faaa8c7b239e20a47640543b5/packages/docs/docs/advanced/bank-sync.md)、[明細取り込みの説明](https://github.com/actualbudget/actual/blob/f2cc89778255755faaa8c7b239e20a47640543b5/packages/docs/docs/transactions/importing.md)、[バックアップの説明](https://github.com/actualbudget/actual/blob/f2cc89778255755faaa8c7b239e20a47640543b5/packages/docs/docs/backup-restore/backup.md)、[復元の説明](https://github.com/actualbudget/actual/blob/f2cc89778255755faaa8c7b239e20a47640543b5/packages/docs/docs/backup-restore/restore.md)、[同期と暗号化の説明](https://github.com/actualbudget/actual/blob/f2cc89778255755faaa8c7b239e20a47640543b5/packages/docs/docs/getting-started/sync.md)を確認しました。導入前の確認手順は、資料を踏まえた当サイトの提案です。実機での導入・同期・復元や、速度・容量削減の実測は行っていません。
+2026年11月1日に、[公式README](https://github.com/actualbudget/actual/blob/f2cc89778255755faaa8c7b239e20a47640543b5/README.md)、[ライセンス](https://github.com/actualbudget/actual/blob/f2cc89778255755faaa8c7b239e20a47640543b5/LICENSE.txt)、[銀行連携の説明](https://github.com/actualbudget/actual/blob/f2cc89778255755faaa8c7b239e20a47640543b5/packages/docs/docs/advanced/bank-sync.md)、[明細取り込みの説明](https://github.com/actualbudget/actual/blob/f2cc89778255755faaa8c7b239e20a47640543b5/packages/docs/docs/transactions/importing.md)、[バックアップの説明](https://github.com/actualbudget/actual/blob/f2cc89778255755faaa8c7b239e20a47640543b5/packages/docs/docs/backup-restore/backup.md)、[復元の説明](https://github.com/actualbudget/actual/blob/f2cc89778255755faaa8c7b239e20a47640543b5/packages/docs/docs/backup-restore/restore.md)、[同期と暗号化の説明](https://github.com/actualbudget/actual/blob/f2cc89778255755faaa8c7b239e20a47640543b5/packages/docs/docs/getting-started/sync.md)を確認しました。2026年12月26日に、[導入の方法](https://actualbudget.org/docs/install/)、[設定](https://actualbudget.org/docs/settings/)、[翻訳の方針](https://actualbudget.org/docs/contributing/i18n/)、[更新の記録](https://actualbudget.org/docs/releases/)を追加で確認しました。始める順番と導入前の確認手順は、資料を踏まえた当サイトの提案です。実機での導入・同期・復元や、速度・容量削減の実測は行っていません。

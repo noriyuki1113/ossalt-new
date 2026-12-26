@@ -52,6 +52,9 @@ export default function ToolsPage() {
         <Breadcrumbs items={[{ href: "/", label: "トップ" }, { label: "ツール一覧" }]} />
         <h1 className="h2">オープンソースソフトウェア一覧</h1>
         <p className="lede">
+          オープンソースソフトウェアとは、中身のプログラム（ソースコード）が公開され、決められたライセンスの範囲で、使う・直す・配ることができるソフトです。このページでは、SaaSの代わりに使えるものを、用途やライセンスから探せます。
+        </p>
+        <p className="muted">
           <Ja>{`${meta.tool_count}件を収録。スター合計は約${formatCompactJa(totalStars)}。セキュリティ評価（OpenSSF Scorecard）は${meta.scored_count}件で取得済み、残り${meta.unrated_count}件は「未評価」として表示しています。`}</Ja>
         </p>
         <ToolBrowser
@@ -60,6 +63,36 @@ export default function ToolsPage() {
           dataUrl={BROWSER_DATA_PATH}
           categories={categories}
         />
+        <section className="section" aria-labelledby="tools-categories">
+          <h2 className="h3" id="tools-categories">どんな用途のオープンソースがありますか？</h2>
+          <p className="muted" style={{ marginBottom: "1rem" }}>
+            {`${directory.length}の分野に分けています。分野ごとに、健全度の高いオープンソースを、最大${REPS_PER_CATEGORY}件ずつ挙げています。`}
+          </p>
+          <ul
+            style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: "0.75rem 1.5rem", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))" }}
+          >
+            {directory.map((c) => (
+              <li key={c.slug}>
+                <Link href={"/categories/" + c.slug + "/"}><strong>{c.nameJa}</strong>（{c.count}件）</Link>
+                {c.reps.length > 0 && (
+                  <div className="muted" style={{ fontSize: "0.8125rem" }}>
+                    {"代表："}
+                    {c.reps.map((r, i) => (
+                      <span key={r.id}>
+                        {i > 0 && "・"}
+                        <Link href={"/tools/" + r.id + "/"}>{r.name}</Link>
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p style={{ marginTop: "1rem", marginBottom: 0 }}>
+            <Link href="/categories/">分野の一覧ページを見る →</Link>
+          </p>
+        </section>
+
         <section className="section" aria-labelledby="tools-finding-guide">
           <h2 className="h3" id="tools-finding-guide">SaaSの代わりになるオープンソースは、どう探せばいいですか？</h2>
           <p className="muted" style={{ marginBottom: "1rem" }}>
@@ -94,36 +127,6 @@ export default function ToolsPage() {
               </div>
             </div>
           </div>
-        </section>
-
-        <section className="section" aria-labelledby="tools-categories">
-          <h2 className="h3" id="tools-categories">どんな用途のオープンソースがありますか？</h2>
-          <p className="muted" style={{ marginBottom: "1rem" }}>
-            {`${directory.length}の分野に分けています。分野ごとに、健全度の高いオープンソースを、最大${REPS_PER_CATEGORY}件ずつ挙げています。`}
-          </p>
-          <ul
-            style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: "0.75rem 1.5rem", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))" }}
-          >
-            {directory.map((c) => (
-              <li key={c.slug}>
-                <Link href={"/categories/" + c.slug + "/"}><strong>{c.nameJa}</strong>（{c.count}件）</Link>
-                {c.reps.length > 0 && (
-                  <div className="muted" style={{ fontSize: "0.8125rem" }}>
-                    {"代表："}
-                    {c.reps.map((r, i) => (
-                      <span key={r.id}>
-                        {i > 0 && "・"}
-                        <Link href={"/tools/" + r.id + "/"}>{r.name}</Link>
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
-          <p style={{ marginTop: "1rem", marginBottom: 0 }}>
-            <Link href="/categories/">分野の一覧ページを見る →</Link>
-          </p>
         </section>
 
         <p className="muted mt1" style={{ fontSize: "0.8125rem" }}>{"※ 並び順の初期値は健全度スコア（スター・フォーク・コントリビュータ・ウォッチャー・更新の新しさから算出）です。"}
