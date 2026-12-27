@@ -5,7 +5,6 @@ import Link from "next/link";
 import { Ja } from "@/components/ja";
 import { notFound } from "next/navigation";
 import { Breadcrumbs, JsonLd, SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { ComparisonTable } from "@/components/tool-views";
 import { TrackView } from "@/components/track-view";
 import { HouseAd } from "@/components/house-ad";
 import { SponsorSlot } from "@/components/sponsor-slot";
@@ -206,10 +205,6 @@ export default async function AlternativeDetailPage({
             </ul>
           </section>
         )}
-
-        <section id="all-candidates" className="section" aria-label="全候補の比較表">
-          <ComparisonTable tools={c.tools} />
-        </section>
 
         <ForYouLink query={{ saas: c.slug }}>{`条件を指定して、${c.name}の代替を理由つきで並べ替える（OSSALT For You）`}</ForYouLink>
 

@@ -49,7 +49,9 @@ test.describe("SaaS代替ページ：結局どれを選ぶか", () => {
     await expect(table).toBeVisible();
     // 診断データがないので、全行が「未評価」になる列は出さない
     await expect(table).not.toContainText("導入・運用の負担");
-    await expect(table).not.toContainText("未評価");
+    await expect(table.locator('[data-label="導入・運用"]')).toHaveCount(0);
+    // Scorecard の「未評価」は正しい表示なので、値だけが「未評価」のセルが無いことを確かめる
+    await expect(table.getByRole("cell", { name: "未評価", exact: true })).toHaveCount(0);
   });
 
   test("手書きの解説の「移行するときの注意」へ、要約から移動できる", async ({ page }) => {
