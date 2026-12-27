@@ -687,6 +687,9 @@
 .cand .mt-badge, .cand .sc { white-space: nowrap; }
 /* 行全体に広げたリンクより前に置く（置かないと、注意を開くつもりのクリックでツールのページへ移ってしまう） */
 .ctable .license-caveat--fold { position: relative; z-index: 1; }
+/* 小さい文字のリンクも押し外さないよう、見た目を変えずに押せる範囲だけを広げる */
+.cand .ctable__license-link { display: inline-block; padding: 0.75rem 0.5rem; margin: -0.75rem -0.5rem; }
+.cand .license-caveat--fold summary { padding-block: 0.4rem; margin-block: -0.4rem; }
 .cand-empty { margin: 0; padding: 1.25rem 1rem; font-size: 0.875rem; }
 .cand-empty .chip { margin-left: 0.5rem; }
 .cand-more { display: none; }

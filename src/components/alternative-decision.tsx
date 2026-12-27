@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { CompactLicense } from "@/components/compact-license";
 import { CandidateTable } from "@/components/candidate-table";
@@ -67,6 +68,7 @@ export function AlternativeDecisionPanel({
   hasMigration,
   hasStay,
   asOf,
+  afterTable,
 }: {
   saasName: string;
   slug: string;
@@ -75,6 +77,8 @@ export function AlternativeDecisionPanel({
   hasMigration: boolean;
   hasStay: boolean;
   asOf: string;
+  /** 比較表の直後に置くもの（For You への案内とスポンサー枠）。表の中には入れない */
+  afterTable?: ReactNode;
 }) {
   const { rows, matrix, recommended, notRanked, fromData, general } = decision;
   if (rows.length === 0) return null;
@@ -146,6 +150,7 @@ export function AlternativeDecisionPanel({
           人気・成長は掲載中の全ツールの中での順位です（<Link href="/rankings/">計算の根拠</Link>）。
         </p>
       </section>
+      {afterTable}
 
       {recommended && recommended.length > 0 && (
         <>

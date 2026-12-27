@@ -66,3 +66,12 @@ test("比較表に、重大なアクセシビリティの問題がない", async
   const r = await new AxeBuilder({ page }).include("#all-candidates").analyze();
   expect(r.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
 });
+
+test("比較表の中の小さなリンクは、押せる範囲の高さが24px以上ある", async ({ page }) => {
+  await page.goto("/alternatives/sentry/");
+  const link = page.locator(`${rows} .ctable__license-link`).first();
+  expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(24);
+  await page.goto("/alternatives/slack/");
+  const summary = page.locator(`${rows} .license-caveat--fold summary`).first();
+  expect((await summary.boundingBox())!.height).toBeGreaterThanOrEqual(24);
+});

@@ -157,6 +157,12 @@ export default async function AlternativeDetailPage({
           hasMigration={hasMigration}
           hasStay={hasStay}
           asOf={formatDate(meta.stars_as_of ?? meta.built_at)}
+          afterTable={
+            <>
+              <ForYouLink query={{ saas: c.slug }}>{`条件を指定して、${c.name}の代替を理由つきで並べ替える（OSSALT For You）`}</ForYouLink>
+              <SponsorSlot placement="alternative" slug={c.slug} />
+            </>
+          }
         />
 
         <div className="notice notice--info mt2">
@@ -206,9 +212,6 @@ export default async function AlternativeDetailPage({
           </section>
         )}
 
-        <ForYouLink query={{ saas: c.slug }}>{`条件を指定して、${c.name}の代替を理由つきで並べ替える（OSSALT For You）`}</ForYouLink>
-
-        <SponsorSlot placement="alternative" slug={c.slug} />
         {vps.show && (
           <VpsRecommendation
             path={`/alternatives/${c.slug}/`}
