@@ -17,7 +17,7 @@ verification:
   status: official
   checked_at: "2026-12-14"
   sources:
-    - https://raw.githubusercontent.com/advplyr/audiobookshelf/master/readme.md
+    - https://raw.githubusercontent.com/audiobookshelf/audiobookshelf/master/readme.md
     - https://audiobookshelf.org/docs/category/installation
     - https://audiobookshelf.org/docs/documentation/install/docker
   note: "公式GitHubのREADME（機能、アプリがベータ版であること、画面の作り直し、リバースプロキシとWebSocketの注意）、公式ドキュメントのインストール方法の一覧とDockerの手順（イメージ、ポート、フォルダの割り当て、設定フォルダをネットワーク上に置かない注意）と、この解説の記述を照合した。ライセンス・開発の状況・日本語の画面・Dockerはこのサイトの掲載データによる。実機では動かしていない"
