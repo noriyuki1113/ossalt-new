@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-26T21:14:49.535Z",
- "stars_as_of": "2026-12-26T21:14:42.540Z",
+ "built_at": "2026-12-27T21:42:32.525Z",
+ "stars_as_of": "2026-12-27T21:42:26.186Z",
  "tool_count": 391,
  "scored_count": 223,
  "unrated_count": 168,
@@ -19,6 +19,6 @@
   "p90": 21436,
   "p95": 29949,
   "max": 143301,
-  "within_90d_count": 375
+  "within_90d_count": 374
  }
 }
