@@ -9,6 +9,23 @@ test.describe("スポンサーの募集の導線", () => {
     await expect(page).toHaveURL(/\/advertise\/$/);
   });
 
+  test("代替ページの枠は、全候補の比較表の直後にある（次の見出しより前で、表の中ではない）", async ({ page }) => {
+    for (const slug of ["slack", "zapier"]) {
+      await page.goto(`/alternatives/${slug}/`);
+      const slot = page.locator(".sponsor-invite, .sponsor-slot");
+      await expect(slot).toHaveCount(1);
+      const place = await slot.evaluate((el) => {
+        const sec = document.querySelector("#all-candidates")!;
+        const between = [...document.querySelectorAll("h2, h3")].filter(
+          (h) => !sec.contains(h) &&
+            sec.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING && el.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_PRECEDING,
+        );
+        return { inside: sec.contains(el), after: !!(sec.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING), between: between.length };
+      });
+      expect(place).toEqual({ inside: false, after: true, between: 0 });
+    }
+  });
+
   test("カテゴリとブログには、募集の案内を出さない", async ({ page }) => {
     for (const path of ["/categories/", "/blog/"]) {
       await page.goto(path);

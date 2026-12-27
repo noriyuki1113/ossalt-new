@@ -5,7 +5,7 @@ import { SponsorCard } from "@/components/sponsor-card";
 
 /**
  * スポンサー枠（サーバー側で選ぶ）。掲載中の契約がなければ、代替ページにだけ募集の案内を1行出す。
- * 置き場所は本文と比較・一覧の後。ランキング・比較表・ツール一覧の中には置かない。
+ * 置き場所は本文と比較・一覧の後（代替ページでは、全候補の比較表の直後）。ランキング・比較表・ツール一覧の中には置かない。
  */
 export function SponsorSlot({ placement, slug }: { placement: SponsorPlacement; slug: string }) {
   const sponsors = getSponsors();

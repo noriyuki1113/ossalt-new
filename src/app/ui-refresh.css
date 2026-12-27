@@ -652,3 +652,95 @@
   font-size: 0.75rem;
   color: var(--ink-3);
 }
+
+/* ---------- SaaS代替ページ：全候補の比較表（並べ替え・絞り込み。スマホではカード） ---------- */
+.cand-sec { scroll-margin-top: 96px; }
+.cand-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin: 0 0 0.75rem;
+}
+.cand-bar .chip { min-height: 36px; background: #fff; }
+.cand-bar .chip[aria-pressed="true"] { background: var(--indigo); }
+.cand-bar__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+.cand-bar__sort .select { font-size: 0.875rem; padding: 0.4rem 0.6rem; }
+.cand-bar__count { margin: 0; font-size: 0.8125rem; color: var(--ink-2); }
+.cand { min-width: 0; }
+.cand thead th { font-size: 0.75rem; }
+.cand th, .cand td { padding-inline: 0.7rem; }
+.cand td.name { white-space: nowrap; }
+.cand__ja { min-width: 5.5rem; }
+.cand__license { max-width: 17rem; }
+.cand__unknown { color: var(--ink-3); }
+.cand__stars { font-family: var(--font-display); font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+.cand__rank span { display: block; white-space: nowrap; }
+.cand .cand__stars .numbar span { margin-left: 0; }
+.cand .mt-badge, .cand .sc { white-space: nowrap; }
+/* 行全体に広げたリンクより前に置く（置かないと、注意を開くつもりのクリックでツールのページへ移ってしまう） */
+.ctable .license-caveat--fold { position: relative; z-index: 1; }
+/* 小さい文字のリンクも押し外さないよう、見た目を変えずに押せる範囲だけを広げる */
+.cand .ctable__license-link { display: inline-block; padding: 0.75rem 0.5rem; margin: -0.75rem -0.5rem; }
+.cand .license-caveat--fold summary { padding-block: 0.4rem; margin-block: -0.4rem; }
+.cand-empty { margin: 0; padding: 1.25rem 1rem; font-size: 0.875rem; }
+.cand-empty .chip { margin-left: 0.5rem; }
+.cand-more { display: none; }
+
+@media (max-width: 760px) {
+  .cand-bar .chip, .cand-bar__sort .select { min-height: 44px; }
+  .cand-bar__sort { margin-left: 0; }
+  .cand-scroll { border: 0; background: none; overflow: visible; }
+  .cand, .cand tbody { display: block; }
+  .cand thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cand .ctable__row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem 0.6rem;
+    margin-bottom: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 10px;
+    background: var(--card);
+  }
+  .cand td { padding: 0; border: 0; line-height: 1.6; }
+  .cand td.name, .cand td.cand__license { grid-column: 1 / -1; max-width: none; }
+  /* 短い項目を先に並べ、長くなるライセンスは下に置く */
+  .cand td.cand__license { order: 1; }
+  .cand td.cand__sub { order: 2; }
+  .cand__ja { min-width: 0; }
+  .cand .mt-badge--none { white-space: normal; }
+  .cand td[data-label="セキュリティ"] { grid-column: 1 / -1; }
+  .cand td.name { white-space: normal; font-size: 1.0625rem; }
+  .cand td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 400;
+    font-family: var(--font-body);
+    color: var(--ink-3);
+  }
+  .cand .numbar { max-width: 6rem; }
+  .cand:not(.cand--open) .cand__sub { display: none; }
+  .cand-more {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--indigo);
+    font: 700 0.875rem var(--font-body);
+    cursor: pointer;
+  }
+}
+@media (max-width: 359px) {
+  .cand .ctable__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
