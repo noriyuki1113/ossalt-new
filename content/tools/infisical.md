@@ -1,6 +1,6 @@
 ---
 description: "Infisicalとは、APIキーやパスワードなどの秘密の情報を、チームで安全に管理して、アプリやCIに配れるオープンソースの基盤です。できること、HashiCorp Vault・SOPSとの違い、注意点を解説します。"
-updated: "2026-12-22"
+updated: "2026-12-28"
 at_a_glance:
   what: "APIキーやパスワードなどの秘密の情報を1か所で管理し、アプリやCIへ安全に配る基盤です。"
   good_for:
@@ -70,7 +70,7 @@ Infisicalが止まると、アプリが秘密の情報を受け取れなくな�
 
 ### VaultやSOPSとの違い
 
-- **HashiCorp Vault**：多機能な定番です。今のライセンスはBUSLで、一般的なオープンソースではありません。運用には、専門の知識が要ります。
+- **HashiCorp Vault**：多機能な定番です。今はBUSLというライセンスで、一般的なオープンソースではありません。運用には、専門の知識が要ります。
 - **[SOPS](/tools/sops/)**：サーバーを増やさず、暗号化した設定ファイルをGitで管理します。少人数なら、こちらで足りることがあります。
 
 比較は「[InfisicalとSOPSの違い](/compare/infisical-vs-sops/)」、ほかの候補は[HashiCorp Vaultの代替](/alternatives/hashicorp-vault/)のページを参照してください。
