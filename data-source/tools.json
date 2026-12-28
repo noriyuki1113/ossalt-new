@@ -12302,7 +12302,7 @@
     "id": "audiobookshelf",
     "name": "Audiobookshelf",
     "url": "https://www.audiobookshelf.org",
-    "github_url": "https://github.com/advplyr/audiobookshelf",
+    "github_url": "https://github.com/audiobookshelf/audiobookshelf",
     "description_ja": "オーディオブックとポッドキャストの管理。再生位置を端末間で同期する。",
     "description_en": "Self-hosted audiobook and podcast server. Contribute to advplyr/audiobookshelf development by creating an account on GitHub.",
     "parent_category_ja": null,
