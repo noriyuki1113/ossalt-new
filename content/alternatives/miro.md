@@ -1,6 +1,6 @@
 ---
 description: "Miroの代わりに自前で動かせるオープンソースのホワイトボード。Excalidraw・tldraw・WBOを、描き心地と使い方、ライセンスの違いから比較します。"
-updated: "2026-09-26"
+updated: "2026-12-29"
 intro: "Miroの代替は、図を描いたり付箋を貼ったりするオンラインのホワイトボードを、自前で持ちたい場合の選択肢です。打ち合わせでの図解やアイデア出しに使います。Miroほど多くのテンプレートや連携機能はありませんが、描くことに絞れば十分に使えます。"
 picks:
   - tool: excalidraw
@@ -17,7 +17,7 @@ picks:
 - **みんなで書き込む**：WBOは、複数人で同時に書き込めるシンプルな白板です。
 - **組み込み用**：tldrawは、Webアプリに組み込める部品としても使われます。
 - **文書とホワイトボードを一緒に**：文書とホワイトボードを行き来したいなら、[Notionの代替](/alternatives/notion/)で紹介しているAFFiNEも候補です。
-- **ライセンス**：ExcalidrawはMIT、WBOはAGPL-3.0です。tldrawは独自の「tldraw License」で、一般的なオープンソースライセンスではありません。
+- **ライセンス**：ExcalidrawはMIT、WBOはAGPL-3.0です。tldrawは独自の「tldraw License」で、一般的なオープンソースライセンスではありません。本番で公開して使うには、ライセンスキーが必要です（[公式の説明](https://tldraw.dev/community/license)、2026年12月29日確認）。
 
 ## 移行するときの注意
 

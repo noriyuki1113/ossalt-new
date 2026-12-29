@@ -1,6 +1,6 @@
 ---
 description: "Googleドキュメントの代わりに自前で動かせるオープンソースの共同編集ツール。Etherpad・HedgeDoc・CryptPadを、書き方と暗号化の違いから比較します。"
-updated: "2026-09-26"
+updated: "2026-12-29"
 intro: "Googleドキュメントの代替は、複数人で同時に文書を編集する場を自社のサーバーで持ちたい場合の選択肢です。議事録や打ち合わせのメモのように、その場で一緒に書く用途に特に向いています。WordやExcelのような本格的な書式が必要なら、オフィススイートの候補も合わせて検討しましょう。"
 picks:
   - tool: etherpad
@@ -13,7 +13,7 @@ picks:
 
 ## 選び方
 
-- **書き方**：Etherpadは装飾の少ないテキストを軽快に共同編集できます。HedgeDocはMarkdownで書き、見出しや表を整えながら同時に編集できます。
+- **書き方**：Etherpadは装飾の少ないテキストを軽快に共同編集できます。HedgeDocはMarkdownで書き、見出しや表を整えながら同時に編集できます。なお、今使われているHedgeDoc 1.xは保守だけの段階で、新しい機能は作り直し中の2.0に入ります。
 - **暗号化**：CryptPadは、内容をサーバー側でも読めない形で暗号化したまま共同編集できます。文書・表計算・スライドにも対応しています。
 - **Wordのような文書が必要なら**：[Microsoft 365の代替](/alternatives/microsoft-365/)で紹介しているONLYOFFICEやCollabora Onlineが候補です。
 - **ライセンス**：EtherpadはApache-2.0、HedgeDocとCryptPadはAGPL-3.0です。

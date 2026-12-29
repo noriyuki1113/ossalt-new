@@ -2,7 +2,7 @@
 title: "Ahrefs・Screaming Frogの代わりに：自前で動かせるオープンソースのSEOツール4選"
 description: "検索順位の記録、サイト全体の監査、表示速度の一括計測を、自前の環境で行えるオープンソースのSEOツール4件を比べます。有料ツールのどの機能の代わりになるか、どこまでは代わりにならないかも整理します。"
 date: "2026-10-13"
-updated: "2026-10-13"
+updated: "2026-12-29"
 category: "guide"
 relatedTools: ["serpbear", "seonaut", "siteone-crawler", "unlighthouse"]
 ---
@@ -23,14 +23,14 @@ SEOの有料ツールは、AhrefsやSemrushのように何でもそろう代わ�
 
 ## 4つのツールの比較
 
-数値は2026年10月1日時点のGitHubの公開データです。
+数値は2026年12月29日時点のGitHubの公開データです。
 
 | ツール | 種類 | ライセンス | スター数 | 最終更新 | 動かし方 |
 |---|---|---|---|---|---|
-| SerpBear | 順位チェック | MIT | 2,096 | 2026年5月 | サーバーで動かすWebアプリ（Docker対応） |
-| SEOnaut | サイト監査 | MIT | 800 | 2026年5月 | サーバーで動かすWebアプリ（Docker対応、MySQLが必要） |
-| SiteOne Crawler | サイト監査 | MIT | 930 | 2026年9月 | パソコンで動かすアプリ（Windows・macOS・Linux） |
-| Unlighthouse | 表示速度の一括計測 | MIT | 4,873 | 2026年9月 | パソコンで動かすコマンド（Node.jsが必要） |
+| SerpBear | 順位チェック | MIT | 2,237 | 2026年10月 | サーバーで動かすWebアプリ（Docker対応） |
+| SEOnaut | サイト監査 | MIT | 897 | 2026年10月 | サーバーで動かすWebアプリ（Docker対応、MySQLが必要） |
+| SiteOne Crawler | サイト監査 | MIT | 1,072 | 2026年9月 | パソコンで動かすアプリ（Windows・macOS・Linux） |
+| Unlighthouse | 表示速度の一括計測 | MIT | 5,019 | 2026年12月 | パソコンで動かすコマンド（Node.jsが必要） |
 
 4件ともライセンスはMITで、社内で使うぶんには条件を気にする必要はほとんどありません。ライセンスの種類については「[オープンソースのライセンスの見方](/blog/oss-license-guide/)」にまとめています。
 

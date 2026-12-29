@@ -2,14 +2,14 @@
 title: "社内Wikiを自前で持つなら：Confluence・Notionの代わりになるオープンソース8件を比較"
 description: "社内の手順書やナレッジを自社のサーバーに置きたいときに候補になる、オープンソースのWiki・ドキュメントツール8件を、ライセンス・Docker対応・日本語の画面の有無で比べ、用途ごとの選び方を整理します。"
 date: "2026-10-20"
-updated: "2026-12-22"
+updated: "2026-12-29"
 category: "guide"
 relatedTools: ["outline", "wikijs", "bookstack", "docmost", "appflowy", "affine", "mediawiki", "xwiki"]
 ---
 
 社内の手順書、会議の記録、よくある質問への回答。こうした情報は、ConfluenceやNotionのようなサービスに置いているチームが多いはずです。一方で、「社内の情報を外部のサービスに預けたくない」「人数が増えて月額がかさんできた」という理由で、自前のサーバーで動かせるツールを探す人も増えています。
 
-この記事では、当サイトの「ノート・ドキュメント」カテゴリに掲載している27件の中から、**チームで使う社内Wiki**に向いた8件を取り上げて比べます。
+この記事では、当サイトの「ノート・ドキュメント」カテゴリに掲載している32件の中から、**チームで使う社内Wiki**に向いた8件を取り上げて比べます。
 
 ## 比較の前に：3つのタイプがある
 
@@ -25,18 +25,18 @@ relatedTools: ["outline", "wikijs", "bookstack", "docmost", "appflowy", "affine"
 
 ## 8件の比較
 
-数字は当サイトの掲載データ（2026年9月30日時点）です。
+数字は当サイトの掲載データ（2026年12月29日時点）です。
 
 | ツール | 主な代替対象 | ライセンス | Docker | 画面の日本語 | スター |
 |---|---|---|---|---|---|
-| [AppFlowy](/tools/appflowy/) | Notion | AGPL-3.0 | 対応 | 翻訳あり | 約7.7万 |
-| [AFFiNE](/tools/affine/) | Notion | MIT | 対応 | 未確認 | 約7.3万 |
-| [Outline](/tools/outline/) | Confluence | BUSL 1.1 | 対応 | 未確認 | 約4.1万 |
-| [Wiki.js](/tools/wikijs/) | Confluence | AGPL-3.0 | 対応 | 未確認 | 約2.9万 |
-| [Docmost](/tools/docmost/) | Notion | AGPL-3.0（一部は別ライセンス） | 対応 | 翻訳あり | 約2.2万 |
+| [AppFlowy](/tools/appflowy/) | Notion | アプリはAGPL-3.0、自前サーバーは商用版 | 対応 | 翻訳あり | 約8.1万 |
+| [AFFiNE](/tools/affine/) | Notion | MIT（サーバー部分は別ライセンス） | 対応 | 翻訳あり | 約8.3万 |
+| [Outline](/tools/outline/) | Confluence | BUSL 1.1 | 対応 | 翻訳あり | 約4.2万 |
+| [Wiki.js](/tools/wikijs/) | Confluence | AGPL-3.0 | 対応 | 未確認 | 約3.0万 |
+| [Docmost](/tools/docmost/) | Notion | AGPL-3.0（一部は別ライセンス） | 対応 | 翻訳あり | 約2.3万 |
 | [BookStack](/tools/bookstack/) | Confluence | MIT | 対応 | 翻訳あり | 約1.9万 |
-| [MediaWiki](/tools/mediawiki/) | Confluence | GPL-2.0 | 対応 | 翻訳あり | 約5,200 |
-| [XWiki](/tools/xwiki/) | Confluence | LGPL-2.1 | 未確認 | 翻訳あり | 約1,300 |
+| [MediaWiki](/tools/mediawiki/) | Confluence | GPL-2.0 | 対応 | 翻訳あり | 約5,300 |
+| [XWiki](/tools/xwiki/) | Confluence | LGPL-2.1 | 対応 | 翻訳あり | 約1,400 |
 
 「画面の日本語」は、リポジトリに日本語の翻訳ファイルがあるかを自動で調べた結果です。「未確認」は、翻訳が無いという意味ではなく、まだ確認できていないという意味です。また、翻訳ファイルがあっても、すべての画面が訳されているとは限りません。
 
@@ -58,6 +58,8 @@ relatedTools: ["outline", "wikijs", "bookstack", "docmost", "appflowy", "affine"
 
 [AppFlowy](/tools/appflowy/)は、ドキュメント・Wiki・プロジェクト管理を1つにまとめたワークスペースです。[AFFiNE](/tools/affine/)は、ドキュメントとホワイトボードを行き来できるのが特徴です。
 
+**自分のサーバーでも、無料で使える人数に上限があります。** AppFlowyは利用者1人と編集ゲスト3人まで、AFFiNEは1ワークスペース10席までです（公式の文書、2026年12月29日確認）。それより多い人数で使うなら、有料のプランになります。
+
 [Docmost](/tools/docmost/)は、リアルタイムの共同編集・図表・権限管理を備えた社内文書の基盤です。Notionのデータベースのような機能より、社内Wikiとしての使いやすさを重視する場合に合います。
 
 ### 大規模に、長く運用したい：MediaWiki・XWiki
@@ -78,6 +80,7 @@ Dockerで試すときの確認点は、「[Dockerで試す前に確認するこ�
 
 - 社内Wikiを探しているなら、まず「チームのWiki・ナレッジベース」タイプから選ぶ
 - 手順書中心ならBookStack、ナレッジの共有ならWiki.jsやOutline、Notionのように幅広く使うならAppFlowy・AFFiNE・Docmost
+- AppFlowyとAFFiNEは、自前で動かしても無料の人数に上限がある
 - Outlineは一般的なオープンソースライセンスではない点に注意
 - 決める前に、権限・日本語の検索・データの移し方を実際に試す
 

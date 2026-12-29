@@ -1,6 +1,6 @@
 ---
 description: "GitHub Codespacesの代わりに自前で動かせるオープンソースのクラウド開発環境。code-server・OpenVSCode Server・DevPodを、仕組みと注意点から比較します。"
-updated: "2026-09-26"
+updated: "2026-12-29"
 intro: "GitHub Codespacesの代替は、ブラウザから使える開発環境を自社のサーバーで動かしたい場合の選択肢です。社外に出せないソースコードを扱う場合や、手元のPCの性能に頼らず開発したい場合に向きます。"
 picks:
   - tool: coder
@@ -13,8 +13,8 @@ picks:
 
 ## 選び方
 
-- **ブラウザでVS Codeを使う**：code-serverとOpenVSCode Serverは、サーバー上でVS Codeを動かし、ブラウザから使えるようにするツールです。
-- **環境の定義を持ち運ぶ**：DevPodは、開発環境の定義ファイルをもとに、さまざまなクラウドや手元のPCで同じ環境を作ります。
+- **ブラウザでVS Codeを使う**：code-serverとOpenVSCode Serverは、サーバー上でVS Codeを動かし、ブラウザから使えるようにするツールです。OpenVSCode Serverは、標準ではログインがありません。アドレスを知っている人がだれでも操作できてしまうため、そのまま公開しないでください。
+- **環境の定義を持ち運ぶ**：DevPodは、開発環境の定義ファイルをもとに、さまざまなクラウドや手元のPCで同じ環境を作ります。ただし、最後の更新は2025年11月で、1年以上たっています（2026年12月時点）。
 - **チームでの管理**：多数の開発者の環境をまとめて管理する基盤が必要なら、[Coder](/tools/coder-oss/)も候補になります。
 - **拡張機能の入手先**：これらのツールでは、Microsoft公式の拡張機能ストアではなく、Open VSXという別のストアを使うのが一般的です。必要な拡張機能があるか確認しましょう。
 - **ライセンス**：code-serverとOpenVSCode ServerはMIT、DevPodはMPL-2.0です。

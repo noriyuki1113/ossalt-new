@@ -95,7 +95,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
             path={`/blog/${post.slug}/`}
             placement="blog"
             title="記事で紹介したVPS"
-            lede="最低月額（2026年10月1日時点）の安い順に並べています。"
+            lede="最低月額（2026年12月29日時点）の安い順に並べています。"
           />
         )}
 
