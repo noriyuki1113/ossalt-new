@@ -55,6 +55,11 @@ export function VpsRecommendation({
               </div>
               <div className="panel__body">
                 <p className="muted" style={{ fontSize: "0.875rem" }}>{v.description}</p>
+                {v.signupPaused && (
+                  <p style={{ fontSize: "0.8125rem", fontWeight: 700 }}>
+                    {`${v.signupPaused.note}。${v.signupPaused.checkedAt.replace(/-0?/g, "/")}確認`}
+                  </p>
+                )}
                 <a
                   className="btn"
                   href={href}

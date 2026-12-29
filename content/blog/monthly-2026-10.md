@@ -2,7 +2,7 @@
 title: "2026年10月の掲載ツールの変化（月次レポート）"
 description: "2026-09-26〜2026-11-01の掲載ツールの変化を、データから自動で集計しました。新規掲載21件・ライセンス変更2件・開発終了1件。スター数が大きく伸びたツールも紹介します。"
 date: "2026-11-01"
-updated: "2026-11-01"
+updated: "2026-12-29"
 category: "report"
 relatedTools: ["hanko","quivr","serpbear","seonaut","siteone-crawler","unlighthouse","la-suite-docs","kaneo","karakeep","openseo","rybbit","hyperdx"]
 ---
@@ -53,7 +53,7 @@ relatedTools: ["hanko","quivr","serpbear","seonaut","siteone-crawler","unlightho
 
 - [PocketBase](/tools/pocketbase/)
 
-アーカイブされたリポジトリは、今後の修正が期待できません。使っている場合は、代わりの候補を検討してください。当サイトでは、一覧や比較の候補から外しています。
+**訂正（2026年12月29日）**：PocketBaseは開発の終了ではなく、開発場所の移転でした。開発者は2026年10月26日に、GitHubから自分の運営するサイトへ移したと発表し、GitHubの旧リポジトリだけがアーカイブされています。開発は新しい場所で続いています。詳しくは[PocketBaseのページ](/tools/pocketbase/)を参照してください。
 
 ## スター数が大きく伸びたツール
 

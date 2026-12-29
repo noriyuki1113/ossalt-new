@@ -1,12 +1,12 @@
 ---
 description: "Trelloの代わりに自前で動かせるオープンソースのカンバン。WeKan・Planka・Kanboard・Focalboardを、機能の多さ・軽さ・ライセンスの違いから比較します。"
-updated: "2026-12-23"
+updated: "2026-12-29"
 intro: "Trelloの代替は、カンバン方式のタスク管理を自社サーバーで運用したい場合の選択肢です。カード・リスト・ボードという基本の形はどれも共通なので、違いは周辺の機能と運用のしやすさに表れます。"
 picks:
   - tool: wekan
-    fit: "Trelloに近い機能をひととおり備え、日本語表示でも使いたい"
+    fit: "Trelloに近い機能をひととおり備えたカンバンを、MITライセンスで使いたい"
   - tool: planka
-    fit: "Trelloに近い操作感と、複数人の操作がすぐ反映される画面を重視したい"
+    fit: "Trelloに近い操作感と、日本語の画面を重視したい"
   - tool: kanboard
     fit: "小さなサーバーで軽く動く、シンプルなカンバンにしたい"
   - tool: focalboard
