@@ -1,6 +1,6 @@
 ---
 description: "Shioriとは、Webページを残して後で読める、小さなブックマーク管理ソフトです。Dockerでの始め方、最初のパスワード、Pocketからの移し方、linkding・Karakeep・wallabagとの違いを解説します。"
-updated: "2026-12-23"
+updated: "2026-12-28"
 at_a_glance:
   what: "Webページのリンクと中身を残し、後で読むための小さなソフトです。"
   good_for:
@@ -93,4 +93,4 @@ MITライセンスで無料です。仕事でも使えます。サーバーの�
 
 ### ほかの候補
 
-タグと拡張機能を重く見るなら[linkding](/tools/linkding/)、画像やAIの分類も使うなら[Karakeep](/tools/karakeep/)、長い記事を読むなら[wallabag](/tools/wallabag/)が合います。[linkdingとShioriの比較](/compare/linkding-vs-shiori/)、[KarakeepとShioriの比較](/compare/karakeep-vs-shiori/)、[Shioriとwallabagの比較](/compare/shiori-vs-wallabag/)、[Pocketの代わりになるOSS](/alternatives/pocket/)をどうぞ。
+タグと拡張機能を重く見るなら[linkding](/tools/linkding/)、画像やAIの分類も使うなら[Karakeep](/tools/karakeep/)、長い記事を読むなら[wallabag](/tools/wallabag/)が合います。[KarakeepとShioriの比較](/compare/karakeep-vs-shiori/)、[Shioriとwallabagの比較](/compare/shiori-vs-wallabag/)、[Pocketの代わりになるOSS](/alternatives/pocket/)をどうぞ。

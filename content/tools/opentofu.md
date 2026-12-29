@@ -1,6 +1,6 @@
 ---
 description: "OpenTofuとは、Terraformから分かれて生まれた、インフラをコードで管理するオープンソースのツールです。Terraformと同じ書き方で使えます。できること、Terraform・Pulumiとの違い、移行の注意点を解説します。"
-updated: "2026-12-23"
+updated: "2026-12-28"
 at_a_glance:
   what: "クラウドのサーバーなどを、コードで管理するツールです。Terraformに近い書き方を、続けて使えます。"
   good_for:
@@ -72,6 +72,6 @@ OpenTofu（オープントーフ）は、サーバーやネットワークなど
 
 ### TerraformやPulumiとの違い
 
-Terraformの今のライセンスはBUSLで、一般的なオープンソースのライセンスではありません。OpenTofuはMPL-2.0です。[Pulumi](/tools/pulumi/)は、TypeScriptやPythonなどでインフラを書きます。
+Terraformは今、BUSLという、一般的なオープンソースではないライセンスです。OpenTofuはMPL-2.0です。[Pulumi](/tools/pulumi/)は、TypeScriptやPythonなどでインフラを書きます。
 
 比較は「[OpenTofuとPulumiの違い](/compare/opentofu-vs-pulumi/)」、ほかの候補は[Terraformの代替](/alternatives/terraform/)のページを参照してください。

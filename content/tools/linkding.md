@@ -1,6 +1,6 @@
 ---
 description: "linkdingとは、タグですばやく探せる、軽いブックマーク管理ソフトです。Dockerでの始め方、最初のアカウントの作り方、ページを残す版の選び方、控えの取り方、ShioriやKarakeepとの違いを解説します。"
-updated: "2026-12-23"
+updated: "2026-12-28"
 at_a_glance:
   what: "タグを付けて、すばやく探せる軽いブックマーク管理ソフトです。"
   good_for:
@@ -99,4 +99,4 @@ MITライセンスで無料です。小さなサーバーの費用だけで動�
 
 ### ほかの候補
 
-日本語の画面がほしいなら[Shiori](/tools/shiori/)、画像やAIの分類なら[Karakeep](/tools/karakeep/)が候補です。[linkdingとShioriの比較](/compare/linkding-vs-shiori/)、[Karakeepとlinkdingの比較](/compare/karakeep-vs-linkding/)、[Pocketの代わりになるOSS](/alternatives/pocket/)で比べられます。
+日本語の画面がほしいなら[Shiori](/tools/shiori/)、画像やAIの分類なら[Karakeep](/tools/karakeep/)が候補です。[Pocketの代わりになるOSS](/alternatives/pocket/)で比べられます。
