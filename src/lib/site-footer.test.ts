@@ -20,3 +20,10 @@ test("フッターは footerTagline と footerDescription を出し、title と 
   assert.ok(!/footerTagline|footerDescription/.test(layout), "layout（title・meta）にフッターの文言を使っている");
   assert.match(layout, /\$\{SITE\.name\} — \$\{SITE\.tagline\}/);
 });
+
+test("全ページ共通のフッターの文は、検索結果の説明文に使わせない（data-nosnippet）", () => {
+  const chrome = fs.readFileSync(path.join(process.cwd(), "src", "components", "site-chrome.tsx"), "utf8");
+  assert.match(chrome, /<div className="foot-note" data-nosnippet="">/);
+  // 本文まで隠さないよう、付けるのはこの1か所だけ
+  assert.equal(chrome.match(/data-nosnippet=/g)?.length, 1);
+});

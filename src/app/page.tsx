@@ -119,6 +119,10 @@ export default function HomePage() {
           }
         >
           <h1 className="hero__title finder__title">
+            <span className="finder__kw">
+              <span className="nb">SaaSの代わりになる</span>
+              <span className="nb">オープンソース（OSS）を比較</span>
+            </span>
             そのSaaS、
             <br />
             <span className="nb">自分のサーバで</span>

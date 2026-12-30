@@ -477,6 +477,25 @@
 }
 
 /* 代替ページ：導入文より先に、主な候補を見せる */
+.alt-verdict {
+  margin: 0 0 1.25rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--ai);
+  border-radius: 0.5rem;
+}
+.alt-verdict__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.0625rem;
+}
+.alt-verdict__list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.75;
+}
 .alt-picks {
   margin: 0 0 1.25rem;
 }

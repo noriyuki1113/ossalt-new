@@ -81,6 +81,10 @@
   max-width: none; margin: 0 0 1rem; font-family: var(--font-display); font-weight: 800;
   font-size: clamp(2.25rem, 4.05vw, 3.3rem); line-height: 1.25; letter-spacing: -0.03em;
 }
+/* 何のサイトかを見出しの中で言い切る行（検索結果の題名にも使われうる） */
+.finder__kw {
+  display: block; margin-bottom: 0.6rem; font-size: clamp(1rem, 1.5vw, 1.25rem); font-weight: 700; line-height: 1.5; letter-spacing: 0; color: #dbe1ff;
+}
 .finder__lede { margin: 0; max-width: 38em; color: #dbe1ff; line-height: 1.85; word-break: auto-phrase; }
 .finder .saas-search { max-width: none; margin: 1.1rem 0 0.75rem; }
 .finder .saas-search__label { font-size: 0.875rem; }

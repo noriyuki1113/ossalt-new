@@ -6,6 +6,8 @@ test.describe("トップページとナビゲーション", () => {
     expect(res?.status()).toBe(200);
     await expect(page).toHaveTitle(/ossalt\.jp/);
     await expect(page.locator("h1.hero__title")).toBeVisible();
+    // 何のサイトかが、見出しの言葉だけで分かる
+    await expect(page.locator("h1.hero__title")).toContainText("オープンソース（OSS）を比較");
     await expect(page.getByRole("navigation", { name: "メインナビゲーション" })).toBeVisible();
     expect(problems).toEqual([]);
   });

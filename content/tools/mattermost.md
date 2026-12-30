@@ -1,6 +1,6 @@
 ---
 description: "Mattermostとは、Slackのようなビジネスチャットを自社のサーバーで運用できるオープンソースです。できること、Slack・Chatworkとの違い、無料で使える範囲と有料版の関係、導入の目安を解説します。"
-updated: "2026-12-22"
+updated: "2026-12-30"
 at_a_glance:
   what: "Slackのようなビジネスチャットを、自社のサーバーで運用できるツールです。画面の日本語翻訳もあります。"
   good_for:
@@ -21,11 +21,11 @@ verification:
   sources:
     - https://github.com/mattermost/mattermost
     - https://github.com/mattermost/mattermost/blob/master/LICENSE.txt
-    - https://docs.mattermost.com/about/editions-and-offerings.html
-    - https://github.com/mattermost/docs/blob/master/source/deployment-guide/software-hardware-requirements.rst
+    - https://docs.mattermost.com/product-overview/editions-and-offerings
+    - https://docs.mattermost.com/deployment-guide/software-hardware-requirements
     - https://github.com/mattermost/docs/blob/master/source/deployment-guide/backup-disaster-recovery.rst
     - https://github.com/mattermost/docker
-  note: "公式のREADMEと、エディション・必要な環境・バックアップの文書を照合した。LICENSE.txtとの照合は2026-11-11に行った。使い分けと運用の担当者についての記述は編集上の判断。実機では動かしていない"
+  note: "公式のREADMEと、エディション・必要な環境・バックアップの文書を照合した。必要なPostgreSQLの版は2026-12-30に見直した。LICENSE.txtとの照合は2026-11-11に行った。使い分けと運用の担当者についての記述は編集上の判断。実機では動かしていない"
 ---
 
 Mattermost（マターモスト）は、Slackのようなビジネスチャットを、自社のサーバーで運用できるツールです。チャンネル、ダイレクトメッセージ、スレッドがあり、画面の日本語翻訳もあります。
@@ -57,7 +57,7 @@ Entryで上限を超えた古いメッセージは、消えるのではなく、
 | --- | --- |
 | 1〜1,000人 | 1 vCPU、メモリ2GB |
 | 1,000〜2,000人 | 2 vCPU、メモリ4GB |
-| データベース | PostgreSQL 14以降（14自体のサポートは2026年11月に終了。新しく入れるなら、より新しい版） |
+| データベース | PostgreSQL 15以降（2026年12月30日に公式の文書で確認） |
 
 必要な量は使い方で大きく変わる、とも書かれています。新しく始めるなら、サポートが終わりに向かうMySQLではなくPostgreSQLを選びます。Dockerで動かすための公式の構成もあります。
 

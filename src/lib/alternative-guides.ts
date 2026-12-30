@@ -22,6 +22,8 @@ export type AlternativeGuide = {
   description: string;
   updated: string;
   intro: string;
+  /** ページの先頭に出す結論（任意）。1項目1文の短い文。時点は updated の年月で示す */
+  conclusion: string[];
   picks: GuidePick[];
   contentHtml: string;
   /** 元のMarkdown（AI向けのMarkdown版・APIで使う） */
@@ -48,6 +50,7 @@ function readAll(): Map<string, AlternativeGuide> {
       description: String(data.description ?? ""),
       updated: String(data.updated ?? ""),
       intro: String(data.intro ?? ""),
+      conclusion: Array.isArray(data.conclusion) ? data.conclusion.map(String) : [],
       picks: picks.filter((p) => toolIds.has(p.tool)),
       contentHtml: marked.parse(content, { async: false }) as string,
           markdown: content.trim(),

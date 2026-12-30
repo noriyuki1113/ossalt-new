@@ -177,7 +177,8 @@ export function SiteFooter({ meta }: { meta?: { built_at: string; tool_count: nu
             </ul>
           </div>
         </div>
-        <div className="foot-note">
+        {/* 全ページ共通の文なので、検索結果の説明文には使わせない（ページごとの本文を使ってもらう） */}
+        <div className="foot-note" data-nosnippet="">
           <p>
             {SITE.name} — {SITE.footerTagline}
           </p>

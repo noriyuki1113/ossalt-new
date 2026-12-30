@@ -38,6 +38,19 @@ test.describe("SaaS代替ページ：結局どれを選ぶか", () => {
     await expect(page.locator("#all-candidates")).toBeVisible();
   });
 
+  test("結論がページの先頭にあり、運用の手間と費用・移行の注意へ移動できる（Notion・Slack）", async ({ page, problems }) => {
+    for (const slug of ["notion", "slack"]) {
+      await page.goto(`/alternatives/${slug}/`);
+      await expect(page.getByRole("heading", { name: /^\d{4}年\d{1,2}月時点の結論$/ })).toBeVisible();
+      const top = (sel: string) => page.locator(sel).first().evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+      expect(await top(".alt-verdict")).toBeLessThan(await top("#choose"));
+      await page.getByRole("navigation", { name: "このページの内容" }).getByRole("link", { name: "運用の手間と費用" }).click();
+      await expect(page.locator("h2#operation")).toBeInViewport();
+      expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
+    }
+    expect(problems).toEqual([]);
+  });
+
   test("機能データのないSaaS：機能の比較表・おすすめの点数は出さず、理由を説明する", async ({ page }) => {
     await page.goto("/alternatives/airtable/");
     const sec = page.locator("#choose");

@@ -113,6 +113,7 @@ export function alternativeDetail(slug: string) {
     name: c.name,
     page_url: `${BASE}/alternatives/${c.slug}/`,
     markdown_url: `${BASE}/md/alternatives/${c.slug}.md`,
+    conclusion: guide?.conclusion ?? [],
     intro: guide?.intro || null,
     picks: guide?.picks.map((p) => ({ tool: p.tool, fit: p.fit })) ?? [],
     tools: c.tools.map((t) => toolSummary(record(t))),
@@ -127,7 +128,7 @@ export function alternativeMd(slug: string): string | null {
   const guide = getAlternativeGuide(slug);
   return alternativeMarkdown(c.name, `${BASE}/alternatives/${c.slug}/`, c.tools.map(record), {
     intro: guide?.intro,
-    guideMarkdown: guide?.markdown,
+    guideMarkdown: guide && [guide.conclusion.length ? `## 結論（${guide.updated} 時点）\n\n${guide.conclusion.map((l) => `- ${l}`).join("\n")}` : "", guide.markdown].filter(Boolean).join("\n\n"),
     builtAt: builtAt(),
   });
 }

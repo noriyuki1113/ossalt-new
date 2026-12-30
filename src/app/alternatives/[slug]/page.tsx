@@ -97,7 +97,9 @@ export default async function AlternativeDetailPage({
   let guideHtml = guide?.contentHtml ?? "";
   const hasMigration = /<h2>移行するときの注意<\/h2>/.test(guideHtml);
   const hasStay = /<h2>[^<]*のままの(ほう|方)がよい場合<\/h2>/.test(guideHtml);
+  const hasOperation = /<h2>運用の手間と費用<\/h2>/.test(guideHtml);
   guideHtml = guideHtml
+    .replace(/<h2>(運用の手間と費用)<\/h2>/, '<h2 id="operation">$1</h2>')
     .replace(/<h2>(移行するときの注意)<\/h2>/, '<h2 id="migration">$1</h2>')
     .replace(/<h2>([^<]*のままの(?:ほう|方)がよい場合)<\/h2>/, '<h2 id="stay">$1</h2>');
 
@@ -119,6 +121,14 @@ export default async function AlternativeDetailPage({
             ? `${c.name} の代替候補${c.tools.length}件を比較します（${licenseSummary}）。各ツールのライセンスと導入条件を確認してください。`
             : `${c.name} の代わりに自前で動かせるオープンソースソフトは${c.tools.length}件あります。`}</Ja>
         </p>
+        {guide && guide.conclusion.length > 0 && (
+          <section className="alt-verdict" aria-labelledby="verdict">
+            <h2 id="verdict" className="alt-verdict__title">{`${guide.updated.slice(0, 4)}年${Number(guide.updated.slice(5, 7))}月時点の結論`}</h2>
+            <ul className="alt-verdict__list">
+              {guide.conclusion.map((line) => <li key={line}><Ja>{line}</Ja></li>)}
+            </ul>
+          </section>
+        )}
         {guide && guide.picks.length > 0 && (
           <section className="alt-picks" aria-label={`${c.name}の代替の主な候補`}>
             <h2 className="alt-picks__title">主な候補（用途別）</h2>
@@ -144,6 +154,7 @@ export default async function AlternativeDetailPage({
           {decision.rows.length > 0 && <a href="#choose">結局どれを選ぶ？</a>}
           {classified.length > 0 && <a href="#relations">代替の種類</a>}
           <a href="#all-candidates">全候補の比較表</a>
+          {hasOperation && <a href="#operation">運用の手間と費用</a>}
           {hasMigration && <a href="#migration">移行の注意</a>}
           {comparePairs.length > 0 && <a href="#pairs">2つずつ比べる</a>}
           <Link href={`/cost-lab/?saas=${c.slug}`}>費用を試算</Link>
