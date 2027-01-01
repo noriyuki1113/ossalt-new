@@ -1,0 +1,10 @@
+{
+  "name": "kouryo",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "durable_objects": { "bindings": [{ "name": "DESK", "class_name": "Desk" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Desk"] }],
+  // GITHUB_REPO などの変数はCloudflareの画面で登録する。これがないと、公開し直すたびに消える
+  "keep_vars": true
+}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>校了</title>
+<style>
+:root{--kami:#f2f5f7;--men:#fff;--sumi:#18222d;--usu:#55636f;--sen:#c5d0d8;--ao:#1f4e9e;--aka:#c0281f;--ok:#1a6b45}
+*{box-sizing:border-box}
+body{margin:0;background:var(--kami);color:var(--sumi);font:16px/1.75 "Hiragino Sans","BIZ UDPGothic","Noto Sans JP",sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+main{max-width:720px;margin:auto;padding:16px 16px 72px}
+h1,h2{line-height:1.45;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+h1{font-size:24px}h2{font-size:18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0 20px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:46px;padding:8px 16px;border:1px solid var(--sumi);border-radius:3px;background:var(--men);cursor:pointer}
+button.main{background:var(--ao);border-color:var(--ao);color:#fff;font-weight:700}
+button.plain{border:0;background:none;color:var(--ao);padding:8px 4px;text-decoration:underline;text-underline-offset:4px}
+button.red{color:var(--aka)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ao);outline-offset:2px}
+label{display:block;font-weight:700;font-size:14px;margin:18px 0 4px}
+input,textarea,select{width:100%;min-height:46px;padding:9px 11px;border:1px solid #7b8a96;border-radius:3px;background:var(--men);font-size:16px}
+textarea{min-height:46vh;line-height:1.7;font-family:ui-monospace,Menlo,"BIZ UDGothic",monospace;resize:vertical}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;margin:0;flex:none}
+.check{display:flex;gap:10px;align-items:center;font-weight:400;font-size:16px;min-height:44px;margin:8px 0}
+.hint{color:var(--usu);font-size:14px;margin:4px 0}
+.err{color:var(--aka);font-weight:700}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* 一覧：1本の原稿の下に、2つの版が並ぶ */
+.item{background:var(--men);border:1px solid var(--sen);margin-bottom:14px}
+.item>button{display:block;width:100%;text-align:left;border:0;padding:14px;font-weight:700;font-size:17px;line-height:1.5;background:none}
+.han{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--sen)}
+.han div{padding:9px 14px;font-size:14px;line-height:1.55;min-width:0}
+.han div+div{border-left:1px solid var(--sen)}
+.han b{display:block;font-size:13px;color:var(--usu)}
+.s-wait{color:var(--ao)}.s-bad{color:var(--aka)}.s-done{color:var(--ok)}
+/* 校了の判 */
+.stampbox{display:flex;align-items:center;gap:16px;background:var(--men);border:1px solid var(--sen);padding:16px;margin:24px 0}
+.stamp{flex:none;width:76px;height:76px;border-radius:50%;border:2px dashed #9fb0bb;color:#64737f;display:grid;place-items:center;font-size:13px;text-align:center;line-height:1.3}
+.stamp.on{border:4px solid var(--aka);color:var(--aka);font-size:23px;font-weight:800;transform:rotate(-9deg)}
+.stampbox p{margin:0 0 8px}
+.site{background:var(--men);border:1px solid var(--sen);padding:16px;margin-top:14px}
+.site p{margin:6px 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+ul.list{margin:8px 0;padding-left:1.3em}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--men);border:1px solid var(--sen);padding:12px;font-size:14px;line-height:1.7;max-height:60vh;overflow:auto}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--ao)}
+a{color:var(--ao);overflow-wrap:anywhere}
+#say{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom));max-width:696px;margin:auto;background:var(--sumi);color:#fff;padding:12px 16px;border-radius:3px}
+#say:empty{display:none}
+</style></head><body><main id="app"></main><div id="say" role="status"></div>
+<script>
+const $app=document.getElementById('app'),$say=document.getElementById('say');
+const NAME={zenn:'Zenn',qiita:'Qiita'};
+let ready={},timer;
+function el(tag,at={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(at)){if(v==null||v===false)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k in e&&k!=='list')e[k]=v;else e.setAttribute(k,v)}e.append(...kids.flat().filter(k=>k!=null&&k!==false));return e}
+const fill=(e,...k)=>e.replaceChildren(...k.filter(x=>x!=null&&x!==false));
+function say(t){$say.textContent=t;clearTimeout(timer);timer=setTimeout(()=>$say.textContent='',5000)}
+async function api(path,method='GET',body){
+  let r;try{r=await fetch('/api/'+path,{method,headers:body?{'content-type':'application/json'}:{},body:body&&JSON.stringify(body)})}catch{throw Object.assign(new Error('通信できませんでした。電波を確かめてください'),{})}
+  const d=await r.json().catch(()=>({error:'うまく読めませんでした'}));
+  if(r.status===401&&path!=='login'){login();throw new Error(d.error)}
+  if(!r.ok)throw Object.assign(new Error(d.error),d);return d}
+const act=fn=>async e=>{const b=e.currentTarget;b.disabled=true;try{await fn()}catch(x){say(x.message)}finally{b.disabled=false}};
+const when=t=>new Date(t).toLocaleString('ja-JP',{month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit'});
+const local=t=>{const d=new Date(t);return new Date(t-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
+function status(j){
+  if(!j)return['未定',''];
+  if(j.status==='waiting')return[(j.trial?'試し送り ':'')+when(j.due),'s-wait'];
+  if(j.status==='running'||j.status==='unsure')return['送信中','s-wait'];
+  if(j.status==='pushed')return['公開を確認中','s-wait'];
+  if(j.status==='held')return['停止中','s-bad'];
+  if(j.status==='failed')return['失敗','s-bad'];
+  if(j.site==='zenn'&&j.public_at&&j.error)return['公開は未確認','s-bad'];
+  return[j.public_at?(j.stale?'公開済み・直しあり':'公開済み'):'非公開で送信済み','s-done']}
+
+function login(){
+  const i=el('input',{type:'password',autocomplete:'current-password',id:'pass'});
+  fill($app,el('header',{},el('h1',{},'校了')),el('form',{onsubmit:async e=>{e.preventDefault();try{await api('login','POST',{pass:i.value});home()}catch(x){say(x.message)}}},
+    el('label',{htmlFor:'pass'},'合言葉'),i,el('p',{className:'hint'},'この端末では1年間、次から入れなくて済みます。'),el('button',{className:'main'},'開く')))}
+
+async function home(){
+  let d;try{d=await api('articles')}catch(x){return say(x.message)}
+  ready=d.ready;scrollTo(0,0);
+  const add=el('button',{className:'main',onclick:act(async()=>edit(await api('articles','POST',{})))},'原稿を書く');
+  const miss=Object.keys(NAME).filter(s=>!ready[s]);
+  fill($app,el('header',{},el('h1',{},'校了'),add),
+    miss.length?el('p',{className:'hint'},miss.map(s=>NAME[s]).join('と')+'はまだつながっていません。原稿は書けます。'):null,
+    ...(d.articles.length?d.articles.map(a=>el('article',{className:'item'},
+      el('button',{onclick:act(async()=>edit(await api('articles/'+a.id)))},a.title||'（タイトルなし）'),
+      el('div',{className:'han'},Object.keys(NAME).map(s=>{const[t,c]=status(a.jobs[s]);return el('div',{},el('b',{},NAME[s]),el('span',{className:c},t))}))))
+      :[el('p',{},'原稿はまだありません。Zennの書き方で1本書くと、Qiita用は自動で作ります。')]),
+    el('button',{className:'plain',onclick:act(async()=>{const r=await api('test','POST',{});say(Object.entries(r).map(([s,v])=>NAME[s]+'：'+v.text).join('　'))})},'つながりを確かめる'))}
+
+function edit(a){
+  scrollTo(0,0);
+  const f={};const field=(k,label,node,hint)=>{node.id=k;f[k]=node;return[el('label',{htmlFor:k},label),node,hint?el('p',{className:'hint'},hint):null]};
+  const side=el('div');let dirty=false;
+  const touch=()=>{if(!dirty){dirty=true;draw()}};
+  const form=el('div',{oninput:touch},
+    field('title','タイトル',el('input',{value:a.title,autocomplete:'off'})),
+    field('tags','タグ',el('input',{value:a.tags.join(', '),autocapitalize:'off',autocomplete:'off'}),'5つまで。「,」で区切ります。Zenn用の形には自動で直します。'),
+    field('body','本文（Zennの書き方）',el('textarea',{value:a.body,spellcheck:false}),'Zennのファイルを先頭の「---」から貼ると、タイトルやタグも読み取ります。'),
+    el('details',{},el('summary',{},'Zennの絵文字、種類、URL'),
+      el('div',{className:'row'},el('div',{},field('emoji','絵文字',el('input',{value:a.emoji}))),
+        el('div',{},field('type','種類',el('select',{},el('option',{value:'tech',selected:a.type==='tech'},'Tech（技術）'),el('option',{value:'idea',selected:a.type==='idea'},'Idea（考え）'))))),
+      field('slug','URLの文字',el('input',{value:a.slug,autocapitalize:'off',autocomplete:'off'}),'半角の小文字、数字、- 、_ で12〜50字。')),
+    el('label',{className:'check'},f.crosslink=el('input',{type:'checkbox',checked:!!a.crosslink}),'Qiitaの最後に、Zenn版へのリンクを付ける'));
+  const save=async()=>{a=await api('articles/'+a.id,'PUT',{updated:a.updated,title:f.title.value,tags:f.tags.value.split(/[,、]/),body:f.body.value,emoji:f.emoji.value,type:f.type.value,slug:f.slug.value,crosslink:f.crosslink.checked});edit(a);say('保存しました')};
+  const back=()=>{if(!dirty||confirm('保存していない直しがあります。捨てて戻りますか？'))home()};
+  function draw(){
+    const stops=a.checks.filter(c=>c.level==='stop');
+    const tag=c=>(c.site==='both'?'':NAME[c.site]+'：')+c.text;
+    fill(side,
+      el('div',{className:'acts'},el('button',{className:dirty?'main':'',disabled:!dirty,onclick:act(save)},dirty?'保存する':'保存済み')),
+      ...(dirty?[el('p',{className:'hint'},'保存すると、校了と予約に進めます。')]:[
+      a.checks.length?el('div',{},el('label',{},stops.length?'直すところ':'お知らせ'),el('ul',{className:'list'},a.checks.map(c=>el('li',{className:c.level==='stop'?'err':''},tag(c))))):null,
+      el('details',{},el('summary',{},'Qiitaに出る形を見る'),el('pre',{},a.qiitaBody)),
+      el('div',{className:'stampbox'},el('div',{className:'stamp'+(a.ok?' on':'')},a.ok?'校了':'まだ'),
+        a.ok?el('p',{},'中身は確認済みです。直すと、校了は外れます。')
+        :el('div',{},el('p',{},'書いたことが正しいか、自分で試した内容か、最後に読み返してください。'),
+          el('button',{disabled:stops.some(c=>c.site==='both'),onclick:act(async()=>{a=await api(`articles/${a.id}/ok`,'POST',{updated:a.updated});draw()})},'校了する'))),
+      el('h2',{},'出す日時'),...Object.keys(NAME).map(site),
+      el('p',{},el('button',{className:'plain red',onclick:act(async()=>{if(confirm('この原稿と予約を消しますか？ ZennとQiitaに出した記事は残ります。')){await api('articles/'+a.id,'DELETE');home()}})},'原稿を消す'))]))}
+  function site(s){
+    const j=a.jobs[s],[t,c]=status(j);
+    if(!ready[s])return el('section',{className:'site'},el('h2',{},NAME[s]),el('p',{},'まだつながっていません。'));
+    const next=new Date();next.setDate(next.getDate()+(s==='zenn'?1:2));next.setHours(8,0,0,0);
+    const at=el('input',{type:'datetime-local',value:local(j&&j.status==='waiting'?j.due:+next),id:'at-'+s});
+    const book=async d=>{try{a=await api(`articles/${a.id}/jobs/${s}`,'PUT',d)}catch(x){if(!x.slot)throw x;
+      if(!confirm(`${x.error}。空いている ${when(x.slot)} に予約しますか？`))return;a=await api(`articles/${a.id}/jobs/${s}`,'PUT',{at:x.slot})}draw();say(d.trial?'非公開で送ります':'予約しました')};
+    const busy=j&&['running','unsure','pushed'].includes(j.status),out=j&&j.public_at,wait=j&&j.status==='waiting';
+    return el('section',{className:'site'},el('h2',{},NAME[s]),el('p',{className:c},t),
+      j&&j.error?el('p',{className:j.status==='done'?'hint':'err'},j.error):null,
+      j&&j.url&&j.sent?el('p',{},el('a',{href:j.url,target:'_blank',rel:'noopener'},out?'記事を開く':'限定公開の記事を開く')):null,
+      busy?el('button',{onclick:act(async()=>{a=await api('articles/'+a.id);draw()})},'状態を見直す')
+      :out&&!wait?(j.stale||j.status!=='done'||j.error?el('button',{className:'main',disabled:!a.ok,onclick:act(()=>book({}))},j.stale?'直した内容を反映する':s==='zenn'?'もう一度確かめる':'もう一度送る'):null)
+      :[el('label',{htmlFor:'at-'+s},'公開する日時'),at,el('div',{className:'acts'},
+        el('button',{className:'main',disabled:!a.ok,onclick:act(()=>book({at:+new Date(at.value)}))},wait?'日時を変える':'予約する'),
+        wait?el('button',{onclick:act(async()=>{a=await api(`articles/${a.id}/jobs/${s}`,'DELETE');draw();say('予約を取り消しました')})},'予約を取り消す')
+        :el('button',{disabled:!a.ok,onclick:act(()=>book({trial:true}))},'非公開で試す'))])}
+  fill($app,el('header',{},el('button',{className:'plain',onclick:back},'一覧に戻る')),form,side);draw()}
+home();
+</script></body></html>
