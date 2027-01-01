@@ -176,6 +176,7 @@
 "wallabag":{"status":"measured","total":709,"translated":635,"main":"translations/messages.ja.yml","files":4,"checked_at":"2026-12-22","version":1},
 "wallos":{"status":"measured","total":654,"translated":634,"main":"includes/i18n/ja.php","files":2,"checked_at":"2026-12-22","version":1},
 "weblate":{"status":"measured","total":6459,"translated":3970,"main":"weblate/locale/ja/LC_MESSAGES/django.po","files":2,"checked_at":"2026-12-22","version":1},
+"wekan":{"status":"measured","total":5745,"translated":5675,"main":"imports/i18n/data/ja-JP.i18n.json","files":1,"checked_at":"2027-01-02","version":1},
 "xwiki":{"status":"measured","total":5161,"translated":4736,"main":"xwiki-platform-core/xwiki-platform-oldcore/src/main/resources/ApplicationResources_ja.properties","files":103,"checked_at":"2026-12-22","version":1},
 "zabbix":{"status":"measured","total":5638,"translated":5496,"main":"ui/locale/ja/LC_MESSAGES/frontend.po","files":1,"checked_at":"2026-12-22","version":1},
 "zammad":{"status":"measured","total":5495,"translated":4959,"main":"i18n/zammad.ja.po","files":1,"checked_at":"2026-12-22","version":1},
