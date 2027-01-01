@@ -1,0 +1,1 @@
+{"name":"kouryo","private":true,"type":"module","scripts":{"test":"node --no-warnings --test test/run.test.mjs","demo":"node --no-warnings test/demo.mjs"}}
