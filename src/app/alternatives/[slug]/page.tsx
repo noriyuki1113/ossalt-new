@@ -18,6 +18,7 @@ import { buildAlternativeDecision } from "@/lib/alternative-decision";
 import { TOOL_DIAGNOSIS } from "@/lib/diagnosis-data";
 import { getStanding } from "@/lib/ranking-positions";
 import { getCompetitor, getIndexedComparePairs, getCompetitors, getMeta, getTool } from "@/lib/data";
+import { yearMonthJst } from "@/lib/date-jst";
 import { SITE, t } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { ALT_OG_SIZE, alternativeOgPath } from "@/lib/alternative-og";
@@ -42,8 +43,8 @@ export async function generateMetadata({
   const c = getCompetitor(slug);
   if (!c) return { title: t("detail.notFound") };
   const guide = getAlternativeGuide(slug);
-  // 年はデータの日付から（毎日の再ビルドで自動で変わる）
-  const year = new Date(getMeta().built_at).getFullYear();
+  // 年はデータの日付から（毎日の再ビルドで自動で変わる）。日本時間で数える
+  const year = yearMonthJst(getMeta().built_at)?.year ?? new Date().getFullYear();
   return pageMeta({
     title: guide?.title ? fillAlternativeTitle(guide.title, c.tools.length, year) : alternativeTitle(c.name, c.tools, year),
     description: guide?.description || alternativeDescription(c.name, c.tools),

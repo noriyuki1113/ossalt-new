@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { getBlogPost } from "@/lib/blog";
 import { getMeta } from "@/lib/data";
+import { yearMonthJst } from "@/lib/date-jst";
 import { t } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 
@@ -43,8 +44,8 @@ export default function GuidePage() {
   // 予約投稿の記事は公開日まで getBlogPost が返さないので、公開後にだけリンクを出す
   const dockerPost = getBlogPost("docker-checklist");
   const health = meta.health;
-  const asOf = new Date(meta.built_at);
-  const asOfLabel = `${asOf.getFullYear()}年${asOf.getMonth() + 1}月`;
+  const asOf = yearMonthJst(meta.built_at);
+  const asOfLabel = asOf ? `${asOf.year}年${asOf.month}月` : "未確認";
 
   const healthTable = health && (
     <div className="ctable-scroll guide-table-wrap">

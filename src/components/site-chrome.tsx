@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AnalyticsSettingsLink } from "@/components/analytics-consent";
 import { FEATURES, FEED_PATH, NAV, SITE, t, X_URL } from "@/lib/site";
+import { yearMonthJst } from "@/lib/date-jst";
 
 /**
  * サイトのロゴマーク。SaaSの選択肢の中からオープンソースの代替を1つ選ぶ、という
@@ -193,7 +194,7 @@ export function SiteFooter({ meta }: { meta?: { built_at: string; tool_count: nu
               {t("footer.operator")}：{SITE.operatorName}
             </p>
           )}
-          <p>© {new Date().getFullYear()} {SITE.name}</p>
+          <p>© {yearMonthJst(new Date())?.year} {SITE.name}</p>
         </div>
       </div>
     </footer>

@@ -8,3 +8,12 @@ export function activityDateJst(input: string): string {
       }).format(date)
     : "未確認";
 }
+
+/** 日時の、日本時間での年と月。サーバー（UTC）の時計のままだと、元日の朝のビルドで前の年になるため。読めない値は null */
+export function yearMonthJst(input: string | number | Date): { year: number; month: number } | null {
+  const date = new Date(input);
+  if (!Number.isFinite(date.getTime())) return null;
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tokyo", year: "numeric", month: "numeric" }).formatToParts(date);
+  const num = (type: string) => Number(parts.find((p) => p.type === type)?.value);
+  return { year: num("year"), month: num("month") };
+}
