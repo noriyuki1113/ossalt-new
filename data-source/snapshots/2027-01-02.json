@@ -1,0 +1,3659 @@
+{
+ "date": "2027-01-02",
+ "tools": {
+  "n8n": {
+   "name": "n8n",
+   "license": "Sustainable Use License",
+   "stars": 216077,
+   "archived": false,
+   "last_commit": "2026-12-30T22:37:44Z",
+   "category": "automation",
+   "competitor": "Zapier"
+  },
+  "excalidraw": {
+   "name": "Excalidraw",
+   "license": "MIT",
+   "stars": 138447,
+   "archived": false,
+   "last_commit": "2026-12-28T10:51:00Z",
+   "category": "design",
+   "competitor": "Miro"
+  },
+  "immich": {
+   "name": "Immich",
+   "license": "AGPL-3.0",
+   "stars": 123879,
+   "archived": false,
+   "last_commit": "2026-12-24T21:26:36Z",
+   "category": "files",
+   "competitor": "Google Photos"
+  },
+  "supabase": {
+   "name": "Supabase",
+   "license": "Apache-2.0",
+   "stars": 116605,
+   "archived": false,
+   "last_commit": "2026-12-29T21:36:13Z",
+   "category": "devtools",
+   "competitor": "Firebase"
+  },
+  "stirling-pdf": {
+   "name": "Stirling PDF",
+   "license": "MIT",
+   "stars": 100333,
+   "archived": false,
+   "last_commit": "2026-12-30T18:35:46Z",
+   "category": "documents",
+   "competitor": "Adobe Acrobat"
+  },
+  "hoppscotch": {
+   "name": "Hoppscotch",
+   "license": "MIT",
+   "stars": 81296,
+   "archived": false,
+   "last_commit": "2026-12-30T16:53:10Z",
+   "category": "devtools",
+   "competitor": "Postman"
+  },
+  "appflowy": {
+   "name": "AppFlowy",
+   "license": "AGPL-3.0",
+   "stars": 80872,
+   "archived": false,
+   "last_commit": "2026-12-23T00:41:54Z",
+   "category": "note-docs",
+   "competitor": "Notion"
+  },
+  "grafana": {
+   "name": "Grafana",
+   "license": "AGPL-3.0",
+   "stars": 78633,
+   "archived": false,
+   "last_commit": "2026-12-29T22:45:08Z",
+   "category": "observability",
+   "competitor": "Datadog"
+  },
+  "affine": {
+   "name": "AFFiNE",
+   "license": "MIT",
+   "stars": 83476,
+   "archived": false,
+   "last_commit": "2026-12-30T22:57:03Z",
+   "category": "note-docs",
+   "competitor": "Notion"
+  },
+  "vaultwarden": {
+   "name": "Vaultwarden",
+   "license": "AGPL-3.0",
+   "stars": 73662,
+   "archived": false,
+   "last_commit": "2026-12-31T11:42:24Z",
+   "category": "security",
+   "competitor": "Bitwarden"
+  },
+  "nocodb": {
+   "name": "NocoDB",
+   "license": "Sustainable Use License",
+   "stars": 65821,
+   "archived": false,
+   "last_commit": "2026-12-23T20:06:14Z",
+   "category": "database",
+   "competitor": "Airtable"
+  },
+  "coolify": {
+   "name": "Coolify",
+   "license": "Apache-2.0",
+   "stars": 68822,
+   "archived": false,
+   "last_commit": "2026-12-29T18:42:11Z",
+   "category": "devtools",
+   "competitor": "Vercel"
+  },
+  "penpot": {
+   "name": "Penpot",
+   "license": "MPL-2.0",
+   "stars": 63959,
+   "archived": false,
+   "last_commit": "2026-12-30T21:27:51Z",
+   "category": "design",
+   "competitor": "Figma"
+  },
+  "plane": {
+   "name": "Plane",
+   "license": "AGPL-3.0",
+   "stars": 64917,
+   "archived": false,
+   "last_commit": "2027-01-01T16:43:46Z",
+   "category": "project",
+   "competitor": "Linear"
+  },
+  "gitea": {
+   "name": "Gitea",
+   "license": "MIT",
+   "stars": 59828,
+   "archived": false,
+   "last_commit": "2026-12-24T21:51:17Z",
+   "category": "devtools",
+   "competitor": "GitHub"
+  },
+  "twenty": {
+   "name": "Twenty",
+   "license": "AGPL-3.0",
+   "stars": 62938,
+   "archived": false,
+   "last_commit": "2026-12-29T22:55:48Z",
+   "category": "crm",
+   "competitor": "Hubspot"
+  },
+  "ghost": {
+   "name": "Ghost",
+   "license": "MIT",
+   "stars": 56113,
+   "archived": false,
+   "last_commit": "2026-12-30T06:04:17Z",
+   "category": "cms",
+   "competitor": "WordPress"
+  },
+  "metabase": {
+   "name": "Metabase",
+   "license": "AGPL-3.0 / Metabase Commercial",
+   "stars": 51207,
+   "archived": false,
+   "last_commit": "2027-01-01T21:31:53Z",
+   "category": "nocode",
+   "competitor": "Tableau"
+  },
+  "cal-com": {
+   "name": "Cal.com",
+   "license": "MIT",
+   "stars": 51078,
+   "archived": false,
+   "last_commit": "2026-12-23T20:36:43Z",
+   "category": "scheduling",
+   "competitor": "Calendly"
+  },
+  "rocket-chat": {
+   "name": "Rocket.Chat",
+   "license": "MIT",
+   "stars": 46921,
+   "archived": false,
+   "last_commit": "2026-12-29T22:54:57Z",
+   "category": "communication",
+   "competitor": "Slack"
+  },
+  "outline": {
+   "name": "Outline",
+   "license": "BUSL 1.1",
+   "stars": 41730,
+   "archived": false,
+   "last_commit": "2026-12-30T20:47:27Z",
+   "category": "note-docs",
+   "competitor": "Confluence"
+  },
+  "posthog": {
+   "name": "PostHog",
+   "license": "MIT",
+   "stars": 41878,
+   "archived": false,
+   "last_commit": "2026-12-31T08:21:36Z",
+   "category": "analytics",
+   "competitor": "Mixpanel"
+  },
+  "mattermost": {
+   "name": "Mattermost",
+   "license": "Apache-2.0",
+   "stars": 39946,
+   "archived": false,
+   "last_commit": "2026-12-24T15:33:39Z",
+   "category": "communication",
+   "competitor": "Slack"
+  },
+  "umami": {
+   "name": "Umami",
+   "license": "MIT",
+   "stars": 41122,
+   "archived": false,
+   "last_commit": "2026-12-29T20:16:48Z",
+   "category": "analytics",
+   "competitor": "Google Analytics"
+  },
+  "directus": {
+   "name": "Directus",
+   "license": "MSCL 1.0",
+   "stars": 39726,
+   "archived": false,
+   "last_commit": "2026-12-28T20:59:38Z",
+   "category": "cms",
+   "competitor": "Contentful"
+  },
+  "chatwoot": {
+   "name": "Chatwoot",
+   "license": "MIT",
+   "stars": 42203,
+   "archived": false,
+   "last_commit": "2026-12-31T13:18:12Z",
+   "category": "support",
+   "competitor": "Intercom"
+  },
+  "keycloak": {
+   "name": "Keycloak",
+   "license": "Apache-2.0",
+   "stars": 38729,
+   "archived": false,
+   "last_commit": "2026-12-24T05:27:59Z",
+   "category": "security",
+   "competitor": "Auth0"
+  },
+  "nextcloud": {
+   "name": "Nextcloud",
+   "license": "AGPL-3.0",
+   "stars": 38104,
+   "archived": false,
+   "last_commit": "2026-12-29T22:10:22Z",
+   "category": "files",
+   "competitor": "Google Drive"
+  },
+  "plausible": {
+   "name": "Plausible",
+   "license": "AGPL-3.0",
+   "stars": 30269,
+   "archived": false,
+   "last_commit": "2026-12-30T18:20:31Z",
+   "category": "analytics",
+   "competitor": "Google Analytics"
+  },
+  "budibase": {
+   "name": "Budibase",
+   "license": "BUSL 1.1",
+   "stars": 28515,
+   "archived": false,
+   "last_commit": "2027-01-01T12:26:55Z",
+   "category": "nocode",
+   "competitor": "Retool"
+  },
+  "activepieces": {
+   "name": "Activepieces",
+   "license": "MIT",
+   "stars": 26286,
+   "archived": false,
+   "last_commit": "2026-12-24T21:02:31Z",
+   "category": "automation",
+   "competitor": "Zapier"
+  },
+  "nocobase": {
+   "name": "NocoBase",
+   "license": "NocoBase License",
+   "stars": 25456,
+   "archived": false,
+   "last_commit": "2026-12-29T22:55:03Z",
+   "category": "database",
+   "competitor": "Airtable"
+  },
+  "listmonk": {
+   "name": "Listmonk",
+   "license": "AGPL-3.0",
+   "stars": 24915,
+   "archived": false,
+   "last_commit": "2026-12-30T02:10:31Z",
+   "category": "marketing",
+   "competitor": "Sendgrid"
+  },
+  "matomo": {
+   "name": "Matomo",
+   "license": "GPL-3.0",
+   "stars": 22145,
+   "archived": false,
+   "last_commit": "2027-01-01T04:57:12Z",
+   "category": "analytics",
+   "competitor": "Google Analytics"
+  },
+  "docmost": {
+   "name": "Docmost",
+   "license": "AGPL-3.0",
+   "stars": 22736,
+   "archived": false,
+   "last_commit": "2026-12-24T04:15:31Z",
+   "category": "note-docs",
+   "competitor": "Notion"
+  },
+  "formbricks": {
+   "name": "Formbricks",
+   "license": "AGPL-3.0",
+   "stars": 13468,
+   "archived": false,
+   "last_commit": "2026-12-29T22:23:33Z",
+   "category": "marketing",
+   "competitor": "Typeform"
+  },
+  "baserow": {
+   "name": "Baserow",
+   "license": "MIT",
+   "stars": 6628,
+   "archived": false,
+   "last_commit": "2026-12-30T15:21:26Z",
+   "category": "database",
+   "competitor": "Airtable"
+  },
+  "vikunja": {
+   "name": "Vikunja",
+   "license": "AGPL-3.0",
+   "stars": 6534,
+   "archived": false,
+   "last_commit": "2027-01-01T18:40:50Z",
+   "category": "project",
+   "competitor": "Asana"
+  },
+  "taiga": {
+   "name": "Taiga",
+   "license": "MPL-2.0",
+   "stars": 2185,
+   "archived": false,
+   "last_commit": "2025-10-13T18:08:48Z",
+   "category": "project",
+   "competitor": "Jira"
+  },
+  "glitchtip": {
+   "name": "GlitchTip",
+   "license": "MIT",
+   "stars": 218,
+   "archived": false,
+   "last_commit": "2026-02-10T14:09:19Z",
+   "category": "observability",
+   "competitor": "Sentry"
+  },
+  "joplin": {
+   "name": "Joplin",
+   "license": "AGPL-3.0",
+   "stars": 57892,
+   "archived": false,
+   "last_commit": "2026-12-30T19:33:25Z",
+   "category": "note-docs",
+   "competitor": "Evernote"
+  },
+  "logseq": {
+   "name": "Logseq",
+   "license": "AGPL-3.0",
+   "stars": 46127,
+   "archived": false,
+   "last_commit": "2027-01-01T22:43:29Z",
+   "category": "note-docs",
+   "competitor": "Obsidian"
+  },
+  "trilium": {
+   "name": "Trilium",
+   "license": "AGPL-3.0",
+   "stars": 39656,
+   "archived": false,
+   "last_commit": "2026-12-24T19:47:35Z",
+   "category": "note-docs",
+   "competitor": "Obsidian"
+  },
+  "siyuan": {
+   "name": "SiYuan",
+   "license": "AGPL-3.0",
+   "stars": 47900,
+   "archived": false,
+   "last_commit": "2026-12-29T17:24:05Z",
+   "category": "note-docs",
+   "competitor": "Notion"
+  },
+  "memos": {
+   "name": "Memos",
+   "license": "MIT",
+   "stars": 65391,
+   "archived": false,
+   "last_commit": "2026-12-30T01:51:16Z",
+   "category": "note-docs",
+   "competitor": "Flomo"
+  },
+  "bookstack": {
+   "name": "BookStack",
+   "license": "MIT",
+   "stars": 19198,
+   "archived": false,
+   "last_commit": "2027-01-01T04:31:06Z",
+   "category": "note-docs",
+   "competitor": "Confluence"
+  },
+  "wikijs": {
+   "name": "Wiki.js",
+   "license": "AGPL-3.0",
+   "stars": 29535,
+   "archived": false,
+   "last_commit": "2026-12-24T09:56:37Z",
+   "category": "note-docs",
+   "competitor": "Confluence"
+  },
+  "mediawiki": {
+   "name": "MediaWiki",
+   "license": "GPL-2.0",
+   "stars": 5275,
+   "archived": false,
+   "last_commit": "2026-12-29T22:38:03Z",
+   "category": "note-docs",
+   "competitor": "Confluence"
+  },
+  "anytype": {
+   "name": "Anytype",
+   "license": "Any Source Available License",
+   "stars": 9249,
+   "archived": false,
+   "last_commit": "2026-12-17T09:01:22Z",
+   "category": "note-docs",
+   "competitor": "Notion"
+  },
+  "hedgedoc": {
+   "name": "HedgeDoc",
+   "license": "AGPL-3.0",
+   "stars": 7641,
+   "archived": false,
+   "last_commit": "2026-12-30T18:34:59Z",
+   "category": "note-docs",
+   "competitor": "Google Docs"
+  },
+  "etherpad": {
+   "name": "Etherpad",
+   "license": "Apache-2.0",
+   "stars": 18676,
+   "archived": false,
+   "last_commit": "2026-12-24T21:34:15Z",
+   "category": "note-docs",
+   "competitor": "Google Docs"
+  },
+  "cryptpad": {
+   "name": "CryptPad",
+   "license": "AGPL-3.0",
+   "stars": 8161,
+   "archived": false,
+   "last_commit": "2026-12-23T16:06:24Z",
+   "category": "note-docs",
+   "competitor": "Google Docs"
+  },
+  "notesnook": {
+   "name": "Notesnook",
+   "license": "GPL-3.0",
+   "stars": 15135,
+   "archived": false,
+   "last_commit": "2026-12-30T17:31:56Z",
+   "category": "note-docs",
+   "competitor": "Evernote"
+  },
+  "standard-notes": {
+   "name": "Standard Notes",
+   "license": "AGPL-3.0",
+   "stars": 6795,
+   "archived": false,
+   "last_commit": "2026-12-31T21:23:16Z",
+   "category": "note-docs",
+   "competitor": "Evernote"
+  },
+  "silverbullet": {
+   "name": "SilverBullet",
+   "license": "MIT",
+   "stars": 6890,
+   "archived": false,
+   "last_commit": "2026-12-22T07:59:31Z",
+   "category": "note-docs",
+   "competitor": "Obsidian"
+  },
+  "onlyoffice": {
+   "name": "ONLYOFFICE",
+   "license": "AGPL-3.0",
+   "stars": 7241,
+   "archived": false,
+   "last_commit": "2026-11-13T11:49:08Z",
+   "category": "office",
+   "competitor": "Microsoft 365"
+  },
+  "collabora-online": {
+   "name": "Collabora Online",
+   "license": "MPL-2.0",
+   "stars": 3427,
+   "archived": false,
+   "last_commit": "2026-12-18T10:54:09Z",
+   "category": "office",
+   "competitor": "Microsoft 365"
+  },
+  "odoo": {
+   "name": "Odoo",
+   "license": "LGPL-3.0",
+   "stars": 56801,
+   "archived": false,
+   "last_commit": "2027-01-01T21:14:22Z",
+   "category": "office",
+   "competitor": "Salesforce"
+  },
+  "erpnext": {
+   "name": "ERPNext",
+   "license": "GPL-3.0",
+   "stars": 42456,
+   "archived": false,
+   "last_commit": "2026-12-24T20:53:59Z",
+   "category": "office",
+   "competitor": "Salesforce"
+  },
+  "radicale": {
+   "name": "Radicale",
+   "license": "GPL-3.0",
+   "stars": 5350,
+   "archived": false,
+   "last_commit": "2026-12-29T20:48:04Z",
+   "category": "office",
+   "competitor": "Google Calendar"
+  },
+  "baikal": {
+   "name": "Baikal",
+   "license": "GPL-3.0",
+   "stars": 3419,
+   "archived": false,
+   "last_commit": "2026-12-07T20:59:12Z",
+   "category": "office",
+   "competitor": "Google Calendar"
+  },
+  "zulip": {
+   "name": "Zulip",
+   "license": "Apache-2.0",
+   "stars": 26592,
+   "archived": false,
+   "last_commit": "2027-01-01T05:25:45Z",
+   "category": "communication",
+   "competitor": "Slack"
+  },
+  "element": {
+   "name": "Element",
+   "license": "AGPL-3.0",
+   "stars": 13722,
+   "archived": false,
+   "last_commit": "2026-12-23T21:41:03Z",
+   "category": "communication",
+   "competitor": "Slack"
+  },
+  "synapse": {
+   "name": "Synapse",
+   "license": "AGPL-3.0",
+   "stars": 4912,
+   "archived": false,
+   "last_commit": "2026-12-29T16:27:04Z",
+   "category": "communication",
+   "competitor": "Slack"
+  },
+  "revolt": {
+   "name": "Revolt",
+   "license": "AGPL-3.0",
+   "stars": 3531,
+   "archived": false,
+   "last_commit": "2026-12-29T22:54:46Z",
+   "category": "communication",
+   "competitor": "Discord"
+  },
+  "spacebar": {
+   "name": "Spacebar",
+   "license": "AGPL-3.0",
+   "stars": 2236,
+   "archived": false,
+   "last_commit": "2026-12-15T21:22:36Z",
+   "category": "communication",
+   "competitor": "Discord"
+  },
+  "nextcloud-talk": {
+   "name": "Nextcloud Talk",
+   "license": "AGPL-3.0",
+   "stars": 2249,
+   "archived": false,
+   "last_commit": "2026-12-24T20:39:36Z",
+   "category": "communication",
+   "competitor": "Microsoft Teams"
+  },
+  "zammad": {
+   "name": "Zammad",
+   "license": "AGPL-3.0",
+   "stars": 6240,
+   "archived": false,
+   "last_commit": "2026-12-29T19:21:00Z",
+   "category": "support",
+   "competitor": "Zendesk"
+  },
+  "mailcow": {
+   "name": "mailcow",
+   "license": "GPL-3.0",
+   "stars": 14011,
+   "archived": false,
+   "last_commit": "2026-12-30T19:34:57Z",
+   "category": "email",
+   "competitor": "Gmail"
+  },
+  "mailu": {
+   "name": "Mailu",
+   "license": "MIT",
+   "stars": 7715,
+   "archived": false,
+   "last_commit": "2027-01-01T01:05:25Z",
+   "category": "email",
+   "competitor": "Gmail"
+  },
+  "docker-mailserver": {
+   "name": "Docker Mailserver",
+   "license": "MIT",
+   "stars": 19817,
+   "archived": false,
+   "last_commit": "2026-12-24T22:15:46Z",
+   "category": "email",
+   "competitor": "Gmail"
+  },
+  "stalwart": {
+   "name": "Stalwart",
+   "license": "AGPL-3.0",
+   "stars": 17355,
+   "archived": false,
+   "last_commit": "2026-12-29T15:33:39Z",
+   "category": "email",
+   "competitor": "Gmail"
+  },
+  "roundcube": {
+   "name": "Roundcube",
+   "license": "GPL-3.0",
+   "stars": 7356,
+   "archived": false,
+   "last_commit": "2026-12-29T17:32:11Z",
+   "category": "email",
+   "competitor": "Gmail"
+  },
+  "mailspring": {
+   "name": "Mailspring",
+   "license": "GPL-3.0",
+   "stars": 18168,
+   "archived": false,
+   "last_commit": "2027-01-01T20:34:27Z",
+   "category": "email",
+   "competitor": "Gmail"
+  },
+  "mailpit": {
+   "name": "Mailpit",
+   "license": "MIT",
+   "stars": 11279,
+   "archived": false,
+   "last_commit": "2026-12-16T06:19:06Z",
+   "category": "email",
+   "competitor": "Mailtrap"
+  },
+  "mailhog": {
+   "name": "MailHog",
+   "license": "MIT",
+   "stars": 16225,
+   "archived": false,
+   "last_commit": "2024-02-13T18:38:41Z",
+   "category": "email",
+   "competitor": "Mailtrap"
+  },
+  "postal": {
+   "name": "Postal",
+   "license": "MIT",
+   "stars": 17051,
+   "archived": false,
+   "last_commit": "2026-12-18T19:04:00Z",
+   "category": "email",
+   "competitor": "SendGrid"
+  },
+  "mailtrain": {
+   "name": "Mailtrain",
+   "license": "GPL-3.0",
+   "stars": 5745,
+   "archived": false,
+   "last_commit": "2026-12-01T21:55:40Z",
+   "category": "email",
+   "competitor": "Mailchimp"
+  },
+  "openproject": {
+   "name": "OpenProject",
+   "license": "GPL-3.0",
+   "stars": 18568,
+   "archived": false,
+   "last_commit": "2026-12-24T22:06:23Z",
+   "category": "project",
+   "competitor": "Jira"
+  },
+  "wekan": {
+   "name": "Wekan",
+   "license": "MIT",
+   "stars": 21205,
+   "archived": false,
+   "last_commit": "2026-12-29T20:14:11Z",
+   "category": "project",
+   "competitor": "Trello"
+  },
+  "planka": {
+   "name": "Planka",
+   "license": "PLANKA Community License",
+   "stars": 12770,
+   "archived": false,
+   "last_commit": "2026-12-29T23:49:52Z",
+   "category": "project",
+   "competitor": "Trello"
+  },
+  "kanboard": {
+   "name": "Kanboard",
+   "license": "MIT",
+   "stars": 10031,
+   "archived": false,
+   "last_commit": "2026-12-31T03:30:14Z",
+   "category": "project",
+   "competitor": "Trello"
+  },
+  "leantime": {
+   "name": "Leantime",
+   "license": "AGPL-3.0",
+   "stars": 12256,
+   "archived": false,
+   "last_commit": "2026-12-24T19:25:53Z",
+   "category": "project",
+   "competitor": "Basecamp"
+  },
+  "focalboard": {
+   "name": "Focalboard",
+   "license": "Apache-2.0",
+   "stars": 26592,
+   "archived": false,
+   "last_commit": "2026-05-18T16:05:00Z",
+   "category": "project",
+   "competitor": "Trello"
+  },
+  "trac": {
+   "name": "Trac",
+   "license": "BSD-3-Clause",
+   "stars": 548,
+   "archived": false,
+   "last_commit": "2026-12-21T06:22:17Z",
+   "category": "project",
+   "competitor": "Jira"
+  },
+  "grist": {
+   "name": "Grist",
+   "license": "Apache-2.0",
+   "stars": 12291,
+   "archived": false,
+   "last_commit": "2026-12-31T11:18:10Z",
+   "category": "database",
+   "competitor": "Airtable"
+  },
+  "teable": {
+   "name": "Teable",
+   "license": "AGPL-3.0",
+   "stars": 22129,
+   "archived": false,
+   "last_commit": "2026-12-24T12:30:04Z",
+   "category": "database",
+   "competitor": "Airtable"
+  },
+  "undb": {
+   "name": "Undb",
+   "license": "AGPL-3.0",
+   "stars": 2967,
+   "archived": true,
+   "last_commit": "2026-09-22T03:31:33Z",
+   "category": "database",
+   "competitor": "Airtable"
+  },
+  "superset": {
+   "name": "Superset",
+   "license": "Apache-2.0",
+   "stars": 76159,
+   "archived": false,
+   "last_commit": "2026-12-30T22:56:31Z",
+   "category": "nocode",
+   "competitor": "Tableau"
+  },
+  "redash": {
+   "name": "Redash",
+   "license": "BSD-2-Clause",
+   "stars": 28948,
+   "archived": false,
+   "last_commit": "2027-01-01T00:38:43Z",
+   "category": "nocode",
+   "competitor": "Tableau"
+  },
+  "lightdash": {
+   "name": "Lightdash",
+   "license": "MIT",
+   "stars": 6308,
+   "archived": false,
+   "last_commit": "2026-12-24T06:51:44Z",
+   "category": "nocode",
+   "competitor": "Looker"
+  },
+  "ethercalc": {
+   "name": "Ethercalc",
+   "license": "MIT",
+   "stars": 3071,
+   "archived": false,
+   "last_commit": "2026-12-29T11:43:38Z",
+   "category": "database",
+   "competitor": "Google スプレッドシート"
+  },
+  "luckysheet": {
+   "name": "Luckysheet",
+   "license": "MIT",
+   "stars": 16607,
+   "archived": true,
+   "last_commit": "2025-08-19T12:36:59Z",
+   "category": "database",
+   "competitor": "Google スプレッドシート"
+  },
+  "univer": {
+   "name": "Univer",
+   "license": "Apache-2.0",
+   "stars": 32821,
+   "archived": false,
+   "last_commit": "2027-01-01T05:03:07Z",
+   "category": "database",
+   "competitor": "Google スプレッドシート"
+  },
+  "goatcounter": {
+   "name": "GoatCounter",
+   "license": "EUPL派生（独自条項）",
+   "stars": 6284,
+   "archived": false,
+   "last_commit": "2026-09-27T23:28:58Z",
+   "category": "analytics",
+   "competitor": "Google Analytics"
+  },
+  "ackee": {
+   "name": "Ackee",
+   "license": "MIT",
+   "stars": 4740,
+   "archived": false,
+   "last_commit": "2026-12-28T14:28:50Z",
+   "category": "analytics",
+   "competitor": "Google Analytics"
+  },
+  "fathom": {
+   "name": "Fathom",
+   "license": "MIT",
+   "stars": 8037,
+   "archived": false,
+   "last_commit": "2026-03-18T09:11:04Z",
+   "category": "analytics",
+   "competitor": "Google Analytics"
+  },
+  "countly": {
+   "name": "Countly",
+   "license": "Countly Lite License",
+   "stars": 5925,
+   "archived": false,
+   "last_commit": "2027-01-01T08:08:52Z",
+   "category": "analytics",
+   "competitor": "Mixpanel"
+  },
+  "openreplay": {
+   "name": "OpenReplay",
+   "license": "AGPL-3.0",
+   "stars": 13334,
+   "archived": false,
+   "last_commit": "2026-12-24T16:33:30Z",
+   "category": "analytics",
+   "competitor": "Hotjar"
+  },
+  "jitsu": {
+   "name": "Jitsu",
+   "license": "MIT",
+   "stars": 5173,
+   "archived": false,
+   "last_commit": "2026-12-29T14:33:55Z",
+   "category": "analytics",
+   "competitor": "Segment"
+  },
+  "rudderstack": {
+   "name": "RudderStack",
+   "license": "Elastic License 2.0",
+   "stars": 4525,
+   "archived": false,
+   "last_commit": "2026-12-30T09:43:56Z",
+   "category": "analytics",
+   "competitor": "Segment"
+  },
+  "uptime-kuma": {
+   "name": "Uptime Kuma",
+   "license": "MIT",
+   "stars": 96171,
+   "archived": false,
+   "last_commit": "2027-01-01T00:04:34Z",
+   "category": "observability",
+   "competitor": "Pingdom"
+  },
+  "gatus": {
+   "name": "Gatus",
+   "license": "Apache-2.0",
+   "stars": 13213,
+   "archived": false,
+   "last_commit": "2026-12-23T01:25:07Z",
+   "category": "observability",
+   "competitor": "Pingdom"
+  },
+  "netdata": {
+   "name": "Netdata",
+   "license": "GPL-3.0",
+   "stars": 82082,
+   "archived": false,
+   "last_commit": "2026-12-29T20:36:39Z",
+   "category": "observability",
+   "competitor": "Datadog"
+  },
+  "zabbix": {
+   "name": "Zabbix",
+   "license": "AGPL-3.0",
+   "stars": 6739,
+   "archived": false,
+   "last_commit": "2026-12-30T14:30:52Z",
+   "category": "observability",
+   "competitor": "Datadog"
+  },
+  "prometheus": {
+   "name": "Prometheus",
+   "license": "Apache-2.0",
+   "stars": 68630,
+   "archived": false,
+   "last_commit": "2027-01-01T12:38:15Z",
+   "category": "observability",
+   "competitor": "Datadog"
+  },
+  "victoria-metrics": {
+   "name": "VictoriaMetrics",
+   "license": "Apache-2.0",
+   "stars": 18414,
+   "archived": false,
+   "last_commit": "2026-12-24T18:59:00Z",
+   "category": "observability",
+   "competitor": "Datadog"
+  },
+  "signoz": {
+   "name": "SigNoz",
+   "license": "MIT",
+   "stars": 32918,
+   "archived": false,
+   "last_commit": "2026-12-29T20:16:55Z",
+   "category": "observability",
+   "competitor": "New Relic"
+  },
+  "sentry": {
+   "name": "Sentry",
+   "license": "FSL 1.1",
+   "stars": 46073,
+   "archived": false,
+   "last_commit": "2026-12-30T23:09:25Z",
+   "category": "observability",
+   "competitor": "Sentry"
+  },
+  "bugsink": {
+   "name": "Bugsink",
+   "license": "PolyForm Shield License 1.0.0",
+   "stars": 2276,
+   "archived": false,
+   "last_commit": "2026-12-30T23:44:11Z",
+   "category": "observability",
+   "competitor": "Sentry"
+  },
+  "graylog": {
+   "name": "Graylog",
+   "license": "SSPL 1.0",
+   "stars": 8201,
+   "archived": false,
+   "last_commit": "2026-12-24T01:04:06Z",
+   "category": "observability",
+   "competitor": "Splunk"
+  },
+  "openobserve": {
+   "name": "OpenObserve",
+   "license": "AGPL-3.0",
+   "stars": 23551,
+   "archived": false,
+   "last_commit": "2026-12-29T20:15:50Z",
+   "category": "observability",
+   "competitor": "Datadog"
+  },
+  "jaeger": {
+   "name": "Jaeger",
+   "license": "Apache-2.0",
+   "stars": 23586,
+   "archived": false,
+   "last_commit": "2026-12-30T05:19:59Z",
+   "category": "observability",
+   "competitor": "Datadog"
+  },
+  "alerta": {
+   "name": "Alerta",
+   "license": "Apache-2.0",
+   "stars": 2539,
+   "archived": false,
+   "last_commit": "2027-01-01T17:42:42Z",
+   "category": "observability",
+   "competitor": "PagerDuty"
+  },
+  "cachet": {
+   "name": "Cachet",
+   "license": "Cachet License",
+   "stars": 15276,
+   "archived": false,
+   "last_commit": "2026-12-14T07:16:32Z",
+   "category": "observability",
+   "competitor": "Statuspage"
+  },
+  "authentik": {
+   "name": "Authentik",
+   "license": "MIT",
+   "stars": 26839,
+   "archived": false,
+   "last_commit": "2026-12-29T19:05:59Z",
+   "category": "security",
+   "competitor": "Okta"
+  },
+  "zitadel": {
+   "name": "Zitadel",
+   "license": "AGPL-3.0",
+   "stars": 15939,
+   "archived": false,
+   "last_commit": "2026-12-30T19:45:08Z",
+   "category": "security",
+   "competitor": "Auth0"
+  },
+  "kratos": {
+   "name": "Ory Kratos",
+   "license": "Apache-2.0",
+   "stars": 14071,
+   "archived": false,
+   "last_commit": "2026-07-29T09:30:37Z",
+   "category": "security",
+   "competitor": "Auth0"
+  },
+  "authelia": {
+   "name": "Authelia",
+   "license": "Apache-2.0",
+   "stars": 30005,
+   "archived": false,
+   "last_commit": "2026-12-24T20:38:42Z",
+   "category": "security",
+   "competitor": "Okta"
+  },
+  "supertokens": {
+   "name": "SuperTokens",
+   "license": "Apache-2.0",
+   "stars": 15341,
+   "archived": false,
+   "last_commit": "2026-12-28T13:23:38Z",
+   "category": "security",
+   "competitor": "Auth0"
+  },
+  "logto": {
+   "name": "Logto",
+   "license": "MPL-2.0",
+   "stars": 15103,
+   "archived": false,
+   "last_commit": "2026-12-30T15:33:14Z",
+   "category": "security",
+   "competitor": "Auth0"
+  },
+  "hanko": {
+   "name": "Hanko",
+   "license": "AGPL-3.0",
+   "stars": 9105,
+   "archived": false,
+   "last_commit": "2026-12-31T04:33:24Z",
+   "category": "security",
+   "competitor": "Auth0"
+  },
+  "passbolt": {
+   "name": "Passbolt",
+   "license": "AGPL-3.0",
+   "stars": 6289,
+   "archived": false,
+   "last_commit": "2026-12-10T12:10:07Z",
+   "category": "security",
+   "competitor": "1Password"
+  },
+  "headscale": {
+   "name": "Headscale",
+   "license": "BSD-3-Clause",
+   "stars": 47529,
+   "archived": false,
+   "last_commit": "2026-12-29T07:44:04Z",
+   "category": "security",
+   "competitor": "Tailscale"
+  },
+  "netbird": {
+   "name": "NetBird",
+   "license": "BSD-3-Clause",
+   "stars": 32415,
+   "archived": false,
+   "last_commit": "2026-12-30T21:15:34Z",
+   "category": "security",
+   "competitor": "Tailscale"
+  },
+  "infisical": {
+   "name": "Infisical",
+   "license": "MIT",
+   "stars": 34636,
+   "archived": false,
+   "last_commit": "2027-01-01T11:14:11Z",
+   "category": "security",
+   "competitor": "HashiCorp Vault"
+  },
+  "sops": {
+   "name": "SOPS",
+   "license": "MPL-2.0",
+   "stars": 24141,
+   "archived": false,
+   "last_commit": "2026-12-24T20:47:21Z",
+   "category": "security",
+   "competitor": "HashiCorp Vault"
+  },
+  "trivy": {
+   "name": "Trivy",
+   "license": "Apache-2.0",
+   "stars": 41493,
+   "archived": false,
+   "last_commit": "2026-12-29T13:28:02Z",
+   "category": "security",
+   "competitor": "Snyk"
+  },
+  "grype": {
+   "name": "Grype",
+   "license": "Apache-2.0",
+   "stars": 13565,
+   "archived": false,
+   "last_commit": "2026-12-25T16:01:41Z",
+   "category": "security",
+   "competitor": "Snyk"
+  },
+  "zap": {
+   "name": "OWASP ZAP",
+   "license": "Apache-2.0",
+   "stars": 16625,
+   "archived": false,
+   "last_commit": "2027-01-01T14:45:54Z",
+   "category": "security",
+   "competitor": "Burp Suite"
+  },
+  "semgrep": {
+   "name": "Semgrep",
+   "license": "LGPL-2.1",
+   "stars": 18487,
+   "archived": false,
+   "last_commit": "2026-12-24T00:02:48Z",
+   "category": "security",
+   "competitor": "SonarQube"
+  },
+  "nuclei": {
+   "name": "Nuclei",
+   "license": "MIT",
+   "stars": 34122,
+   "archived": false,
+   "last_commit": "2026-12-29T22:28:10Z",
+   "category": "security",
+   "competitor": "Burp Suite"
+  },
+  "dependency-track": {
+   "name": "Dependency-Track",
+   "license": "Apache-2.0",
+   "stars": 4682,
+   "archived": false,
+   "last_commit": "2026-12-28T08:12:53Z",
+   "category": "security",
+   "competitor": "Snyk"
+  },
+  "defectdojo": {
+   "name": "DefectDojo",
+   "license": "BSD-3-Clause",
+   "stars": 5466,
+   "archived": false,
+   "last_commit": "2027-01-01T22:36:14Z",
+   "category": "security",
+   "competitor": "Snyk"
+  },
+  "wazuh": {
+   "name": "Wazuh",
+   "license": "MIT",
+   "stars": 18402,
+   "archived": false,
+   "last_commit": "2026-12-24T16:36:24Z",
+   "category": "security",
+   "competitor": "Splunk"
+  },
+  "crowdsec": {
+   "name": "CrowdSec",
+   "license": "MIT",
+   "stars": 16412,
+   "archived": false,
+   "last_commit": "2026-12-29T13:34:28Z",
+   "category": "security",
+   "competitor": "Cloudflare"
+  },
+  "suricata": {
+   "name": "Suricata",
+   "license": "GPL-2.0",
+   "stars": 7103,
+   "archived": false,
+   "last_commit": "2026-12-21T08:06:53Z",
+   "category": "security",
+   "competitor": "Cloudflare"
+  },
+  "seafile": {
+   "name": "Seafile",
+   "license": "GPL-2.0",
+   "stars": 15583,
+   "archived": false,
+   "last_commit": "2026-12-30T09:14:47Z",
+   "category": "files",
+   "competitor": "Dropbox"
+  },
+  "syncthing": {
+   "name": "Syncthing",
+   "license": "MPL-2.0",
+   "stars": 92095,
+   "archived": false,
+   "last_commit": "2026-12-23T20:51:49Z",
+   "category": "files",
+   "competitor": "Dropbox"
+  },
+  "owncloud": {
+   "name": "ownCloud",
+   "license": "AGPL-3.0",
+   "stars": 8859,
+   "archived": false,
+   "last_commit": "2026-12-29T04:30:33Z",
+   "category": "files",
+   "competitor": "Google Drive"
+  },
+  "filebrowser": {
+   "name": "Filebrowser",
+   "license": "Apache-2.0",
+   "stars": 35793,
+   "archived": true,
+   "last_commit": "2026-07-31T10:06:58Z",
+   "category": "files",
+   "competitor": "Google Drive"
+  },
+  "filestash": {
+   "name": "Filestash",
+   "license": "AGPL-3.0",
+   "stars": 15006,
+   "archived": false,
+   "last_commit": "2027-01-01T16:27:41Z",
+   "category": "files",
+   "competitor": "Google Drive"
+  },
+  "pydio": {
+   "name": "Pydio Cells",
+   "license": "AGPL-3.0",
+   "stars": 2261,
+   "archived": false,
+   "last_commit": "2026-12-18T17:30:16Z",
+   "category": "files",
+   "competitor": "Dropbox"
+  },
+  "rclone": {
+   "name": "rclone",
+   "license": "MIT",
+   "stars": 62038,
+   "archived": false,
+   "last_commit": "2026-12-26T19:40:31Z",
+   "category": "files",
+   "competitor": "GoodSync"
+  },
+  "photoprism": {
+   "name": "PhotoPrism",
+   "license": "AGPL-3.0",
+   "stars": 40601,
+   "archived": false,
+   "last_commit": "2026-12-30T19:20:37Z",
+   "category": "files",
+   "competitor": "Google Photos"
+  },
+  "librephotos": {
+   "name": "LibrePhotos",
+   "license": "MIT",
+   "stars": 8275,
+   "archived": false,
+   "last_commit": "2027-01-01T17:31:47Z",
+   "category": "files",
+   "competitor": "Google Photos"
+  },
+  "ente": {
+   "name": "Ente",
+   "license": "AGPL-3.0",
+   "stars": 31320,
+   "archived": false,
+   "last_commit": "2026-12-24T15:07:36Z",
+   "category": "files",
+   "competitor": "Google Photos"
+  },
+  "piwigo": {
+   "name": "Piwigo",
+   "license": "GPL-2.0",
+   "stars": 3902,
+   "archived": false,
+   "last_commit": "2026-12-28T20:30:17Z",
+   "category": "files",
+   "competitor": "Flickr"
+  },
+  "jellyfin": {
+   "name": "Jellyfin",
+   "license": "GPL-2.0",
+   "stars": 61149,
+   "archived": false,
+   "last_commit": "2026-12-30T19:12:40Z",
+   "category": "files",
+   "competitor": "Netflix"
+  },
+  "navidrome": {
+   "name": "Navidrome",
+   "license": "GPL-3.0",
+   "stars": 25717,
+   "archived": false,
+   "last_commit": "2027-01-01T10:09:42Z",
+   "category": "files",
+   "competitor": "Spotify"
+  },
+  "audiobookshelf": {
+   "name": "Audiobookshelf",
+   "license": "GPL-3.0",
+   "stars": 15446,
+   "archived": false,
+   "last_commit": "2026-12-24T21:47:09Z",
+   "category": "files",
+   "competitor": "Audible"
+  },
+  "send": {
+   "name": "Send",
+   "license": "MPL-2.0",
+   "stars": 5996,
+   "archived": false,
+   "last_commit": "2026-12-13T15:32:57Z",
+   "category": "files",
+   "competitor": "Firefox Send"
+  },
+  "psitransfer": {
+   "name": "PsiTransfer",
+   "license": "BSD-2-Clause",
+   "stars": 1997,
+   "archived": false,
+   "last_commit": "2026-12-20T14:25:31Z",
+   "category": "files",
+   "competitor": "WeTransfer"
+  },
+  "restic": {
+   "name": "Restic",
+   "license": "BSD-2-Clause",
+   "stars": 38480,
+   "archived": false,
+   "last_commit": "2027-01-01T18:02:48Z",
+   "category": "backup",
+   "competitor": "Backblaze"
+  },
+  "borg": {
+   "name": "BorgBackup",
+   "license": "BSD-3-Clause",
+   "stars": 14114,
+   "archived": false,
+   "last_commit": "2026-12-23T09:28:25Z",
+   "category": "backup",
+   "competitor": "Backblaze"
+  },
+  "kopia": {
+   "name": "Kopia",
+   "license": "Apache-2.0",
+   "stars": 15229,
+   "archived": false,
+   "last_commit": "2026-12-29T21:08:47Z",
+   "category": "backup",
+   "competitor": "Backblaze"
+  },
+  "duplicati": {
+   "name": "Duplicati",
+   "license": "MIT",
+   "stars": 15383,
+   "archived": false,
+   "last_commit": "2026-12-30T09:07:50Z",
+   "category": "backup",
+   "competitor": "Backblaze"
+  },
+  "velero": {
+   "name": "Velero",
+   "license": "Apache-2.0",
+   "stars": 10426,
+   "archived": false,
+   "last_commit": "2026-12-31T07:16:28Z",
+   "category": "backup",
+   "competitor": "Acronis"
+  },
+  "tldraw": {
+   "name": "tldraw",
+   "license": "tldraw License",
+   "stars": 51955,
+   "archived": false,
+   "last_commit": "2026-12-23T17:44:26Z",
+   "category": "design",
+   "competitor": "Miro"
+  },
+  "drawio": {
+   "name": "draw.io",
+   "license": "Apache-2.0",
+   "stars": 10111,
+   "archived": false,
+   "last_commit": "2026-12-29T09:52:25Z",
+   "category": "design",
+   "competitor": "Visio"
+  },
+  "wbo": {
+   "name": "WBO",
+   "license": "AGPL-3.0",
+   "stars": 2709,
+   "archived": false,
+   "last_commit": "2026-12-28T14:52:10Z",
+   "category": "design",
+   "competitor": "Miro"
+  },
+  "plasmic": {
+   "name": "Plasmic",
+   "license": "MIT",
+   "stars": 7212,
+   "archived": false,
+   "last_commit": "2026-12-31T00:22:13Z",
+   "category": "design",
+   "competitor": "Figma"
+  },
+  "gimp": {
+   "name": "GIMP",
+   "license": "GPL-3.0",
+   "stars": 6685,
+   "archived": false,
+   "last_commit": "2026-12-24T11:25:45Z",
+   "category": "design",
+   "competitor": "Photoshop"
+  },
+  "krita": {
+   "name": "Krita",
+   "license": "GPL-3.0",
+   "stars": 11097,
+   "archived": false,
+   "last_commit": "2026-12-29T17:43:29Z",
+   "category": "design",
+   "competitor": "Photoshop"
+  },
+  "inkscape": {
+   "name": "Inkscape",
+   "license": null,
+   "stars": 4248,
+   "archived": false,
+   "last_commit": "2022-03-03T20:52:00Z",
+   "category": "design",
+   "competitor": "Illustrator"
+  },
+  "blender": {
+   "name": "Blender",
+   "license": "GPL-2.0",
+   "stars": 24808,
+   "archived": false,
+   "last_commit": "2027-01-01T09:10:50Z",
+   "category": "design",
+   "competitor": "Maya"
+  },
+  "obs": {
+   "name": "OBS Studio",
+   "license": "GPL-2.0",
+   "stars": 81626,
+   "archived": false,
+   "last_commit": "2026-12-24T00:40:53Z",
+   "category": "video",
+   "competitor": "Camtasia"
+  },
+  "shotcut": {
+   "name": "Shotcut",
+   "license": "GPL-3.0",
+   "stars": 16099,
+   "archived": false,
+   "last_commit": "2026-12-29T22:33:00Z",
+   "category": "video",
+   "competitor": "Adobe Premiere"
+  },
+  "kdenlive": {
+   "name": "Kdenlive",
+   "license": "GPL-3.0",
+   "stars": 6451,
+   "archived": false,
+   "last_commit": "2026-12-30T17:29:03Z",
+   "category": "video",
+   "competitor": "Adobe Premiere"
+  },
+  "openshot": {
+   "name": "OpenShot",
+   "license": "GPL-3.0",
+   "stars": 7015,
+   "archived": false,
+   "last_commit": "2027-01-01T21:24:44Z",
+   "category": "video",
+   "competitor": "Adobe Premiere"
+  },
+  "lossless-cut": {
+   "name": "LosslessCut",
+   "license": "GPL-2.0",
+   "stars": 47525,
+   "archived": false,
+   "last_commit": "2026-12-16T11:17:47Z",
+   "category": "video",
+   "competitor": "Adobe Premiere"
+  },
+  "handbrake": {
+   "name": "HandBrake",
+   "license": "GPL-2.0",
+   "stars": 25651,
+   "archived": false,
+   "last_commit": "2026-12-29T15:22:32Z",
+   "category": "video",
+   "competitor": "Adobe Media Encoder"
+  },
+  "ffmpeg": {
+   "name": "FFmpeg",
+   "license": "GPL-2.0",
+   "stars": 71233,
+   "archived": false,
+   "last_commit": "2026-12-30T20:53:04Z",
+   "category": "video",
+   "competitor": "Adobe Media Encoder"
+  },
+  "audacity": {
+   "name": "Audacity",
+   "license": "GPL-3.0",
+   "stars": 19538,
+   "archived": false,
+   "last_commit": "2027-01-01T09:08:13Z",
+   "category": "video",
+   "competitor": "Adobe Audition"
+  },
+  "sharex": {
+   "name": "ShareX",
+   "license": "GPL-3.0",
+   "stars": 42648,
+   "archived": false,
+   "last_commit": "2026-12-24T22:12:09Z",
+   "category": "design",
+   "competitor": "Snagit"
+  },
+  "flameshot": {
+   "name": "Flameshot",
+   "license": "GPL-3.0",
+   "stars": 32041,
+   "archived": false,
+   "last_commit": "2026-12-28T11:56:56Z",
+   "category": "design",
+   "competitor": "Snagit"
+  },
+  "greenshot": {
+   "name": "Greenshot",
+   "license": "GPL-3.0",
+   "stars": 5351,
+   "archived": false,
+   "last_commit": "2026-12-16T20:33:13Z",
+   "category": "design",
+   "competitor": "Snagit"
+  },
+  "cap": {
+   "name": "Cap",
+   "license": "MIT",
+   "stars": 27418,
+   "archived": false,
+   "last_commit": "2027-01-01T18:07:33Z",
+   "category": "video",
+   "competitor": "Loom"
+  },
+  "gogs": {
+   "name": "Gogs",
+   "license": "MIT",
+   "stars": 48066,
+   "archived": false,
+   "last_commit": "2026-12-17T04:55:09Z",
+   "category": "devtools",
+   "competitor": "GitHub"
+  },
+  "onedev": {
+   "name": "OneDev",
+   "license": "MIT",
+   "stars": 15447,
+   "archived": false,
+   "last_commit": "2026-12-29T02:16:54Z",
+   "category": "devtools",
+   "competitor": "GitHub"
+  },
+  "dokploy": {
+   "name": "Dokploy",
+   "license": "Apache-2.0（/proprietary 部分は別ライセンス）",
+   "stars": 39331,
+   "archived": false,
+   "last_commit": "2026-12-30T23:11:39Z",
+   "category": "devtools",
+   "competitor": "Vercel"
+  },
+  "caprover": {
+   "name": "CapRover",
+   "license": "Apache-2.0",
+   "stars": 15225,
+   "archived": false,
+   "last_commit": "2027-01-01T21:12:48Z",
+   "category": "devtools",
+   "competitor": "Heroku"
+  },
+  "dokku": {
+   "name": "Dokku",
+   "license": "MIT",
+   "stars": 32286,
+   "archived": false,
+   "last_commit": "2026-12-24T13:54:16Z",
+   "category": "devtools",
+   "competitor": "Heroku"
+  },
+  "kamal": {
+   "name": "Kamal",
+   "license": "MIT",
+   "stars": 14835,
+   "archived": false,
+   "last_commit": "2026-12-23T08:33:12Z",
+   "category": "devtools",
+   "competitor": "Heroku"
+  },
+  "woodpecker": {
+   "name": "Woodpecker CI",
+   "license": "Apache-2.0",
+   "stars": 8475,
+   "archived": false,
+   "last_commit": "2026-12-30T13:14:55Z",
+   "category": "devtools",
+   "competitor": "CircleCI"
+  },
+  "jenkins": {
+   "name": "Jenkins",
+   "license": "MIT",
+   "stars": 26887,
+   "archived": false,
+   "last_commit": "2027-01-01T22:31:53Z",
+   "category": "devtools",
+   "competitor": "CircleCI"
+  },
+  "argo-cd": {
+   "name": "Argo CD",
+   "license": "Apache-2.0",
+   "stars": 24920,
+   "archived": false,
+   "last_commit": "2026-12-24T13:10:52Z",
+   "category": "devtools",
+   "competitor": "CircleCI"
+  },
+  "tekton": {
+   "name": "Tekton",
+   "license": "Apache-2.0",
+   "stars": 9134,
+   "archived": false,
+   "last_commit": "2026-12-29T18:22:10Z",
+   "category": "devtools",
+   "competitor": "CircleCI"
+  },
+  "appwrite": {
+   "name": "Appwrite",
+   "license": "BSD-3-Clause",
+   "stars": 59598,
+   "archived": false,
+   "last_commit": "2026-12-30T23:01:46Z",
+   "category": "devtools",
+   "competitor": "Firebase"
+  },
+  "pocketbase": {
+   "name": "PocketBase",
+   "license": "MIT",
+   "stars": 61691,
+   "archived": true,
+   "last_commit": "2026-10-26T18:07:11Z",
+   "category": "devtools",
+   "competitor": "Firebase"
+  },
+  "nhost": {
+   "name": "Nhost",
+   "license": "MIT",
+   "stars": 9419,
+   "archived": false,
+   "last_commit": "2026-12-24T21:36:59Z",
+   "category": "devtools",
+   "competitor": "Firebase"
+  },
+  "parse": {
+   "name": "Parse Platform",
+   "license": "Apache-2.0",
+   "stars": 21396,
+   "archived": false,
+   "last_commit": "2026-12-29T16:07:29Z",
+   "category": "devtools",
+   "competitor": "Firebase"
+  },
+  "bruno": {
+   "name": "Bruno",
+   "license": "MIT",
+   "stars": 49096,
+   "archived": false,
+   "last_commit": "2026-12-30T20:36:54Z",
+   "category": "devtools",
+   "competitor": "Postman"
+  },
+  "insomnia": {
+   "name": "Insomnia",
+   "license": "Apache-2.0",
+   "stars": 40242,
+   "archived": false,
+   "last_commit": "2027-01-01T11:10:39Z",
+   "category": "devtools",
+   "competitor": "Postman"
+  },
+  "kong": {
+   "name": "Kong",
+   "license": "Apache-2.0",
+   "stars": 44545,
+   "archived": false,
+   "last_commit": "2026-12-24T09:12:09Z",
+   "category": "devtools",
+   "competitor": "AWS API Gateway"
+  },
+  "traefik": {
+   "name": "Traefik",
+   "license": "MIT",
+   "stars": 66241,
+   "archived": false,
+   "last_commit": "2026-12-24T13:58:05Z",
+   "category": "devtools",
+   "competitor": "AWS API Gateway"
+  },
+  "apisix": {
+   "name": "Apache APISIX",
+   "license": "Apache-2.0",
+   "stars": 17495,
+   "archived": false,
+   "last_commit": "2026-12-30T06:46:45Z",
+   "category": "devtools",
+   "competitor": "AWS API Gateway"
+  },
+  "meilisearch": {
+   "name": "Meilisearch",
+   "license": "MIT",
+   "stars": 60399,
+   "archived": false,
+   "last_commit": "2027-01-01T17:41:47Z",
+   "category": "devtools",
+   "competitor": "Algolia"
+  },
+  "typesense": {
+   "name": "Typesense",
+   "license": "GPL-3.0",
+   "stars": 27288,
+   "archived": false,
+   "last_commit": "2026-12-14T14:01:39Z",
+   "category": "devtools",
+   "competitor": "Algolia"
+  },
+  "opensearch": {
+   "name": "OpenSearch",
+   "license": "Apache-2.0",
+   "stars": 14203,
+   "archived": false,
+   "last_commit": "2026-12-29T02:16:17Z",
+   "category": "devtools",
+   "competitor": "Elasticsearch"
+  },
+  "portainer": {
+   "name": "Portainer",
+   "license": "Zlib",
+   "stars": 39083,
+   "archived": false,
+   "last_commit": "2026-12-23T13:01:33Z",
+   "category": "devtools",
+   "competitor": "Docker Desktop"
+  },
+  "rancher-desktop": {
+   "name": "Rancher Desktop",
+   "license": "Apache-2.0",
+   "stars": 7454,
+   "archived": false,
+   "last_commit": "2027-01-01T11:00:09Z",
+   "category": "devtools",
+   "competitor": "Docker Desktop"
+  },
+  "podman": {
+   "name": "Podman",
+   "license": "Apache-2.0",
+   "stars": 33604,
+   "archived": false,
+   "last_commit": "2026-12-23T14:15:54Z",
+   "category": "devtools",
+   "competitor": "Docker Desktop"
+  },
+  "k3s": {
+   "name": "k3s",
+   "license": "Apache-2.0",
+   "stars": 34865,
+   "archived": false,
+   "last_commit": "2026-12-24T18:17:44Z",
+   "category": "devtools",
+   "competitor": "Kubernetes"
+  },
+  "headlamp": {
+   "name": "Headlamp",
+   "license": "Apache-2.0",
+   "stars": 7848,
+   "archived": false,
+   "last_commit": "2026-12-30T21:47:23Z",
+   "category": "devtools",
+   "competitor": "Lens"
+  },
+  "opentofu": {
+   "name": "OpenTofu",
+   "license": "MPL-2.0",
+   "stars": 31399,
+   "archived": false,
+   "last_commit": "2026-12-31T17:54:38Z",
+   "category": "devtools",
+   "competitor": "Terraform"
+  },
+  "pulumi": {
+   "name": "Pulumi",
+   "license": "Apache-2.0",
+   "stars": 26060,
+   "archived": false,
+   "last_commit": "2026-12-24T21:54:18Z",
+   "category": "devtools",
+   "competitor": "Terraform"
+  },
+  "ansible": {
+   "name": "Ansible",
+   "license": "GPL-3.0",
+   "stars": 72202,
+   "archived": false,
+   "last_commit": "2026-12-23T16:45:55Z",
+   "category": "devtools",
+   "competitor": "Chef"
+  },
+  "pgadmin": {
+   "name": "pgAdmin",
+   "license": "PostgreSQL",
+   "stars": 3987,
+   "archived": false,
+   "last_commit": "2026-12-30T02:49:41Z",
+   "category": "devtools",
+   "competitor": "DBeaver"
+  },
+  "dbeaver": {
+   "name": "DBeaver",
+   "license": "Apache-2.0",
+   "stars": 52869,
+   "archived": false,
+   "last_commit": "2027-01-01T20:54:44Z",
+   "category": "devtools",
+   "competitor": "DataGrip"
+  },
+  "adminer": {
+   "name": "Adminer",
+   "license": "Apache-2.0 / GPL-2.0",
+   "stars": 7999,
+   "archived": false,
+   "last_commit": "2026-12-24T16:03:42Z",
+   "category": "devtools",
+   "competitor": "phpMyAdmin"
+  },
+  "phpmyadmin": {
+   "name": "phpMyAdmin",
+   "license": "GPL-2.0",
+   "stars": 8002,
+   "archived": false,
+   "last_commit": "2026-12-29T21:07:41Z",
+   "category": "devtools",
+   "competitor": "Adminer"
+  },
+  "strapi": {
+   "name": "Strapi",
+   "license": "MIT",
+   "stars": 73660,
+   "archived": false,
+   "last_commit": "2026-12-30T16:43:32Z",
+   "category": "devtools",
+   "competitor": "Contentful"
+  },
+  "coder": {
+   "name": "code-server",
+   "license": "MIT",
+   "stars": 80158,
+   "archived": false,
+   "last_commit": "2027-01-01T12:24:25Z",
+   "category": "devtools",
+   "competitor": "GitHub Codespaces"
+  },
+  "openvscode": {
+   "name": "OpenVSCode Server",
+   "license": "MIT",
+   "stars": 6221,
+   "archived": false,
+   "last_commit": "2026-09-24T15:23:21Z",
+   "category": "devtools",
+   "competitor": "GitHub Codespaces"
+  },
+  "devpod": {
+   "name": "DevPod",
+   "license": "MPL-2.0",
+   "stars": 15407,
+   "archived": false,
+   "last_commit": "2025-11-14T06:33:38Z",
+   "category": "devtools",
+   "competitor": "GitHub Codespaces"
+  },
+  "docusaurus": {
+   "name": "Docusaurus",
+   "license": "MIT",
+   "stars": 67029,
+   "archived": false,
+   "last_commit": "2026-12-30T20:15:03Z",
+   "category": "note-docs",
+   "competitor": "GitBook"
+  },
+  "mkdocs": {
+   "name": "MkDocs",
+   "license": "BSD-2-Clause",
+   "stars": 22626,
+   "archived": false,
+   "last_commit": "2025-10-20T13:17:06Z",
+   "category": "note-docs",
+   "competitor": "GitBook"
+  },
+  "vitepress": {
+   "name": "VitePress",
+   "license": "MIT",
+   "stars": 18616,
+   "archived": false,
+   "last_commit": "2026-12-22T14:15:09Z",
+   "category": "note-docs",
+   "competitor": "GitBook"
+  },
+  "windmill": {
+   "name": "Windmill",
+   "license": "AGPL-3.0",
+   "stars": 19297,
+   "archived": false,
+   "last_commit": "2026-12-29T22:57:22Z",
+   "category": "automation",
+   "competitor": "Zapier"
+  },
+  "node-red": {
+   "name": "Node-RED",
+   "license": "Apache-2.0",
+   "stars": 24057,
+   "archived": false,
+   "last_commit": "2026-12-23T21:21:46Z",
+   "category": "automation",
+   "competitor": "Zapier"
+  },
+  "huginn": {
+   "name": "Huginn",
+   "license": "MIT",
+   "stars": 50974,
+   "archived": false,
+   "last_commit": "2027-01-01T17:52:12Z",
+   "category": "automation",
+   "competitor": "IFTTT"
+  },
+  "kestra": {
+   "name": "Kestra",
+   "license": "Apache-2.0",
+   "stars": 30594,
+   "archived": false,
+   "last_commit": "2026-12-24T16:53:13Z",
+   "category": "automation",
+   "competitor": "Zapier"
+  },
+  "temporal": {
+   "name": "Temporal",
+   "license": "MIT",
+   "stars": 25343,
+   "archived": false,
+   "last_commit": "2026-12-29T22:53:16Z",
+   "category": "automation",
+   "competitor": "Zapier"
+  },
+  "airflow": {
+   "name": "Apache Airflow",
+   "license": "Apache-2.0",
+   "stars": 48125,
+   "archived": false,
+   "last_commit": "2026-12-30T23:00:08Z",
+   "category": "automation",
+   "competitor": "Zapier"
+  },
+  "dagster": {
+   "name": "Dagster",
+   "license": "Apache-2.0",
+   "stars": 16605,
+   "archived": false,
+   "last_commit": "2026-12-31T15:06:26Z",
+   "category": "automation",
+   "competitor": "Zapier"
+  },
+  "prefect": {
+   "name": "Prefect",
+   "license": "Apache-2.0",
+   "stars": 24376,
+   "archived": false,
+   "last_commit": "2026-12-24T15:40:05Z",
+   "category": "automation",
+   "competitor": "Zapier"
+  },
+  "robotframework": {
+   "name": "Robot Framework",
+   "license": "Apache-2.0",
+   "stars": 12035,
+   "archived": false,
+   "last_commit": "2026-12-18T23:17:30Z",
+   "category": "automation",
+   "competitor": "UiPath"
+  },
+  "playwright": {
+   "name": "Playwright",
+   "license": "Apache-2.0",
+   "stars": 103931,
+   "archived": false,
+   "last_commit": "2026-12-30T17:13:01Z",
+   "category": "automation",
+   "competitor": "UiPath"
+  },
+  "open-webui": {
+   "name": "Open WebUI",
+   "license": "Open WebUI License",
+   "stars": 162682,
+   "archived": false,
+   "last_commit": "2027-01-01T22:32:26Z",
+   "category": "ai",
+   "competitor": "ChatGPT"
+  },
+  "librechat": {
+   "name": "LibreChat",
+   "license": "MIT",
+   "stars": 48570,
+   "archived": false,
+   "last_commit": "2026-12-24T22:14:22Z",
+   "category": "ai",
+   "competitor": "ChatGPT"
+  },
+  "lobechat": {
+   "name": "LobeChat",
+   "license": "LobeHub Community License",
+   "stars": 87010,
+   "archived": false,
+   "last_commit": "2026-12-29T20:03:21Z",
+   "category": "ai",
+   "competitor": "ChatGPT"
+  },
+  "anythingllm": {
+   "name": "AnythingLLM",
+   "license": "MIT",
+   "stars": 69808,
+   "archived": false,
+   "last_commit": "2026-12-30T23:10:57Z",
+   "category": "ai",
+   "competitor": "ChatGPT with files"
+  },
+  "jan": {
+   "name": "Jan",
+   "license": "Apache-2.0",
+   "stars": 47014,
+   "archived": false,
+   "last_commit": "2026-12-28T08:36:23Z",
+   "category": "ai",
+   "competitor": "ChatGPT"
+  },
+  "ollama": {
+   "name": "Ollama",
+   "license": "MIT",
+   "stars": 191290,
+   "archived": false,
+   "last_commit": "2026-12-24T22:20:58Z",
+   "category": "ai",
+   "competitor": "ChatGPT"
+  },
+  "llama-cpp": {
+   "name": "llama.cpp",
+   "license": "MIT",
+   "stars": 141209,
+   "archived": false,
+   "last_commit": "2026-12-29T22:56:38Z",
+   "category": "ai",
+   "competitor": "ChatGPT API"
+  },
+  "localai": {
+   "name": "LocalAI",
+   "license": "MIT",
+   "stars": 51246,
+   "archived": false,
+   "last_commit": "2026-12-30T22:55:53Z",
+   "category": "ai",
+   "competitor": "OpenAI API"
+  },
+  "vllm": {
+   "name": "vLLM",
+   "license": "Apache-2.0",
+   "stars": 100031,
+   "archived": false,
+   "last_commit": "2027-01-01T22:31:47Z",
+   "category": "ai",
+   "competitor": "OpenAI API"
+  },
+  "gpt4all": {
+   "name": "GPT4All",
+   "license": "MIT",
+   "stars": 77335,
+   "archived": false,
+   "last_commit": "2025-05-27T20:05:19Z",
+   "category": "ai",
+   "competitor": "ChatGPT"
+  },
+  "dify": {
+   "name": "Dify",
+   "license": "Apache-2.0（改変条項あり）",
+   "stars": 163945,
+   "archived": false,
+   "last_commit": "2026-12-29T13:49:40Z",
+   "category": "ai",
+   "competitor": "ChatGPT Plus"
+  },
+  "flowise": {
+   "name": "Flowise",
+   "license": "Apache-2.0",
+   "stars": 55636,
+   "archived": true,
+   "last_commit": "2026-08-13T12:38:19Z",
+   "category": "ai",
+   "competitor": "ChatGPT Plus"
+  },
+  "langflow": {
+   "name": "Langflow",
+   "license": "MIT",
+   "stars": 157628,
+   "archived": false,
+   "last_commit": "2027-01-01T20:54:26Z",
+   "category": "ai",
+   "competitor": "ChatGPT Plus"
+  },
+  "ragflow": {
+   "name": "RAGFlow",
+   "license": "Apache-2.0",
+   "stars": 95859,
+   "archived": false,
+   "last_commit": "2026-12-24T15:10:32Z",
+   "category": "ai",
+   "competitor": "ChatGPT Plus"
+  },
+  "khoj": {
+   "name": "Khoj",
+   "license": "AGPL-3.0",
+   "stars": 38566,
+   "archived": false,
+   "last_commit": "2026-12-20T06:51:54Z",
+   "category": "ai",
+   "competitor": "ChatGPT Plus"
+  },
+  "quivr": {
+   "name": "Quivr",
+   "license": "MIT",
+   "stars": 39733,
+   "archived": false,
+   "last_commit": "2026-12-28T08:18:01Z",
+   "category": "ai",
+   "competitor": "ChatGPT Plus"
+  },
+  "private-gpt": {
+   "name": "PrivateGPT",
+   "license": "Apache-2.0",
+   "stars": 57707,
+   "archived": false,
+   "last_commit": "2027-01-01T12:11:08Z",
+   "category": "ai",
+   "competitor": "ChatGPT Plus"
+  },
+  "whisper": {
+   "name": "Whisper",
+   "license": "MIT",
+   "stars": 115482,
+   "archived": false,
+   "last_commit": "2026-08-31T17:19:19Z",
+   "category": "ai",
+   "competitor": "Notta"
+  },
+  "faster-whisper": {
+   "name": "faster-whisper",
+   "license": "MIT",
+   "stars": 27941,
+   "archived": false,
+   "last_commit": "2026-12-21T12:13:34Z",
+   "category": "ai",
+   "competitor": "Notta"
+  },
+  "whisperx": {
+   "name": "WhisperX",
+   "license": "BSD-2-Clause",
+   "stars": 27297,
+   "archived": false,
+   "last_commit": "2026-12-24T18:56:49Z",
+   "category": "ai",
+   "competitor": "Notta"
+  },
+  "whisper-cpp": {
+   "name": "whisper.cpp",
+   "license": "MIT",
+   "stars": 56664,
+   "archived": false,
+   "last_commit": "2026-12-11T11:43:49Z",
+   "category": "ai",
+   "competitor": "Notta"
+  },
+  "tesseract": {
+   "name": "Tesseract",
+   "license": "Apache-2.0",
+   "stars": 78073,
+   "archived": false,
+   "last_commit": "2026-12-24T20:23:39Z",
+   "category": "documents",
+   "competitor": "Adobe Acrobat OCR"
+  },
+  "paddleocr": {
+   "name": "PaddleOCR",
+   "license": "Apache-2.0",
+   "stars": 95159,
+   "archived": false,
+   "last_commit": "2026-12-03T07:14:18Z",
+   "category": "documents",
+   "competitor": "Adobe Acrobat OCR"
+  },
+  "stable-diffusion-webui": {
+   "name": "Stable Diffusion WebUI",
+   "license": "AGPL-3.0",
+   "stars": 165537,
+   "archived": false,
+   "last_commit": "2026-03-02T07:00:53Z",
+   "category": "ai",
+   "competitor": "Adobe Firefly"
+  },
+  "comfyui": {
+   "name": "ComfyUI",
+   "license": "GPL-3.0",
+   "stars": 154284,
+   "archived": false,
+   "last_commit": "2027-01-01T17:05:43Z",
+   "category": "ai",
+   "competitor": "Adobe Firefly"
+  },
+  "invokeai": {
+   "name": "InvokeAI",
+   "license": "Apache-2.0",
+   "stars": 29479,
+   "archived": false,
+   "last_commit": "2026-12-24T11:24:20Z",
+   "category": "ai",
+   "competitor": "Adobe Firefly"
+  },
+  "qdrant": {
+   "name": "Qdrant",
+   "license": "Apache-2.0",
+   "stars": 36230,
+   "archived": false,
+   "last_commit": "2026-12-29T17:48:13Z",
+   "category": "ai",
+   "competitor": "Pinecone"
+  },
+  "weaviate": {
+   "name": "Weaviate",
+   "license": "BSD-3-Clause",
+   "stars": 17023,
+   "archived": false,
+   "last_commit": "2026-12-30T19:47:44Z",
+   "category": "ai",
+   "competitor": "Pinecone"
+  },
+  "chroma": {
+   "name": "Chroma",
+   "license": "Apache-2.0",
+   "stars": 29994,
+   "archived": false,
+   "last_commit": "2027-01-01T21:07:59Z",
+   "category": "ai",
+   "competitor": "Pinecone"
+  },
+  "milvus": {
+   "name": "Milvus",
+   "license": "Apache-2.0",
+   "stars": 46950,
+   "archived": false,
+   "last_commit": "2026-12-24T20:52:20Z",
+   "category": "ai",
+   "competitor": "Pinecone"
+  },
+  "pgvector": {
+   "name": "pgvector",
+   "license": "PostgreSQL",
+   "stars": 24151,
+   "archived": false,
+   "last_commit": "2026-12-26T17:40:43Z",
+   "category": "ai",
+   "competitor": "Pinecone"
+  },
+  "langfuse": {
+   "name": "Langfuse",
+   "license": "MIT",
+   "stars": 39236,
+   "archived": false,
+   "last_commit": "2026-12-30T22:30:07Z",
+   "category": "ai",
+   "competitor": "LangSmith"
+  },
+  "arize-phoenix": {
+   "name": "Phoenix",
+   "license": "Elastic License 2.0",
+   "stars": 12907,
+   "archived": false,
+   "last_commit": "2027-01-01T20:52:07Z",
+   "category": "ai",
+   "competitor": "LangSmith"
+  },
+  "helicone": {
+   "name": "Helicone",
+   "license": "Apache-2.0",
+   "stars": 6330,
+   "archived": false,
+   "last_commit": "2026-12-20T22:20:27Z",
+   "category": "ai",
+   "competitor": "LangSmith"
+  },
+  "libretranslate": {
+   "name": "LibreTranslate",
+   "license": "AGPL-3.0",
+   "stars": 18227,
+   "archived": false,
+   "last_commit": "2026-12-26T19:24:59Z",
+   "category": "translation",
+   "competitor": "DeepL"
+  },
+  "argos-translate": {
+   "name": "Argos Translate",
+   "license": "MIT",
+   "stars": 6779,
+   "archived": false,
+   "last_commit": "2026-11-28T14:49:35Z",
+   "category": "translation",
+   "competitor": "DeepL"
+  },
+  "piper": {
+   "name": "Piper",
+   "license": "GPL-3.0",
+   "stars": 6875,
+   "archived": false,
+   "last_commit": "2027-01-01T19:02:46Z",
+   "category": "ai",
+   "competitor": "Voicepeak"
+  },
+  "kokoro": {
+   "name": "Kokoro",
+   "license": "Apache-2.0",
+   "stars": 11010,
+   "archived": false,
+   "last_commit": "2025-08-06T22:28:53Z",
+   "category": "ai",
+   "competitor": "Voicepeak"
+  },
+  "jitsi": {
+   "name": "Jitsi Meet",
+   "license": "Apache-2.0",
+   "stars": 30523,
+   "archived": false,
+   "last_commit": "2026-12-28T15:53:30Z",
+   "category": "video",
+   "competitor": "Zoom"
+  },
+  "bigbluebutton": {
+   "name": "BigBlueButton",
+   "license": "LGPL-3.0",
+   "stars": 9311,
+   "archived": false,
+   "last_commit": "2026-12-30T12:07:01Z",
+   "category": "video",
+   "competitor": "Zoom"
+  },
+  "livekit": {
+   "name": "LiveKit",
+   "license": "Apache-2.0",
+   "stars": 22968,
+   "archived": false,
+   "last_commit": "2026-12-31T14:28:39Z",
+   "category": "video",
+   "competitor": "Zoom"
+  },
+  "openvidu": {
+   "name": "OpenVidu",
+   "license": "Apache-2.0",
+   "stars": 2156,
+   "archived": false,
+   "last_commit": "2026-12-23T12:17:55Z",
+   "category": "video",
+   "competitor": "Zoom"
+  },
+  "galene": {
+   "name": "Galène",
+   "license": "MIT",
+   "stars": 1479,
+   "archived": false,
+   "last_commit": "2026-12-29T12:00:50Z",
+   "category": "video",
+   "competitor": "Zoom"
+  },
+  "owncast": {
+   "name": "Owncast",
+   "license": "MIT",
+   "stars": 11796,
+   "archived": false,
+   "last_commit": "2026-12-30T04:08:33Z",
+   "category": "video",
+   "competitor": "Twitch"
+  },
+  "peertube": {
+   "name": "PeerTube",
+   "license": "AGPL-3.0",
+   "stars": 15487,
+   "archived": false,
+   "last_commit": "2026-12-30T14:32:40Z",
+   "category": "video",
+   "competitor": "YouTube"
+  },
+  "mediacms": {
+   "name": "MediaCMS",
+   "license": "AGPL-3.0",
+   "stars": 5218,
+   "archived": false,
+   "last_commit": "2026-12-24T13:53:25Z",
+   "category": "video",
+   "competitor": "Vimeo"
+  },
+  "rustdesk": {
+   "name": "RustDesk",
+   "license": "AGPL-3.0",
+   "stars": 138429,
+   "archived": false,
+   "last_commit": "2026-12-29T15:54:13Z",
+   "category": "support",
+   "competitor": "TeamViewer"
+  },
+  "meshcentral": {
+   "name": "MeshCentral",
+   "license": "Apache-2.0",
+   "stars": 8012,
+   "archived": false,
+   "last_commit": "2026-12-30T22:33:24Z",
+   "category": "support",
+   "competitor": "TeamViewer"
+  },
+  "guacamole": {
+   "name": "Apache Guacamole",
+   "license": "Apache-2.0",
+   "stars": 4096,
+   "archived": false,
+   "last_commit": "2026-12-31T15:07:17Z",
+   "category": "support",
+   "competitor": "TeamViewer"
+  },
+  "tigervnc": {
+   "name": "TigerVNC",
+   "license": "GPL-2.0",
+   "stars": 7881,
+   "archived": false,
+   "last_commit": "2026-12-14T09:26:23Z",
+   "category": "support",
+   "competitor": "TeamViewer"
+  },
+  "espocrm": {
+   "name": "EspoCRM",
+   "license": "AGPL-3.0",
+   "stars": 3764,
+   "archived": false,
+   "last_commit": "2026-12-29T20:27:33Z",
+   "category": "crm",
+   "competitor": "Salesforce"
+  },
+  "suitecrm": {
+   "name": "SuiteCRM",
+   "license": "AGPL-3.0",
+   "stars": 5941,
+   "archived": false,
+   "last_commit": "2026-12-15T14:43:31Z",
+   "category": "crm",
+   "competitor": "Salesforce"
+  },
+  "krayin": {
+   "name": "Krayin",
+   "license": "MIT",
+   "stars": 24478,
+   "archived": false,
+   "last_commit": "2026-12-31T11:59:52Z",
+   "category": "crm",
+   "competitor": "Hubspot"
+  },
+  "monica": {
+   "name": "Monica",
+   "license": "AGPL-3.0",
+   "stars": 26143,
+   "archived": false,
+   "last_commit": "2026-12-24T19:52:44Z",
+   "category": "crm",
+   "competitor": "Dex"
+  },
+  "freescout": {
+   "name": "FreeScout",
+   "license": "AGPL-3.0",
+   "stars": 4751,
+   "archived": false,
+   "last_commit": "2026-12-29T13:43:40Z",
+   "category": "support",
+   "competitor": "Zendesk"
+  },
+  "osticket": {
+   "name": "osTicket",
+   "license": "GPL-2.0",
+   "stars": 4040,
+   "archived": false,
+   "last_commit": "2026-12-02T15:36:21Z",
+   "category": "support",
+   "competitor": "Zendesk"
+  },
+  "uvdesk": {
+   "name": "UVdesk",
+   "license": "OSL-3.0",
+   "stars": 19826,
+   "archived": false,
+   "last_commit": "2026-10-07T09:36:25Z",
+   "category": "support",
+   "competitor": "Zendesk"
+  },
+  "faveo": {
+   "name": "Faveo",
+   "license": "OSL-3.0",
+   "stars": 1259,
+   "archived": false,
+   "last_commit": "2026-12-14T05:28:08Z",
+   "category": "support",
+   "competitor": "Zendesk"
+  },
+  "helpy": {
+   "name": "Helpy",
+   "license": "MIT",
+   "stars": 2466,
+   "archived": false,
+   "last_commit": "2023-03-08T21:42:10Z",
+   "category": "support",
+   "competitor": "Intercom"
+  },
+  "libredesk": {
+   "name": "Libredesk",
+   "license": "AGPL-3.0",
+   "stars": 5905,
+   "archived": false,
+   "last_commit": "2026-12-30T07:55:03Z",
+   "category": "support",
+   "competitor": "Intercom"
+  },
+  "papercups": {
+   "name": "Papercups",
+   "license": "MIT",
+   "stars": 6121,
+   "archived": false,
+   "last_commit": "2024-02-15T05:21:47Z",
+   "category": "support",
+   "competitor": "Intercom"
+  },
+  "invoice-ninja": {
+   "name": "Invoice Ninja",
+   "license": "Elastic License 2.0",
+   "stars": 10786,
+   "archived": false,
+   "last_commit": "2026-12-23T03:49:56Z",
+   "category": "accounting",
+   "competitor": "freee"
+  },
+  "akaunting": {
+   "name": "Akaunting",
+   "license": "BUSL 1.1",
+   "stars": 10416,
+   "archived": false,
+   "last_commit": "2026-12-29T00:43:06Z",
+   "category": "accounting",
+   "competitor": "freee"
+  },
+  "solidinvoice": {
+   "name": "SolidInvoice",
+   "license": "MIT",
+   "stars": 1008,
+   "archived": false,
+   "last_commit": "2026-12-30T15:57:55Z",
+   "category": "accounting",
+   "competitor": "freee"
+  },
+  "crater": {
+   "name": "Crater",
+   "license": "AGPL-3.0",
+   "stars": 8366,
+   "archived": false,
+   "last_commit": "2024-08-10T09:32:07Z",
+   "category": "accounting",
+   "competitor": "freee"
+  },
+  "firefly-iii": {
+   "name": "Firefly III",
+   "license": "AGPL-3.0",
+   "stars": 25572,
+   "archived": false,
+   "last_commit": "2026-12-24T20:49:14Z",
+   "category": "accounting",
+   "competitor": "マネーフォワード"
+  },
+  "actual": {
+   "name": "Actual Budget",
+   "license": "MIT",
+   "stars": 31113,
+   "archived": false,
+   "last_commit": "2026-12-29T22:47:14Z",
+   "category": "accounting",
+   "competitor": "マネーフォワード"
+  },
+  "hledger": {
+   "name": "hledger",
+   "license": "GPL-3.0",
+   "stars": 4885,
+   "archived": false,
+   "last_commit": "2026-12-30T21:09:33Z",
+   "category": "accounting",
+   "competitor": "マネーフォワード"
+  },
+  "gnucash": {
+   "name": "GnuCash",
+   "license": "GPL-2.0",
+   "stars": 4476,
+   "archived": false,
+   "last_commit": "2026-12-30T16:05:10Z",
+   "category": "accounting",
+   "competitor": "マネーフォワード"
+  },
+  "beancount": {
+   "name": "Beancount",
+   "license": "GPL-2.0",
+   "stars": 6334,
+   "archived": false,
+   "last_commit": "2026-12-24T10:45:10Z",
+   "category": "accounting",
+   "competitor": "マネーフォワード"
+  },
+  "kill-bill": {
+   "name": "Kill Bill",
+   "license": "Apache-2.0",
+   "stars": 5919,
+   "archived": false,
+   "last_commit": "2026-12-29T00:53:57Z",
+   "category": "accounting",
+   "competitor": "Stripe Billing"
+  },
+  "hyperswitch": {
+   "name": "Hyperswitch",
+   "license": "Apache-2.0",
+   "stars": 47111,
+   "archived": false,
+   "last_commit": "2026-12-30T15:14:21Z",
+   "category": "accounting",
+   "competitor": "Stripe"
+  },
+  "kimai": {
+   "name": "Kimai",
+   "license": "AGPL-3.0",
+   "stars": 5249,
+   "archived": false,
+   "last_commit": "2026-12-31T20:24:02Z",
+   "category": "hr",
+   "competitor": "King of Time"
+  },
+  "traggo": {
+   "name": "Traggo",
+   "license": "GPL-3.0",
+   "stars": 1644,
+   "archived": true,
+   "last_commit": "2026-11-29T12:15:19Z",
+   "category": "hr",
+   "competitor": "King of Time"
+  },
+  "orangehrm": {
+   "name": "OrangeHRM",
+   "license": "GPL-3.0",
+   "stars": 1172,
+   "archived": false,
+   "last_commit": "2026-12-15T04:43:51Z",
+   "category": "hr",
+   "competitor": "SmartHR"
+  },
+  "horilla": {
+   "name": "Horilla",
+   "license": "LGPL-2.1",
+   "stars": 1592,
+   "archived": false,
+   "last_commit": "2026-12-29T08:15:57Z",
+   "category": "hr",
+   "competitor": "SmartHR"
+  },
+  "docuseal": {
+   "name": "DocuSeal",
+   "license": "AGPL-3.0",
+   "stars": 19450,
+   "archived": false,
+   "last_commit": "2026-12-28T16:40:41Z",
+   "category": "legal",
+   "competitor": "CloudSign"
+  },
+  "opensign": {
+   "name": "OpenSign",
+   "license": "AGPL-3.0",
+   "stars": 7469,
+   "archived": false,
+   "last_commit": "2026-12-21T16:07:48Z",
+   "category": "legal",
+   "competitor": "CloudSign"
+  },
+  "libresign": {
+   "name": "LibreSign",
+   "license": "AGPL-3.0",
+   "stars": 851,
+   "archived": false,
+   "last_commit": "2026-12-29T22:50:16Z",
+   "category": "legal",
+   "competitor": "CloudSign"
+  },
+  "documenso": {
+   "name": "Documenso",
+   "license": "AGPL-3.0",
+   "stars": 16230,
+   "archived": false,
+   "last_commit": "2026-12-24T14:36:43Z",
+   "category": "legal",
+   "competitor": "DocuSign"
+  },
+  "docassemble": {
+   "name": "Docassemble",
+   "license": "MIT",
+   "stars": 1028,
+   "archived": false,
+   "last_commit": "2026-12-28T14:49:32Z",
+   "category": "legal",
+   "competitor": "CloudSign"
+  },
+  "paperless-ngx": {
+   "name": "Paperless-ngx",
+   "license": "GPL-3.0",
+   "stars": 49648,
+   "archived": false,
+   "last_commit": "2026-12-24T17:41:54Z",
+   "category": "documents",
+   "competitor": "Adobe Acrobat"
+  },
+  "papermerge": {
+   "name": "Papermerge",
+   "license": "Apache-2.0",
+   "stars": 561,
+   "archived": false,
+   "last_commit": "2026-11-24T14:33:23Z",
+   "category": "documents",
+   "competitor": "Adobe Acrobat"
+  },
+  "pdfsam": {
+   "name": "PDFsam",
+   "license": "AGPL-3.0",
+   "stars": 4723,
+   "archived": false,
+   "last_commit": "2026-12-17T11:56:43Z",
+   "category": "documents",
+   "competitor": "Adobe Acrobat"
+  },
+  "ocrmypdf": {
+   "name": "OCRmyPDF",
+   "license": "MPL-2.0",
+   "stars": 35662,
+   "archived": false,
+   "last_commit": "2027-01-01T22:49:33Z",
+   "category": "documents",
+   "competitor": "Adobe Acrobat"
+  },
+  "docspell": {
+   "name": "Docspell",
+   "license": "AGPL-3.0",
+   "stars": 2362,
+   "archived": false,
+   "last_commit": "2026-12-24T12:37:40Z",
+   "category": "documents",
+   "competitor": "Adobe Acrobat"
+  },
+  "limesurvey": {
+   "name": "LimeSurvey",
+   "license": "GPL-2.0",
+   "stars": 3832,
+   "archived": false,
+   "last_commit": "2026-12-29T18:50:09Z",
+   "category": "marketing",
+   "competitor": "Typeform"
+  },
+  "heyform": {
+   "name": "HeyForm",
+   "license": "AGPL-3.0",
+   "stars": 9146,
+   "archived": false,
+   "last_commit": "2026-12-30T15:37:06Z",
+   "category": "marketing",
+   "competitor": "Typeform"
+  },
+  "surveyjs": {
+   "name": "SurveyJS",
+   "license": "MIT",
+   "stars": 4962,
+   "archived": false,
+   "last_commit": "2027-01-01T20:29:13Z",
+   "category": "marketing",
+   "competitor": "Typeform"
+  },
+  "ohmyform": {
+   "name": "OhMyForm",
+   "license": "AGPL-3.0",
+   "stars": 2879,
+   "archived": true,
+   "last_commit": "2024-10-31T16:11:33Z",
+   "category": "marketing",
+   "competitor": "Google フォーム"
+  },
+  "mautic": {
+   "name": "Mautic",
+   "license": "GPL-3.0",
+   "stars": 11307,
+   "archived": false,
+   "last_commit": "2026-12-29T22:05:25Z",
+   "category": "marketing",
+   "competitor": "HubSpot"
+  },
+  "keila": {
+   "name": "Keila",
+   "license": "AGPL-3.0",
+   "stars": 2284,
+   "archived": false,
+   "last_commit": "2026-12-18T13:53:24Z",
+   "category": "marketing",
+   "competitor": "Mailchimp"
+  },
+  "medusa": {
+   "name": "Medusa",
+   "license": "MIT",
+   "stars": 37993,
+   "archived": false,
+   "last_commit": "2027-01-01T21:12:05Z",
+   "category": "ecommerce",
+   "competitor": "Shopify"
+  },
+  "saleor": {
+   "name": "Saleor",
+   "license": "BSD-3-Clause",
+   "stars": 23678,
+   "archived": false,
+   "last_commit": "2026-12-22T14:20:41Z",
+   "category": "ecommerce",
+   "competitor": "Shopify"
+  },
+  "bagisto": {
+   "name": "Bagisto",
+   "license": "MIT",
+   "stars": 28710,
+   "archived": false,
+   "last_commit": "2026-12-28T09:39:16Z",
+   "category": "ecommerce",
+   "competitor": "Shopify"
+  },
+  "sylius": {
+   "name": "Sylius",
+   "license": "MIT",
+   "stars": 8590,
+   "archived": false,
+   "last_commit": "2026-12-30T02:07:28Z",
+   "category": "ecommerce",
+   "competitor": "Shopify"
+  },
+  "vendure": {
+   "name": "Vendure",
+   "license": "GPL-3.0",
+   "stars": 8676,
+   "archived": false,
+   "last_commit": "2027-01-01T18:22:04Z",
+   "category": "ecommerce",
+   "competitor": "Shopify"
+  },
+  "woocommerce": {
+   "name": "WooCommerce",
+   "license": "GPL-2.0",
+   "stars": 10645,
+   "archived": false,
+   "last_commit": "2026-12-24T20:30:49Z",
+   "category": "ecommerce",
+   "competitor": "Shopify"
+  },
+  "prestashop": {
+   "name": "PrestaShop",
+   "license": "OSL-3.0（コアのみ）",
+   "stars": 9314,
+   "archived": false,
+   "last_commit": "2026-12-28T05:18:17Z",
+   "category": "ecommerce",
+   "competitor": "Shopify"
+  },
+  "opencart": {
+   "name": "OpenCart",
+   "license": "GPL-3.0",
+   "stars": 8256,
+   "archived": false,
+   "last_commit": "2026-12-30T18:29:37Z",
+   "category": "ecommerce",
+   "competitor": "Shopify"
+  },
+  "ec-cube": {
+   "name": "EC-CUBE",
+   "license": "GPL-2.0",
+   "stars": 794,
+   "archived": false,
+   "last_commit": "2026-12-30T09:41:15Z",
+   "category": "ecommerce",
+   "competitor": "Shopify"
+  },
+  "shopware": {
+   "name": "Shopware",
+   "license": "MIT",
+   "stars": 3493,
+   "archived": false,
+   "last_commit": "2026-12-24T17:44:23Z",
+   "category": "ecommerce",
+   "competitor": "Shopify"
+  },
+  "spree": {
+   "name": "Spree",
+   "license": "BSD-3-Clause",
+   "stars": 15913,
+   "archived": false,
+   "last_commit": "2026-12-29T22:24:49Z",
+   "category": "ecommerce",
+   "competitor": "Shopify"
+  },
+  "magento": {
+   "name": "Magento",
+   "license": "OSL-3.0",
+   "stars": 12258,
+   "archived": false,
+   "last_commit": "2026-12-17T15:54:24Z",
+   "category": "ecommerce",
+   "competitor": "Shopify"
+  },
+  "appsmith": {
+   "name": "Appsmith",
+   "license": "Apache-2.0",
+   "stars": 41436,
+   "archived": false,
+   "last_commit": "2027-01-01T20:40:14Z",
+   "category": "nocode",
+   "competitor": "kintone"
+  },
+  "tooljet": {
+   "name": "ToolJet",
+   "license": "AGPL-3.0",
+   "stars": 41406,
+   "archived": false,
+   "last_commit": "2026-12-24T19:45:26Z",
+   "category": "nocode",
+   "competitor": "kintone"
+  },
+  "frappe-hr": {
+   "name": "Frappe HR",
+   "license": "GPL-3.0",
+   "stars": 9362,
+   "archived": false,
+   "last_commit": "2026-12-29T11:34:42Z",
+   "category": "hr",
+   "competitor": "SmartHR"
+  },
+  "easy-appointments": {
+   "name": "Easy!Appointments",
+   "license": "GPL-3.0",
+   "stars": 4585,
+   "archived": false,
+   "last_commit": "2026-12-21T09:55:59Z",
+   "category": "scheduling",
+   "competitor": "Calendly"
+  },
+  "rallly": {
+   "name": "Rallly",
+   "license": "AGPL-3.0",
+   "stars": 5415,
+   "archived": false,
+   "last_commit": "2027-01-01T13:41:50Z",
+   "category": "scheduling",
+   "competitor": "Calendly"
+  },
+  "weblate": {
+   "name": "Weblate",
+   "license": "GPL-3.0",
+   "stars": 6222,
+   "archived": false,
+   "last_commit": "2026-12-24T21:30:14Z",
+   "category": "translation",
+   "competitor": "DeepL"
+  },
+  "payload": {
+   "name": "Payload",
+   "license": "MIT",
+   "stars": 46419,
+   "archived": false,
+   "last_commit": "2026-12-29T20:46:04Z",
+   "category": "cms",
+   "competitor": "WordPress"
+  },
+  "grav": {
+   "name": "Grav",
+   "license": "MIT",
+   "stars": 15754,
+   "archived": false,
+   "last_commit": "2026-12-30T21:45:27Z",
+   "category": "cms",
+   "competitor": "WordPress"
+  },
+  "typebot": {
+   "name": "Typebot",
+   "license": "FSL 1.1",
+   "stars": 10810,
+   "archived": false,
+   "last_commit": "2027-01-01T22:46:32Z",
+   "category": "marketing",
+   "competitor": "Typeform"
+  },
+  "keepassxc": {
+   "name": "KeePassXC",
+   "license": "GPL-2.0 / GPL-3.0",
+   "stars": 30841,
+   "archived": false,
+   "last_commit": "2026-12-23T22:43:43Z",
+   "category": "security",
+   "competitor": "1Password"
+  },
+  "gitness": {
+   "name": "Gitness",
+   "license": "Apache-2.0",
+   "stars": 39188,
+   "archived": false,
+   "last_commit": "2026-12-29T06:10:06Z",
+   "category": "devtools",
+   "competitor": "GitHub"
+  },
+  "continue": {
+   "name": "Continue",
+   "license": "Apache-2.0",
+   "stars": 36757,
+   "archived": false,
+   "last_commit": "2026-12-28T01:41:59Z",
+   "category": "ai",
+   "competitor": "GitHub Copilot"
+  },
+  "casdoor": {
+   "name": "Casdoor",
+   "license": "Apache-2.0",
+   "stars": 15209,
+   "archived": false,
+   "last_commit": "2027-01-01T15:43:28Z",
+   "category": "security",
+   "competitor": "Okta"
+  },
+  "writefreely": {
+   "name": "WriteFreely",
+   "license": "AGPL-3.0",
+   "stars": 5316,
+   "archived": false,
+   "last_commit": "2026-12-24T19:55:54Z",
+   "category": "cms",
+   "competitor": "note"
+  },
+  "harbor": {
+   "name": "Harbor",
+   "license": "Apache-2.0",
+   "stars": 30279,
+   "archived": false,
+   "last_commit": "2026-12-27T00:08:08Z",
+   "category": "devtools",
+   "competitor": "Docker Hub"
+  },
+  "couchdb": {
+   "name": "CouchDB",
+   "license": "Apache-2.0",
+   "stars": 7034,
+   "archived": false,
+   "last_commit": "2026-12-30T17:48:11Z",
+   "category": "database",
+   "competitor": "Firebase"
+  },
+  "libreoffice": {
+   "name": "LibreOffice",
+   "license": "GPL-3.0",
+   "stars": 4877,
+   "archived": false,
+   "last_commit": "2027-01-01T16:03:12Z",
+   "category": "office",
+   "competitor": "Microsoft 365"
+  },
+  "text-generation-webui": {
+   "name": "Text Generation WebUI",
+   "license": "AGPL-3.0",
+   "stars": 47771,
+   "archived": false,
+   "last_commit": "2026-08-17T17:38:16Z",
+   "category": "ai",
+   "competitor": "ChatGPT Plus"
+  },
+  "whisper-asr-webservice": {
+   "name": "Whisper ASR Webservice",
+   "license": "MIT",
+   "stars": 3378,
+   "archived": false,
+   "last_commit": "2026-11-30T18:44:22Z",
+   "category": "ai",
+   "competitor": "Otter.ai"
+  },
+  "surrealdb": {
+   "name": "SurrealDB",
+   "license": "BUSL 1.1",
+   "stars": 33482,
+   "archived": false,
+   "last_commit": "2026-12-06T00:34:26Z",
+   "category": "database",
+   "competitor": "Firebase"
+  },
+  "netmaker": {
+   "name": "Netmaker",
+   "license": "Apache-2.0（pro/配下は別ライセンス）",
+   "stars": 11924,
+   "archived": false,
+   "last_commit": "2026-12-25T23:41:51Z",
+   "category": "devtools",
+   "competitor": "Tailscale"
+  },
+  "mediamtx": {
+   "name": "MediaMTX",
+   "license": "MIT",
+   "stars": 21002,
+   "archived": false,
+   "last_commit": "2026-12-24T19:16:01Z",
+   "category": "video",
+   "competitor": "Twitch"
+  },
+  "chaskiq": {
+   "name": "Chaskiq",
+   "license": "AGPL-3.0 + Commons Clause",
+   "stars": 3588,
+   "archived": false,
+   "last_commit": "2026-12-28T02:59:19Z",
+   "category": "support",
+   "competitor": "Intercom"
+  },
+  "postiz": {
+   "name": "Postiz",
+   "license": "AGPL-3.0",
+   "stars": 44865,
+   "archived": false,
+   "last_commit": "2026-12-30T08:12:46Z",
+   "category": "marketing",
+   "competitor": "Buffer"
+  },
+  "discourse": {
+   "name": "Discourse",
+   "license": "GPL-2.0",
+   "stars": 48255,
+   "archived": false,
+   "last_commit": "2027-01-01T22:56:38Z",
+   "category": "communication",
+   "competitor": "Circle"
+  },
+  "flarum": {
+   "name": "Flarum",
+   "license": "MIT",
+   "stars": 6777,
+   "archived": false,
+   "last_commit": "2026-12-24T21:06:30Z",
+   "category": "communication",
+   "competitor": "Circle"
+  },
+  "nodebb": {
+   "name": "NodeBB",
+   "license": "GPL-3.0",
+   "stars": 15269,
+   "archived": false,
+   "last_commit": "2026-12-29T18:29:36Z",
+   "category": "communication",
+   "competitor": "Circle"
+  },
+  "ntfy": {
+   "name": "Ntfy",
+   "license": "Apache-2.0",
+   "stars": 36467,
+   "archived": false,
+   "last_commit": "2026-12-30T19:43:50Z",
+   "category": "communication",
+   "competitor": "Pushover"
+  },
+  "gotify": {
+   "name": "Gotify",
+   "license": "MIT",
+   "stars": 16663,
+   "archived": false,
+   "last_commit": "2026-12-26T01:54:04Z",
+   "category": "communication",
+   "competitor": "Pushover"
+  },
+  "redmine": {
+   "name": "Redmine",
+   "license": "GPL-2.0",
+   "stars": 6122,
+   "archived": false,
+   "last_commit": "2026-12-24T09:15:08Z",
+   "category": "project",
+   "competitor": "Backlog"
+  },
+  "cockpit-cms": {
+   "name": "Cockpit",
+   "license": "MIT",
+   "stars": 765,
+   "archived": false,
+   "last_commit": "2026-12-24T15:31:10Z",
+   "category": "cms",
+   "competitor": "WordPress"
+  },
+  "bolt-cms": {
+   "name": "Bolt",
+   "license": "MIT",
+   "stars": 591,
+   "archived": false,
+   "last_commit": "2026-12-29T21:56:54Z",
+   "category": "cms",
+   "competitor": "WordPress"
+  },
+  "highlight": {
+   "name": "Highlight",
+   "license": "Apache-2.0（一部は別ライセンス）",
+   "stars": 9409,
+   "archived": false,
+   "last_commit": "2026-12-10T17:55:50Z",
+   "category": "observability",
+   "competitor": "Datadog"
+  },
+  "cerbos": {
+   "name": "Cerbos",
+   "license": "Apache-2.0",
+   "stars": 4700,
+   "archived": false,
+   "last_commit": "2026-12-22T04:31:16Z",
+   "category": "security",
+   "competitor": "Okta"
+  },
+  "coder-oss": {
+   "name": "Coder",
+   "license": "AGPL-3.0",
+   "stars": 17734,
+   "archived": false,
+   "last_commit": "2026-12-29T22:39:53Z",
+   "category": "devtools",
+   "competitor": "GitHub Copilot"
+  },
+  "automatisch": {
+   "name": "Automatisch",
+   "license": "AGPL-3.0",
+   "stars": 14070,
+   "archived": false,
+   "last_commit": "2026-02-11T19:53:04Z",
+   "category": "automation",
+   "competitor": "Zapier"
+  },
+  "peppermint": {
+   "name": "Peppermint",
+   "license": "AGPL-3.0",
+   "stars": 3153,
+   "archived": true,
+   "last_commit": "2025-09-21T10:59:09Z",
+   "category": "support",
+   "competitor": "Zendesk"
+  },
+  "trudesk": {
+   "name": "Trudesk",
+   "license": "Apache-2.0",
+   "stars": 1499,
+   "archived": false,
+   "last_commit": "2026-05-11T03:54:22Z",
+   "category": "support",
+   "competitor": "Zendesk"
+  },
+  "freshrss": {
+   "name": "FreshRSS",
+   "license": "AGPL-3.0",
+   "stars": 16911,
+   "archived": false,
+   "last_commit": "2026-12-29T22:11:10Z",
+   "category": "note-docs",
+   "competitor": "Feedly"
+  },
+  "miniflux": {
+   "name": "Miniflux",
+   "license": "Apache-2.0",
+   "stars": 10100,
+   "archived": false,
+   "last_commit": "2026-12-30T21:08:33Z",
+   "category": "note-docs",
+   "competitor": "Feedly"
+  },
+  "shiori": {
+   "name": "Shiori",
+   "license": "MIT",
+   "stars": 11904,
+   "archived": false,
+   "last_commit": "2027-01-01T14:52:06Z",
+   "category": "note-docs",
+   "competitor": "Pocket"
+  },
+  "tracim": {
+   "name": "Tracim",
+   "license": "AGPL-3.0 / LGPL-3.0 / MIT（構成要素により異なる）",
+   "stars": 275,
+   "archived": false,
+   "last_commit": "2026-12-04T14:42:15Z",
+   "category": "note-docs",
+   "competitor": "Confluence"
+  },
+  "xwiki": {
+   "name": "XWiki",
+   "license": "LGPL-2.1",
+   "stars": 1362,
+   "archived": false,
+   "last_commit": "2026-12-29T21:42:26Z",
+   "category": "note-docs",
+   "competitor": "Confluence"
+  },
+  "maybe-finance": {
+   "name": "Maybe",
+   "license": "AGPL-3.0",
+   "stars": 54123,
+   "archived": true,
+   "last_commit": "2025-07-24T22:20:44Z",
+   "category": "accounting",
+   "competitor": "マネーフォワード"
+  },
+  "ghostfolio": {
+   "name": "Ghostfolio",
+   "license": "AGPL-3.0",
+   "stars": 9938,
+   "archived": false,
+   "last_commit": "2027-01-01T21:24:55Z",
+   "category": "accounting",
+   "competitor": "マネーフォワード"
+  },
+  "wallos": {
+   "name": "Wallos",
+   "license": "GPL-3.0",
+   "stars": 9052,
+   "archived": false,
+   "last_commit": "2026-12-20T20:26:03Z",
+   "category": "accounting",
+   "competitor": "マネーフォワード"
+  },
+  "invoiceplane": {
+   "name": "InvoicePlane",
+   "license": "MIT",
+   "stars": 3343,
+   "archived": false,
+   "last_commit": "2026-12-27T17:20:59Z",
+   "category": "accounting",
+   "competitor": "freee"
+  },
+  "tryton": {
+   "name": "Tryton",
+   "license": "GPL-3.0",
+   "stars": 253,
+   "archived": false,
+   "last_commit": "2026-12-26T23:04:24Z",
+   "category": "accounting",
+   "competitor": "freee"
+  },
+  "dub": {
+   "name": "Dub",
+   "license": null,
+   "stars": 25378,
+   "archived": false,
+   "last_commit": "2026-12-26T06:46:31Z",
+   "category": "marketing",
+   "competitor": "Bitly"
+  },
+  "pretix": {
+   "name": "Pretix",
+   "license": null,
+   "stars": 2602,
+   "archived": false,
+   "last_commit": "2026-12-23T12:29:42Z",
+   "category": "scheduling",
+   "competitor": "Peatix"
+  },
+  "frappe-crm": {
+   "name": "Frappe CRM",
+   "license": "AGPL-3.0",
+   "stars": 4193,
+   "archived": false,
+   "last_commit": "2026-12-29T20:34:48Z",
+   "category": "crm",
+   "competitor": "Salesforce"
+  },
+  "tolgee": {
+   "name": "Tolgee",
+   "license": null,
+   "stars": 4181,
+   "archived": false,
+   "last_commit": "2026-12-30T13:57:21Z",
+   "category": "translation",
+   "competitor": "Crowdin"
+  },
+  "serpbear": {
+   "name": "SerpBear",
+   "license": "MIT",
+   "stars": 2240,
+   "archived": false,
+   "last_commit": "2026-10-30T15:57:54Z",
+   "category": "seo",
+   "competitor": "Ahrefs"
+  },
+  "seonaut": {
+   "name": "SEOnaut",
+   "license": "MIT",
+   "stars": 897,
+   "archived": false,
+   "last_commit": "2026-10-08T08:57:11Z",
+   "category": "seo",
+   "competitor": "Semrush"
+  },
+  "siteone-crawler": {
+   "name": "SiteOne Crawler",
+   "license": "MIT",
+   "stars": 1073,
+   "archived": false,
+   "last_commit": "2026-09-27T09:09:04Z",
+   "category": "seo",
+   "competitor": "Screaming Frog"
+  },
+  "unlighthouse": {
+   "name": "Unlighthouse",
+   "license": "MIT",
+   "stars": 5020,
+   "archived": false,
+   "last_commit": "2026-12-30T01:36:30Z",
+   "category": "seo",
+   "competitor": "PageSpeed Insights"
+  },
+  "la-suite-docs": {
+   "name": "La Suite Docs",
+   "license": "MIT",
+   "stars": 17070,
+   "archived": false,
+   "last_commit": "2026-12-31T10:41:54Z",
+   "category": "note-docs",
+   "competitor": "Notion"
+  },
+  "kaneo": {
+   "name": "Kaneo",
+   "license": "MIT",
+   "stars": 10169,
+   "archived": false,
+   "last_commit": "2026-12-24T21:52:26Z",
+   "category": "project",
+   "competitor": "Linear"
+  },
+  "karakeep": {
+   "name": "Karakeep",
+   "license": "AGPL-3.0",
+   "stars": 31593,
+   "archived": false,
+   "last_commit": "2026-12-29T20:43:34Z",
+   "category": "note-docs",
+   "competitor": "Pocket"
+  },
+  "openseo": {
+   "name": "OpenSEO",
+   "license": "MIT",
+   "stars": 31801,
+   "archived": false,
+   "last_commit": "2026-12-30T07:00:15Z",
+   "category": "seo",
+   "competitor": "Semrush"
+  },
+  "rybbit": {
+   "name": "Rybbit",
+   "license": "AGPL-3.0",
+   "stars": 13538,
+   "archived": false,
+   "last_commit": "2026-12-29T01:59:36Z",
+   "category": "analytics",
+   "competitor": "Google Analytics"
+  },
+  "hyperdx": {
+   "name": "HyperDX",
+   "license": "MIT",
+   "stars": 10179,
+   "archived": false,
+   "last_commit": "2026-12-24T00:29:13Z",
+   "category": "observability",
+   "competitor": "Datadog"
+  },
+  "linkding": {
+   "name": "linkding",
+   "license": "MIT",
+   "stars": 11569,
+   "archived": false,
+   "last_commit": "2026-12-23T02:10:20Z",
+   "category": "note-docs",
+   "competitor": "Pocket"
+  },
+  "wallabag": {
+   "name": "wallabag",
+   "license": "MIT",
+   "stars": 13125,
+   "archived": false,
+   "last_commit": "2026-12-28T03:45:43Z",
+   "category": "note-docs",
+   "competitor": "Pocket"
+  },
+  "blinko": {
+   "name": "Blinko",
+   "license": "GPL-3.0",
+   "stars": 11430,
+   "archived": false,
+   "last_commit": "2026-12-08T14:05:26Z",
+   "category": "note-docs",
+   "competitor": "Notion"
+  },
+  "apitable": {
+   "name": "APITable",
+   "license": "AGPL-3.0",
+   "stars": 15694,
+   "archived": false,
+   "last_commit": "2026-09-06T11:26:21Z",
+   "category": "database",
+   "competitor": "Airtable"
+  },
+  "openpanel": {
+   "name": "OpenPanel",
+   "license": "AGPL-3.0",
+   "stars": 7438,
+   "archived": false,
+   "last_commit": "2026-12-22T22:54:26Z",
+   "category": "analytics",
+   "competitor": "Mixpanel"
+  },
+  "unleash": {
+   "name": "Unleash",
+   "license": "AGPL-3.0",
+   "stars": 14418,
+   "archived": false,
+   "last_commit": "2026-12-30T18:01:56Z",
+   "category": "devtools",
+   "competitor": "LaunchDarkly"
+  },
+  "cryptomator": {
+   "name": "Cryptomator",
+   "license": "GPL-3.0",
+   "stars": 16810,
+   "archived": false,
+   "last_commit": "2027-01-01T17:57:28Z",
+   "category": "security",
+   "competitor": "Boxcryptor"
+  },
+  "solidtime": {
+   "name": "solidtime",
+   "license": "AGPL-3.0",
+   "stars": 9197,
+   "archived": false,
+   "last_commit": "2026-12-23T18:22:30Z",
+   "category": "hr",
+   "competitor": "Clockify"
+  },
+  "super-productivity": {
+   "name": "Super Productivity",
+   "license": "MIT",
+   "stars": 25030,
+   "archived": false,
+   "last_commit": "2026-12-29T22:36:15Z",
+   "category": "project",
+   "competitor": "Todoist"
+  },
+  "openclaw": {
+   "name": "OpenClaw",
+   "license": "MIT",
+   "stars": 397136,
+   "archived": false,
+   "last_commit": "2026-12-30T23:12:33Z",
+   "category": "ai",
+   "competitor": "ChatGPT"
+  },
+  "hermes-agent": {
+   "name": "Hermes Agent",
+   "license": "MIT",
+   "stars": 278789,
+   "archived": false,
+   "last_commit": "2027-01-01T22:59:46Z",
+   "category": "ai",
+   "competitor": "ChatGPT"
+  }
+ }
+}
